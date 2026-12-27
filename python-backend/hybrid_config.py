@@ -80,6 +80,11 @@ def external_ai_enabled() -> bool:
     return _flag("AVTOBOT_EXTERNAL_AI_ENABLED", "0")
 
 
+def pricing_engine_enabled() -> bool:
+    """Experimental deterministic pricing engine (P1.2). Default: off."""
+    return _flag("AVTOBOT_PRICING_ENGINE_ENABLED", "0")
+
+
 def llm_provider_name() -> str:
     value = (os.getenv("AVTOBOT_HYBRID_LLM_PROVIDER") or "gemini").strip().lower()
     return value if value in {"gemini", "openrouter"} else "gemini"

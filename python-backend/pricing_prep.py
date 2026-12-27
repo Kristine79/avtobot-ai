@@ -16,6 +16,17 @@ from pricing_catalog import normalize_part
 from pricing_market import build_market_value_contract
 from pricing_operations import apply_double_counting_guardrails, suggest_operations_for_damage
 
+try:
+    from hybrid_config import pricing_engine_enabled
+except Exception:
+    def pricing_engine_enabled() -> bool:  # type: ignore
+        return False
+
+try:
+    from repair_cost_engine import build_repair_cost_estimate
+except Exception:
+    build_repair_cost_estimate = None  # type: ignore
+
 # Rejected AI candidates are never fed into pricing preparation.
 _BUCKETS = ("primary_findings", "additional_candidates", "conflicts")
 
@@ -129,7 +140,7 @@ def build_pricing_prep(final_assessment: dict[str, Any]) -> dict[str, Any]:
         "note": "scenario_ranges_require_configured_price_sources",
     }
 
-    return {
+    result = {
         "contract_version": CONTRACT_VERSION,
         "vehicle": final_assessment.get("vehicle"),
         "confirmed_damages": confirmed,
@@ -174,6 +185,17 @@ def build_pricing_prep(final_assessment: dict[str, Any]) -> dict[str, Any]:
             "requires_inspection": True,
         },
     }
+    if pricing_engine_enabled() and build_repair_cost_estimate is not None:
+        try:
+            result["repair_cost_estimate"] = build_repair_cost_estimate(
+                final_assessment,
+                region=(final_assessment.get("vehicle") or {}).get("region"),
+                manual_prices=(final_assessment.get("manual_prices") or []),
+            )
+            result["note"] = "deterministic_pricing_engine_experimental_partial_estimate_only"
+        except Exception:
+            result["repair_cost_estimate_error"] = "pricing_engine_failed"
+    return result
 
 
 __all__ = ["build_pricing_prep"]
