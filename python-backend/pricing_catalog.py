@@ -26,11 +26,22 @@ CANONICAL_PARTS: dict[str, dict[str, Any]] = {
     "wheel": {"name_ru": "Колесо", "name_en": "Wheel"},
     "roof": {"name_ru": "Крыша", "name_en": "Roof"},
     "fender": {"name_ru": "Крыло", "name_en": "Fender"},
+    "quarter_panel": {"name_ru": "Заднее крыло/четверть", "name_en": "Quarter panel"},
+    "sill": {"name_ru": "Порог", "name_en": "Sill"},
+    "body_shell": {"name_ru": "Кузов (геометрия)", "name_en": "Body shell"},
     "unknown": {"name_ru": "Не определено", "name_en": "Unknown"},
 }
 
 # Map raw/legacy labels to canonical ids.
 RAW_PART_ALIASES: dict[str, str] = {
+    "front_left_fender": "fender",
+    "front_right_fender": "fender",
+    "rear_left_fender": "quarter_panel",
+    "rear_right_fender": "quarter_panel",
+    "left_sill": "sill",
+    "right_sill": "sill",
+    "rocker_panel": "sill",
+    "trunk_lid": "trunk_or_tailgate",
     "front_left_door": "front_door",
     "front_right_door": "front_door",
     "back_left_door": "back_door",

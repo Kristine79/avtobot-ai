@@ -119,17 +119,20 @@ def _matches(query: dict[str, Any], item: dict[str, Any]) -> bool:
         iv = item.get(key)
         if qv and iv and str(qv).strip().lower() != str(iv).strip().lower():
             return False
-        if qv and not iv:
-            # keep but mark as non-regional later
-            pass
     if q.get("canonical_part") and item.get("canonical_part"):
-        if normalize_part(q.get("canonical_part")) != normalize_part(item.get("canonical_part")):
+        qpart = normalize_part(q.get("canonical_part"))
+        ipart = normalize_part(item.get("canonical_part"))
+        # allow generic unknown-part records as candidates (marked later)
+        if ipart != "unknown" and qpart != ipart:
             return False
     if q.get("operation") and item.get("operation"):
         if str(q.get("operation")).strip().lower() != str(item.get("operation")).strip().lower():
             return False
     if q.get("condition") and item.get("condition"):
         if str(q.get("condition")).upper() != str(item.get("condition")).upper():
+            return False
+    if q.get("price_type") and item.get("price_type"):
+        if str(q.get("price_type")).upper() != str(item.get("price_type")).upper():
             return False
     # Article/OEM filter only when both present.
     if q.get("article") and item.get("article"):
@@ -163,6 +166,11 @@ class LocalReferenceProvider:
                 continue
             item = dict(rec)
             item["freshness"] = rec.get("freshness") or freshness_from_observed(rec.get("observed_at"))
+            # Mark generic part candidates.
+            qpart = normalize_part(q.get("canonical_part")) if q.get("canonical_part") else None
+            ipart = normalize_part(item.get("canonical_part")) if item.get("canonical_part") else None
+            if qpart and ipart == "unknown" and qpart != "unknown":
+                item.setdefault("match_notes", []).append("generic_part_record_requires_manual_applicability_check")
             # Applicability for part records.
             if kind == "part":
                 compat = rec.get("vehicle_compatibility") or {}

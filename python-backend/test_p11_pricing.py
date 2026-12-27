@@ -224,11 +224,20 @@ def test_market_value_contract_damaged_basis_guardrail():
     assert c["summary"]["damaged_count"] == 1
 
 
-def test_verified_reference_dataset_is_empty_without_confirmation():
-    # safety: do not present unverified web examples as confirmed records
-    assert verified_reference_records() == []
-    assert default_reference_records(include_synthetic=False) == []
-    assert len(default_reference_records(include_synthetic=True)) >= 1
+def test_verified_reference_dataset_is_reference_only_and_separated():
+    # P1.1.1: real public reference observations exist, but remain reference-only
+    # (not confirmed commercial offers) and are separated from synthetic fixtures.
+    real = verified_reference_records()
+    assert len(real) > 0
+    assert all(r.get('synthetic') is False for r in real)
+    assert all(r.get('freshness') == 'reference_only' for r in real)
+    assert all('rights_unconfirmed' in str(r.get('legal_status')) for r in real)
+    assert all(r.get('source_url') for r in real)
+    assert all(r.get('observed_at') for r in real)
+    # synthetic remains separate
+    synth = default_reference_records(include_synthetic=True)
+    assert len(synth) == len(real) + len([r for r in synth if r.get('synthetic')])
+    assert any(r.get('synthetic') is True for r in synth)
 
 
 def test_synthetic_records_marked_as_demo_only():
