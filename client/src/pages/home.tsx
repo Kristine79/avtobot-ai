@@ -12,6 +12,7 @@ import { ValuationWizard } from "@/components/valuation-wizard";
 import { ValuationResult } from "@/components/valuation-result";
 import { VinSearch } from "@/components/vin-search";
 import { PaymentModal } from "@/components/payment-modal";
+import { HybridAssessmentPanel } from "@/components/hybrid-assessment-panel";
 import { AnalyzingState } from "@/components/loading-skeleton";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
@@ -400,6 +401,9 @@ export default function Home() {
                   </div>
                 </div>
               )}
+
+              {/* Experimental hybrid panel: renders only when explicitly enabled on the server. */}
+              <HybridAssessmentPanel />
 
               <MultiImageUpload
                 onImagesSelect={handleImagesSelect}

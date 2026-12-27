@@ -5,6 +5,7 @@ import { analyzeVehicleDamage, analyzeMultipleImages } from "./openai";
 import { calculateCarValue, determineConditionFromDamage, getPricingSettings, updatePricingSettings, getBrandingSettings, updateBrandingSettings } from "./carValuation";
 import { vehicleDetailsSchema, contactInfoSchema } from "@shared/schema";
 import { z } from "zod";
+import { registerHybridProxy } from "./hybridProxy";
 
 const analyzeRequestSchema = z.object({
   images: z.array(z.string().min(1)).min(1, "At least one image is required"),
@@ -46,6 +47,9 @@ export async function registerRoutes(
   app: Express
 ): Promise<Server> {
   
+  // Experimental hybrid backend proxy (feature-flagged, default off).
+  registerHybridProxy(app);
+
   // Get all assessments
   app.get("/api/assessments", async (req, res) => {
     try {

@@ -1,3 +1,4 @@
+import threading
 from typing import Any, Literal, TypedDict
 
 from langgraph.graph import END, START, StateGraph
@@ -128,3 +129,60 @@ def assess_photo(
         parts=state.get("parts"),
         damage_part_mappings=state.get("damage_part_mappings"),
     )
+
+
+# ---------------------------------------------------------------------------
+# Experimental hybrid orchestration (P1.0, opt-in via hybrid_config flags)
+# ---------------------------------------------------------------------------
+
+_HYBRID_GRAPH: Any = None
+_HYBRID_GRAPH_LOCK = threading.Lock()
+
+
+def build_hybrid_graph():
+    """Compile the hybrid LangGraph orchestration.
+
+    Flow: quality gate -> (CV analysis ∥ independent Vision LLM analysis) ->
+    strategy G evidence fusion -> uncertainty/validation.
+    ``demo`` mode only takes the SHA256 cache branch; ``cv_only`` skips the
+    LLM node entirely. Existing legacy ``graph`` above is left untouched.
+    """
+    from hybrid_pipeline import (
+        HybridPhotoState,
+        hybrid_cv_node,
+        hybrid_demo_node,
+        hybrid_finalize_node,
+        hybrid_fusion_node,
+        hybrid_llm_node,
+        hybrid_quality_gate_node,
+        hybrid_request_new_photo_node,
+        hybrid_route_after_quality,
+    )
+
+    builder = StateGraph(HybridPhotoState)
+    builder.add_node("quality_gate", hybrid_quality_gate_node)
+    builder.add_node("request_new_photo", hybrid_request_new_photo_node)
+    builder.add_node("demo_evidence", hybrid_demo_node)
+    builder.add_node("cv_analysis", hybrid_cv_node)
+    builder.add_node("llm_analysis", hybrid_llm_node)
+    builder.add_node("fusion", hybrid_fusion_node)
+    builder.add_node("finalize", hybrid_finalize_node)
+
+    builder.add_edge(START, "quality_gate")
+    builder.add_conditional_edges("quality_gate", hybrid_route_after_quality)
+    builder.add_edge("request_new_photo", END)
+    builder.add_edge("demo_evidence", "fusion")
+    builder.add_edge("cv_analysis", "fusion")
+    builder.add_edge("llm_analysis", "fusion")
+    builder.add_edge("fusion", "finalize")
+    builder.add_edge("finalize", END)
+    return builder.compile()
+
+
+def get_hybrid_graph():
+    global _HYBRID_GRAPH
+    if _HYBRID_GRAPH is None:
+        with _HYBRID_GRAPH_LOCK:
+            if _HYBRID_GRAPH is None:
+                _HYBRID_GRAPH = build_hybrid_graph()
+    return _HYBRID_GRAPH

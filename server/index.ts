@@ -50,7 +50,9 @@ app.use((req, res, next) => {
     const duration = Date.now() - start;
     if (path.startsWith("/api")) {
       let logLine = `${req.method} ${path} ${res.statusCode} in ${duration}ms`;
-      if (capturedJsonResponse) {
+      // Never log experimental hybrid payloads: creation responses contain a
+      // one-time ownership token and photos/assessments are user data.
+      if (capturedJsonResponse && !path.startsWith("/api/hybrid")) {
         logLine += ` :: ${JSON.stringify(capturedJsonResponse)}`;
       }
 
