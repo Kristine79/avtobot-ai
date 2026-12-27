@@ -1,0 +1,331 @@
+{
+  "successful": [
+    {
+      "image_id": "ind_FB_1",
+      "claim_id": "ind_FB_1:claim:ind_FB_1:cv:0_ind_FB_1:llmB:3",
+      "status": "confirmed",
+      "type": "crack",
+      "part": "front_bumper",
+      "reasons": [
+        "type:exact_type",
+        "part:exact_part",
+        "agreement_is_not_proof_but_sources_consistent"
+      ],
+      "conflict": false,
+      "needs_review": false,
+      "repair_eligibility": "eligible_for_preliminary_estimate",
+      "bbox_xyxy": [
+        259.95,
+        324.09,
+        296.17,
+        397.63
+      ],
+      "cv_count": 1,
+      "llm_count": 1
+    },
+    {
+      "image_id": "ind_FB_1",
+      "claim_id": "ind_FB_1:claim:ind_FB_1:cv:2_ind_FB_1:llmB:2",
+      "status": "confirmed",
+      "type": "scratch",
+      "part": "front_bumper",
+      "reasons": [
+        "type:exact_type",
+        "part:exact_part",
+        "agreement_is_not_proof_but_sources_consistent"
+      ],
+      "conflict": false,
+      "needs_review": false,
+      "repair_eligibility": "eligible_for_preliminary_estimate",
+      "bbox_xyxy": [
+        364.12,
+        379.02,
+        478.15,
+        471.79
+      ],
+      "cv_count": 1,
+      "llm_count": 1
+    },
+    {
+      "image_id": "ind_FC_1",
+      "claim_id": "ind_FC_1:claim:ind_FC_1:cv:0_ind_FC_1:llmB:0",
+      "status": "confirmed",
+      "type": "dent",
+      "part": "hood",
+      "reasons": [
+        "type:exact_type",
+        "part:exact_part",
+        "agreement_is_not_proof_but_sources_consistent"
+      ],
+      "conflict": false,
+      "needs_review": false,
+      "repair_eligibility": "eligible_for_preliminary_estimate",
+      "bbox_xyxy": [
+        69.74,
+        160.68,
+        132.99,
+        222.02
+      ],
+      "cv_count": 1,
+      "llm_count": 1
+    },
+    {
+      "image_id": "ind_FC_1",
+      "claim_id": "ind_FC_1:claim:ind_FC_1:cv:1_ind_FC_1:llmB:1",
+      "status": "confirmed",
+      "type": "scratch",
+      "part": "hood",
+      "reasons": [
+        "type:compatible_type",
+        "part:exact_part",
+        "agreement_is_not_proof_but_sources_consistent"
+      ],
+      "conflict": false,
+      "needs_review": false,
+      "repair_eligibility": "eligible_for_preliminary_estimate",
+      "bbox_xyxy": [
+        199.49,
+        198.64,
+        418.47,
+        223.92
+      ],
+      "cv_count": 1,
+      "llm_count": 1
+    },
+    {
+      "image_id": "ind_RB_1",
+      "claim_id": "ind_RB_1:claim:ind_RB_1:cv:0_ind_RB_1:llmB:0",
+      "status": "confirmed",
+      "type": "dent",
+      "part": "back_bumper",
+      "reasons": [
+        "type:exact_type",
+        "part:exact_part",
+        "agreement_is_not_proof_but_sources_consistent"
+      ],
+      "conflict": false,
+      "needs_review": false,
+      "repair_eligibility": "eligible_for_preliminary_estimate",
+      "bbox_xyxy": [
+        239.08,
+        378.05,
+        304.89,
+        464.45
+      ],
+      "cv_count": 1,
+      "llm_count": 1
+    }
+  ],
+  "erroneous_or_extra": [
+    {
+      "image_id": "adqval_vehide_17012020_110057image668422",
+      "claim_id": "adqval_vehide_17012020_110057image668422:claim:adqval_vehide_17012020_110057image668422:llmB:0",
+      "status": "uncertain",
+      "type": "lamp_broken",
+      "part": "front_light",
+      "reasons": [
+        "llm_only_evidence",
+        "llm_only_not_auto_confirmed",
+        "not_found_by_cv_not_proof"
+      ],
+      "conflict": false,
+      "needs_review": true,
+      "repair_eligibility": "requires_user_confirmation",
+      "bbox_xyxy": null,
+      "cv_count": 0,
+      "llm_count": 1
+    },
+    {
+      "image_id": "ind_FB_1",
+      "claim_id": "ind_FB_1:claim:ind_FB_1:llmB:1",
+      "status": "uncertain",
+      "type": "dent",
+      "part": "front_bumper",
+      "reasons": [
+        "llm_only_evidence",
+        "llm_only_not_auto_confirmed",
+        "not_found_by_cv_not_proof"
+      ],
+      "conflict": false,
+      "needs_review": true,
+      "repair_eligibility": "requires_user_confirmation",
+      "bbox_xyxy": null,
+      "cv_count": 0,
+      "llm_count": 1
+    },
+    {
+      "image_id": "ind_RB_1",
+      "claim_id": "ind_RB_1:claim:ind_RB_1:llmB:1",
+      "status": "uncertain",
+      "type": "breakage",
+      "part": "back_bumper",
+      "reasons": [
+        "llm_only_evidence",
+        "llm_only_not_auto_confirmed",
+        "not_found_by_cv_not_proof"
+      ],
+      "conflict": false,
+      "needs_review": true,
+      "repair_eligibility": "requires_user_confirmation",
+      "bbox_xyxy": null,
+      "cv_count": 0,
+      "llm_count": 1
+    },
+    {
+      "image_id": "ind_RC_1",
+      "claim_id": "ind_RC_1:claim:ind_RC_1:llmB:1",
+      "status": "uncertain",
+      "type": "paint_damage",
+      "part": "back_bumper",
+      "reasons": [
+        "llm_only_evidence",
+        "llm_only_not_auto_confirmed",
+        "not_found_by_cv_not_proof"
+      ],
+      "conflict": false,
+      "needs_review": true,
+      "repair_eligibility": "requires_user_confirmation",
+      "bbox_xyxy": null,
+      "cv_count": 0,
+      "llm_count": 1
+    },
+    {
+      "image_id": "vehide_02012020_135519image932094",
+      "claim_id": "vehide_02012020_135519image932094:claim:vehide_02012020_135519image932094:llmB:1",
+      "status": "uncertain",
+      "type": "glass_shatter",
+      "part": "front_glass",
+      "reasons": [
+        "llm_only_evidence",
+        "llm_only_not_auto_confirmed",
+        "not_found_by_cv_not_proof"
+      ],
+      "conflict": false,
+      "needs_review": true,
+      "repair_eligibility": "requires_user_confirmation",
+      "bbox_xyxy": null,
+      "cv_count": 0,
+      "llm_count": 1
+    }
+  ],
+  "ambiguous": [
+    {
+      "image_id": "adqval_vehide_02012020_103156image673083",
+      "claim_id": "adqval_vehide_02012020_103156image673083:claim:adqval_vehide_02012020_103156image673083:cv:0_adqval_vehide_02012020_103156image673083:llmB:0",
+      "status": "uncertain",
+      "type": "lamp_broken",
+      "part": "trunk_or_tailgate",
+      "reasons": [
+        "type:exact_type",
+        "part:part_conflict",
+        "same_or_compatible_type_different_part",
+        "llm_part:back_light",
+        "cv_part:trunk_or_tailgate",
+        "llm_part:back_light"
+      ],
+      "conflict": true,
+      "needs_review": true,
+      "repair_eligibility": "requires_user_confirmation",
+      "bbox_xyxy": [
+        290.15,
+        91.1,
+        631.19,
+        402.42
+      ],
+      "cv_count": 1,
+      "llm_count": 1
+    },
+    {
+      "image_id": "adqval_vehide_02012020_103156image673083",
+      "claim_id": "adqval_vehide_02012020_103156image673083:claim:adqval_vehide_02012020_103156image673083:cv:1_adqval_vehide_02012020_103156image673083:llmB:1",
+      "status": "uncertain",
+      "type": "lamp_broken",
+      "part": "trunk_or_tailgate",
+      "reasons": [
+        "type:exact_type",
+        "part:part_conflict",
+        "same_or_compatible_type_different_part",
+        "llm_part:back_light",
+        "cv_part:trunk_or_tailgate",
+        "llm_part:back_light"
+      ],
+      "conflict": true,
+      "needs_review": true,
+      "repair_eligibility": "requires_user_confirmation",
+      "bbox_xyxy": [
+        0.06,
+        109.09,
+        311.56,
+        388.7
+      ],
+      "cv_count": 1,
+      "llm_count": 1
+    },
+    {
+      "image_id": "adqval_vehide_14012020_161902image417059",
+      "claim_id": "adqval_vehide_14012020_161902image417059:claim:adqval_vehide_14012020_161902image417059:cv:0_adqval_vehide_14012020_161902image417059:llmB:1",
+      "status": "uncertain",
+      "type": "scratch",
+      "part": "trunk_or_tailgate",
+      "reasons": [
+        "type:exact_type",
+        "part:unknown_part"
+      ],
+      "conflict": true,
+      "needs_review": true,
+      "repair_eligibility": "requires_user_confirmation",
+      "bbox_xyxy": [
+        123.97,
+        86.83,
+        454.32,
+        421.98
+      ],
+      "cv_count": 1,
+      "llm_count": 1
+    },
+    {
+      "image_id": "adqval_vehide_14012020_161902image417059",
+      "claim_id": "adqval_vehide_14012020_161902image417059:claim:adqval_vehide_14012020_161902image417059:cv:1_adqval_vehide_14012020_161902image417059:llmB:0",
+      "status": "uncertain",
+      "type": "dent",
+      "part": "trunk_or_tailgate",
+      "reasons": [
+        "type:exact_type",
+        "part:unknown_part"
+      ],
+      "conflict": true,
+      "needs_review": true,
+      "repair_eligibility": "requires_user_confirmation",
+      "bbox_xyxy": [
+        125.74,
+        265.42,
+        267.46,
+        417.92
+      ],
+      "cv_count": 1,
+      "llm_count": 1
+    },
+    {
+      "image_id": "adqval_vehide_31012020_083907image520779",
+      "claim_id": "adqval_vehide_31012020_083907image520779:claim:adqval_vehide_31012020_083907image520779:cv:0_adqval_vehide_31012020_083907image520779:llmB:0",
+      "status": "uncertain",
+      "type": "dent",
+      "part": "unknown",
+      "reasons": [
+        "type:exact_type",
+        "part:unknown_part"
+      ],
+      "conflict": true,
+      "needs_review": true,
+      "repair_eligibility": "requires_user_confirmation",
+      "bbox_xyxy": [
+        159.79,
+        60.04,
+        325.28,
+        398.61
+      ],
+      "cv_count": 1,
+      "llm_count": 1
+    }
+  ]
+}

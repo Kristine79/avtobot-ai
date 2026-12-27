@@ -1,0 +1,765 @@
+{
+  "summary": {
+    "model": "sosa123454321/cekicin-damage-yolo11m-neg-onnx",
+    "version": "ee27c2556a5c873ce2ff959eb7e491bad60c23a8/model_quant.onnx",
+    "sha256": "8ce4fd14a2bdfde54dda0aab3ebc1f8b58e23ce1f5d6429337e4675338b4e75c",
+    "warmup_s": 0.8858,
+    "count": 20,
+    "ok": 15,
+    "errors": 5,
+    "with_findings": 12,
+    "no_findings": 3,
+    "avg_inference_s": 3.2197
+  },
+  "results": [
+    {
+      "image_id": "vehide_28102020_090154image311950",
+      "category": "benchmark_damage",
+      "gt_damage_types": "crack|dent|scratch",
+      "source": "tugberkkalay/autodamageiq-vehicle-damage-dataset (val, VehiDE origin)",
+      "url": "https://huggingface.co/datasets/tugberkkalay/autodamageiq-vehicle-damage-dataset/resolve/main/images/val/vehide_28102020_090154image311950.jpg",
+      "download_ok": true,
+      "bytes": 35851,
+      "width": 640,
+      "height": 480,
+      "format": "JPEG",
+      "inference_s": 3.1684,
+      "status": "ok",
+      "warnings": [],
+      "model_id": "sosa123454321/cekicin-damage-yolo11m-neg-onnx",
+      "model_version": "ee27c2556a5c873ce2ff959eb7e491bad60c23a8/model_quant.onnx",
+      "finding_count": 3,
+      "findings": [
+        {
+          "class_id": 0,
+          "label": "dent",
+          "damage_type": "dent",
+          "confidence": 0.340672,
+          "bbox_xyxy": [
+            83.43,
+            135.54,
+            566.19,
+            472.69
+          ]
+        },
+        {
+          "class_id": 1,
+          "label": "scratch",
+          "damage_type": "scratch",
+          "confidence": 0.223314,
+          "bbox_xyxy": [
+            78.08,
+            159.12,
+            554.61,
+            474.92
+          ]
+        },
+        {
+          "class_id": 1,
+          "label": "scratch",
+          "damage_type": "scratch",
+          "confidence": 0.102927,
+          "bbox_xyxy": [
+            386.42,
+            289.75,
+            519.63,
+            430.92
+          ]
+        }
+      ],
+      "max_confidence": 0.340672,
+      "vis_saved": true
+    },
+    {
+      "image_id": "vehide_02012020_135519image932094",
+      "category": "benchmark_damage",
+      "gt_damage_types": "dent|glass_shatter",
+      "source": "tugberkkalay/autodamageiq-vehicle-damage-dataset (val, VehiDE origin)",
+      "url": "https://huggingface.co/datasets/tugberkkalay/autodamageiq-vehicle-damage-dataset/resolve/main/images/val/vehide_02012020_135519image932094.jpg",
+      "download_ok": true,
+      "bytes": 38875,
+      "width": 640,
+      "height": 480,
+      "format": "JPEG",
+      "inference_s": 3.5282,
+      "status": "ok",
+      "warnings": [],
+      "model_id": "sosa123454321/cekicin-damage-yolo11m-neg-onnx",
+      "model_version": "ee27c2556a5c873ce2ff959eb7e491bad60c23a8/model_quant.onnx",
+      "finding_count": 4,
+      "findings": [
+        {
+          "class_id": 0,
+          "label": "dent",
+          "damage_type": "dent",
+          "confidence": 0.771987,
+          "bbox_xyxy": [
+            300.89,
+            152.25,
+            559.35,
+            479.41
+          ]
+        },
+        {
+          "class_id": 0,
+          "label": "dent",
+          "damage_type": "dent",
+          "confidence": 0.440516,
+          "bbox_xyxy": [
+            87.11,
+            46.86,
+            464.4,
+            479.35
+          ]
+        },
+        {
+          "class_id": 0,
+          "label": "dent",
+          "damage_type": "dent",
+          "confidence": 0.195729,
+          "bbox_xyxy": [
+            103.42,
+            58.62,
+            201.7,
+            171.99
+          ]
+        },
+        {
+          "class_id": 1,
+          "label": "scratch",
+          "damage_type": "scratch",
+          "confidence": 0.155331,
+          "bbox_xyxy": [
+            67.45,
+            56.14,
+            499.81,
+            479.11
+          ]
+        }
+      ],
+      "max_confidence": 0.771987,
+      "vis_saved": true
+    },
+    {
+      "image_id": "vehide_11069_14_55_38_7C18FECF",
+      "category": "benchmark_damage",
+      "gt_damage_types": "crack|dent|scratch",
+      "source": "tugberkkalay/autodamageiq-vehicle-damage-dataset (val, VehiDE origin)",
+      "url": "https://huggingface.co/datasets/tugberkkalay/autodamageiq-vehicle-damage-dataset/resolve/main/images/val/vehide_11069_14_55_38_7C18FECF.jpg",
+      "download_ok": true,
+      "bytes": 53694,
+      "width": 640,
+      "height": 493,
+      "format": "JPEG",
+      "inference_s": 2.8988,
+      "status": "ok",
+      "warnings": [],
+      "model_id": "sosa123454321/cekicin-damage-yolo11m-neg-onnx",
+      "model_version": "ee27c2556a5c873ce2ff959eb7e491bad60c23a8/model_quant.onnx",
+      "finding_count": 5,
+      "findings": [
+        {
+          "class_id": 1,
+          "label": "scratch",
+          "damage_type": "scratch",
+          "confidence": 0.768099,
+          "bbox_xyxy": [
+            176.8,
+            243.16,
+            391.29,
+            388.74
+          ]
+        },
+        {
+          "class_id": 1,
+          "label": "scratch",
+          "damage_type": "scratch",
+          "confidence": 0.49911,
+          "bbox_xyxy": [
+            242.36,
+            37.23,
+            303.92,
+            92.71
+          ]
+        },
+        {
+          "class_id": 1,
+          "label": "scratch",
+          "damage_type": "scratch",
+          "confidence": 0.344384,
+          "bbox_xyxy": [
+            435.77,
+            64.12,
+            558.53,
+            152.55
+          ]
+        },
+        {
+          "class_id": 2,
+          "label": "crack",
+          "damage_type": "crack",
+          "confidence": 0.336657,
+          "bbox_xyxy": [
+            255.51,
+            322.51,
+            290.31,
+            343.15
+          ]
+        },
+        {
+          "class_id": 1,
+          "label": "scratch",
+          "damage_type": "scratch",
+          "confidence": 0.238781,
+          "bbox_xyxy": [
+            536.08,
+            460.57,
+            630.15,
+            476.72
+          ]
+        }
+      ],
+      "max_confidence": 0.768099,
+      "vis_saved": true
+    },
+    {
+      "image_id": "vehide_13012020_104110image38031",
+      "category": "benchmark_damage",
+      "gt_damage_types": "dent|scratch",
+      "source": "tugberkkalay/autodamageiq-vehicle-damage-dataset (val, VehiDE origin)",
+      "url": "https://huggingface.co/datasets/tugberkkalay/autodamageiq-vehicle-damage-dataset/resolve/main/images/val/vehide_13012020_104110image38031.jpg",
+      "download_ok": true,
+      "bytes": 47849,
+      "width": 640,
+      "height": 480,
+      "format": "JPEG",
+      "inference_s": 3.7064,
+      "status": "ok",
+      "warnings": [],
+      "model_id": "sosa123454321/cekicin-damage-yolo11m-neg-onnx",
+      "model_version": "ee27c2556a5c873ce2ff959eb7e491bad60c23a8/model_quant.onnx",
+      "finding_count": 0,
+      "findings": [],
+      "max_confidence": null,
+      "vis_saved": true
+    },
+    {
+      "image_id": "vehide_11012020_145230image276137",
+      "category": "benchmark_damage",
+      "gt_damage_types": "scratch",
+      "source": "tugberkkalay/autodamageiq-vehicle-damage-dataset (val, VehiDE origin)",
+      "url": "https://huggingface.co/datasets/tugberkkalay/autodamageiq-vehicle-damage-dataset/resolve/main/images/val/vehide_11012020_145230image276137.jpg",
+      "download_ok": true,
+      "bytes": 66970,
+      "width": 640,
+      "height": 480,
+      "format": "JPEG",
+      "inference_s": 2.9291,
+      "status": "ok",
+      "warnings": [],
+      "model_id": "sosa123454321/cekicin-damage-yolo11m-neg-onnx",
+      "model_version": "ee27c2556a5c873ce2ff959eb7e491bad60c23a8/model_quant.onnx",
+      "finding_count": 0,
+      "findings": [],
+      "max_confidence": null,
+      "vis_saved": true
+    },
+    {
+      "image_id": "vehide_22102020_095637image140253",
+      "category": "benchmark_damage",
+      "gt_damage_types": "crack|scratch",
+      "source": "tugberkkalay/autodamageiq-vehicle-damage-dataset (val, VehiDE origin)",
+      "url": "https://huggingface.co/datasets/tugberkkalay/autodamageiq-vehicle-damage-dataset/resolve/main/images/val/vehide_22102020_095637image140253.jpg",
+      "download_ok": true,
+      "bytes": 30925,
+      "width": 640,
+      "height": 480,
+      "format": "JPEG",
+      "inference_s": 2.9958,
+      "status": "ok",
+      "warnings": [],
+      "model_id": "sosa123454321/cekicin-damage-yolo11m-neg-onnx",
+      "model_version": "ee27c2556a5c873ce2ff959eb7e491bad60c23a8/model_quant.onnx",
+      "finding_count": 3,
+      "findings": [
+        {
+          "class_id": 2,
+          "label": "crack",
+          "damage_type": "crack",
+          "confidence": 0.74899,
+          "bbox_xyxy": [
+            162.91,
+            5.92,
+            533.22,
+            344.89
+          ]
+        },
+        {
+          "class_id": 1,
+          "label": "scratch",
+          "damage_type": "scratch",
+          "confidence": 0.561979,
+          "bbox_xyxy": [
+            161.35,
+            11.63,
+            528.37,
+            344.97
+          ]
+        },
+        {
+          "class_id": 2,
+          "label": "crack",
+          "damage_type": "crack",
+          "confidence": 0.153721,
+          "bbox_xyxy": [
+            174.0,
+            2.45,
+            214.2,
+            188.08
+          ]
+        }
+      ],
+      "max_confidence": 0.74899,
+      "vis_saved": true
+    },
+    {
+      "image_id": "vehide_06012020_113108image505739",
+      "category": "benchmark_damage",
+      "gt_damage_types": "crack",
+      "source": "tugberkkalay/autodamageiq-vehicle-damage-dataset (val, VehiDE origin)",
+      "url": "https://huggingface.co/datasets/tugberkkalay/autodamageiq-vehicle-damage-dataset/resolve/main/images/val/vehide_06012020_113108image505739.jpg",
+      "download_ok": true,
+      "bytes": 46021,
+      "width": 640,
+      "height": 480,
+      "format": "JPEG",
+      "inference_s": 2.6962,
+      "status": "ok",
+      "warnings": [],
+      "model_id": "sosa123454321/cekicin-damage-yolo11m-neg-onnx",
+      "model_version": "ee27c2556a5c873ce2ff959eb7e491bad60c23a8/model_quant.onnx",
+      "finding_count": 2,
+      "findings": [
+        {
+          "class_id": 1,
+          "label": "scratch",
+          "damage_type": "scratch",
+          "confidence": 0.448479,
+          "bbox_xyxy": [
+            442.98,
+            336.47,
+            639.64,
+            476.55
+          ]
+        },
+        {
+          "class_id": 2,
+          "label": "crack",
+          "damage_type": "crack",
+          "confidence": 0.100278,
+          "bbox_xyxy": [
+            382.76,
+            165.83,
+            391.93,
+            183.44
+          ]
+        }
+      ],
+      "max_confidence": 0.448479,
+      "vis_saved": true
+    },
+    {
+      "image_id": "vehide_03112020_091350image116821",
+      "category": "benchmark_damage",
+      "gt_damage_types": "crack|dent|scratch",
+      "source": "tugberkkalay/autodamageiq-vehicle-damage-dataset (val, VehiDE origin)",
+      "url": "https://huggingface.co/datasets/tugberkkalay/autodamageiq-vehicle-damage-dataset/resolve/main/images/val/vehide_03112020_091350image116821.jpg",
+      "download_ok": true,
+      "bytes": 49678,
+      "width": 640,
+      "height": 480,
+      "format": "JPEG",
+      "inference_s": 2.7761,
+      "status": "ok",
+      "warnings": [],
+      "model_id": "sosa123454321/cekicin-damage-yolo11m-neg-onnx",
+      "model_version": "ee27c2556a5c873ce2ff959eb7e491bad60c23a8/model_quant.onnx",
+      "finding_count": 0,
+      "findings": [],
+      "max_confidence": null,
+      "vis_saved": true
+    },
+    {
+      "image_id": "vehide_27102020_150009image94508",
+      "category": "benchmark_damage",
+      "gt_damage_types": "glass_shatter",
+      "source": "tugberkkalay/autodamageiq-vehicle-damage-dataset (val, VehiDE origin)",
+      "url": "https://huggingface.co/datasets/tugberkkalay/autodamageiq-vehicle-damage-dataset/resolve/main/images/val/vehide_27102020_150009image94508.jpg",
+      "download_ok": true,
+      "bytes": 75545,
+      "width": 640,
+      "height": 480,
+      "format": "JPEG",
+      "inference_s": 2.8197,
+      "status": "ok",
+      "warnings": [],
+      "model_id": "sosa123454321/cekicin-damage-yolo11m-neg-onnx",
+      "model_version": "ee27c2556a5c873ce2ff959eb7e491bad60c23a8/model_quant.onnx",
+      "finding_count": 2,
+      "findings": [
+        {
+          "class_id": 3,
+          "label": "glass_shatter",
+          "damage_type": "glass",
+          "confidence": 0.931414,
+          "bbox_xyxy": [
+            94.46,
+            0.64,
+            633.21,
+            480.0
+          ]
+        },
+        {
+          "class_id": 1,
+          "label": "scratch",
+          "damage_type": "scratch",
+          "confidence": 0.108201,
+          "bbox_xyxy": [
+            593.33,
+            142.32,
+            640.0,
+            201.47
+          ]
+        }
+      ],
+      "max_confidence": 0.931414,
+      "vis_saved": true
+    },
+    {
+      "image_id": "vehide_f93765833de3c6bd9ff2",
+      "category": "benchmark_damage",
+      "gt_damage_types": "crack|dent|glass_shatter|scratch",
+      "source": "tugberkkalay/autodamageiq-vehicle-damage-dataset (val, VehiDE origin)",
+      "url": "https://huggingface.co/datasets/tugberkkalay/autodamageiq-vehicle-damage-dataset/resolve/main/images/val/vehide_f93765833de3c6bd9ff2.jpg",
+      "download_ok": true,
+      "bytes": 43611,
+      "width": 640,
+      "height": 480,
+      "format": "JPEG",
+      "inference_s": 3.3446,
+      "status": "ok",
+      "warnings": [],
+      "model_id": "sosa123454321/cekicin-damage-yolo11m-neg-onnx",
+      "model_version": "ee27c2556a5c873ce2ff959eb7e491bad60c23a8/model_quant.onnx",
+      "finding_count": 1,
+      "findings": [
+        {
+          "class_id": 1,
+          "label": "scratch",
+          "damage_type": "scratch",
+          "confidence": 0.178702,
+          "bbox_xyxy": [
+            0.0,
+            86.98,
+            113.29,
+            98.52
+          ]
+        }
+      ],
+      "max_confidence": 0.178702,
+      "vis_saved": true
+    },
+    {
+      "image_id": "vehide_03012020_094441image843937",
+      "category": "benchmark_damage",
+      "gt_damage_types": "glass_shatter",
+      "source": "tugberkkalay/autodamageiq-vehicle-damage-dataset (val, VehiDE origin)",
+      "url": "https://huggingface.co/datasets/tugberkkalay/autodamageiq-vehicle-damage-dataset/resolve/main/images/val/vehide_03012020_094441image843937.jpg",
+      "download_ok": true,
+      "bytes": 62020,
+      "width": 640,
+      "height": 480,
+      "format": "JPEG",
+      "inference_s": 2.8424,
+      "status": "ok",
+      "warnings": [],
+      "model_id": "sosa123454321/cekicin-damage-yolo11m-neg-onnx",
+      "model_version": "ee27c2556a5c873ce2ff959eb7e491bad60c23a8/model_quant.onnx",
+      "finding_count": 1,
+      "findings": [
+        {
+          "class_id": 1,
+          "label": "scratch",
+          "damage_type": "scratch",
+          "confidence": 0.190067,
+          "bbox_xyxy": [
+            295.5,
+            1.02,
+            638.36,
+            161.16
+          ]
+        }
+      ],
+      "max_confidence": 0.190067,
+      "vis_saved": true
+    },
+    {
+      "image_id": "vehide_21102020_090349image597887",
+      "category": "benchmark_damage",
+      "gt_damage_types": "dent|scratch",
+      "source": "tugberkkalay/autodamageiq-vehicle-damage-dataset (val, VehiDE origin)",
+      "url": "https://huggingface.co/datasets/tugberkkalay/autodamageiq-vehicle-damage-dataset/resolve/main/images/val/vehide_21102020_090349image597887.jpg",
+      "download_ok": true,
+      "bytes": 34906,
+      "width": 640,
+      "height": 480,
+      "format": "JPEG",
+      "inference_s": 3.767,
+      "status": "ok",
+      "warnings": [],
+      "model_id": "sosa123454321/cekicin-damage-yolo11m-neg-onnx",
+      "model_version": "ee27c2556a5c873ce2ff959eb7e491bad60c23a8/model_quant.onnx",
+      "finding_count": 3,
+      "findings": [
+        {
+          "class_id": 1,
+          "label": "scratch",
+          "damage_type": "scratch",
+          "confidence": 0.671863,
+          "bbox_xyxy": [
+            288.62,
+            16.86,
+            639.79,
+            279.45
+          ]
+        },
+        {
+          "class_id": 1,
+          "label": "scratch",
+          "damage_type": "scratch",
+          "confidence": 0.35466,
+          "bbox_xyxy": [
+            345.0,
+            398.06,
+            635.29,
+            480.0
+          ]
+        },
+        {
+          "class_id": 1,
+          "label": "scratch",
+          "damage_type": "scratch",
+          "confidence": 0.261947,
+          "bbox_xyxy": [
+            20.57,
+            406.79,
+            57.05,
+            429.48
+          ]
+        }
+      ],
+      "max_confidence": 0.671863,
+      "vis_saved": true
+    },
+    {
+      "image_id": "vehide_02122020_154441image977510",
+      "category": "benchmark_damage",
+      "gt_damage_types": "dent|glass_shatter",
+      "source": "tugberkkalay/autodamageiq-vehicle-damage-dataset (val, VehiDE origin)",
+      "url": "https://huggingface.co/datasets/tugberkkalay/autodamageiq-vehicle-damage-dataset/resolve/main/images/val/vehide_02122020_154441image977510.jpg",
+      "download_ok": true,
+      "bytes": 55798,
+      "width": 640,
+      "height": 480,
+      "format": "JPEG",
+      "inference_s": 4.4452,
+      "status": "ok",
+      "warnings": [],
+      "model_id": "sosa123454321/cekicin-damage-yolo11m-neg-onnx",
+      "model_version": "ee27c2556a5c873ce2ff959eb7e491bad60c23a8/model_quant.onnx",
+      "finding_count": 1,
+      "findings": [
+        {
+          "class_id": 1,
+          "label": "scratch",
+          "damage_type": "scratch",
+          "confidence": 0.733212,
+          "bbox_xyxy": [
+            193.11,
+            19.43,
+            619.07,
+            274.27
+          ]
+        }
+      ],
+      "max_confidence": 0.733212,
+      "vis_saved": true
+    },
+    {
+      "image_id": "vehide_24102020_155258image246334",
+      "category": "benchmark_damage",
+      "gt_damage_types": "dent|glass_shatter",
+      "source": "tugberkkalay/autodamageiq-vehicle-damage-dataset (val, VehiDE origin)",
+      "url": "https://huggingface.co/datasets/tugberkkalay/autodamageiq-vehicle-damage-dataset/resolve/main/images/val/vehide_24102020_155258image246334.jpg",
+      "download_ok": true,
+      "bytes": 56126,
+      "width": 640,
+      "height": 480,
+      "format": "JPEG",
+      "inference_s": 3.1931,
+      "status": "ok",
+      "warnings": [],
+      "model_id": "sosa123454321/cekicin-damage-yolo11m-neg-onnx",
+      "model_version": "ee27c2556a5c873ce2ff959eb7e491bad60c23a8/model_quant.onnx",
+      "finding_count": 1,
+      "findings": [
+        {
+          "class_id": 3,
+          "label": "glass_shatter",
+          "damage_type": "glass",
+          "confidence": 0.832671,
+          "bbox_xyxy": [
+            80.01,
+            21.65,
+            639.47,
+            474.0
+          ]
+        }
+      ],
+      "max_confidence": 0.832671,
+      "vis_saved": true
+    },
+    {
+      "image_id": "vehide_04012020_084316image494684",
+      "category": "benchmark_damage",
+      "gt_damage_types": "dent|scratch",
+      "source": "tugberkkalay/autodamageiq-vehicle-damage-dataset (val, VehiDE origin)",
+      "url": "https://huggingface.co/datasets/tugberkkalay/autodamageiq-vehicle-damage-dataset/resolve/main/images/val/vehide_04012020_084316image494684.jpg",
+      "download_ok": true,
+      "bytes": 29807,
+      "width": 640,
+      "height": 480,
+      "format": "JPEG",
+      "inference_s": 3.1843,
+      "status": "ok",
+      "warnings": [],
+      "model_id": "sosa123454321/cekicin-damage-yolo11m-neg-onnx",
+      "model_version": "ee27c2556a5c873ce2ff959eb7e491bad60c23a8/model_quant.onnx",
+      "finding_count": 5,
+      "findings": [
+        {
+          "class_id": 1,
+          "label": "scratch",
+          "damage_type": "scratch",
+          "confidence": 0.855875,
+          "bbox_xyxy": [
+            490.35,
+            331.55,
+            617.93,
+            387.92
+          ]
+        },
+        {
+          "class_id": 1,
+          "label": "scratch",
+          "damage_type": "scratch",
+          "confidence": 0.833815,
+          "bbox_xyxy": [
+            325.9,
+            213.47,
+            393.43,
+            251.55
+          ]
+        },
+        {
+          "class_id": 1,
+          "label": "scratch",
+          "damage_type": "scratch",
+          "confidence": 0.510553,
+          "bbox_xyxy": [
+            80.72,
+            79.31,
+            639.34,
+            244.23
+          ]
+        },
+        {
+          "class_id": 1,
+          "label": "scratch",
+          "damage_type": "scratch",
+          "confidence": 0.359356,
+          "bbox_xyxy": [
+            584.01,
+            412.24,
+            640.0,
+            480.0
+          ]
+        },
+        {
+          "class_id": 1,
+          "label": "scratch",
+          "damage_type": "scratch",
+          "confidence": 0.323809,
+          "bbox_xyxy": [
+            589.47,
+            258.2,
+            639.77,
+            357.33
+          ]
+        }
+      ],
+      "max_confidence": 0.855875,
+      "vis_saved": true
+    },
+    {
+      "image_id": "wikimedia_intact_toyota_corolla_2019",
+      "category": "no_damage",
+      "gt_damage_types": "",
+      "source": "Wikimedia Commons (CC BY-SA 4.0)",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/2019_Toyota_Corolla_Icon_Tech_VVT-i_Hybrid_1.8.jpg/1280px-2019_Toyota_Corolla_Icon_Tech_VVT-i_Hybrid_1.8.jpg",
+      "download_ok": false,
+      "error": "URLError:<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1000)>",
+      "status": "error"
+    },
+    {
+      "image_id": "wikimedia_intact_vw_golf_front",
+      "category": "no_damage",
+      "gt_damage_types": "",
+      "source": "Wikimedia Commons",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/2019_Volkswagen_Golf_R-Line_TDi_S-A_2.0.jpg/1280px-2019_Volkswagen_Golf_R-Line_TDi_S-A_2.0.jpg",
+      "download_ok": false,
+      "error": "URLError:<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1000)>",
+      "status": "error"
+    },
+    {
+      "image_id": "wikimedia_car_rear_angle",
+      "category": "no_damage_rear_angle",
+      "gt_damage_types": "",
+      "source": "Wikimedia Commons",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/2019_Audi_A4_S_Line_40_TDi_S-A_2.0_Rear.jpg/1280px-2019_Audi_A4_S_Line_40_TDi_S-A_2.0_Rear.jpg",
+      "download_ok": false,
+      "error": "URLError:<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1000)>",
+      "status": "error"
+    },
+    {
+      "image_id": "wikimedia_silver_car_side",
+      "category": "no_damage_front",
+      "gt_damage_types": "",
+      "source": "Wikimedia Commons",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/2018_Skoda_Octavia_SE_TDi_S-A_1.6_Front.jpg/1280px-2018_Skoda_Octavia_SE_TDi_S-A_1.6_Front.jpg",
+      "download_ok": false,
+      "error": "URLError:<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1000)>",
+      "status": "error"
+    },
+    {
+      "image_id": "wikimedia_blue_car",
+      "category": "no_damage_different_color",
+      "gt_damage_types": "",
+      "source": "Wikimedia Commons",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/2018_Ford_Focus_ST-Line_TDCi_1.5_Front.jpg/1280px-2018_Ford_Focus_ST-Line_TDCi_1.5_Front.jpg",
+      "download_ok": false,
+      "error": "URLError:<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1000)>",
+      "status": "error"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+node_modules
+dist
+.DS_Store
+server/public
+vite.config.ts.*
+*.tar.gz
+*.log
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Local / platform artifacts
+.local/
+.vercel/
+
+# Python backend local/large artifacts (keep code/docs/configs/manifests/safe JSON results)
+python-backend/.venv/
+python-backend/venv/
+python-backend/__pycache__/
+python-backend/.pytest_cache/
+python-backend/*.log
+
+# Binary model weights (keep in local backup, not in normal Git)
+python-backend/models/*.onnx
+
+# Dataset images (keep in local backup, not in normal Git)
+python-backend/eval_results/images/
+python-backend/eval_results_new/images/
+python-backend/eval_results_independent/images/
+
+# Local annotation tool runtime artifacts / fake test exports
+python-backend/eval_results_multimodal/annotations/test_artifacts/
+
+# OS/editor temp
+Thumbs.db
+*.tmp
+
+# Local git recovery artifacts
+.git_clean/
+.git/
+
+# Dev screenshots / attached assets (not application-critical)
+attached_assets/
+
+# Replit legacy files (not used in current architecture)
+.replit
+replit.md
+
+# Generated visualizations (keep locally, not in Git)
+python-backend/eval_results/vis/
+python-backend/eval_results_compare/vis/
+python-backend/eval_results_fusion/examples/
+python-backend/eval_results_parts_mapping/vis/
+python-backend/eval_results_parts_mapping/examples/
+python-backend/eval_results_multimodal/p08_offline/vis/

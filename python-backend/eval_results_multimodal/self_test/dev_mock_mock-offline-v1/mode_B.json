@@ -1,0 +1,5562 @@
+{
+  "run_meta": {
+    "version": "p07.run.v1",
+    "split": "dev",
+    "mode": "B",
+    "provider": "mock",
+    "model_id": "mock-offline-v1",
+    "is_mock": true,
+    "quality_claim": "none_offline_self_test_only",
+    "started_unix": 1798317182.9455464,
+    "requested_images": 14,
+    "total_split_images": 14,
+    "max_crops_per_image": 4,
+    "provider_model_info": {
+      "provider": "mock",
+      "model_id": "mock-offline-v1",
+      "is_free_model": true,
+      "is_mock": true,
+      "free_verified_on": "not_applicable_mock",
+      "model_whitelist": {}
+    },
+    "not_calibrated_probability": true,
+    "repair_cost_computed": false,
+    "finished_unix": 1798317183.665413,
+    "processed_images": 14
+  },
+  "accounting": {
+    "provider": "mock",
+    "model_id": "mock-offline-v1",
+    "attempts": 14,
+    "successful_calls": 14,
+    "failed_calls": 0,
+    "failed_attempts": 0,
+    "retries": 0,
+    "rate_limit_waits": 0,
+    "rate_limit_wait_seconds": 0.0,
+    "backoff_waits": 0,
+    "backoff_seconds": 0.0,
+    "json_parsed_responses": 14,
+    "invalid_json_responses": 0,
+    "schema_valid_responses": 14,
+    "schema_validation_failures": 0,
+    "usage_reported_responses": 0,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "total_tokens": null,
+    "images_sent": 14,
+    "image_bytes_sent": 918187,
+    "total_call_latency_ms": 0.0,
+    "avg_call_latency_ms": 0.0,
+    "errors": {},
+    "returned_models": {
+      "mock-offline-v1": 14
+    }
+  },
+  "results": [
+    {
+      "image_id": "adqval_vehide_02012020_103156image673083",
+      "mode": "B",
+      "image_path": "eval_results_new/images/adqval_vehide_02012020_103156image673083.jpg",
+      "original_prep": {
+        "label": "original",
+        "width": 640,
+        "height": 480,
+        "original_width": 640,
+        "original_height": 480,
+        "resized": false,
+        "bytes": 49065,
+        "mime_type": "image/jpeg",
+        "source_bbox": null
+      },
+      "crop_preps": [],
+      "prep_warnings": [],
+      "api_calls": 1,
+      "api_requests": 1,
+      "latency_ms": 0.0,
+      "error_kind": null,
+      "error": null,
+      "analysis": {
+        "schema_version": "p07.vision.v1",
+        "image_quality": "limited",
+        "photo_sufficient": true,
+        "insufficiency_reasons": [],
+        "additional_views_recommended": false,
+        "recommended_views": [],
+        "vehicle_view": "unknown",
+        "visible_parts": [],
+        "damage_present": "uncertain",
+        "damages": [],
+        "artifacts": [],
+        "uncertainty_level": "high",
+        "uncertainty_reasons": [
+          "offline_mock_has_no_vision"
+        ],
+        "limitations": [
+          "OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION"
+        ],
+        "notes": [
+          "offline_self_test_only_not_a_vision_model"
+        ]
+      },
+      "predicted_damage_present": null,
+      "predicted_damages": [],
+      "uncertainty": {
+        "image_quality": "limited",
+        "photo_sufficient": true,
+        "damage_present": "uncertain",
+        "additional_views_recommended": false,
+        "uncertainty_level": "high",
+        "uncertainty_reasons": [
+          "offline_mock_has_no_vision"
+        ],
+        "insufficiency_reasons": []
+      },
+      "guard": {
+        "mode": "B",
+        "provider": "mock",
+        "model_id": "mock-offline-v1",
+        "image_id": "adqval_vehide_02012020_103156image673083",
+        "provenance": {
+          "cv": {
+            "source": "cv_pipeline",
+            "pipeline": "C",
+            "image_id": "adqval_vehide_02012020_103156image673083"
+          },
+          "vlm": {
+            "source": "vision_llm",
+            "provider": "mock",
+            "model_id": "mock-offline-v1",
+            "mode": "B"
+          }
+        },
+        "summary": {
+          "image_relation": "uncertain_or_insufficient_photo",
+          "cv_findings_count": 3,
+          "llm_damages_count": 0,
+          "agreement_count": 0,
+          "conflict_count": 0,
+          "cv_only_count": 3,
+          "llm_only_count": 0,
+          "uncertain_llm_count": 3,
+          "needs_additional_photo": true,
+          "cv_findings_removed": 0,
+          "cv_findings_retained": 3
+        },
+        "warnings": [
+          "agreement_between_models_is_not_proof_of_correctness",
+          "cv_findings_are_never_auto_removed",
+          "model_certainty_and_scores_are_not_calibrated_probabilities"
+        ],
+        "relationships": [
+          {
+            "relationship": "cv_only_llm_uncertain_or_insufficient",
+            "cv": {
+              "index": 0,
+              "label": "lamp_broken",
+              "canonical_type": "lamp_broken",
+              "confidence_uncalibrated": 0.9803,
+              "bbox_xyxy": [
+                290.15,
+                91.1,
+                631.19,
+                402.42
+              ],
+              "mapping_status": "probable",
+              "mapping_confidence_uncalibrated": 0.4839,
+              "primary_part": "tailgate",
+              "primary_part_group": "trunk_or_tailgate",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "moderate_overlap_or_bbox_only",
+                "bbox_only_cannot_confirm_part"
+              ]
+            },
+            "vlm": null,
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "adqval_vehide_02012020_103156image673083"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "mock",
+                "model_id": "mock-offline-v1",
+                "mode": "B"
+              }
+            },
+            "reasons": [
+              "cv_finding_retained",
+              "not_confirmed_is_not_disproof"
+            ],
+            "is_calibrated_probability": false
+          },
+          {
+            "relationship": "cv_only_llm_uncertain_or_insufficient",
+            "cv": {
+              "index": 1,
+              "label": "lamp_broken",
+              "canonical_type": "lamp_broken",
+              "confidence_uncalibrated": 0.9218,
+              "bbox_xyxy": [
+                0.06,
+                109.09,
+                311.56,
+                388.7
+              ],
+              "mapping_status": "probable",
+              "mapping_confidence_uncalibrated": 0.5034,
+              "primary_part": "tailgate",
+              "primary_part_group": "trunk_or_tailgate",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "moderate_overlap_or_bbox_only",
+                "bbox_only_cannot_confirm_part"
+              ]
+            },
+            "vlm": null,
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "adqval_vehide_02012020_103156image673083"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "mock",
+                "model_id": "mock-offline-v1",
+                "mode": "B"
+              }
+            },
+            "reasons": [
+              "cv_finding_retained",
+              "not_confirmed_is_not_disproof"
+            ],
+            "is_calibrated_probability": false
+          },
+          {
+            "relationship": "cv_only_llm_uncertain_or_insufficient",
+            "cv": {
+              "index": 2,
+              "label": "scratch",
+              "canonical_type": "scratch",
+              "confidence_uncalibrated": 0.2484,
+              "bbox_xyxy": [
+                601.18,
+                403.29,
+                639.94,
+                477.68
+              ],
+              "mapping_status": "probable",
+              "mapping_confidence_uncalibrated": 0.6137,
+              "primary_part": "back_bumper",
+              "primary_part_group": "back_bumper",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "moderate_overlap_or_bbox_only",
+                "bbox_only_cannot_confirm_part"
+              ]
+            },
+            "vlm": null,
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "adqval_vehide_02012020_103156image673083"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "mock",
+                "model_id": "mock-offline-v1",
+                "mode": "B"
+              }
+            },
+            "reasons": [
+              "cv_finding_retained",
+              "not_confirmed_is_not_disproof"
+            ],
+            "is_calibrated_probability": false
+          }
+        ],
+        "cv_findings_original": [
+          {
+            "index": 0,
+            "label": "lamp_broken",
+            "canonical_type": "lamp_broken",
+            "confidence_uncalibrated": 0.9803,
+            "bbox_xyxy": [
+              290.15,
+              91.1,
+              631.19,
+              402.42
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.4839,
+            "primary_part": "tailgate",
+            "primary_part_group": "trunk_or_tailgate",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          },
+          {
+            "index": 1,
+            "label": "lamp_broken",
+            "canonical_type": "lamp_broken",
+            "confidence_uncalibrated": 0.9218,
+            "bbox_xyxy": [
+              0.06,
+              109.09,
+              311.56,
+              388.7
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.5034,
+            "primary_part": "tailgate",
+            "primary_part_group": "trunk_or_tailgate",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          },
+          {
+            "index": 2,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.2484,
+            "bbox_xyxy": [
+              601.18,
+              403.29,
+              639.94,
+              477.68
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.6137,
+            "primary_part": "back_bumper",
+            "primary_part_group": "back_bumper",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          }
+        ],
+        "cv_findings_retained": [
+          {
+            "index": 0,
+            "label": "lamp_broken",
+            "canonical_type": "lamp_broken",
+            "confidence_uncalibrated": 0.9803,
+            "bbox_xyxy": [
+              290.15,
+              91.1,
+              631.19,
+              402.42
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.4839,
+            "primary_part": "tailgate",
+            "primary_part_group": "trunk_or_tailgate",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          },
+          {
+            "index": 1,
+            "label": "lamp_broken",
+            "canonical_type": "lamp_broken",
+            "confidence_uncalibrated": 0.9218,
+            "bbox_xyxy": [
+              0.06,
+              109.09,
+              311.56,
+              388.7
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.5034,
+            "primary_part": "tailgate",
+            "primary_part_group": "trunk_or_tailgate",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          },
+          {
+            "index": 2,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.2484,
+            "bbox_xyxy": [
+              601.18,
+              403.29,
+              639.94,
+              477.68
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.6137,
+            "primary_part": "back_bumper",
+            "primary_part_group": "back_bumper",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          }
+        ],
+        "cv_findings_removed": [],
+        "llm_damages_original": [],
+        "is_calibrated_probability": false
+      },
+      "verification": null,
+      "skipped": false,
+      "skipped_reason": null,
+      "call": {
+        "ok": true,
+        "provider": "mock",
+        "model_id": "mock-offline-v1",
+        "model_returned": "mock-offline-v1",
+        "mode": "B",
+        "latency_ms": 0.0,
+        "attempts": 1,
+        "error_kind": null,
+        "error": null,
+        "valid_json": true,
+        "valid_schema": true,
+        "usage": {
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null
+        },
+        "warnings": [
+          "offline_mock_not_a_real_model"
+        ],
+        "is_mock": true,
+        "images_count": 1,
+        "parsed": {
+          "schema_version": "p07.vision.v1",
+          "image_quality": "limited",
+          "photo_sufficient": true,
+          "insufficiency_reasons": [],
+          "additional_views_recommended": false,
+          "recommended_views": [],
+          "vehicle_view": "unknown",
+          "visible_parts": [],
+          "damage_present": "uncertain",
+          "damages": [],
+          "artifacts": [],
+          "uncertainty_level": "high",
+          "uncertainty_reasons": [
+            "offline_mock_has_no_vision"
+          ],
+          "limitations": [
+            "OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION"
+          ],
+          "notes": [
+            "offline_self_test_only_not_a_vision_model"
+          ]
+        },
+        "raw_text": "{\"schema_version\": \"p07.vision.v1\", \"image_quality\": \"limited\", \"photo_sufficient\": true, \"insufficiency_reasons\": [], \"additional_views_recommended\": false, \"recommended_views\": [], \"vehicle_view\": \"unknown\", \"visible_parts\": [], \"damage_present\": \"uncertain\", \"damages\": [], \"artifacts\": [], \"uncertainty_level\": \"high\", \"uncertainty_reasons\": [\"offline_mock_has_no_vision\"], \"limitations\": [\"OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION\"], \"notes\": [\"offline_self_test_only_not_a_vision_model\"]}"
+      },
+      "model_returned": "mock-offline-v1",
+      "images_sent": 1,
+      "scoring": {
+        "gt_damages": [
+          {
+            "gt_id": "d1",
+            "description": "marked/scratched rear lamp housing",
+            "acceptable_damage_types": [
+              "scratch",
+              "breakage",
+              "lamp_broken"
+            ],
+            "expected_part_groups": [
+              "back_light"
+            ],
+            "matched_prediction_index": null,
+            "full_match": false,
+            "type_match": false,
+            "part_match": false
+          }
+        ],
+        "matched_pairs": [],
+        "unmatched_predictions": [],
+        "gt_total": 1,
+        "gt_full_match": 0,
+        "gt_type_match": 0,
+        "gt_part_match": 0,
+        "gt_missed_full": 1
+      }
+    },
+    {
+      "image_id": "adqval_vehide_06012020_092915image418111",
+      "mode": "B",
+      "image_path": "eval_results_new/images/adqval_vehide_06012020_092915image418111.jpg",
+      "original_prep": {
+        "label": "original",
+        "width": 640,
+        "height": 480,
+        "original_width": 640,
+        "original_height": 480,
+        "resized": false,
+        "bytes": 40125,
+        "mime_type": "image/jpeg",
+        "source_bbox": null
+      },
+      "crop_preps": [],
+      "prep_warnings": [],
+      "api_calls": 1,
+      "api_requests": 1,
+      "latency_ms": 0.0,
+      "error_kind": null,
+      "error": null,
+      "analysis": {
+        "schema_version": "p07.vision.v1",
+        "image_quality": "limited",
+        "photo_sufficient": true,
+        "insufficiency_reasons": [],
+        "additional_views_recommended": false,
+        "recommended_views": [],
+        "vehicle_view": "unknown",
+        "visible_parts": [],
+        "damage_present": "uncertain",
+        "damages": [],
+        "artifacts": [],
+        "uncertainty_level": "high",
+        "uncertainty_reasons": [
+          "offline_mock_has_no_vision"
+        ],
+        "limitations": [
+          "OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION"
+        ],
+        "notes": [
+          "offline_self_test_only_not_a_vision_model"
+        ]
+      },
+      "predicted_damage_present": null,
+      "predicted_damages": [],
+      "uncertainty": {
+        "image_quality": "limited",
+        "photo_sufficient": true,
+        "damage_present": "uncertain",
+        "additional_views_recommended": false,
+        "uncertainty_level": "high",
+        "uncertainty_reasons": [
+          "offline_mock_has_no_vision"
+        ],
+        "insufficiency_reasons": []
+      },
+      "guard": {
+        "mode": "B",
+        "provider": "mock",
+        "model_id": "mock-offline-v1",
+        "image_id": "adqval_vehide_06012020_092915image418111",
+        "provenance": {
+          "cv": {
+            "source": "cv_pipeline",
+            "pipeline": "C",
+            "image_id": "adqval_vehide_06012020_092915image418111"
+          },
+          "vlm": {
+            "source": "vision_llm",
+            "provider": "mock",
+            "model_id": "mock-offline-v1",
+            "mode": "B"
+          }
+        },
+        "summary": {
+          "image_relation": "uncertain_or_insufficient_photo",
+          "cv_findings_count": 1,
+          "llm_damages_count": 0,
+          "agreement_count": 0,
+          "conflict_count": 0,
+          "cv_only_count": 1,
+          "llm_only_count": 0,
+          "uncertain_llm_count": 1,
+          "needs_additional_photo": true,
+          "cv_findings_removed": 0,
+          "cv_findings_retained": 1
+        },
+        "warnings": [
+          "agreement_between_models_is_not_proof_of_correctness",
+          "cv_findings_are_never_auto_removed",
+          "model_certainty_and_scores_are_not_calibrated_probabilities"
+        ],
+        "relationships": [
+          {
+            "relationship": "cv_only_llm_uncertain_or_insufficient",
+            "cv": {
+              "index": 0,
+              "label": "scratch",
+              "canonical_type": "scratch",
+              "confidence_uncalibrated": 0.5144,
+              "bbox_xyxy": [
+                0.49,
+                299.14,
+                107.32,
+                361.5
+              ],
+              "mapping_status": "probable",
+              "mapping_confidence_uncalibrated": 0.5352,
+              "primary_part": "back_bumper",
+              "primary_part_group": "back_bumper",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "moderate_overlap_or_bbox_only",
+                "bbox_only_cannot_confirm_part"
+              ]
+            },
+            "vlm": null,
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "adqval_vehide_06012020_092915image418111"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "mock",
+                "model_id": "mock-offline-v1",
+                "mode": "B"
+              }
+            },
+            "reasons": [
+              "cv_finding_retained",
+              "not_confirmed_is_not_disproof"
+            ],
+            "is_calibrated_probability": false
+          }
+        ],
+        "cv_findings_original": [
+          {
+            "index": 0,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.5144,
+            "bbox_xyxy": [
+              0.49,
+              299.14,
+              107.32,
+              361.5
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.5352,
+            "primary_part": "back_bumper",
+            "primary_part_group": "back_bumper",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          }
+        ],
+        "cv_findings_retained": [
+          {
+            "index": 0,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.5144,
+            "bbox_xyxy": [
+              0.49,
+              299.14,
+              107.32,
+              361.5
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.5352,
+            "primary_part": "back_bumper",
+            "primary_part_group": "back_bumper",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          }
+        ],
+        "cv_findings_removed": [],
+        "llm_damages_original": [],
+        "is_calibrated_probability": false
+      },
+      "verification": null,
+      "skipped": false,
+      "skipped_reason": null,
+      "call": {
+        "ok": true,
+        "provider": "mock",
+        "model_id": "mock-offline-v1",
+        "model_returned": "mock-offline-v1",
+        "mode": "B",
+        "latency_ms": 0.0,
+        "attempts": 1,
+        "error_kind": null,
+        "error": null,
+        "valid_json": true,
+        "valid_schema": true,
+        "usage": {
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null
+        },
+        "warnings": [
+          "offline_mock_not_a_real_model"
+        ],
+        "is_mock": true,
+        "images_count": 1,
+        "parsed": {
+          "schema_version": "p07.vision.v1",
+          "image_quality": "limited",
+          "photo_sufficient": true,
+          "insufficiency_reasons": [],
+          "additional_views_recommended": false,
+          "recommended_views": [],
+          "vehicle_view": "unknown",
+          "visible_parts": [],
+          "damage_present": "uncertain",
+          "damages": [],
+          "artifacts": [],
+          "uncertainty_level": "high",
+          "uncertainty_reasons": [
+            "offline_mock_has_no_vision"
+          ],
+          "limitations": [
+            "OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION"
+          ],
+          "notes": [
+            "offline_self_test_only_not_a_vision_model"
+          ]
+        },
+        "raw_text": "{\"schema_version\": \"p07.vision.v1\", \"image_quality\": \"limited\", \"photo_sufficient\": true, \"insufficiency_reasons\": [], \"additional_views_recommended\": false, \"recommended_views\": [], \"vehicle_view\": \"unknown\", \"visible_parts\": [], \"damage_present\": \"uncertain\", \"damages\": [], \"artifacts\": [], \"uncertainty_level\": \"high\", \"uncertainty_reasons\": [\"offline_mock_has_no_vision\"], \"limitations\": [\"OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION\"], \"notes\": [\"offline_self_test_only_not_a_vision_model\"]}"
+      },
+      "model_returned": "mock-offline-v1",
+      "images_sent": 1,
+      "scoring": {
+        "gt_damages": [
+          {
+            "gt_id": "d1",
+            "description": "scratch on front fender/door area",
+            "acceptable_damage_types": [
+              "scratch"
+            ],
+            "expected_part_groups": [
+              "front_bumper",
+              "front_door"
+            ],
+            "matched_prediction_index": null,
+            "full_match": false,
+            "type_match": false,
+            "part_match": false
+          }
+        ],
+        "matched_pairs": [],
+        "unmatched_predictions": [],
+        "gt_total": 1,
+        "gt_full_match": 0,
+        "gt_type_match": 0,
+        "gt_part_match": 0,
+        "gt_missed_full": 1
+      }
+    },
+    {
+      "image_id": "adqval_vehide_14012020_161902image417059",
+      "mode": "B",
+      "image_path": "eval_results_new/images/adqval_vehide_14012020_161902image417059.jpg",
+      "original_prep": {
+        "label": "original",
+        "width": 640,
+        "height": 480,
+        "original_width": 640,
+        "original_height": 480,
+        "resized": false,
+        "bytes": 28162,
+        "mime_type": "image/jpeg",
+        "source_bbox": null
+      },
+      "crop_preps": [],
+      "prep_warnings": [],
+      "api_calls": 1,
+      "api_requests": 1,
+      "latency_ms": 0.0,
+      "error_kind": null,
+      "error": null,
+      "analysis": {
+        "schema_version": "p07.vision.v1",
+        "image_quality": "limited",
+        "photo_sufficient": true,
+        "insufficiency_reasons": [],
+        "additional_views_recommended": false,
+        "recommended_views": [],
+        "vehicle_view": "unknown",
+        "visible_parts": [],
+        "damage_present": "uncertain",
+        "damages": [],
+        "artifacts": [],
+        "uncertainty_level": "high",
+        "uncertainty_reasons": [
+          "offline_mock_has_no_vision"
+        ],
+        "limitations": [
+          "OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION"
+        ],
+        "notes": [
+          "offline_self_test_only_not_a_vision_model"
+        ]
+      },
+      "predicted_damage_present": null,
+      "predicted_damages": [],
+      "uncertainty": {
+        "image_quality": "limited",
+        "photo_sufficient": true,
+        "damage_present": "uncertain",
+        "additional_views_recommended": false,
+        "uncertainty_level": "high",
+        "uncertainty_reasons": [
+          "offline_mock_has_no_vision"
+        ],
+        "insufficiency_reasons": []
+      },
+      "guard": {
+        "mode": "B",
+        "provider": "mock",
+        "model_id": "mock-offline-v1",
+        "image_id": "adqval_vehide_14012020_161902image417059",
+        "provenance": {
+          "cv": {
+            "source": "cv_pipeline",
+            "pipeline": "C",
+            "image_id": "adqval_vehide_14012020_161902image417059"
+          },
+          "vlm": {
+            "source": "vision_llm",
+            "provider": "mock",
+            "model_id": "mock-offline-v1",
+            "mode": "B"
+          }
+        },
+        "summary": {
+          "image_relation": "uncertain_or_insufficient_photo",
+          "cv_findings_count": 3,
+          "llm_damages_count": 0,
+          "agreement_count": 0,
+          "conflict_count": 0,
+          "cv_only_count": 3,
+          "llm_only_count": 0,
+          "uncertain_llm_count": 3,
+          "needs_additional_photo": true,
+          "cv_findings_removed": 0,
+          "cv_findings_retained": 3
+        },
+        "warnings": [
+          "agreement_between_models_is_not_proof_of_correctness",
+          "cv_findings_are_never_auto_removed",
+          "model_certainty_and_scores_are_not_calibrated_probabilities"
+        ],
+        "relationships": [
+          {
+            "relationship": "cv_only_llm_uncertain_or_insufficient",
+            "cv": {
+              "index": 0,
+              "label": "scratch",
+              "canonical_type": "scratch",
+              "confidence_uncalibrated": 0.4596,
+              "bbox_xyxy": [
+                123.97,
+                86.83,
+                454.32,
+                421.98
+              ],
+              "mapping_status": "probable",
+              "mapping_confidence_uncalibrated": 0.6166,
+              "primary_part": "trunk",
+              "primary_part_group": "trunk_or_tailgate",
+              "alternative_parts": [
+                "tailgate"
+              ],
+              "has_damage_mask": false,
+              "reasons": [
+                "moderate_overlap_or_bbox_only",
+                "bbox_only_cannot_confirm_part",
+                "part_mask_overlap_suspect"
+              ]
+            },
+            "vlm": null,
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "adqval_vehide_14012020_161902image417059"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "mock",
+                "model_id": "mock-offline-v1",
+                "mode": "B"
+              }
+            },
+            "reasons": [
+              "cv_finding_retained",
+              "not_confirmed_is_not_disproof"
+            ],
+            "is_calibrated_probability": false
+          },
+          {
+            "relationship": "cv_only_llm_uncertain_or_insufficient",
+            "cv": {
+              "index": 1,
+              "label": "dent",
+              "canonical_type": "dent",
+              "confidence_uncalibrated": 0.3327,
+              "bbox_xyxy": [
+                125.74,
+                265.42,
+                267.46,
+                417.92
+              ],
+              "mapping_status": "probable",
+              "mapping_confidence_uncalibrated": 0.4742,
+              "primary_part": "trunk",
+              "primary_part_group": "trunk_or_tailgate",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "moderate_overlap_or_bbox_only",
+                "bbox_only_cannot_confirm_part",
+                "part_mask_overlap_suspect"
+              ]
+            },
+            "vlm": null,
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "adqval_vehide_14012020_161902image417059"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "mock",
+                "model_id": "mock-offline-v1",
+                "mode": "B"
+              }
+            },
+            "reasons": [
+              "cv_finding_retained",
+              "not_confirmed_is_not_disproof"
+            ],
+            "is_calibrated_probability": false
+          },
+          {
+            "relationship": "cv_only_llm_uncertain_or_insufficient",
+            "cv": {
+              "index": 2,
+              "label": "scratch",
+              "canonical_type": "scratch",
+              "confidence_uncalibrated": 0.2115,
+              "bbox_xyxy": [
+                152.89,
+                85.37,
+                454.18,
+                190.29
+              ],
+              "mapping_status": "ambiguous",
+              "mapping_confidence_uncalibrated": 0.6801,
+              "primary_part": "trunk",
+              "primary_part_group": "trunk_or_tailgate",
+              "alternative_parts": [
+                "tailgate"
+              ],
+              "has_damage_mask": false,
+              "reasons": [
+                "damage_spans_multiple_parts",
+                "second_part_overlap:0.451"
+              ]
+            },
+            "vlm": null,
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "adqval_vehide_14012020_161902image417059"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "mock",
+                "model_id": "mock-offline-v1",
+                "mode": "B"
+              }
+            },
+            "reasons": [
+              "cv_finding_retained",
+              "not_confirmed_is_not_disproof"
+            ],
+            "is_calibrated_probability": false
+          }
+        ],
+        "cv_findings_original": [
+          {
+            "index": 0,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.4596,
+            "bbox_xyxy": [
+              123.97,
+              86.83,
+              454.32,
+              421.98
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.6166,
+            "primary_part": "trunk",
+            "primary_part_group": "trunk_or_tailgate",
+            "alternative_parts": [
+              "tailgate"
+            ],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part",
+              "part_mask_overlap_suspect"
+            ]
+          },
+          {
+            "index": 1,
+            "label": "dent",
+            "canonical_type": "dent",
+            "confidence_uncalibrated": 0.3327,
+            "bbox_xyxy": [
+              125.74,
+              265.42,
+              267.46,
+              417.92
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.4742,
+            "primary_part": "trunk",
+            "primary_part_group": "trunk_or_tailgate",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part",
+              "part_mask_overlap_suspect"
+            ]
+          },
+          {
+            "index": 2,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.2115,
+            "bbox_xyxy": [
+              152.89,
+              85.37,
+              454.18,
+              190.29
+            ],
+            "mapping_status": "ambiguous",
+            "mapping_confidence_uncalibrated": 0.6801,
+            "primary_part": "trunk",
+            "primary_part_group": "trunk_or_tailgate",
+            "alternative_parts": [
+              "tailgate"
+            ],
+            "has_damage_mask": false,
+            "reasons": [
+              "damage_spans_multiple_parts",
+              "second_part_overlap:0.451"
+            ]
+          }
+        ],
+        "cv_findings_retained": [
+          {
+            "index": 0,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.4596,
+            "bbox_xyxy": [
+              123.97,
+              86.83,
+              454.32,
+              421.98
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.6166,
+            "primary_part": "trunk",
+            "primary_part_group": "trunk_or_tailgate",
+            "alternative_parts": [
+              "tailgate"
+            ],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part",
+              "part_mask_overlap_suspect"
+            ]
+          },
+          {
+            "index": 1,
+            "label": "dent",
+            "canonical_type": "dent",
+            "confidence_uncalibrated": 0.3327,
+            "bbox_xyxy": [
+              125.74,
+              265.42,
+              267.46,
+              417.92
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.4742,
+            "primary_part": "trunk",
+            "primary_part_group": "trunk_or_tailgate",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part",
+              "part_mask_overlap_suspect"
+            ]
+          },
+          {
+            "index": 2,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.2115,
+            "bbox_xyxy": [
+              152.89,
+              85.37,
+              454.18,
+              190.29
+            ],
+            "mapping_status": "ambiguous",
+            "mapping_confidence_uncalibrated": 0.6801,
+            "primary_part": "trunk",
+            "primary_part_group": "trunk_or_tailgate",
+            "alternative_parts": [
+              "tailgate"
+            ],
+            "has_damage_mask": false,
+            "reasons": [
+              "damage_spans_multiple_parts",
+              "second_part_overlap:0.451"
+            ]
+          }
+        ],
+        "cv_findings_removed": [],
+        "llm_damages_original": [],
+        "is_calibrated_probability": false
+      },
+      "verification": null,
+      "skipped": false,
+      "skipped_reason": null,
+      "call": {
+        "ok": true,
+        "provider": "mock",
+        "model_id": "mock-offline-v1",
+        "model_returned": "mock-offline-v1",
+        "mode": "B",
+        "latency_ms": 0.0,
+        "attempts": 1,
+        "error_kind": null,
+        "error": null,
+        "valid_json": true,
+        "valid_schema": true,
+        "usage": {
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null
+        },
+        "warnings": [
+          "offline_mock_not_a_real_model"
+        ],
+        "is_mock": true,
+        "images_count": 1,
+        "parsed": {
+          "schema_version": "p07.vision.v1",
+          "image_quality": "limited",
+          "photo_sufficient": true,
+          "insufficiency_reasons": [],
+          "additional_views_recommended": false,
+          "recommended_views": [],
+          "vehicle_view": "unknown",
+          "visible_parts": [],
+          "damage_present": "uncertain",
+          "damages": [],
+          "artifacts": [],
+          "uncertainty_level": "high",
+          "uncertainty_reasons": [
+            "offline_mock_has_no_vision"
+          ],
+          "limitations": [
+            "OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION"
+          ],
+          "notes": [
+            "offline_self_test_only_not_a_vision_model"
+          ]
+        },
+        "raw_text": "{\"schema_version\": \"p07.vision.v1\", \"image_quality\": \"limited\", \"photo_sufficient\": true, \"insufficiency_reasons\": [], \"additional_views_recommended\": false, \"recommended_views\": [], \"vehicle_view\": \"unknown\", \"visible_parts\": [], \"damage_present\": \"uncertain\", \"damages\": [], \"artifacts\": [], \"uncertainty_level\": \"high\", \"uncertainty_reasons\": [\"offline_mock_has_no_vision\"], \"limitations\": [\"OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION\"], \"notes\": [\"offline_self_test_only_not_a_vision_model\"]}"
+      },
+      "model_returned": "mock-offline-v1",
+      "images_sent": 1,
+      "scoring": {
+        "gt_damages": [
+          {
+            "gt_id": "d1",
+            "description": "dent/scratch on door",
+            "acceptable_damage_types": [
+              "dent",
+              "scratch"
+            ],
+            "expected_part_groups": [
+              "front_door"
+            ],
+            "matched_prediction_index": null,
+            "full_match": false,
+            "type_match": false,
+            "part_match": false
+          }
+        ],
+        "matched_pairs": [],
+        "unmatched_predictions": [],
+        "gt_total": 1,
+        "gt_full_match": 0,
+        "gt_type_match": 0,
+        "gt_part_match": 0,
+        "gt_missed_full": 1
+      }
+    },
+    {
+      "image_id": "adqval_vehide_17012020_110057image668422",
+      "mode": "B",
+      "image_path": "eval_results_new/images/adqval_vehide_17012020_110057image668422.jpg",
+      "original_prep": {
+        "label": "original",
+        "width": 640,
+        "height": 480,
+        "original_width": 640,
+        "original_height": 480,
+        "resized": false,
+        "bytes": 66742,
+        "mime_type": "image/jpeg",
+        "source_bbox": null
+      },
+      "crop_preps": [],
+      "prep_warnings": [],
+      "api_calls": 1,
+      "api_requests": 1,
+      "latency_ms": 0.0,
+      "error_kind": null,
+      "error": null,
+      "analysis": {
+        "schema_version": "p07.vision.v1",
+        "image_quality": "limited",
+        "photo_sufficient": true,
+        "insufficiency_reasons": [],
+        "additional_views_recommended": false,
+        "recommended_views": [],
+        "vehicle_view": "unknown",
+        "visible_parts": [],
+        "damage_present": "uncertain",
+        "damages": [],
+        "artifacts": [],
+        "uncertainty_level": "high",
+        "uncertainty_reasons": [
+          "offline_mock_has_no_vision"
+        ],
+        "limitations": [
+          "OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION"
+        ],
+        "notes": [
+          "offline_self_test_only_not_a_vision_model"
+        ]
+      },
+      "predicted_damage_present": null,
+      "predicted_damages": [],
+      "uncertainty": {
+        "image_quality": "limited",
+        "photo_sufficient": true,
+        "damage_present": "uncertain",
+        "additional_views_recommended": false,
+        "uncertainty_level": "high",
+        "uncertainty_reasons": [
+          "offline_mock_has_no_vision"
+        ],
+        "insufficiency_reasons": []
+      },
+      "guard": {
+        "mode": "B",
+        "provider": "mock",
+        "model_id": "mock-offline-v1",
+        "image_id": "adqval_vehide_17012020_110057image668422",
+        "provenance": {
+          "cv": {
+            "source": "cv_pipeline",
+            "pipeline": "C",
+            "image_id": "adqval_vehide_17012020_110057image668422"
+          },
+          "vlm": {
+            "source": "vision_llm",
+            "provider": "mock",
+            "model_id": "mock-offline-v1",
+            "mode": "B"
+          }
+        },
+        "summary": {
+          "image_relation": "uncertain_or_insufficient_photo",
+          "cv_findings_count": 1,
+          "llm_damages_count": 0,
+          "agreement_count": 0,
+          "conflict_count": 0,
+          "cv_only_count": 1,
+          "llm_only_count": 0,
+          "uncertain_llm_count": 1,
+          "needs_additional_photo": true,
+          "cv_findings_removed": 0,
+          "cv_findings_retained": 1
+        },
+        "warnings": [
+          "agreement_between_models_is_not_proof_of_correctness",
+          "cv_findings_are_never_auto_removed",
+          "model_certainty_and_scores_are_not_calibrated_probabilities"
+        ],
+        "relationships": [
+          {
+            "relationship": "cv_only_llm_uncertain_or_insufficient",
+            "cv": {
+              "index": 0,
+              "label": "scratch",
+              "canonical_type": "scratch",
+              "confidence_uncalibrated": 0.5046,
+              "bbox_xyxy": [
+                0.0,
+                79.03,
+                638.68,
+                475.73
+              ],
+              "mapping_status": "ambiguous",
+              "mapping_confidence_uncalibrated": 0.161,
+              "primary_part": "back_bumper",
+              "primary_part_group": "back_bumper",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "weak_overlap_needs_review"
+              ]
+            },
+            "vlm": null,
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "adqval_vehide_17012020_110057image668422"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "mock",
+                "model_id": "mock-offline-v1",
+                "mode": "B"
+              }
+            },
+            "reasons": [
+              "cv_finding_retained",
+              "not_confirmed_is_not_disproof"
+            ],
+            "is_calibrated_probability": false
+          }
+        ],
+        "cv_findings_original": [
+          {
+            "index": 0,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.5046,
+            "bbox_xyxy": [
+              0.0,
+              79.03,
+              638.68,
+              475.73
+            ],
+            "mapping_status": "ambiguous",
+            "mapping_confidence_uncalibrated": 0.161,
+            "primary_part": "back_bumper",
+            "primary_part_group": "back_bumper",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "weak_overlap_needs_review"
+            ]
+          }
+        ],
+        "cv_findings_retained": [
+          {
+            "index": 0,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.5046,
+            "bbox_xyxy": [
+              0.0,
+              79.03,
+              638.68,
+              475.73
+            ],
+            "mapping_status": "ambiguous",
+            "mapping_confidence_uncalibrated": 0.161,
+            "primary_part": "back_bumper",
+            "primary_part_group": "back_bumper",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "weak_overlap_needs_review"
+            ]
+          }
+        ],
+        "cv_findings_removed": [],
+        "llm_damages_original": [],
+        "is_calibrated_probability": false
+      },
+      "verification": null,
+      "skipped": false,
+      "skipped_reason": null,
+      "call": {
+        "ok": true,
+        "provider": "mock",
+        "model_id": "mock-offline-v1",
+        "model_returned": "mock-offline-v1",
+        "mode": "B",
+        "latency_ms": 0.0,
+        "attempts": 1,
+        "error_kind": null,
+        "error": null,
+        "valid_json": true,
+        "valid_schema": true,
+        "usage": {
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null
+        },
+        "warnings": [
+          "offline_mock_not_a_real_model"
+        ],
+        "is_mock": true,
+        "images_count": 1,
+        "parsed": {
+          "schema_version": "p07.vision.v1",
+          "image_quality": "limited",
+          "photo_sufficient": true,
+          "insufficiency_reasons": [],
+          "additional_views_recommended": false,
+          "recommended_views": [],
+          "vehicle_view": "unknown",
+          "visible_parts": [],
+          "damage_present": "uncertain",
+          "damages": [],
+          "artifacts": [],
+          "uncertainty_level": "high",
+          "uncertainty_reasons": [
+            "offline_mock_has_no_vision"
+          ],
+          "limitations": [
+            "OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION"
+          ],
+          "notes": [
+            "offline_self_test_only_not_a_vision_model"
+          ]
+        },
+        "raw_text": "{\"schema_version\": \"p07.vision.v1\", \"image_quality\": \"limited\", \"photo_sufficient\": true, \"insufficiency_reasons\": [], \"additional_views_recommended\": false, \"recommended_views\": [], \"vehicle_view\": \"unknown\", \"visible_parts\": [], \"damage_present\": \"uncertain\", \"damages\": [], \"artifacts\": [], \"uncertainty_level\": \"high\", \"uncertainty_reasons\": [\"offline_mock_has_no_vision\"], \"limitations\": [\"OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION\"], \"notes\": [\"offline_self_test_only_not_a_vision_model\"]}"
+      },
+      "model_returned": "mock-offline-v1",
+      "images_sent": 1,
+      "scoring": {
+        "gt_damages": [
+          {
+            "gt_id": "d1",
+            "description": "scratched/cracked front lamp",
+            "acceptable_damage_types": [
+              "scratch",
+              "crack",
+              "lamp_broken"
+            ],
+            "expected_part_groups": [
+              "front_light"
+            ],
+            "matched_prediction_index": null,
+            "full_match": false,
+            "type_match": false,
+            "part_match": false
+          }
+        ],
+        "matched_pairs": [],
+        "unmatched_predictions": [],
+        "gt_total": 1,
+        "gt_full_match": 0,
+        "gt_type_match": 0,
+        "gt_part_match": 0,
+        "gt_missed_full": 1
+      }
+    },
+    {
+      "image_id": "adqval_vehide_31012020_083907image520779",
+      "mode": "B",
+      "image_path": "eval_results_new/images/adqval_vehide_31012020_083907image520779.jpg",
+      "original_prep": {
+        "label": "original",
+        "width": 640,
+        "height": 480,
+        "original_width": 640,
+        "original_height": 480,
+        "resized": false,
+        "bytes": 46870,
+        "mime_type": "image/jpeg",
+        "source_bbox": null
+      },
+      "crop_preps": [],
+      "prep_warnings": [],
+      "api_calls": 1,
+      "api_requests": 1,
+      "latency_ms": 0.0,
+      "error_kind": null,
+      "error": null,
+      "analysis": {
+        "schema_version": "p07.vision.v1",
+        "image_quality": "limited",
+        "photo_sufficient": true,
+        "insufficiency_reasons": [],
+        "additional_views_recommended": false,
+        "recommended_views": [],
+        "vehicle_view": "unknown",
+        "visible_parts": [],
+        "damage_present": "uncertain",
+        "damages": [],
+        "artifacts": [],
+        "uncertainty_level": "high",
+        "uncertainty_reasons": [
+          "offline_mock_has_no_vision"
+        ],
+        "limitations": [
+          "OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION"
+        ],
+        "notes": [
+          "offline_self_test_only_not_a_vision_model"
+        ]
+      },
+      "predicted_damage_present": null,
+      "predicted_damages": [],
+      "uncertainty": {
+        "image_quality": "limited",
+        "photo_sufficient": true,
+        "damage_present": "uncertain",
+        "additional_views_recommended": false,
+        "uncertainty_level": "high",
+        "uncertainty_reasons": [
+          "offline_mock_has_no_vision"
+        ],
+        "insufficiency_reasons": []
+      },
+      "guard": {
+        "mode": "B",
+        "provider": "mock",
+        "model_id": "mock-offline-v1",
+        "image_id": "adqval_vehide_31012020_083907image520779",
+        "provenance": {
+          "cv": {
+            "source": "cv_pipeline",
+            "pipeline": "C",
+            "image_id": "adqval_vehide_31012020_083907image520779"
+          },
+          "vlm": {
+            "source": "vision_llm",
+            "provider": "mock",
+            "model_id": "mock-offline-v1",
+            "mode": "B"
+          }
+        },
+        "summary": {
+          "image_relation": "uncertain_or_insufficient_photo",
+          "cv_findings_count": 3,
+          "llm_damages_count": 0,
+          "agreement_count": 0,
+          "conflict_count": 0,
+          "cv_only_count": 3,
+          "llm_only_count": 0,
+          "uncertain_llm_count": 3,
+          "needs_additional_photo": true,
+          "cv_findings_removed": 0,
+          "cv_findings_retained": 3
+        },
+        "warnings": [
+          "agreement_between_models_is_not_proof_of_correctness",
+          "cv_findings_are_never_auto_removed",
+          "model_certainty_and_scores_are_not_calibrated_probabilities"
+        ],
+        "relationships": [
+          {
+            "relationship": "cv_only_llm_uncertain_or_insufficient",
+            "cv": {
+              "index": 0,
+              "label": "dent",
+              "canonical_type": "dent",
+              "confidence_uncalibrated": 0.757,
+              "bbox_xyxy": [
+                159.79,
+                60.04,
+                325.28,
+                398.61
+              ],
+              "mapping_status": "unassigned",
+              "mapping_confidence_uncalibrated": null,
+              "primary_part": null,
+              "primary_part_group": "unknown",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "no_parts_detected_by_model"
+              ]
+            },
+            "vlm": null,
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "adqval_vehide_31012020_083907image520779"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "mock",
+                "model_id": "mock-offline-v1",
+                "mode": "B"
+              }
+            },
+            "reasons": [
+              "cv_finding_retained",
+              "not_confirmed_is_not_disproof"
+            ],
+            "is_calibrated_probability": false
+          },
+          {
+            "relationship": "cv_only_llm_uncertain_or_insufficient",
+            "cv": {
+              "index": 1,
+              "label": "scratch",
+              "canonical_type": "scratch",
+              "confidence_uncalibrated": 0.28,
+              "bbox_xyxy": [
+                157.84,
+                4.28,
+                638.89,
+                410.56
+              ],
+              "mapping_status": "unassigned",
+              "mapping_confidence_uncalibrated": null,
+              "primary_part": null,
+              "primary_part_group": "unknown",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "no_parts_detected_by_model"
+              ]
+            },
+            "vlm": null,
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "adqval_vehide_31012020_083907image520779"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "mock",
+                "model_id": "mock-offline-v1",
+                "mode": "B"
+              }
+            },
+            "reasons": [
+              "cv_finding_retained",
+              "not_confirmed_is_not_disproof"
+            ],
+            "is_calibrated_probability": false
+          },
+          {
+            "relationship": "cv_only_llm_uncertain_or_insufficient",
+            "cv": {
+              "index": 2,
+              "label": "scratch",
+              "canonical_type": "scratch",
+              "confidence_uncalibrated": 0.1645,
+              "bbox_xyxy": [
+                282.38,
+                353.65,
+                348.84,
+                409.07
+              ],
+              "mapping_status": "unassigned",
+              "mapping_confidence_uncalibrated": null,
+              "primary_part": null,
+              "primary_part_group": "unknown",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "no_parts_detected_by_model"
+              ]
+            },
+            "vlm": null,
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "adqval_vehide_31012020_083907image520779"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "mock",
+                "model_id": "mock-offline-v1",
+                "mode": "B"
+              }
+            },
+            "reasons": [
+              "cv_finding_retained",
+              "not_confirmed_is_not_disproof"
+            ],
+            "is_calibrated_probability": false
+          }
+        ],
+        "cv_findings_original": [
+          {
+            "index": 0,
+            "label": "dent",
+            "canonical_type": "dent",
+            "confidence_uncalibrated": 0.757,
+            "bbox_xyxy": [
+              159.79,
+              60.04,
+              325.28,
+              398.61
+            ],
+            "mapping_status": "unassigned",
+            "mapping_confidence_uncalibrated": null,
+            "primary_part": null,
+            "primary_part_group": "unknown",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "no_parts_detected_by_model"
+            ]
+          },
+          {
+            "index": 1,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.28,
+            "bbox_xyxy": [
+              157.84,
+              4.28,
+              638.89,
+              410.56
+            ],
+            "mapping_status": "unassigned",
+            "mapping_confidence_uncalibrated": null,
+            "primary_part": null,
+            "primary_part_group": "unknown",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "no_parts_detected_by_model"
+            ]
+          },
+          {
+            "index": 2,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.1645,
+            "bbox_xyxy": [
+              282.38,
+              353.65,
+              348.84,
+              409.07
+            ],
+            "mapping_status": "unassigned",
+            "mapping_confidence_uncalibrated": null,
+            "primary_part": null,
+            "primary_part_group": "unknown",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "no_parts_detected_by_model"
+            ]
+          }
+        ],
+        "cv_findings_retained": [
+          {
+            "index": 0,
+            "label": "dent",
+            "canonical_type": "dent",
+            "confidence_uncalibrated": 0.757,
+            "bbox_xyxy": [
+              159.79,
+              60.04,
+              325.28,
+              398.61
+            ],
+            "mapping_status": "unassigned",
+            "mapping_confidence_uncalibrated": null,
+            "primary_part": null,
+            "primary_part_group": "unknown",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "no_parts_detected_by_model"
+            ]
+          },
+          {
+            "index": 1,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.28,
+            "bbox_xyxy": [
+              157.84,
+              4.28,
+              638.89,
+              410.56
+            ],
+            "mapping_status": "unassigned",
+            "mapping_confidence_uncalibrated": null,
+            "primary_part": null,
+            "primary_part_group": "unknown",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "no_parts_detected_by_model"
+            ]
+          },
+          {
+            "index": 2,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.1645,
+            "bbox_xyxy": [
+              282.38,
+              353.65,
+              348.84,
+              409.07
+            ],
+            "mapping_status": "unassigned",
+            "mapping_confidence_uncalibrated": null,
+            "primary_part": null,
+            "primary_part_group": "unknown",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "no_parts_detected_by_model"
+            ]
+          }
+        ],
+        "cv_findings_removed": [],
+        "llm_damages_original": [],
+        "is_calibrated_probability": false
+      },
+      "verification": null,
+      "skipped": false,
+      "skipped_reason": null,
+      "call": {
+        "ok": true,
+        "provider": "mock",
+        "model_id": "mock-offline-v1",
+        "model_returned": "mock-offline-v1",
+        "mode": "B",
+        "latency_ms": 0.0,
+        "attempts": 1,
+        "error_kind": null,
+        "error": null,
+        "valid_json": true,
+        "valid_schema": true,
+        "usage": {
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null
+        },
+        "warnings": [
+          "offline_mock_not_a_real_model"
+        ],
+        "is_mock": true,
+        "images_count": 1,
+        "parsed": {
+          "schema_version": "p07.vision.v1",
+          "image_quality": "limited",
+          "photo_sufficient": true,
+          "insufficiency_reasons": [],
+          "additional_views_recommended": false,
+          "recommended_views": [],
+          "vehicle_view": "unknown",
+          "visible_parts": [],
+          "damage_present": "uncertain",
+          "damages": [],
+          "artifacts": [],
+          "uncertainty_level": "high",
+          "uncertainty_reasons": [
+            "offline_mock_has_no_vision"
+          ],
+          "limitations": [
+            "OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION"
+          ],
+          "notes": [
+            "offline_self_test_only_not_a_vision_model"
+          ]
+        },
+        "raw_text": "{\"schema_version\": \"p07.vision.v1\", \"image_quality\": \"limited\", \"photo_sufficient\": true, \"insufficiency_reasons\": [], \"additional_views_recommended\": false, \"recommended_views\": [], \"vehicle_view\": \"unknown\", \"visible_parts\": [], \"damage_present\": \"uncertain\", \"damages\": [], \"artifacts\": [], \"uncertainty_level\": \"high\", \"uncertainty_reasons\": [\"offline_mock_has_no_vision\"], \"limitations\": [\"OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION\"], \"notes\": [\"offline_self_test_only_not_a_vision_model\"]}"
+      },
+      "model_returned": "mock-offline-v1",
+      "images_sent": 1,
+      "scoring": {
+        "gt_damages": [
+          {
+            "gt_id": "d1",
+            "description": "dent/scratch on front door",
+            "acceptable_damage_types": [
+              "dent",
+              "scratch"
+            ],
+            "expected_part_groups": [
+              "front_door"
+            ],
+            "matched_prediction_index": null,
+            "full_match": false,
+            "type_match": false,
+            "part_match": false
+          }
+        ],
+        "matched_pairs": [],
+        "unmatched_predictions": [],
+        "gt_total": 1,
+        "gt_full_match": 0,
+        "gt_type_match": 0,
+        "gt_part_match": 0,
+        "gt_missed_full": 1
+      }
+    },
+    {
+      "image_id": "drbimmer_F_Normal_FN_101",
+      "mode": "B",
+      "image_path": "eval_results_new/images/drbimmer_F_Normal_FN_101.jpg",
+      "original_prep": {
+        "label": "original",
+        "width": 800,
+        "height": 600,
+        "original_width": 800,
+        "original_height": 600,
+        "resized": false,
+        "bytes": 105474,
+        "mime_type": "image/jpeg",
+        "source_bbox": null
+      },
+      "crop_preps": [],
+      "prep_warnings": [],
+      "api_calls": 1,
+      "api_requests": 1,
+      "latency_ms": 0.0,
+      "error_kind": null,
+      "error": null,
+      "analysis": {
+        "schema_version": "p07.vision.v1",
+        "image_quality": "limited",
+        "photo_sufficient": true,
+        "insufficiency_reasons": [],
+        "additional_views_recommended": false,
+        "recommended_views": [],
+        "vehicle_view": "unknown",
+        "visible_parts": [],
+        "damage_present": "uncertain",
+        "damages": [],
+        "artifacts": [],
+        "uncertainty_level": "high",
+        "uncertainty_reasons": [
+          "offline_mock_has_no_vision"
+        ],
+        "limitations": [
+          "OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION"
+        ],
+        "notes": [
+          "offline_self_test_only_not_a_vision_model"
+        ]
+      },
+      "predicted_damage_present": null,
+      "predicted_damages": [],
+      "uncertainty": {
+        "image_quality": "limited",
+        "photo_sufficient": true,
+        "damage_present": "uncertain",
+        "additional_views_recommended": false,
+        "uncertainty_level": "high",
+        "uncertainty_reasons": [
+          "offline_mock_has_no_vision"
+        ],
+        "insufficiency_reasons": []
+      },
+      "guard": {
+        "mode": "B",
+        "provider": "mock",
+        "model_id": "mock-offline-v1",
+        "image_id": "drbimmer_F_Normal_FN_101",
+        "provenance": {
+          "cv": {
+            "source": "cv_pipeline",
+            "pipeline": "C",
+            "image_id": "drbimmer_F_Normal_FN_101"
+          },
+          "vlm": {
+            "source": "vision_llm",
+            "provider": "mock",
+            "model_id": "mock-offline-v1",
+            "mode": "B"
+          }
+        },
+        "summary": {
+          "image_relation": "uncertain_or_insufficient_photo",
+          "cv_findings_count": 1,
+          "llm_damages_count": 0,
+          "agreement_count": 0,
+          "conflict_count": 0,
+          "cv_only_count": 1,
+          "llm_only_count": 0,
+          "uncertain_llm_count": 1,
+          "needs_additional_photo": true,
+          "cv_findings_removed": 0,
+          "cv_findings_retained": 1
+        },
+        "warnings": [
+          "agreement_between_models_is_not_proof_of_correctness",
+          "cv_findings_are_never_auto_removed",
+          "model_certainty_and_scores_are_not_calibrated_probabilities"
+        ],
+        "relationships": [
+          {
+            "relationship": "cv_only_llm_uncertain_or_insufficient",
+            "cv": {
+              "index": 0,
+              "label": "scratch",
+              "canonical_type": "scratch",
+              "confidence_uncalibrated": 0.7738,
+              "bbox_xyxy": [
+                188.42,
+                160.74,
+                438.19,
+                286.36
+              ],
+              "mapping_status": "probable",
+              "mapping_confidence_uncalibrated": 0.7884,
+              "primary_part": "hood",
+              "primary_part_group": "hood",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "moderate_overlap_or_bbox_only",
+                "bbox_only_cannot_confirm_part"
+              ]
+            },
+            "vlm": null,
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "drbimmer_F_Normal_FN_101"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "mock",
+                "model_id": "mock-offline-v1",
+                "mode": "B"
+              }
+            },
+            "reasons": [
+              "cv_finding_retained",
+              "not_confirmed_is_not_disproof"
+            ],
+            "is_calibrated_probability": false
+          }
+        ],
+        "cv_findings_original": [
+          {
+            "index": 0,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.7738,
+            "bbox_xyxy": [
+              188.42,
+              160.74,
+              438.19,
+              286.36
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.7884,
+            "primary_part": "hood",
+            "primary_part_group": "hood",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          }
+        ],
+        "cv_findings_retained": [
+          {
+            "index": 0,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.7738,
+            "bbox_xyxy": [
+              188.42,
+              160.74,
+              438.19,
+              286.36
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.7884,
+            "primary_part": "hood",
+            "primary_part_group": "hood",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          }
+        ],
+        "cv_findings_removed": [],
+        "llm_damages_original": [],
+        "is_calibrated_probability": false
+      },
+      "verification": null,
+      "skipped": false,
+      "skipped_reason": null,
+      "call": {
+        "ok": true,
+        "provider": "mock",
+        "model_id": "mock-offline-v1",
+        "model_returned": "mock-offline-v1",
+        "mode": "B",
+        "latency_ms": 0.0,
+        "attempts": 1,
+        "error_kind": null,
+        "error": null,
+        "valid_json": true,
+        "valid_schema": true,
+        "usage": {
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null
+        },
+        "warnings": [
+          "offline_mock_not_a_real_model"
+        ],
+        "is_mock": true,
+        "images_count": 1,
+        "parsed": {
+          "schema_version": "p07.vision.v1",
+          "image_quality": "limited",
+          "photo_sufficient": true,
+          "insufficiency_reasons": [],
+          "additional_views_recommended": false,
+          "recommended_views": [],
+          "vehicle_view": "unknown",
+          "visible_parts": [],
+          "damage_present": "uncertain",
+          "damages": [],
+          "artifacts": [],
+          "uncertainty_level": "high",
+          "uncertainty_reasons": [
+            "offline_mock_has_no_vision"
+          ],
+          "limitations": [
+            "OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION"
+          ],
+          "notes": [
+            "offline_self_test_only_not_a_vision_model"
+          ]
+        },
+        "raw_text": "{\"schema_version\": \"p07.vision.v1\", \"image_quality\": \"limited\", \"photo_sufficient\": true, \"insufficiency_reasons\": [], \"additional_views_recommended\": false, \"recommended_views\": [], \"vehicle_view\": \"unknown\", \"visible_parts\": [], \"damage_present\": \"uncertain\", \"damages\": [], \"artifacts\": [], \"uncertainty_level\": \"high\", \"uncertainty_reasons\": [\"offline_mock_has_no_vision\"], \"limitations\": [\"OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION\"], \"notes\": [\"offline_self_test_only_not_a_vision_model\"]}"
+      },
+      "model_returned": "mock-offline-v1",
+      "images_sent": 1,
+      "scoring": {
+        "gt_damages": [],
+        "matched_pairs": [],
+        "unmatched_predictions": [],
+        "gt_total": 0,
+        "gt_full_match": 0,
+        "gt_type_match": 0,
+        "gt_part_match": 0,
+        "gt_missed_full": 0
+      }
+    },
+    {
+      "image_id": "drbimmer_R_Normal_RN_101",
+      "mode": "B",
+      "image_path": "eval_results_new/images/drbimmer_R_Normal_RN_101.jpg",
+      "original_prep": {
+        "label": "original",
+        "width": 800,
+        "height": 600,
+        "original_width": 800,
+        "original_height": 600,
+        "resized": false,
+        "bytes": 52919,
+        "mime_type": "image/jpeg",
+        "source_bbox": null
+      },
+      "crop_preps": [],
+      "prep_warnings": [],
+      "api_calls": 1,
+      "api_requests": 1,
+      "latency_ms": 0.0,
+      "error_kind": null,
+      "error": null,
+      "analysis": {
+        "schema_version": "p07.vision.v1",
+        "image_quality": "limited",
+        "photo_sufficient": true,
+        "insufficiency_reasons": [],
+        "additional_views_recommended": false,
+        "recommended_views": [],
+        "vehicle_view": "unknown",
+        "visible_parts": [],
+        "damage_present": "uncertain",
+        "damages": [],
+        "artifacts": [],
+        "uncertainty_level": "high",
+        "uncertainty_reasons": [
+          "offline_mock_has_no_vision"
+        ],
+        "limitations": [
+          "OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION"
+        ],
+        "notes": [
+          "offline_self_test_only_not_a_vision_model"
+        ]
+      },
+      "predicted_damage_present": null,
+      "predicted_damages": [],
+      "uncertainty": {
+        "image_quality": "limited",
+        "photo_sufficient": true,
+        "damage_present": "uncertain",
+        "additional_views_recommended": false,
+        "uncertainty_level": "high",
+        "uncertainty_reasons": [
+          "offline_mock_has_no_vision"
+        ],
+        "insufficiency_reasons": []
+      },
+      "guard": {
+        "mode": "B",
+        "provider": "mock",
+        "model_id": "mock-offline-v1",
+        "image_id": "drbimmer_R_Normal_RN_101",
+        "provenance": {
+          "cv": {
+            "source": "cv_pipeline",
+            "pipeline": "C",
+            "image_id": "drbimmer_R_Normal_RN_101"
+          },
+          "vlm": {
+            "source": "vision_llm",
+            "provider": "mock",
+            "model_id": "mock-offline-v1",
+            "mode": "B"
+          }
+        },
+        "summary": {
+          "image_relation": "uncertain_or_insufficient_photo",
+          "cv_findings_count": 0,
+          "llm_damages_count": 0,
+          "agreement_count": 0,
+          "conflict_count": 0,
+          "cv_only_count": 0,
+          "llm_only_count": 0,
+          "uncertain_llm_count": 0,
+          "needs_additional_photo": true,
+          "cv_findings_removed": 0,
+          "cv_findings_retained": 0
+        },
+        "warnings": [
+          "agreement_between_models_is_not_proof_of_correctness",
+          "cv_findings_are_never_auto_removed",
+          "model_certainty_and_scores_are_not_calibrated_probabilities"
+        ],
+        "relationships": [],
+        "cv_findings_original": [],
+        "cv_findings_retained": [],
+        "cv_findings_removed": [],
+        "llm_damages_original": [],
+        "is_calibrated_probability": false
+      },
+      "verification": null,
+      "skipped": false,
+      "skipped_reason": null,
+      "call": {
+        "ok": true,
+        "provider": "mock",
+        "model_id": "mock-offline-v1",
+        "model_returned": "mock-offline-v1",
+        "mode": "B",
+        "latency_ms": 0.0,
+        "attempts": 1,
+        "error_kind": null,
+        "error": null,
+        "valid_json": true,
+        "valid_schema": true,
+        "usage": {
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null
+        },
+        "warnings": [
+          "offline_mock_not_a_real_model"
+        ],
+        "is_mock": true,
+        "images_count": 1,
+        "parsed": {
+          "schema_version": "p07.vision.v1",
+          "image_quality": "limited",
+          "photo_sufficient": true,
+          "insufficiency_reasons": [],
+          "additional_views_recommended": false,
+          "recommended_views": [],
+          "vehicle_view": "unknown",
+          "visible_parts": [],
+          "damage_present": "uncertain",
+          "damages": [],
+          "artifacts": [],
+          "uncertainty_level": "high",
+          "uncertainty_reasons": [
+            "offline_mock_has_no_vision"
+          ],
+          "limitations": [
+            "OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION"
+          ],
+          "notes": [
+            "offline_self_test_only_not_a_vision_model"
+          ]
+        },
+        "raw_text": "{\"schema_version\": \"p07.vision.v1\", \"image_quality\": \"limited\", \"photo_sufficient\": true, \"insufficiency_reasons\": [], \"additional_views_recommended\": false, \"recommended_views\": [], \"vehicle_view\": \"unknown\", \"visible_parts\": [], \"damage_present\": \"uncertain\", \"damages\": [], \"artifacts\": [], \"uncertainty_level\": \"high\", \"uncertainty_reasons\": [\"offline_mock_has_no_vision\"], \"limitations\": [\"OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION\"], \"notes\": [\"offline_self_test_only_not_a_vision_model\"]}"
+      },
+      "model_returned": "mock-offline-v1",
+      "images_sent": 1,
+      "scoring": {
+        "gt_damages": [],
+        "matched_pairs": [],
+        "unmatched_predictions": [],
+        "gt_total": 0,
+        "gt_full_match": 0,
+        "gt_type_match": 0,
+        "gt_part_match": 0,
+        "gt_missed_full": 0
+      }
+    },
+    {
+      "image_id": "hard_existing_damage_01009",
+      "mode": "B",
+      "image_path": "eval_results_new/images/hard_existing_damage_01009.jpg",
+      "original_prep": {
+        "label": "original",
+        "width": 640,
+        "height": 455,
+        "original_width": 640,
+        "original_height": 455,
+        "resized": false,
+        "bytes": 66185,
+        "mime_type": "image/jpeg",
+        "source_bbox": null
+      },
+      "crop_preps": [],
+      "prep_warnings": [],
+      "api_calls": 1,
+      "api_requests": 1,
+      "latency_ms": 0.0,
+      "error_kind": null,
+      "error": null,
+      "analysis": {
+        "schema_version": "p07.vision.v1",
+        "image_quality": "limited",
+        "photo_sufficient": true,
+        "insufficiency_reasons": [],
+        "additional_views_recommended": false,
+        "recommended_views": [],
+        "vehicle_view": "unknown",
+        "visible_parts": [],
+        "damage_present": "uncertain",
+        "damages": [],
+        "artifacts": [],
+        "uncertainty_level": "high",
+        "uncertainty_reasons": [
+          "offline_mock_has_no_vision"
+        ],
+        "limitations": [
+          "OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION"
+        ],
+        "notes": [
+          "offline_self_test_only_not_a_vision_model"
+        ]
+      },
+      "predicted_damage_present": null,
+      "predicted_damages": [],
+      "uncertainty": {
+        "image_quality": "limited",
+        "photo_sufficient": true,
+        "damage_present": "uncertain",
+        "additional_views_recommended": false,
+        "uncertainty_level": "high",
+        "uncertainty_reasons": [
+          "offline_mock_has_no_vision"
+        ],
+        "insufficiency_reasons": []
+      },
+      "guard": {
+        "mode": "B",
+        "provider": "mock",
+        "model_id": "mock-offline-v1",
+        "image_id": "hard_existing_damage_01009",
+        "provenance": {
+          "cv": {
+            "source": "cv_pipeline",
+            "pipeline": "C",
+            "image_id": "hard_existing_damage_01009"
+          },
+          "vlm": {
+            "source": "vision_llm",
+            "provider": "mock",
+            "model_id": "mock-offline-v1",
+            "mode": "B"
+          }
+        },
+        "summary": {
+          "image_relation": "uncertain_or_insufficient_photo",
+          "cv_findings_count": 6,
+          "llm_damages_count": 0,
+          "agreement_count": 0,
+          "conflict_count": 0,
+          "cv_only_count": 6,
+          "llm_only_count": 0,
+          "uncertain_llm_count": 6,
+          "needs_additional_photo": true,
+          "cv_findings_removed": 0,
+          "cv_findings_retained": 6
+        },
+        "warnings": [
+          "agreement_between_models_is_not_proof_of_correctness",
+          "cv_findings_are_never_auto_removed",
+          "model_certainty_and_scores_are_not_calibrated_probabilities"
+        ],
+        "relationships": [
+          {
+            "relationship": "cv_only_llm_uncertain_or_insufficient",
+            "cv": {
+              "index": 0,
+              "label": "lamp_broken",
+              "canonical_type": "lamp_broken",
+              "confidence_uncalibrated": 1.0,
+              "bbox_xyxy": [
+                186.23,
+                153.9,
+                444.86,
+                276.65
+              ],
+              "mapping_status": "unassigned",
+              "mapping_confidence_uncalibrated": null,
+              "primary_part": null,
+              "primary_part_group": "unknown",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "no_overlapping_recognized_part"
+              ]
+            },
+            "vlm": null,
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "hard_existing_damage_01009"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "mock",
+                "model_id": "mock-offline-v1",
+                "mode": "B"
+              }
+            },
+            "reasons": [
+              "cv_finding_retained",
+              "not_confirmed_is_not_disproof"
+            ],
+            "is_calibrated_probability": false
+          },
+          {
+            "relationship": "cv_only_llm_uncertain_or_insufficient",
+            "cv": {
+              "index": 1,
+              "label": "dent",
+              "canonical_type": "dent",
+              "confidence_uncalibrated": 0.8994,
+              "bbox_xyxy": [
+                0.22,
+                0.0,
+                496.43,
+                226.78
+              ],
+              "mapping_status": "ambiguous",
+              "mapping_confidence_uncalibrated": 0.0835,
+              "primary_part": "back_glass",
+              "primary_part_group": "back_glass",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "weak_overlap_needs_review"
+              ]
+            },
+            "vlm": null,
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "hard_existing_damage_01009"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "mock",
+                "model_id": "mock-offline-v1",
+                "mode": "B"
+              }
+            },
+            "reasons": [
+              "cv_finding_retained",
+              "not_confirmed_is_not_disproof"
+            ],
+            "is_calibrated_probability": false
+          },
+          {
+            "relationship": "cv_only_llm_uncertain_or_insufficient",
+            "cv": {
+              "index": 2,
+              "label": "crack",
+              "canonical_type": "crack",
+              "confidence_uncalibrated": 0.8983,
+              "bbox_xyxy": [
+                221.1,
+                258.26,
+                244.65,
+                321.92
+              ],
+              "mapping_status": "unassigned",
+              "mapping_confidence_uncalibrated": null,
+              "primary_part": null,
+              "primary_part_group": "unknown",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "no_overlapping_recognized_part"
+              ]
+            },
+            "vlm": null,
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "hard_existing_damage_01009"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "mock",
+                "model_id": "mock-offline-v1",
+                "mode": "B"
+              }
+            },
+            "reasons": [
+              "cv_finding_retained",
+              "not_confirmed_is_not_disproof"
+            ],
+            "is_calibrated_probability": false
+          },
+          {
+            "relationship": "cv_only_llm_uncertain_or_insufficient",
+            "cv": {
+              "index": 3,
+              "label": "scratch",
+              "canonical_type": "scratch",
+              "confidence_uncalibrated": 0.6864,
+              "bbox_xyxy": [
+                47.17,
+                291.82,
+                399.24,
+                431.61
+              ],
+              "mapping_status": "unassigned",
+              "mapping_confidence_uncalibrated": null,
+              "primary_part": null,
+              "primary_part_group": "unknown",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "no_overlapping_recognized_part"
+              ]
+            },
+            "vlm": null,
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "hard_existing_damage_01009"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "mock",
+                "model_id": "mock-offline-v1",
+                "mode": "B"
+              }
+            },
+            "reasons": [
+              "cv_finding_retained",
+              "not_confirmed_is_not_disproof"
+            ],
+            "is_calibrated_probability": false
+          },
+          {
+            "relationship": "cv_only_llm_uncertain_or_insufficient",
+            "cv": {
+              "index": 4,
+              "label": "scratch",
+              "canonical_type": "scratch",
+              "confidence_uncalibrated": 0.2867,
+              "bbox_xyxy": [
+                611.04,
+                259.45,
+                640.0,
+                397.49
+              ],
+              "mapping_status": "unassigned",
+              "mapping_confidence_uncalibrated": null,
+              "primary_part": null,
+              "primary_part_group": "unknown",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "no_overlapping_recognized_part"
+              ]
+            },
+            "vlm": null,
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "hard_existing_damage_01009"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "mock",
+                "model_id": "mock-offline-v1",
+                "mode": "B"
+              }
+            },
+            "reasons": [
+              "cv_finding_retained",
+              "not_confirmed_is_not_disproof"
+            ],
+            "is_calibrated_probability": false
+          },
+          {
+            "relationship": "cv_only_llm_uncertain_or_insufficient",
+            "cv": {
+              "index": 5,
+              "label": "dent",
+              "canonical_type": "dent",
+              "confidence_uncalibrated": 0.1706,
+              "bbox_xyxy": [
+                447.52,
+                6.56,
+                635.99,
+                231.63
+              ],
+              "mapping_status": "ambiguous",
+              "mapping_confidence_uncalibrated": 0.0556,
+              "primary_part": "back_right_door",
+              "primary_part_group": "back_door",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "weak_overlap_needs_review"
+              ]
+            },
+            "vlm": null,
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "hard_existing_damage_01009"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "mock",
+                "model_id": "mock-offline-v1",
+                "mode": "B"
+              }
+            },
+            "reasons": [
+              "cv_finding_retained",
+              "not_confirmed_is_not_disproof"
+            ],
+            "is_calibrated_probability": false
+          }
+        ],
+        "cv_findings_original": [
+          {
+            "index": 0,
+            "label": "lamp_broken",
+            "canonical_type": "lamp_broken",
+            "confidence_uncalibrated": 1.0,
+            "bbox_xyxy": [
+              186.23,
+              153.9,
+              444.86,
+              276.65
+            ],
+            "mapping_status": "unassigned",
+            "mapping_confidence_uncalibrated": null,
+            "primary_part": null,
+            "primary_part_group": "unknown",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "no_overlapping_recognized_part"
+            ]
+          },
+          {
+            "index": 1,
+            "label": "dent",
+            "canonical_type": "dent",
+            "confidence_uncalibrated": 0.8994,
+            "bbox_xyxy": [
+              0.22,
+              0.0,
+              496.43,
+              226.78
+            ],
+            "mapping_status": "ambiguous",
+            "mapping_confidence_uncalibrated": 0.0835,
+            "primary_part": "back_glass",
+            "primary_part_group": "back_glass",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "weak_overlap_needs_review"
+            ]
+          },
+          {
+            "index": 2,
+            "label": "crack",
+            "canonical_type": "crack",
+            "confidence_uncalibrated": 0.8983,
+            "bbox_xyxy": [
+              221.1,
+              258.26,
+              244.65,
+              321.92
+            ],
+            "mapping_status": "unassigned",
+            "mapping_confidence_uncalibrated": null,
+            "primary_part": null,
+            "primary_part_group": "unknown",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "no_overlapping_recognized_part"
+            ]
+          },
+          {
+            "index": 3,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.6864,
+            "bbox_xyxy": [
+              47.17,
+              291.82,
+              399.24,
+              431.61
+            ],
+            "mapping_status": "unassigned",
+            "mapping_confidence_uncalibrated": null,
+            "primary_part": null,
+            "primary_part_group": "unknown",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "no_overlapping_recognized_part"
+            ]
+          },
+          {
+            "index": 4,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.2867,
+            "bbox_xyxy": [
+              611.04,
+              259.45,
+              640.0,
+              397.49
+            ],
+            "mapping_status": "unassigned",
+            "mapping_confidence_uncalibrated": null,
+            "primary_part": null,
+            "primary_part_group": "unknown",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "no_overlapping_recognized_part"
+            ]
+          },
+          {
+            "index": 5,
+            "label": "dent",
+            "canonical_type": "dent",
+            "confidence_uncalibrated": 0.1706,
+            "bbox_xyxy": [
+              447.52,
+              6.56,
+              635.99,
+              231.63
+            ],
+            "mapping_status": "ambiguous",
+            "mapping_confidence_uncalibrated": 0.0556,
+            "primary_part": "back_right_door",
+            "primary_part_group": "back_door",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "weak_overlap_needs_review"
+            ]
+          }
+        ],
+        "cv_findings_retained": [
+          {
+            "index": 0,
+            "label": "lamp_broken",
+            "canonical_type": "lamp_broken",
+            "confidence_uncalibrated": 1.0,
+            "bbox_xyxy": [
+              186.23,
+              153.9,
+              444.86,
+              276.65
+            ],
+            "mapping_status": "unassigned",
+            "mapping_confidence_uncalibrated": null,
+            "primary_part": null,
+            "primary_part_group": "unknown",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "no_overlapping_recognized_part"
+            ]
+          },
+          {
+            "index": 1,
+            "label": "dent",
+            "canonical_type": "dent",
+            "confidence_uncalibrated": 0.8994,
+            "bbox_xyxy": [
+              0.22,
+              0.0,
+              496.43,
+              226.78
+            ],
+            "mapping_status": "ambiguous",
+            "mapping_confidence_uncalibrated": 0.0835,
+            "primary_part": "back_glass",
+            "primary_part_group": "back_glass",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "weak_overlap_needs_review"
+            ]
+          },
+          {
+            "index": 2,
+            "label": "crack",
+            "canonical_type": "crack",
+            "confidence_uncalibrated": 0.8983,
+            "bbox_xyxy": [
+              221.1,
+              258.26,
+              244.65,
+              321.92
+            ],
+            "mapping_status": "unassigned",
+            "mapping_confidence_uncalibrated": null,
+            "primary_part": null,
+            "primary_part_group": "unknown",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "no_overlapping_recognized_part"
+            ]
+          },
+          {
+            "index": 3,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.6864,
+            "bbox_xyxy": [
+              47.17,
+              291.82,
+              399.24,
+              431.61
+            ],
+            "mapping_status": "unassigned",
+            "mapping_confidence_uncalibrated": null,
+            "primary_part": null,
+            "primary_part_group": "unknown",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "no_overlapping_recognized_part"
+            ]
+          },
+          {
+            "index": 4,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.2867,
+            "bbox_xyxy": [
+              611.04,
+              259.45,
+              640.0,
+              397.49
+            ],
+            "mapping_status": "unassigned",
+            "mapping_confidence_uncalibrated": null,
+            "primary_part": null,
+            "primary_part_group": "unknown",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "no_overlapping_recognized_part"
+            ]
+          },
+          {
+            "index": 5,
+            "label": "dent",
+            "canonical_type": "dent",
+            "confidence_uncalibrated": 0.1706,
+            "bbox_xyxy": [
+              447.52,
+              6.56,
+              635.99,
+              231.63
+            ],
+            "mapping_status": "ambiguous",
+            "mapping_confidence_uncalibrated": 0.0556,
+            "primary_part": "back_right_door",
+            "primary_part_group": "back_door",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "weak_overlap_needs_review"
+            ]
+          }
+        ],
+        "cv_findings_removed": [],
+        "llm_damages_original": [],
+        "is_calibrated_probability": false
+      },
+      "verification": null,
+      "skipped": false,
+      "skipped_reason": null,
+      "call": {
+        "ok": true,
+        "provider": "mock",
+        "model_id": "mock-offline-v1",
+        "model_returned": "mock-offline-v1",
+        "mode": "B",
+        "latency_ms": 0.0,
+        "attempts": 1,
+        "error_kind": null,
+        "error": null,
+        "valid_json": true,
+        "valid_schema": true,
+        "usage": {
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null
+        },
+        "warnings": [
+          "offline_mock_not_a_real_model"
+        ],
+        "is_mock": true,
+        "images_count": 1,
+        "parsed": {
+          "schema_version": "p07.vision.v1",
+          "image_quality": "limited",
+          "photo_sufficient": true,
+          "insufficiency_reasons": [],
+          "additional_views_recommended": false,
+          "recommended_views": [],
+          "vehicle_view": "unknown",
+          "visible_parts": [],
+          "damage_present": "uncertain",
+          "damages": [],
+          "artifacts": [],
+          "uncertainty_level": "high",
+          "uncertainty_reasons": [
+            "offline_mock_has_no_vision"
+          ],
+          "limitations": [
+            "OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION"
+          ],
+          "notes": [
+            "offline_self_test_only_not_a_vision_model"
+          ]
+        },
+        "raw_text": "{\"schema_version\": \"p07.vision.v1\", \"image_quality\": \"limited\", \"photo_sufficient\": true, \"insufficiency_reasons\": [], \"additional_views_recommended\": false, \"recommended_views\": [], \"vehicle_view\": \"unknown\", \"visible_parts\": [], \"damage_present\": \"uncertain\", \"damages\": [], \"artifacts\": [], \"uncertainty_level\": \"high\", \"uncertainty_reasons\": [\"offline_mock_has_no_vision\"], \"limitations\": [\"OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION\"], \"notes\": [\"offline_self_test_only_not_a_vision_model\"]}"
+      },
+      "model_returned": "mock-offline-v1",
+      "images_sent": 1,
+      "scoring": {
+        "gt_damages": [
+          {
+            "gt_id": "d1",
+            "description": "shattered front light and bent hood edge",
+            "acceptable_damage_types": [
+              "glass_shatter",
+              "lamp_broken",
+              "breakage",
+              "dent"
+            ],
+            "expected_part_groups": [
+              "front_light",
+              "hood"
+            ],
+            "matched_prediction_index": null,
+            "full_match": false,
+            "type_match": false,
+            "part_match": false
+          },
+          {
+            "gt_id": "d2",
+            "description": "damaged front bumper corner",
+            "acceptable_damage_types": [
+              "breakage",
+              "dent",
+              "scratch"
+            ],
+            "expected_part_groups": [
+              "front_bumper"
+            ],
+            "matched_prediction_index": null,
+            "full_match": false,
+            "type_match": false,
+            "part_match": false
+          }
+        ],
+        "matched_pairs": [],
+        "unmatched_predictions": [],
+        "gt_total": 2,
+        "gt_full_match": 0,
+        "gt_type_match": 0,
+        "gt_part_match": 0,
+        "gt_missed_full": 2
+      }
+    },
+    {
+      "image_id": "ind_FB_1",
+      "mode": "B",
+      "image_path": "eval_results_independent/images/ind_FB_1.jpg",
+      "original_prep": {
+        "label": "original",
+        "width": 800,
+        "height": 600,
+        "original_width": 800,
+        "original_height": 600,
+        "resized": false,
+        "bytes": 91326,
+        "mime_type": "image/jpeg",
+        "source_bbox": null
+      },
+      "crop_preps": [],
+      "prep_warnings": [],
+      "api_calls": 1,
+      "api_requests": 1,
+      "latency_ms": 0.0,
+      "error_kind": null,
+      "error": null,
+      "analysis": {
+        "schema_version": "p07.vision.v1",
+        "image_quality": "limited",
+        "photo_sufficient": true,
+        "insufficiency_reasons": [],
+        "additional_views_recommended": false,
+        "recommended_views": [],
+        "vehicle_view": "unknown",
+        "visible_parts": [],
+        "damage_present": "uncertain",
+        "damages": [],
+        "artifacts": [],
+        "uncertainty_level": "high",
+        "uncertainty_reasons": [
+          "offline_mock_has_no_vision"
+        ],
+        "limitations": [
+          "OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION"
+        ],
+        "notes": [
+          "offline_self_test_only_not_a_vision_model"
+        ]
+      },
+      "predicted_damage_present": null,
+      "predicted_damages": [],
+      "uncertainty": {
+        "image_quality": "limited",
+        "photo_sufficient": true,
+        "damage_present": "uncertain",
+        "additional_views_recommended": false,
+        "uncertainty_level": "high",
+        "uncertainty_reasons": [
+          "offline_mock_has_no_vision"
+        ],
+        "insufficiency_reasons": []
+      },
+      "guard": {
+        "mode": "B",
+        "provider": "mock",
+        "model_id": "mock-offline-v1",
+        "image_id": "ind_FB_1",
+        "provenance": {
+          "cv": {
+            "source": "cv_pipeline",
+            "pipeline": "C",
+            "image_id": "ind_FB_1"
+          },
+          "vlm": {
+            "source": "vision_llm",
+            "provider": "mock",
+            "model_id": "mock-offline-v1",
+            "mode": "B"
+          }
+        },
+        "summary": {
+          "image_relation": "uncertain_or_insufficient_photo",
+          "cv_findings_count": 3,
+          "llm_damages_count": 0,
+          "agreement_count": 0,
+          "conflict_count": 0,
+          "cv_only_count": 3,
+          "llm_only_count": 0,
+          "uncertain_llm_count": 3,
+          "needs_additional_photo": true,
+          "cv_findings_removed": 0,
+          "cv_findings_retained": 3
+        },
+        "warnings": [
+          "agreement_between_models_is_not_proof_of_correctness",
+          "cv_findings_are_never_auto_removed",
+          "model_certainty_and_scores_are_not_calibrated_probabilities"
+        ],
+        "relationships": [
+          {
+            "relationship": "cv_only_llm_uncertain_or_insufficient",
+            "cv": {
+              "index": 0,
+              "label": "crack",
+              "canonical_type": "crack",
+              "confidence_uncalibrated": 0.9998,
+              "bbox_xyxy": [
+                259.95,
+                324.09,
+                296.17,
+                397.63
+              ],
+              "mapping_status": "probable",
+              "mapping_confidence_uncalibrated": 0.8068,
+              "primary_part": "front_bumper",
+              "primary_part_group": "front_bumper",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "moderate_overlap_or_bbox_only",
+                "bbox_only_cannot_confirm_part"
+              ]
+            },
+            "vlm": null,
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "ind_FB_1"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "mock",
+                "model_id": "mock-offline-v1",
+                "mode": "B"
+              }
+            },
+            "reasons": [
+              "cv_finding_retained",
+              "not_confirmed_is_not_disproof"
+            ],
+            "is_calibrated_probability": false
+          },
+          {
+            "relationship": "cv_only_llm_uncertain_or_insufficient",
+            "cv": {
+              "index": 1,
+              "label": "crack",
+              "canonical_type": "crack",
+              "confidence_uncalibrated": 0.8729,
+              "bbox_xyxy": [
+                373.12,
+                500.47,
+                493.81,
+                561.34
+              ],
+              "mapping_status": "probable",
+              "mapping_confidence_uncalibrated": 0.6309,
+              "primary_part": "front_bumper",
+              "primary_part_group": "front_bumper",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "moderate_overlap_or_bbox_only",
+                "bbox_only_cannot_confirm_part"
+              ]
+            },
+            "vlm": null,
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "ind_FB_1"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "mock",
+                "model_id": "mock-offline-v1",
+                "mode": "B"
+              }
+            },
+            "reasons": [
+              "cv_finding_retained",
+              "not_confirmed_is_not_disproof"
+            ],
+            "is_calibrated_probability": false
+          },
+          {
+            "relationship": "cv_only_llm_uncertain_or_insufficient",
+            "cv": {
+              "index": 2,
+              "label": "scratch",
+              "canonical_type": "scratch",
+              "confidence_uncalibrated": 0.3247,
+              "bbox_xyxy": [
+                364.12,
+                379.02,
+                478.15,
+                471.79
+              ],
+              "mapping_status": "probable",
+              "mapping_confidence_uncalibrated": 0.8068,
+              "primary_part": "front_bumper",
+              "primary_part_group": "front_bumper",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "moderate_overlap_or_bbox_only",
+                "bbox_only_cannot_confirm_part"
+              ]
+            },
+            "vlm": null,
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "ind_FB_1"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "mock",
+                "model_id": "mock-offline-v1",
+                "mode": "B"
+              }
+            },
+            "reasons": [
+              "cv_finding_retained",
+              "not_confirmed_is_not_disproof"
+            ],
+            "is_calibrated_probability": false
+          }
+        ],
+        "cv_findings_original": [
+          {
+            "index": 0,
+            "label": "crack",
+            "canonical_type": "crack",
+            "confidence_uncalibrated": 0.9998,
+            "bbox_xyxy": [
+              259.95,
+              324.09,
+              296.17,
+              397.63
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.8068,
+            "primary_part": "front_bumper",
+            "primary_part_group": "front_bumper",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          },
+          {
+            "index": 1,
+            "label": "crack",
+            "canonical_type": "crack",
+            "confidence_uncalibrated": 0.8729,
+            "bbox_xyxy": [
+              373.12,
+              500.47,
+              493.81,
+              561.34
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.6309,
+            "primary_part": "front_bumper",
+            "primary_part_group": "front_bumper",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          },
+          {
+            "index": 2,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.3247,
+            "bbox_xyxy": [
+              364.12,
+              379.02,
+              478.15,
+              471.79
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.8068,
+            "primary_part": "front_bumper",
+            "primary_part_group": "front_bumper",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          }
+        ],
+        "cv_findings_retained": [
+          {
+            "index": 0,
+            "label": "crack",
+            "canonical_type": "crack",
+            "confidence_uncalibrated": 0.9998,
+            "bbox_xyxy": [
+              259.95,
+              324.09,
+              296.17,
+              397.63
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.8068,
+            "primary_part": "front_bumper",
+            "primary_part_group": "front_bumper",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          },
+          {
+            "index": 1,
+            "label": "crack",
+            "canonical_type": "crack",
+            "confidence_uncalibrated": 0.8729,
+            "bbox_xyxy": [
+              373.12,
+              500.47,
+              493.81,
+              561.34
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.6309,
+            "primary_part": "front_bumper",
+            "primary_part_group": "front_bumper",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          },
+          {
+            "index": 2,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.3247,
+            "bbox_xyxy": [
+              364.12,
+              379.02,
+              478.15,
+              471.79
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.8068,
+            "primary_part": "front_bumper",
+            "primary_part_group": "front_bumper",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          }
+        ],
+        "cv_findings_removed": [],
+        "llm_damages_original": [],
+        "is_calibrated_probability": false
+      },
+      "verification": null,
+      "skipped": false,
+      "skipped_reason": null,
+      "call": {
+        "ok": true,
+        "provider": "mock",
+        "model_id": "mock-offline-v1",
+        "model_returned": "mock-offline-v1",
+        "mode": "B",
+        "latency_ms": 0.0,
+        "attempts": 1,
+        "error_kind": null,
+        "error": null,
+        "valid_json": true,
+        "valid_schema": true,
+        "usage": {
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null
+        },
+        "warnings": [
+          "offline_mock_not_a_real_model"
+        ],
+        "is_mock": true,
+        "images_count": 1,
+        "parsed": {
+          "schema_version": "p07.vision.v1",
+          "image_quality": "limited",
+          "photo_sufficient": true,
+          "insufficiency_reasons": [],
+          "additional_views_recommended": false,
+          "recommended_views": [],
+          "vehicle_view": "unknown",
+          "visible_parts": [],
+          "damage_present": "uncertain",
+          "damages": [],
+          "artifacts": [],
+          "uncertainty_level": "high",
+          "uncertainty_reasons": [
+            "offline_mock_has_no_vision"
+          ],
+          "limitations": [
+            "OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION"
+          ],
+          "notes": [
+            "offline_self_test_only_not_a_vision_model"
+          ]
+        },
+        "raw_text": "{\"schema_version\": \"p07.vision.v1\", \"image_quality\": \"limited\", \"photo_sufficient\": true, \"insufficiency_reasons\": [], \"additional_views_recommended\": false, \"recommended_views\": [], \"vehicle_view\": \"unknown\", \"visible_parts\": [], \"damage_present\": \"uncertain\", \"damages\": [], \"artifacts\": [], \"uncertainty_level\": \"high\", \"uncertainty_reasons\": [\"offline_mock_has_no_vision\"], \"limitations\": [\"OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION\"], \"notes\": [\"offline_self_test_only_not_a_vision_model\"]}"
+      },
+      "model_returned": "mock-offline-v1",
+      "images_sent": 1,
+      "scoring": {
+        "gt_damages": [
+          {
+            "gt_id": "d1",
+            "description": "broken lower front bumper",
+            "acceptable_damage_types": [
+              "breakage",
+              "crack",
+              "dent",
+              "scratch"
+            ],
+            "expected_part_groups": [
+              "front_bumper"
+            ],
+            "matched_prediction_index": null,
+            "full_match": false,
+            "type_match": false,
+            "part_match": false
+          },
+          {
+            "gt_id": "d2",
+            "description": "scraped fender/light area near front",
+            "acceptable_damage_types": [
+              "scratch",
+              "dent",
+              "breakage"
+            ],
+            "expected_part_groups": [
+              "front_bumper",
+              "front_door",
+              "front_light"
+            ],
+            "matched_prediction_index": null,
+            "full_match": false,
+            "type_match": false,
+            "part_match": false
+          }
+        ],
+        "matched_pairs": [],
+        "unmatched_predictions": [],
+        "gt_total": 2,
+        "gt_full_match": 0,
+        "gt_type_match": 0,
+        "gt_part_match": 0,
+        "gt_missed_full": 2
+      }
+    },
+    {
+      "image_id": "ind_FC_1",
+      "mode": "B",
+      "image_path": "eval_results_independent/images/ind_FC_1.jpg",
+      "original_prep": {
+        "label": "original",
+        "width": 800,
+        "height": 600,
+        "original_width": 800,
+        "original_height": 600,
+        "resized": false,
+        "bytes": 65448,
+        "mime_type": "image/jpeg",
+        "source_bbox": null
+      },
+      "crop_preps": [],
+      "prep_warnings": [],
+      "api_calls": 1,
+      "api_requests": 1,
+      "latency_ms": 0.0,
+      "error_kind": null,
+      "error": null,
+      "analysis": {
+        "schema_version": "p07.vision.v1",
+        "image_quality": "limited",
+        "photo_sufficient": true,
+        "insufficiency_reasons": [],
+        "additional_views_recommended": false,
+        "recommended_views": [],
+        "vehicle_view": "unknown",
+        "visible_parts": [],
+        "damage_present": "uncertain",
+        "damages": [],
+        "artifacts": [],
+        "uncertainty_level": "high",
+        "uncertainty_reasons": [
+          "offline_mock_has_no_vision"
+        ],
+        "limitations": [
+          "OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION"
+        ],
+        "notes": [
+          "offline_self_test_only_not_a_vision_model"
+        ]
+      },
+      "predicted_damage_present": null,
+      "predicted_damages": [],
+      "uncertainty": {
+        "image_quality": "limited",
+        "photo_sufficient": true,
+        "damage_present": "uncertain",
+        "additional_views_recommended": false,
+        "uncertainty_level": "high",
+        "uncertainty_reasons": [
+          "offline_mock_has_no_vision"
+        ],
+        "insufficiency_reasons": []
+      },
+      "guard": {
+        "mode": "B",
+        "provider": "mock",
+        "model_id": "mock-offline-v1",
+        "image_id": "ind_FC_1",
+        "provenance": {
+          "cv": {
+            "source": "cv_pipeline",
+            "pipeline": "C",
+            "image_id": "ind_FC_1"
+          },
+          "vlm": {
+            "source": "vision_llm",
+            "provider": "mock",
+            "model_id": "mock-offline-v1",
+            "mode": "B"
+          }
+        },
+        "summary": {
+          "image_relation": "uncertain_or_insufficient_photo",
+          "cv_findings_count": 3,
+          "llm_damages_count": 0,
+          "agreement_count": 0,
+          "conflict_count": 0,
+          "cv_only_count": 3,
+          "llm_only_count": 0,
+          "uncertain_llm_count": 3,
+          "needs_additional_photo": true,
+          "cv_findings_removed": 0,
+          "cv_findings_retained": 3
+        },
+        "warnings": [
+          "agreement_between_models_is_not_proof_of_correctness",
+          "cv_findings_are_never_auto_removed",
+          "model_certainty_and_scores_are_not_calibrated_probabilities"
+        ],
+        "relationships": [
+          {
+            "relationship": "cv_only_llm_uncertain_or_insufficient",
+            "cv": {
+              "index": 0,
+              "label": "dent",
+              "canonical_type": "dent",
+              "confidence_uncalibrated": 0.5346,
+              "bbox_xyxy": [
+                69.74,
+                160.68,
+                132.99,
+                222.02
+              ],
+              "mapping_status": "probable",
+              "mapping_confidence_uncalibrated": 0.5687,
+              "primary_part": "hood",
+              "primary_part_group": "hood",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "moderate_overlap_or_bbox_only",
+                "bbox_only_cannot_confirm_part"
+              ]
+            },
+            "vlm": null,
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "ind_FC_1"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "mock",
+                "model_id": "mock-offline-v1",
+                "mode": "B"
+              }
+            },
+            "reasons": [
+              "cv_finding_retained",
+              "not_confirmed_is_not_disproof"
+            ],
+            "is_calibrated_probability": false
+          },
+          {
+            "relationship": "cv_only_llm_uncertain_or_insufficient",
+            "cv": {
+              "index": 1,
+              "label": "scratch",
+              "canonical_type": "scratch",
+              "confidence_uncalibrated": 0.4549,
+              "bbox_xyxy": [
+                199.49,
+                198.64,
+                418.47,
+                223.92
+              ],
+              "mapping_status": "probable",
+              "mapping_confidence_uncalibrated": 0.8145,
+              "primary_part": "hood",
+              "primary_part_group": "hood",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "moderate_overlap_or_bbox_only",
+                "bbox_only_cannot_confirm_part"
+              ]
+            },
+            "vlm": null,
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "ind_FC_1"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "mock",
+                "model_id": "mock-offline-v1",
+                "mode": "B"
+              }
+            },
+            "reasons": [
+              "cv_finding_retained",
+              "not_confirmed_is_not_disproof"
+            ],
+            "is_calibrated_probability": false
+          },
+          {
+            "relationship": "cv_only_llm_uncertain_or_insufficient",
+            "cv": {
+              "index": 2,
+              "label": "scratch",
+              "canonical_type": "scratch",
+              "confidence_uncalibrated": 0.3508,
+              "bbox_xyxy": [
+                186.45,
+                239.9,
+                297.92,
+                283.6
+              ],
+              "mapping_status": "probable",
+              "mapping_confidence_uncalibrated": 0.7157,
+              "primary_part": "hood",
+              "primary_part_group": "hood",
+              "alternative_parts": [
+                "front_bumper"
+              ],
+              "has_damage_mask": false,
+              "reasons": [
+                "moderate_overlap_or_bbox_only",
+                "bbox_only_cannot_confirm_part"
+              ]
+            },
+            "vlm": null,
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "ind_FC_1"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "mock",
+                "model_id": "mock-offline-v1",
+                "mode": "B"
+              }
+            },
+            "reasons": [
+              "cv_finding_retained",
+              "not_confirmed_is_not_disproof"
+            ],
+            "is_calibrated_probability": false
+          }
+        ],
+        "cv_findings_original": [
+          {
+            "index": 0,
+            "label": "dent",
+            "canonical_type": "dent",
+            "confidence_uncalibrated": 0.5346,
+            "bbox_xyxy": [
+              69.74,
+              160.68,
+              132.99,
+              222.02
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.5687,
+            "primary_part": "hood",
+            "primary_part_group": "hood",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          },
+          {
+            "index": 1,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.4549,
+            "bbox_xyxy": [
+              199.49,
+              198.64,
+              418.47,
+              223.92
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.8145,
+            "primary_part": "hood",
+            "primary_part_group": "hood",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          },
+          {
+            "index": 2,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.3508,
+            "bbox_xyxy": [
+              186.45,
+              239.9,
+              297.92,
+              283.6
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.7157,
+            "primary_part": "hood",
+            "primary_part_group": "hood",
+            "alternative_parts": [
+              "front_bumper"
+            ],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          }
+        ],
+        "cv_findings_retained": [
+          {
+            "index": 0,
+            "label": "dent",
+            "canonical_type": "dent",
+            "confidence_uncalibrated": 0.5346,
+            "bbox_xyxy": [
+              69.74,
+              160.68,
+              132.99,
+              222.02
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.5687,
+            "primary_part": "hood",
+            "primary_part_group": "hood",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          },
+          {
+            "index": 1,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.4549,
+            "bbox_xyxy": [
+              199.49,
+              198.64,
+              418.47,
+              223.92
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.8145,
+            "primary_part": "hood",
+            "primary_part_group": "hood",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          },
+          {
+            "index": 2,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.3508,
+            "bbox_xyxy": [
+              186.45,
+              239.9,
+              297.92,
+              283.6
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.7157,
+            "primary_part": "hood",
+            "primary_part_group": "hood",
+            "alternative_parts": [
+              "front_bumper"
+            ],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          }
+        ],
+        "cv_findings_removed": [],
+        "llm_damages_original": [],
+        "is_calibrated_probability": false
+      },
+      "verification": null,
+      "skipped": false,
+      "skipped_reason": null,
+      "call": {
+        "ok": true,
+        "provider": "mock",
+        "model_id": "mock-offline-v1",
+        "model_returned": "mock-offline-v1",
+        "mode": "B",
+        "latency_ms": 0.0,
+        "attempts": 1,
+        "error_kind": null,
+        "error": null,
+        "valid_json": true,
+        "valid_schema": true,
+        "usage": {
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null
+        },
+        "warnings": [
+          "offline_mock_not_a_real_model"
+        ],
+        "is_mock": true,
+        "images_count": 1,
+        "parsed": {
+          "schema_version": "p07.vision.v1",
+          "image_quality": "limited",
+          "photo_sufficient": true,
+          "insufficiency_reasons": [],
+          "additional_views_recommended": false,
+          "recommended_views": [],
+          "vehicle_view": "unknown",
+          "visible_parts": [],
+          "damage_present": "uncertain",
+          "damages": [],
+          "artifacts": [],
+          "uncertainty_level": "high",
+          "uncertainty_reasons": [
+            "offline_mock_has_no_vision"
+          ],
+          "limitations": [
+            "OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION"
+          ],
+          "notes": [
+            "offline_self_test_only_not_a_vision_model"
+          ]
+        },
+        "raw_text": "{\"schema_version\": \"p07.vision.v1\", \"image_quality\": \"limited\", \"photo_sufficient\": true, \"insufficiency_reasons\": [], \"additional_views_recommended\": false, \"recommended_views\": [], \"vehicle_view\": \"unknown\", \"visible_parts\": [], \"damage_present\": \"uncertain\", \"damages\": [], \"artifacts\": [], \"uncertainty_level\": \"high\", \"uncertainty_reasons\": [\"offline_mock_has_no_vision\"], \"limitations\": [\"OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION\"], \"notes\": [\"offline_self_test_only_not_a_vision_model\"]}"
+      },
+      "model_returned": "mock-offline-v1",
+      "images_sent": 1,
+      "scoring": {
+        "gt_damages": [
+          {
+            "gt_id": "d1",
+            "description": "crushed hood/upper front",
+            "acceptable_damage_types": [
+              "crushed",
+              "breakage",
+              "dent"
+            ],
+            "expected_part_groups": [
+              "hood"
+            ],
+            "matched_prediction_index": null,
+            "full_match": false,
+            "type_match": false,
+            "part_match": false
+          },
+          {
+            "gt_id": "d2",
+            "description": "damaged front bumper",
+            "acceptable_damage_types": [
+              "breakage",
+              "dent",
+              "scratch",
+              "crushed"
+            ],
+            "expected_part_groups": [
+              "front_bumper"
+            ],
+            "matched_prediction_index": null,
+            "full_match": false,
+            "type_match": false,
+            "part_match": false
+          }
+        ],
+        "matched_pairs": [],
+        "unmatched_predictions": [],
+        "gt_total": 2,
+        "gt_full_match": 0,
+        "gt_type_match": 0,
+        "gt_part_match": 0,
+        "gt_missed_full": 2
+      }
+    },
+    {
+      "image_id": "ind_RB_1",
+      "mode": "B",
+      "image_path": "eval_results_independent/images/ind_RB_1.jpg",
+      "original_prep": {
+        "label": "original",
+        "width": 800,
+        "height": 600,
+        "original_width": 800,
+        "original_height": 600,
+        "resized": false,
+        "bytes": 87149,
+        "mime_type": "image/jpeg",
+        "source_bbox": null
+      },
+      "crop_preps": [],
+      "prep_warnings": [],
+      "api_calls": 1,
+      "api_requests": 1,
+      "latency_ms": 0.0,
+      "error_kind": null,
+      "error": null,
+      "analysis": {
+        "schema_version": "p07.vision.v1",
+        "image_quality": "limited",
+        "photo_sufficient": true,
+        "insufficiency_reasons": [],
+        "additional_views_recommended": false,
+        "recommended_views": [],
+        "vehicle_view": "unknown",
+        "visible_parts": [],
+        "damage_present": "uncertain",
+        "damages": [],
+        "artifacts": [],
+        "uncertainty_level": "high",
+        "uncertainty_reasons": [
+          "offline_mock_has_no_vision"
+        ],
+        "limitations": [
+          "OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION"
+        ],
+        "notes": [
+          "offline_self_test_only_not_a_vision_model"
+        ]
+      },
+      "predicted_damage_present": null,
+      "predicted_damages": [],
+      "uncertainty": {
+        "image_quality": "limited",
+        "photo_sufficient": true,
+        "damage_present": "uncertain",
+        "additional_views_recommended": false,
+        "uncertainty_level": "high",
+        "uncertainty_reasons": [
+          "offline_mock_has_no_vision"
+        ],
+        "insufficiency_reasons": []
+      },
+      "guard": {
+        "mode": "B",
+        "provider": "mock",
+        "model_id": "mock-offline-v1",
+        "image_id": "ind_RB_1",
+        "provenance": {
+          "cv": {
+            "source": "cv_pipeline",
+            "pipeline": "C",
+            "image_id": "ind_RB_1"
+          },
+          "vlm": {
+            "source": "vision_llm",
+            "provider": "mock",
+            "model_id": "mock-offline-v1",
+            "mode": "B"
+          }
+        },
+        "summary": {
+          "image_relation": "uncertain_or_insufficient_photo",
+          "cv_findings_count": 2,
+          "llm_damages_count": 0,
+          "agreement_count": 0,
+          "conflict_count": 0,
+          "cv_only_count": 2,
+          "llm_only_count": 0,
+          "uncertain_llm_count": 2,
+          "needs_additional_photo": true,
+          "cv_findings_removed": 0,
+          "cv_findings_retained": 2
+        },
+        "warnings": [
+          "agreement_between_models_is_not_proof_of_correctness",
+          "cv_findings_are_never_auto_removed",
+          "model_certainty_and_scores_are_not_calibrated_probabilities"
+        ],
+        "relationships": [
+          {
+            "relationship": "cv_only_llm_uncertain_or_insufficient",
+            "cv": {
+              "index": 0,
+              "label": "dent",
+              "canonical_type": "dent",
+              "confidence_uncalibrated": 0.2782,
+              "bbox_xyxy": [
+                239.08,
+                378.05,
+                304.89,
+                464.45
+              ],
+              "mapping_status": "probable",
+              "mapping_confidence_uncalibrated": 0.8326,
+              "primary_part": "back_bumper",
+              "primary_part_group": "back_bumper",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "moderate_overlap_or_bbox_only",
+                "bbox_only_cannot_confirm_part"
+              ]
+            },
+            "vlm": null,
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "ind_RB_1"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "mock",
+                "model_id": "mock-offline-v1",
+                "mode": "B"
+              }
+            },
+            "reasons": [
+              "cv_finding_retained",
+              "not_confirmed_is_not_disproof"
+            ],
+            "is_calibrated_probability": false
+          },
+          {
+            "relationship": "cv_only_llm_uncertain_or_insufficient",
+            "cv": {
+              "index": 1,
+              "label": "scratch",
+              "canonical_type": "scratch",
+              "confidence_uncalibrated": 0.1522,
+              "bbox_xyxy": [
+                337.92,
+                333.06,
+                402.44,
+                353.23
+              ],
+              "mapping_status": "ambiguous",
+              "mapping_confidence_uncalibrated": 0.7897,
+              "primary_part": "tailgate",
+              "primary_part_group": "trunk_or_tailgate",
+              "alternative_parts": [
+                "trunk"
+              ],
+              "has_damage_mask": false,
+              "reasons": [
+                "damage_spans_multiple_parts",
+                "part_margin:0.000<0.20"
+              ]
+            },
+            "vlm": null,
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "ind_RB_1"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "mock",
+                "model_id": "mock-offline-v1",
+                "mode": "B"
+              }
+            },
+            "reasons": [
+              "cv_finding_retained",
+              "not_confirmed_is_not_disproof"
+            ],
+            "is_calibrated_probability": false
+          }
+        ],
+        "cv_findings_original": [
+          {
+            "index": 0,
+            "label": "dent",
+            "canonical_type": "dent",
+            "confidence_uncalibrated": 0.2782,
+            "bbox_xyxy": [
+              239.08,
+              378.05,
+              304.89,
+              464.45
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.8326,
+            "primary_part": "back_bumper",
+            "primary_part_group": "back_bumper",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          },
+          {
+            "index": 1,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.1522,
+            "bbox_xyxy": [
+              337.92,
+              333.06,
+              402.44,
+              353.23
+            ],
+            "mapping_status": "ambiguous",
+            "mapping_confidence_uncalibrated": 0.7897,
+            "primary_part": "tailgate",
+            "primary_part_group": "trunk_or_tailgate",
+            "alternative_parts": [
+              "trunk"
+            ],
+            "has_damage_mask": false,
+            "reasons": [
+              "damage_spans_multiple_parts",
+              "part_margin:0.000<0.20"
+            ]
+          }
+        ],
+        "cv_findings_retained": [
+          {
+            "index": 0,
+            "label": "dent",
+            "canonical_type": "dent",
+            "confidence_uncalibrated": 0.2782,
+            "bbox_xyxy": [
+              239.08,
+              378.05,
+              304.89,
+              464.45
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.8326,
+            "primary_part": "back_bumper",
+            "primary_part_group": "back_bumper",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          },
+          {
+            "index": 1,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.1522,
+            "bbox_xyxy": [
+              337.92,
+              333.06,
+              402.44,
+              353.23
+            ],
+            "mapping_status": "ambiguous",
+            "mapping_confidence_uncalibrated": 0.7897,
+            "primary_part": "tailgate",
+            "primary_part_group": "trunk_or_tailgate",
+            "alternative_parts": [
+              "trunk"
+            ],
+            "has_damage_mask": false,
+            "reasons": [
+              "damage_spans_multiple_parts",
+              "part_margin:0.000<0.20"
+            ]
+          }
+        ],
+        "cv_findings_removed": [],
+        "llm_damages_original": [],
+        "is_calibrated_probability": false
+      },
+      "verification": null,
+      "skipped": false,
+      "skipped_reason": null,
+      "call": {
+        "ok": true,
+        "provider": "mock",
+        "model_id": "mock-offline-v1",
+        "model_returned": "mock-offline-v1",
+        "mode": "B",
+        "latency_ms": 0.0,
+        "attempts": 1,
+        "error_kind": null,
+        "error": null,
+        "valid_json": true,
+        "valid_schema": true,
+        "usage": {
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null
+        },
+        "warnings": [
+          "offline_mock_not_a_real_model"
+        ],
+        "is_mock": true,
+        "images_count": 1,
+        "parsed": {
+          "schema_version": "p07.vision.v1",
+          "image_quality": "limited",
+          "photo_sufficient": true,
+          "insufficiency_reasons": [],
+          "additional_views_recommended": false,
+          "recommended_views": [],
+          "vehicle_view": "unknown",
+          "visible_parts": [],
+          "damage_present": "uncertain",
+          "damages": [],
+          "artifacts": [],
+          "uncertainty_level": "high",
+          "uncertainty_reasons": [
+            "offline_mock_has_no_vision"
+          ],
+          "limitations": [
+            "OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION"
+          ],
+          "notes": [
+            "offline_self_test_only_not_a_vision_model"
+          ]
+        },
+        "raw_text": "{\"schema_version\": \"p07.vision.v1\", \"image_quality\": \"limited\", \"photo_sufficient\": true, \"insufficiency_reasons\": [], \"additional_views_recommended\": false, \"recommended_views\": [], \"vehicle_view\": \"unknown\", \"visible_parts\": [], \"damage_present\": \"uncertain\", \"damages\": [], \"artifacts\": [], \"uncertainty_level\": \"high\", \"uncertainty_reasons\": [\"offline_mock_has_no_vision\"], \"limitations\": [\"OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION\"], \"notes\": [\"offline_self_test_only_not_a_vision_model\"]}"
+      },
+      "model_returned": "mock-offline-v1",
+      "images_sent": 1,
+      "scoring": {
+        "gt_damages": [
+          {
+            "gt_id": "d1",
+            "description": "rear bumper lower-left crack/scrape",
+            "acceptable_damage_types": [
+              "crack",
+              "scratch"
+            ],
+            "expected_part_groups": [
+              "back_bumper"
+            ],
+            "matched_prediction_index": null,
+            "full_match": false,
+            "type_match": false,
+            "part_match": false
+          }
+        ],
+        "matched_pairs": [],
+        "unmatched_predictions": [],
+        "gt_total": 1,
+        "gt_full_match": 0,
+        "gt_type_match": 0,
+        "gt_part_match": 0,
+        "gt_missed_full": 1
+      }
+    },
+    {
+      "image_id": "ind_RC_1",
+      "mode": "B",
+      "image_path": "eval_results_independent/images/ind_RC_1.jpg",
+      "original_prep": {
+        "label": "original",
+        "width": 800,
+        "height": 600,
+        "original_width": 800,
+        "original_height": 600,
+        "resized": false,
+        "bytes": 98766,
+        "mime_type": "image/jpeg",
+        "source_bbox": null
+      },
+      "crop_preps": [],
+      "prep_warnings": [],
+      "api_calls": 1,
+      "api_requests": 1,
+      "latency_ms": 0.0,
+      "error_kind": null,
+      "error": null,
+      "analysis": {
+        "schema_version": "p07.vision.v1",
+        "image_quality": "limited",
+        "photo_sufficient": true,
+        "insufficiency_reasons": [],
+        "additional_views_recommended": false,
+        "recommended_views": [],
+        "vehicle_view": "unknown",
+        "visible_parts": [],
+        "damage_present": "uncertain",
+        "damages": [],
+        "artifacts": [],
+        "uncertainty_level": "high",
+        "uncertainty_reasons": [
+          "offline_mock_has_no_vision"
+        ],
+        "limitations": [
+          "OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION"
+        ],
+        "notes": [
+          "offline_self_test_only_not_a_vision_model"
+        ]
+      },
+      "predicted_damage_present": null,
+      "predicted_damages": [],
+      "uncertainty": {
+        "image_quality": "limited",
+        "photo_sufficient": true,
+        "damage_present": "uncertain",
+        "additional_views_recommended": false,
+        "uncertainty_level": "high",
+        "uncertainty_reasons": [
+          "offline_mock_has_no_vision"
+        ],
+        "insufficiency_reasons": []
+      },
+      "guard": {
+        "mode": "B",
+        "provider": "mock",
+        "model_id": "mock-offline-v1",
+        "image_id": "ind_RC_1",
+        "provenance": {
+          "cv": {
+            "source": "cv_pipeline",
+            "pipeline": "C",
+            "image_id": "ind_RC_1"
+          },
+          "vlm": {
+            "source": "vision_llm",
+            "provider": "mock",
+            "model_id": "mock-offline-v1",
+            "mode": "B"
+          }
+        },
+        "summary": {
+          "image_relation": "uncertain_or_insufficient_photo",
+          "cv_findings_count": 3,
+          "llm_damages_count": 0,
+          "agreement_count": 0,
+          "conflict_count": 0,
+          "cv_only_count": 3,
+          "llm_only_count": 0,
+          "uncertain_llm_count": 3,
+          "needs_additional_photo": true,
+          "cv_findings_removed": 0,
+          "cv_findings_retained": 3
+        },
+        "warnings": [
+          "agreement_between_models_is_not_proof_of_correctness",
+          "cv_findings_are_never_auto_removed",
+          "model_certainty_and_scores_are_not_calibrated_probabilities"
+        ],
+        "relationships": [
+          {
+            "relationship": "cv_only_llm_uncertain_or_insufficient",
+            "cv": {
+              "index": 0,
+              "label": "dent",
+              "canonical_type": "dent",
+              "confidence_uncalibrated": 0.9318,
+              "bbox_xyxy": [
+                323.35,
+                321.82,
+                430.93,
+                399.33
+              ],
+              "mapping_status": "probable",
+              "mapping_confidence_uncalibrated": 0.823,
+              "primary_part": "back_bumper",
+              "primary_part_group": "back_bumper",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "moderate_overlap_or_bbox_only",
+                "bbox_only_cannot_confirm_part"
+              ]
+            },
+            "vlm": null,
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "ind_RC_1"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "mock",
+                "model_id": "mock-offline-v1",
+                "mode": "B"
+              }
+            },
+            "reasons": [
+              "cv_finding_retained",
+              "not_confirmed_is_not_disproof"
+            ],
+            "is_calibrated_probability": false
+          },
+          {
+            "relationship": "cv_only_llm_uncertain_or_insufficient",
+            "cv": {
+              "index": 1,
+              "label": "dent",
+              "canonical_type": "dent",
+              "confidence_uncalibrated": 0.4238,
+              "bbox_xyxy": [
+                298.53,
+                91.99,
+                319.27,
+                107.03
+              ],
+              "mapping_status": "probable",
+              "mapping_confidence_uncalibrated": 0.8386,
+              "primary_part": "back_glass",
+              "primary_part_group": "back_glass",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "moderate_overlap_or_bbox_only",
+                "bbox_only_cannot_confirm_part",
+                "part_mask_overlap_suspect"
+              ]
+            },
+            "vlm": null,
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "ind_RC_1"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "mock",
+                "model_id": "mock-offline-v1",
+                "mode": "B"
+              }
+            },
+            "reasons": [
+              "cv_finding_retained",
+              "not_confirmed_is_not_disproof"
+            ],
+            "is_calibrated_probability": false
+          },
+          {
+            "relationship": "cv_only_llm_uncertain_or_insufficient",
+            "cv": {
+              "index": 2,
+              "label": "crack",
+              "canonical_type": "crack",
+              "confidence_uncalibrated": 0.1549,
+              "bbox_xyxy": [
+                0.03,
+                189.29,
+                32.49,
+                227.1
+              ],
+              "mapping_status": "unassigned",
+              "mapping_confidence_uncalibrated": null,
+              "primary_part": null,
+              "primary_part_group": "unknown",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "no_overlapping_recognized_part"
+              ]
+            },
+            "vlm": null,
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "ind_RC_1"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "mock",
+                "model_id": "mock-offline-v1",
+                "mode": "B"
+              }
+            },
+            "reasons": [
+              "cv_finding_retained",
+              "not_confirmed_is_not_disproof"
+            ],
+            "is_calibrated_probability": false
+          }
+        ],
+        "cv_findings_original": [
+          {
+            "index": 0,
+            "label": "dent",
+            "canonical_type": "dent",
+            "confidence_uncalibrated": 0.9318,
+            "bbox_xyxy": [
+              323.35,
+              321.82,
+              430.93,
+              399.33
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.823,
+            "primary_part": "back_bumper",
+            "primary_part_group": "back_bumper",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          },
+          {
+            "index": 1,
+            "label": "dent",
+            "canonical_type": "dent",
+            "confidence_uncalibrated": 0.4238,
+            "bbox_xyxy": [
+              298.53,
+              91.99,
+              319.27,
+              107.03
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.8386,
+            "primary_part": "back_glass",
+            "primary_part_group": "back_glass",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part",
+              "part_mask_overlap_suspect"
+            ]
+          },
+          {
+            "index": 2,
+            "label": "crack",
+            "canonical_type": "crack",
+            "confidence_uncalibrated": 0.1549,
+            "bbox_xyxy": [
+              0.03,
+              189.29,
+              32.49,
+              227.1
+            ],
+            "mapping_status": "unassigned",
+            "mapping_confidence_uncalibrated": null,
+            "primary_part": null,
+            "primary_part_group": "unknown",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "no_overlapping_recognized_part"
+            ]
+          }
+        ],
+        "cv_findings_retained": [
+          {
+            "index": 0,
+            "label": "dent",
+            "canonical_type": "dent",
+            "confidence_uncalibrated": 0.9318,
+            "bbox_xyxy": [
+              323.35,
+              321.82,
+              430.93,
+              399.33
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.823,
+            "primary_part": "back_bumper",
+            "primary_part_group": "back_bumper",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          },
+          {
+            "index": 1,
+            "label": "dent",
+            "canonical_type": "dent",
+            "confidence_uncalibrated": 0.4238,
+            "bbox_xyxy": [
+              298.53,
+              91.99,
+              319.27,
+              107.03
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.8386,
+            "primary_part": "back_glass",
+            "primary_part_group": "back_glass",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part",
+              "part_mask_overlap_suspect"
+            ]
+          },
+          {
+            "index": 2,
+            "label": "crack",
+            "canonical_type": "crack",
+            "confidence_uncalibrated": 0.1549,
+            "bbox_xyxy": [
+              0.03,
+              189.29,
+              32.49,
+              227.1
+            ],
+            "mapping_status": "unassigned",
+            "mapping_confidence_uncalibrated": null,
+            "primary_part": null,
+            "primary_part_group": "unknown",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "no_overlapping_recognized_part"
+            ]
+          }
+        ],
+        "cv_findings_removed": [],
+        "llm_damages_original": [],
+        "is_calibrated_probability": false
+      },
+      "verification": null,
+      "skipped": false,
+      "skipped_reason": null,
+      "call": {
+        "ok": true,
+        "provider": "mock",
+        "model_id": "mock-offline-v1",
+        "model_returned": "mock-offline-v1",
+        "mode": "B",
+        "latency_ms": 0.0,
+        "attempts": 1,
+        "error_kind": null,
+        "error": null,
+        "valid_json": true,
+        "valid_schema": true,
+        "usage": {
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null
+        },
+        "warnings": [
+          "offline_mock_not_a_real_model"
+        ],
+        "is_mock": true,
+        "images_count": 1,
+        "parsed": {
+          "schema_version": "p07.vision.v1",
+          "image_quality": "limited",
+          "photo_sufficient": true,
+          "insufficiency_reasons": [],
+          "additional_views_recommended": false,
+          "recommended_views": [],
+          "vehicle_view": "unknown",
+          "visible_parts": [],
+          "damage_present": "uncertain",
+          "damages": [],
+          "artifacts": [],
+          "uncertainty_level": "high",
+          "uncertainty_reasons": [
+            "offline_mock_has_no_vision"
+          ],
+          "limitations": [
+            "OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION"
+          ],
+          "notes": [
+            "offline_self_test_only_not_a_vision_model"
+          ]
+        },
+        "raw_text": "{\"schema_version\": \"p07.vision.v1\", \"image_quality\": \"limited\", \"photo_sufficient\": true, \"insufficiency_reasons\": [], \"additional_views_recommended\": false, \"recommended_views\": [], \"vehicle_view\": \"unknown\", \"visible_parts\": [], \"damage_present\": \"uncertain\", \"damages\": [], \"artifacts\": [], \"uncertainty_level\": \"high\", \"uncertainty_reasons\": [\"offline_mock_has_no_vision\"], \"limitations\": [\"OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION\"], \"notes\": [\"offline_self_test_only_not_a_vision_model\"]}"
+      },
+      "model_returned": "mock-offline-v1",
+      "images_sent": 1,
+      "scoring": {
+        "gt_damages": [
+          {
+            "gt_id": "d1",
+            "description": "rear bumper/trunk corner scrape and dent",
+            "acceptable_damage_types": [
+              "scratch",
+              "dent"
+            ],
+            "expected_part_groups": [
+              "back_bumper",
+              "trunk_or_tailgate"
+            ],
+            "matched_prediction_index": null,
+            "full_match": false,
+            "type_match": false,
+            "part_match": false
+          }
+        ],
+        "matched_pairs": [],
+        "unmatched_predictions": [],
+        "gt_total": 1,
+        "gt_full_match": 0,
+        "gt_type_match": 0,
+        "gt_part_match": 0,
+        "gt_missed_full": 1
+      }
+    },
+    {
+      "image_id": "vehide_02012020_135519image932094",
+      "mode": "B",
+      "image_path": "eval_results/images/vehide_02012020_135519image932094.jpg",
+      "original_prep": {
+        "label": "original",
+        "width": 640,
+        "height": 480,
+        "original_width": 640,
+        "original_height": 480,
+        "resized": false,
+        "bytes": 40776,
+        "mime_type": "image/jpeg",
+        "source_bbox": null
+      },
+      "crop_preps": [],
+      "prep_warnings": [],
+      "api_calls": 1,
+      "api_requests": 1,
+      "latency_ms": 0.0,
+      "error_kind": null,
+      "error": null,
+      "analysis": {
+        "schema_version": "p07.vision.v1",
+        "image_quality": "limited",
+        "photo_sufficient": true,
+        "insufficiency_reasons": [],
+        "additional_views_recommended": false,
+        "recommended_views": [],
+        "vehicle_view": "unknown",
+        "visible_parts": [],
+        "damage_present": "uncertain",
+        "damages": [],
+        "artifacts": [],
+        "uncertainty_level": "high",
+        "uncertainty_reasons": [
+          "offline_mock_has_no_vision"
+        ],
+        "limitations": [
+          "OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION"
+        ],
+        "notes": [
+          "offline_self_test_only_not_a_vision_model"
+        ]
+      },
+      "predicted_damage_present": null,
+      "predicted_damages": [],
+      "uncertainty": {
+        "image_quality": "limited",
+        "photo_sufficient": true,
+        "damage_present": "uncertain",
+        "additional_views_recommended": false,
+        "uncertainty_level": "high",
+        "uncertainty_reasons": [
+          "offline_mock_has_no_vision"
+        ],
+        "insufficiency_reasons": []
+      },
+      "guard": {
+        "mode": "B",
+        "provider": "mock",
+        "model_id": "mock-offline-v1",
+        "image_id": "vehide_02012020_135519image932094",
+        "provenance": {
+          "cv": {
+            "source": "cv_pipeline",
+            "pipeline": "C",
+            "image_id": "vehide_02012020_135519image932094"
+          },
+          "vlm": {
+            "source": "vision_llm",
+            "provider": "mock",
+            "model_id": "mock-offline-v1",
+            "mode": "B"
+          }
+        },
+        "summary": {
+          "image_relation": "uncertain_or_insufficient_photo",
+          "cv_findings_count": 3,
+          "llm_damages_count": 0,
+          "agreement_count": 0,
+          "conflict_count": 0,
+          "cv_only_count": 3,
+          "llm_only_count": 0,
+          "uncertain_llm_count": 3,
+          "needs_additional_photo": true,
+          "cv_findings_removed": 0,
+          "cv_findings_retained": 3
+        },
+        "warnings": [
+          "agreement_between_models_is_not_proof_of_correctness",
+          "cv_findings_are_never_auto_removed",
+          "model_certainty_and_scores_are_not_calibrated_probabilities"
+        ],
+        "relationships": [
+          {
+            "relationship": "cv_only_llm_uncertain_or_insufficient",
+            "cv": {
+              "index": 0,
+              "label": "dent",
+              "canonical_type": "dent",
+              "confidence_uncalibrated": 0.7862,
+              "bbox_xyxy": [
+                301.39,
+                152.5,
+                561.89,
+                479.0
+              ],
+              "mapping_status": "probable",
+              "mapping_confidence_uncalibrated": 0.3937,
+              "primary_part": "hood",
+              "primary_part_group": "hood",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "moderate_overlap_or_bbox_only",
+                "bbox_only_cannot_confirm_part",
+                "part_mask_overlap_suspect"
+              ]
+            },
+            "vlm": null,
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "vehide_02012020_135519image932094"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "mock",
+                "model_id": "mock-offline-v1",
+                "mode": "B"
+              }
+            },
+            "reasons": [
+              "cv_finding_retained",
+              "not_confirmed_is_not_disproof"
+            ],
+            "is_calibrated_probability": false
+          },
+          {
+            "relationship": "cv_only_llm_uncertain_or_insufficient",
+            "cv": {
+              "index": 1,
+              "label": "dent",
+              "canonical_type": "dent",
+              "confidence_uncalibrated": 0.4315,
+              "bbox_xyxy": [
+                62.87,
+                45.27,
+                475.11,
+                479.54
+              ],
+              "mapping_status": "ambiguous",
+              "mapping_confidence_uncalibrated": 0.1748,
+              "primary_part": "hood",
+              "primary_part_group": "hood",
+              "alternative_parts": [
+                "hood"
+              ],
+              "has_damage_mask": false,
+              "reasons": [
+                "damage_spans_multiple_parts",
+                "part_margin:-0.017<0.20"
+              ]
+            },
+            "vlm": null,
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "vehide_02012020_135519image932094"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "mock",
+                "model_id": "mock-offline-v1",
+                "mode": "B"
+              }
+            },
+            "reasons": [
+              "cv_finding_retained",
+              "not_confirmed_is_not_disproof"
+            ],
+            "is_calibrated_probability": false
+          },
+          {
+            "relationship": "cv_only_llm_uncertain_or_insufficient",
+            "cv": {
+              "index": 2,
+              "label": "dent",
+              "canonical_type": "dent",
+              "confidence_uncalibrated": 0.1957,
+              "bbox_xyxy": [
+                103.42,
+                58.62,
+                201.7,
+                171.99
+              ],
+              "mapping_status": "probable",
+              "mapping_confidence_uncalibrated": 0.5604,
+              "primary_part": "hood",
+              "primary_part_group": "hood",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "moderate_overlap_or_bbox_only",
+                "bbox_only_cannot_confirm_part",
+                "part_mask_overlap_suspect"
+              ]
+            },
+            "vlm": null,
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "vehide_02012020_135519image932094"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "mock",
+                "model_id": "mock-offline-v1",
+                "mode": "B"
+              }
+            },
+            "reasons": [
+              "cv_finding_retained",
+              "not_confirmed_is_not_disproof"
+            ],
+            "is_calibrated_probability": false
+          }
+        ],
+        "cv_findings_original": [
+          {
+            "index": 0,
+            "label": "dent",
+            "canonical_type": "dent",
+            "confidence_uncalibrated": 0.7862,
+            "bbox_xyxy": [
+              301.39,
+              152.5,
+              561.89,
+              479.0
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.3937,
+            "primary_part": "hood",
+            "primary_part_group": "hood",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part",
+              "part_mask_overlap_suspect"
+            ]
+          },
+          {
+            "index": 1,
+            "label": "dent",
+            "canonical_type": "dent",
+            "confidence_uncalibrated": 0.4315,
+            "bbox_xyxy": [
+              62.87,
+              45.27,
+              475.11,
+              479.54
+            ],
+            "mapping_status": "ambiguous",
+            "mapping_confidence_uncalibrated": 0.1748,
+            "primary_part": "hood",
+            "primary_part_group": "hood",
+            "alternative_parts": [
+              "hood"
+            ],
+            "has_damage_mask": false,
+            "reasons": [
+              "damage_spans_multiple_parts",
+              "part_margin:-0.017<0.20"
+            ]
+          },
+          {
+            "index": 2,
+            "label": "dent",
+            "canonical_type": "dent",
+            "confidence_uncalibrated": 0.1957,
+            "bbox_xyxy": [
+              103.42,
+              58.62,
+              201.7,
+              171.99
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.5604,
+            "primary_part": "hood",
+            "primary_part_group": "hood",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part",
+              "part_mask_overlap_suspect"
+            ]
+          }
+        ],
+        "cv_findings_retained": [
+          {
+            "index": 0,
+            "label": "dent",
+            "canonical_type": "dent",
+            "confidence_uncalibrated": 0.7862,
+            "bbox_xyxy": [
+              301.39,
+              152.5,
+              561.89,
+              479.0
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.3937,
+            "primary_part": "hood",
+            "primary_part_group": "hood",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part",
+              "part_mask_overlap_suspect"
+            ]
+          },
+          {
+            "index": 1,
+            "label": "dent",
+            "canonical_type": "dent",
+            "confidence_uncalibrated": 0.4315,
+            "bbox_xyxy": [
+              62.87,
+              45.27,
+              475.11,
+              479.54
+            ],
+            "mapping_status": "ambiguous",
+            "mapping_confidence_uncalibrated": 0.1748,
+            "primary_part": "hood",
+            "primary_part_group": "hood",
+            "alternative_parts": [
+              "hood"
+            ],
+            "has_damage_mask": false,
+            "reasons": [
+              "damage_spans_multiple_parts",
+              "part_margin:-0.017<0.20"
+            ]
+          },
+          {
+            "index": 2,
+            "label": "dent",
+            "canonical_type": "dent",
+            "confidence_uncalibrated": 0.1957,
+            "bbox_xyxy": [
+              103.42,
+              58.62,
+              201.7,
+              171.99
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.5604,
+            "primary_part": "hood",
+            "primary_part_group": "hood",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part",
+              "part_mask_overlap_suspect"
+            ]
+          }
+        ],
+        "cv_findings_removed": [],
+        "llm_damages_original": [],
+        "is_calibrated_probability": false
+      },
+      "verification": null,
+      "skipped": false,
+      "skipped_reason": null,
+      "call": {
+        "ok": true,
+        "provider": "mock",
+        "model_id": "mock-offline-v1",
+        "model_returned": "mock-offline-v1",
+        "mode": "B",
+        "latency_ms": 0.0,
+        "attempts": 1,
+        "error_kind": null,
+        "error": null,
+        "valid_json": true,
+        "valid_schema": true,
+        "usage": {
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null
+        },
+        "warnings": [
+          "offline_mock_not_a_real_model"
+        ],
+        "is_mock": true,
+        "images_count": 1,
+        "parsed": {
+          "schema_version": "p07.vision.v1",
+          "image_quality": "limited",
+          "photo_sufficient": true,
+          "insufficiency_reasons": [],
+          "additional_views_recommended": false,
+          "recommended_views": [],
+          "vehicle_view": "unknown",
+          "visible_parts": [],
+          "damage_present": "uncertain",
+          "damages": [],
+          "artifacts": [],
+          "uncertainty_level": "high",
+          "uncertainty_reasons": [
+            "offline_mock_has_no_vision"
+          ],
+          "limitations": [
+            "OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION"
+          ],
+          "notes": [
+            "offline_self_test_only_not_a_vision_model"
+          ]
+        },
+        "raw_text": "{\"schema_version\": \"p07.vision.v1\", \"image_quality\": \"limited\", \"photo_sufficient\": true, \"insufficiency_reasons\": [], \"additional_views_recommended\": false, \"recommended_views\": [], \"vehicle_view\": \"unknown\", \"visible_parts\": [], \"damage_present\": \"uncertain\", \"damages\": [], \"artifacts\": [], \"uncertainty_level\": \"high\", \"uncertainty_reasons\": [\"offline_mock_has_no_vision\"], \"limitations\": [\"OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION\"], \"notes\": [\"offline_self_test_only_not_a_vision_model\"]}"
+      },
+      "model_returned": "mock-offline-v1",
+      "images_sent": 1,
+      "scoring": {
+        "gt_damages": [
+          {
+            "gt_id": "d1",
+            "description": "dent/glass damage near hood/windshield seam",
+            "acceptable_damage_types": [
+              "dent",
+              "glass_shatter",
+              "breakage"
+            ],
+            "expected_part_groups": [
+              "front_glass",
+              "hood"
+            ],
+            "matched_prediction_index": null,
+            "full_match": false,
+            "type_match": false,
+            "part_match": false
+          }
+        ],
+        "matched_pairs": [],
+        "unmatched_predictions": [],
+        "gt_total": 1,
+        "gt_full_match": 0,
+        "gt_type_match": 0,
+        "gt_part_match": 0,
+        "gt_missed_full": 1
+      }
+    },
+    {
+      "image_id": "vehide_27102020_150009image94508",
+      "mode": "B",
+      "image_path": "eval_results/images/vehide_27102020_150009image94508.jpg",
+      "original_prep": {
+        "label": "original",
+        "width": 640,
+        "height": 480,
+        "original_width": 640,
+        "original_height": 480,
+        "resized": false,
+        "bytes": 79180,
+        "mime_type": "image/jpeg",
+        "source_bbox": null
+      },
+      "crop_preps": [],
+      "prep_warnings": [],
+      "api_calls": 1,
+      "api_requests": 1,
+      "latency_ms": 0.0,
+      "error_kind": null,
+      "error": null,
+      "analysis": {
+        "schema_version": "p07.vision.v1",
+        "image_quality": "limited",
+        "photo_sufficient": true,
+        "insufficiency_reasons": [],
+        "additional_views_recommended": false,
+        "recommended_views": [],
+        "vehicle_view": "unknown",
+        "visible_parts": [],
+        "damage_present": "uncertain",
+        "damages": [],
+        "artifacts": [],
+        "uncertainty_level": "high",
+        "uncertainty_reasons": [
+          "offline_mock_has_no_vision"
+        ],
+        "limitations": [
+          "OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION"
+        ],
+        "notes": [
+          "offline_self_test_only_not_a_vision_model"
+        ]
+      },
+      "predicted_damage_present": null,
+      "predicted_damages": [],
+      "uncertainty": {
+        "image_quality": "limited",
+        "photo_sufficient": true,
+        "damage_present": "uncertain",
+        "additional_views_recommended": false,
+        "uncertainty_level": "high",
+        "uncertainty_reasons": [
+          "offline_mock_has_no_vision"
+        ],
+        "insufficiency_reasons": []
+      },
+      "guard": {
+        "mode": "B",
+        "provider": "mock",
+        "model_id": "mock-offline-v1",
+        "image_id": "vehide_27102020_150009image94508",
+        "provenance": {
+          "cv": {
+            "source": "cv_pipeline",
+            "pipeline": "C",
+            "image_id": "vehide_27102020_150009image94508"
+          },
+          "vlm": {
+            "source": "vision_llm",
+            "provider": "mock",
+            "model_id": "mock-offline-v1",
+            "mode": "B"
+          }
+        },
+        "summary": {
+          "image_relation": "uncertain_or_insufficient_photo",
+          "cv_findings_count": 1,
+          "llm_damages_count": 0,
+          "agreement_count": 0,
+          "conflict_count": 0,
+          "cv_only_count": 1,
+          "llm_only_count": 0,
+          "uncertain_llm_count": 1,
+          "needs_additional_photo": true,
+          "cv_findings_removed": 0,
+          "cv_findings_retained": 1
+        },
+        "warnings": [
+          "agreement_between_models_is_not_proof_of_correctness",
+          "cv_findings_are_never_auto_removed",
+          "model_certainty_and_scores_are_not_calibrated_probabilities"
+        ],
+        "relationships": [
+          {
+            "relationship": "cv_only_llm_uncertain_or_insufficient",
+            "cv": {
+              "index": 0,
+              "label": "glass_shatter",
+              "canonical_type": "glass_shatter",
+              "confidence_uncalibrated": 1.0,
+              "bbox_xyxy": [
+                94.73,
+                0.34,
+                634.89,
+                479.85
+              ],
+              "mapping_status": "ambiguous",
+              "mapping_confidence_uncalibrated": 0.1418,
+              "primary_part": "back_bumper",
+              "primary_part_group": "back_bumper",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "weak_overlap_needs_review"
+              ]
+            },
+            "vlm": null,
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "vehide_27102020_150009image94508"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "mock",
+                "model_id": "mock-offline-v1",
+                "mode": "B"
+              }
+            },
+            "reasons": [
+              "cv_finding_retained",
+              "not_confirmed_is_not_disproof"
+            ],
+            "is_calibrated_probability": false
+          }
+        ],
+        "cv_findings_original": [
+          {
+            "index": 0,
+            "label": "glass_shatter",
+            "canonical_type": "glass_shatter",
+            "confidence_uncalibrated": 1.0,
+            "bbox_xyxy": [
+              94.73,
+              0.34,
+              634.89,
+              479.85
+            ],
+            "mapping_status": "ambiguous",
+            "mapping_confidence_uncalibrated": 0.1418,
+            "primary_part": "back_bumper",
+            "primary_part_group": "back_bumper",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "weak_overlap_needs_review"
+            ]
+          }
+        ],
+        "cv_findings_retained": [
+          {
+            "index": 0,
+            "label": "glass_shatter",
+            "canonical_type": "glass_shatter",
+            "confidence_uncalibrated": 1.0,
+            "bbox_xyxy": [
+              94.73,
+              0.34,
+              634.89,
+              479.85
+            ],
+            "mapping_status": "ambiguous",
+            "mapping_confidence_uncalibrated": 0.1418,
+            "primary_part": "back_bumper",
+            "primary_part_group": "back_bumper",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "weak_overlap_needs_review"
+            ]
+          }
+        ],
+        "cv_findings_removed": [],
+        "llm_damages_original": [],
+        "is_calibrated_probability": false
+      },
+      "verification": null,
+      "skipped": false,
+      "skipped_reason": null,
+      "call": {
+        "ok": true,
+        "provider": "mock",
+        "model_id": "mock-offline-v1",
+        "model_returned": "mock-offline-v1",
+        "mode": "B",
+        "latency_ms": 0.0,
+        "attempts": 1,
+        "error_kind": null,
+        "error": null,
+        "valid_json": true,
+        "valid_schema": true,
+        "usage": {
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null
+        },
+        "warnings": [
+          "offline_mock_not_a_real_model"
+        ],
+        "is_mock": true,
+        "images_count": 1,
+        "parsed": {
+          "schema_version": "p07.vision.v1",
+          "image_quality": "limited",
+          "photo_sufficient": true,
+          "insufficiency_reasons": [],
+          "additional_views_recommended": false,
+          "recommended_views": [],
+          "vehicle_view": "unknown",
+          "visible_parts": [],
+          "damage_present": "uncertain",
+          "damages": [],
+          "artifacts": [],
+          "uncertainty_level": "high",
+          "uncertainty_reasons": [
+            "offline_mock_has_no_vision"
+          ],
+          "limitations": [
+            "OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION"
+          ],
+          "notes": [
+            "offline_self_test_only_not_a_vision_model"
+          ]
+        },
+        "raw_text": "{\"schema_version\": \"p07.vision.v1\", \"image_quality\": \"limited\", \"photo_sufficient\": true, \"insufficiency_reasons\": [], \"additional_views_recommended\": false, \"recommended_views\": [], \"vehicle_view\": \"unknown\", \"visible_parts\": [], \"damage_present\": \"uncertain\", \"damages\": [], \"artifacts\": [], \"uncertainty_level\": \"high\", \"uncertainty_reasons\": [\"offline_mock_has_no_vision\"], \"limitations\": [\"OFFLINE_SELF_TEST_ONLY_NOT_A_MODEL_PREDICTION\"], \"notes\": [\"offline_self_test_only_not_a_vision_model\"]}"
+      },
+      "model_returned": "mock-offline-v1",
+      "images_sent": 1,
+      "scoring": {
+        "gt_damages": [
+          {
+            "gt_id": "d1",
+            "description": "shattered rear glass / tailgate area",
+            "acceptable_damage_types": [
+              "glass_shatter",
+              "breakage"
+            ],
+            "expected_part_groups": [
+              "back_glass",
+              "trunk_or_tailgate"
+            ],
+            "matched_prediction_index": null,
+            "full_match": false,
+            "type_match": false,
+            "part_match": false
+          }
+        ],
+        "matched_pairs": [],
+        "unmatched_predictions": [],
+        "gt_total": 1,
+        "gt_full_match": 0,
+        "gt_type_match": 0,
+        "gt_part_match": 0,
+        "gt_missed_full": 1
+      }
+    }
+  ],
+  "aborted_reason": null
+}

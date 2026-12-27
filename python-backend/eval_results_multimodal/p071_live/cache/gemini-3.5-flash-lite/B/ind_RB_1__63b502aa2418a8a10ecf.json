@@ -1,0 +1,128 @@
+{
+  "ok": true,
+  "provider": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "model_returned": "gemini-3.5-flash-lite",
+  "mode": "B",
+  "latency_ms": 6453.0,
+  "attempts": 1,
+  "error_kind": null,
+  "error": null,
+  "valid_json": true,
+  "valid_schema": true,
+  "usage": {
+    "prompt_tokens": 1606,
+    "completion_tokens": 607,
+    "total_tokens": 2213
+  },
+  "warnings": [],
+  "is_mock": false,
+  "images_count": 1,
+  "parsed": {
+    "schema_version": "p07.vision.v1",
+    "image_quality": "good",
+    "photo_sufficient": true,
+    "insufficiency_reasons": [],
+    "additional_views_recommended": true,
+    "recommended_views": [
+      "close-up of rear bumper damage",
+      "side view of the rear quarter panel"
+    ],
+    "vehicle_view": "rear_three_quarter",
+    "visible_parts": [
+      {
+        "part_name": "rear bumper",
+        "visibility": "clear",
+        "evidence": "Clearly visible spanning the lower rear portion of the vehicle."
+      },
+      {
+        "part_name": "trunk lid",
+        "visibility": "clear",
+        "evidence": "Clearly visible in the center rear section with emblems."
+      },
+      {
+        "part_name": "rear light",
+        "visibility": "clear",
+        "evidence": "Tail lights are visible on both the left and right sides."
+      },
+      {
+        "part_name": "rear window",
+        "visibility": "clear",
+        "evidence": "Rear windshield is fully visible."
+      }
+    ],
+    "damage_present": "yes",
+    "damages": [
+      {
+        "damage_type": "dent",
+        "part_name": "rear bumper",
+        "approximate_location": "lower left portion of the rear bumper",
+        "visible_severity": "moderate",
+        "certainty": "certain",
+        "evidence": "Visible indentation, creasing, and material deformation on the lower left side of the rear bumper.",
+        "artifact_likelihood": "none"
+      },
+      {
+        "damage_type": "breakage",
+        "part_name": "rear bumper",
+        "approximate_location": "lower left corner near the exhaust cutout",
+        "visible_severity": "moderate",
+        "certainty": "certain",
+        "evidence": "Crack or structural breakage of the plastic bumper material and trim near the bottom left.",
+        "artifact_likelihood": "none"
+      }
+    ],
+    "artifacts": [
+      {
+        "kind": "glare",
+        "location": "upper roof and rear glass area",
+        "affects_interpretation": false
+      }
+    ],
+    "uncertainty_level": "low",
+    "uncertainty_reasons": [],
+    "limitations": [
+      "Cannot assess internal structural damage behind the rear bumper without disassembly."
+    ],
+    "notes": [
+      "Damage is localized to the lower left area of the rear bumper."
+    ]
+  },
+  "raw_text": "{\n  \"schema_version\": \"1.0\",\n  \"image_quality\": \"good\",\n  \"photo_sufficient\": true,\n  \"insufficiency_reasons\": [],\n  \"additional_views_recommended\": true,\n  \"recommended_views\": [\n    \"close-up of rear bumper damage\",\n    \"side view of the rear quarter panel\"\n  ],\n  \"vehicle_view\": \"rear_three_quarter\",\n  \"visible_parts\": [\n    {\n      \"part_name\": \"rear bumper\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Clearly visible spanning the lower rear portion of the vehicle.\"\n    },\n    {\n      \"part_name\": \"trunk lid\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Clearly visible in the center rear section with emblems.\"\n    },\n    {\n      \"part_name\": \"rear light\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Tail lights are visible on both the left and right sides.\"\n    },\n    {\n      \"part_name\": \"rear window\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Rear windshield is fully visible.\"\n    }\n  ],\n  \"damage_present\": \"yes\",\n  \"damages\": [\n    {\n      \"damage_type\": \"dent\",\n      \"part_name\": \"rear bumper\",\n      \"approximate_location\": \"lower left portion of the rear bumper\",\n      \"visible_severity\": \"moderate\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Visible indentation, creasing, and material deformation on the lower left side of the rear bumper.\",\n      \"artifact_likelihood\": \"none\"\n    },\n    {\n      \"damage_type\": \"breakage\",\n      \"part_name\": \"rear bumper\",\n      \"approximate_location\": \"lower left corner near the exhaust cutout\",\n      \"visible_severity\": \"moderate\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Crack or structural breakage of the plastic bumper material and trim near the bottom left.\",\n      \"artifact_likelihood\": \"none\"\n    }\n  ],\n  \"artifacts\": [\n    {\n      \"kind\": \"glare\",\n      \"location\": \"upper roof and rear glass area\",\n      \"affects_interpretation\": false\n    }\n  ],\n  \"uncertainty_level\": \"low\",\n  \"uncertainty_reasons\": [],\n  \"limitations\": [\n    \"Cannot assess internal structural damage behind the rear bumper without disassembly.\"\n  ],\n  \"notes\": [\n    \"Damage is localized to the lower left area of the rear bumper.\"\n  ]\n}",
+  "cache_meta": {
+    "version": "p071.cache.v1",
+    "key_hash": "63b502aa2418a8a10ecf",
+    "material": "{\"image_id\": \"ind_RB_1\", \"images_sha256\": \"e98a67be4f9711d3b8a17b96277b82316f00291c9ae76e993f1372f039127464\", \"mode\": \"B\", \"model_id\": \"gemini-3.5-flash-lite\", \"prompt_sha256\": \"ff0a8f6c48cf99f8727e1ea6e656bb355686cc4c6f3da9256c963ee7ba321ff4\", \"provider\": \"gemini\", \"response_model\": \"VisionAnalysis\", \"schema_sha256\": \"1602607f75dc99a1f5089b1e28c8406bd15ada605dae69bce0358ed0e0f83ba6\", \"version\": \"p071.cache.v1\"}",
+    "cached_utc": "2026-12-26T20:52:36.408225+00:00",
+    "image_id": "ind_RB_1",
+    "mode": "B",
+    "model_id": "gemini-3.5-flash-lite",
+    "response_model": "VisionAnalysis"
+  },
+  "accounting_delta": {
+    "attempts": 1.0,
+    "successful_calls": 1.0,
+    "failed_calls": 0.0,
+    "failed_attempts": 0.0,
+    "retries": 0.0,
+    "rate_limit_waits": 1.0,
+    "rate_limit_wait_seconds": 3.203,
+    "backoff_waits": 0.0,
+    "backoff_seconds": 0.0,
+    "json_parsed_responses": 1.0,
+    "invalid_json_responses": 0.0,
+    "schema_valid_responses": 1.0,
+    "schema_validation_failures": 0.0,
+    "usage_reported_responses": 1.0,
+    "prompt_tokens": 1606.0,
+    "completion_tokens": 607.0,
+    "total_tokens": 2213.0,
+    "images_sent": 1.0,
+    "image_bytes_sent": 87149.0,
+    "total_call_latency_ms": 6453.0,
+    "errors": {},
+    "returned_models": {
+      "gemini-3.5-flash-lite": 1
+    }
+  }
+}

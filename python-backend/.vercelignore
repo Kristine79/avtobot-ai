@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.vercel/
+.env
+.env.*
+test_*.py
+requirements-dev.txt
+
+eval_results/
+test_sample_manifest.json
+scripts/

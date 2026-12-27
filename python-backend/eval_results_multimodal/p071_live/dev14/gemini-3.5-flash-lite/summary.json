@@ -1,0 +1,1004 @@
+{
+  "model_id": "gemini-3.5-flash-lite",
+  "provider": "gemini",
+  "stage": "dev14",
+  "is_mock": false,
+  "quality_claim": "live_small_dev_sample",
+  "mode_summaries": {
+    "B": {
+      "mode": "B",
+      "metrics": {
+        "mode": "B",
+        "split": "dev",
+        "provider": "gemini",
+        "model_id": "gemini-3.5-flash-lite",
+        "is_mock": false,
+        "quality_claim": "experimental_small_dev_sample",
+        "images_total": 14,
+        "images_valid_for_metrics": 14,
+        "images_failed_or_invalid": 0,
+        "images_binary_scored": 13,
+        "images_uncertain_presence_abstained": 1,
+        "image_level": {
+          "TP": 11,
+          "FP": 1,
+          "TN": 1,
+          "FN": 0,
+          "precision": 0.9167,
+          "recall": 1.0,
+          "f1": 0.9565,
+          "false_positive_rate": 0.5,
+          "uncertain_abstained_excluded_from_binary_metrics": 1
+        },
+        "damage_level": {
+          "gt_damages_total": 15,
+          "gt_full_match": 12,
+          "gt_full_match_recall": 0.8,
+          "gt_type_match": 13,
+          "gt_type_recall": 0.8667,
+          "gt_part_match": 13,
+          "gt_part_recall": 0.8667,
+          "gt_missed_full": 3,
+          "predicted_damages_total": 26,
+          "matched_predictions": 14,
+          "type_correct_among_matched": 13,
+          "part_correct_among_matched": 13,
+          "damage_type_accuracy_among_matched": 0.9286,
+          "damage_part_accuracy_among_matched": 0.9286,
+          "unmatched_or_extra_predictions": 12,
+          "predictions_on_clean_images": 1
+        },
+        "uncertainty_handling": {
+          "damage_present_uncertain": 1,
+          "photo_insufficient": 0,
+          "additional_views_recommended": 13,
+          "uncertainty_level_high": 0,
+          "uncertainty_level_medium": 1,
+          "uncertainty_level_low": 13,
+          "hard_cases_total": 14,
+          "hard_cases_flagged_uncertain": 13
+        },
+        "validity": {
+          "valid_json_rate": 1.0,
+          "valid_schema_rate": 1.0,
+          "api_calls": 14,
+          "api_requests": 14
+        },
+        "latency": {
+          "n": 14,
+          "avg_ms": 7179.71,
+          "median_ms": 7711.0,
+          "p95_ms": 8822.25,
+          "min_ms": 2406.0,
+          "max_ms": 9391.0
+        },
+        "tokens": {
+          "prompt_tokens": 22512,
+          "completion_tokens": 9036,
+          "total_tokens": 31548
+        },
+        "accounting": {
+          "provider": "gemini",
+          "model_id": "gemini-3.5-flash-lite",
+          "attempts": 14,
+          "successful_calls": 14,
+          "failed_calls": 0,
+          "failed_attempts": 0,
+          "retries": 0,
+          "rate_limit_waits": 12,
+          "rate_limit_wait_seconds": 55.282,
+          "backoff_waits": 0,
+          "backoff_seconds": 0.0,
+          "json_parsed_responses": 14,
+          "invalid_json_responses": 0,
+          "schema_valid_responses": 14,
+          "schema_validation_failures": 0,
+          "usage_reported_responses": 14,
+          "prompt_tokens": 22512,
+          "completion_tokens": 9036,
+          "total_tokens": 31548,
+          "images_sent": 14,
+          "image_bytes_sent": 918187,
+          "total_call_latency_ms": 100516.0,
+          "avg_call_latency_ms": 7179.71,
+          "errors": {
+            "schema_validation_error": 4
+          },
+          "returned_models": {
+            "gemini-3.5-flash-lite": 14
+          },
+          "cache_hits": 14,
+          "cache_misses_new_requests": 0,
+          "cache_hits_restored_accounting": true
+        },
+        "localization_metrics": "not_computed_no_suitable_ground_truth_boxes_for_vlm",
+        "per_image_metrics": [
+          {
+            "image_id": "adqval_vehide_02012020_103156image673083",
+            "gt_damage_present": true,
+            "predicted_damage_present": true,
+            "presence_outcome": "TP",
+            "predicted_damages_count": 2,
+            "gt_damages_count": 1,
+            "gt_full_match": 1,
+            "gt_missed_full": 0,
+            "unmatched_predictions": 1,
+            "difficulty_tags": [
+              "close_up",
+              "dataset_label_disagrees_with_visible_evidence"
+            ],
+            "uncertainty": {
+              "image_quality": "good",
+              "photo_sufficient": true,
+              "damage_present": "yes",
+              "additional_views_recommended": true,
+              "uncertainty_level": "low",
+              "uncertainty_reasons": [],
+              "insufficiency_reasons": []
+            },
+            "error_kind": null
+          },
+          {
+            "image_id": "adqval_vehide_06012020_092915image418111",
+            "gt_damage_present": true,
+            "predicted_damage_present": null,
+            "presence_outcome": "UNCERTAIN_ABSTAIN",
+            "predicted_damages_count": 0,
+            "gt_damages_count": 1,
+            "gt_full_match": 0,
+            "gt_missed_full": 1,
+            "unmatched_predictions": 0,
+            "difficulty_tags": [
+              "close_up",
+              "fender_absent_from_cv_classes"
+            ],
+            "uncertainty": {
+              "image_quality": "good",
+              "photo_sufficient": true,
+              "damage_present": "uncertain",
+              "additional_views_recommended": true,
+              "uncertainty_level": "medium",
+              "uncertainty_reasons": [
+                "Handwritten marks on the car body obscure the surface condition and make it difficult to determine if there are actual scratches or paint damage underneath."
+              ],
+              "insufficiency_reasons": []
+            },
+            "error_kind": null
+          },
+          {
+            "image_id": "adqval_vehide_14012020_161902image417059",
+            "gt_damage_present": true,
+            "predicted_damage_present": true,
+            "presence_outcome": "TP",
+            "predicted_damages_count": 2,
+            "gt_damages_count": 1,
+            "gt_full_match": 1,
+            "gt_missed_full": 0,
+            "unmatched_predictions": 1,
+            "difficulty_tags": [
+              "close_up",
+              "parts_model_zero_parts"
+            ],
+            "uncertainty": {
+              "image_quality": "good",
+              "photo_sufficient": true,
+              "damage_present": "yes",
+              "additional_views_recommended": true,
+              "uncertainty_level": "low",
+              "uncertainty_reasons": [],
+              "insufficiency_reasons": []
+            },
+            "error_kind": null
+          },
+          {
+            "image_id": "adqval_vehide_17012020_110057image668422",
+            "gt_damage_present": true,
+            "predicted_damage_present": true,
+            "presence_outcome": "TP",
+            "predicted_damages_count": 1,
+            "gt_damages_count": 1,
+            "gt_full_match": 1,
+            "gt_missed_full": 0,
+            "unmatched_predictions": 0,
+            "difficulty_tags": [
+              "close_up",
+              "lamp_glass_close_up"
+            ],
+            "uncertainty": {
+              "image_quality": "good",
+              "photo_sufficient": true,
+              "damage_present": "yes",
+              "additional_views_recommended": true,
+              "uncertainty_level": "low",
+              "uncertainty_reasons": [],
+              "insufficiency_reasons": []
+            },
+            "error_kind": null
+          },
+          {
+            "image_id": "adqval_vehide_31012020_083907image520779",
+            "gt_damage_present": true,
+            "predicted_damage_present": true,
+            "presence_outcome": "TP",
+            "predicted_damages_count": 2,
+            "gt_damages_count": 1,
+            "gt_full_match": 1,
+            "gt_missed_full": 0,
+            "unmatched_predictions": 1,
+            "difficulty_tags": [
+              "close_up",
+              "strong_reflections",
+              "parts_model_zero_parts"
+            ],
+            "uncertainty": {
+              "image_quality": "good",
+              "photo_sufficient": true,
+              "damage_present": "yes",
+              "additional_views_recommended": true,
+              "uncertainty_level": "low",
+              "uncertainty_reasons": [],
+              "insufficiency_reasons": []
+            },
+            "error_kind": null
+          },
+          {
+            "image_id": "drbimmer_F_Normal_FN_101",
+            "gt_damage_present": false,
+            "predicted_damage_present": true,
+            "presence_outcome": "FP",
+            "predicted_damages_count": 1,
+            "gt_damages_count": 0,
+            "gt_full_match": 0,
+            "gt_missed_full": 0,
+            "unmatched_predictions": 1,
+            "difficulty_tags": [
+              "clean_vehicle"
+            ],
+            "uncertainty": {
+              "image_quality": "good",
+              "photo_sufficient": true,
+              "damage_present": "yes",
+              "additional_views_recommended": true,
+              "uncertainty_level": "low",
+              "uncertainty_reasons": [],
+              "insufficiency_reasons": []
+            },
+            "error_kind": null
+          },
+          {
+            "image_id": "drbimmer_R_Normal_RN_101",
+            "gt_damage_present": false,
+            "predicted_damage_present": false,
+            "presence_outcome": "TN",
+            "predicted_damages_count": 0,
+            "gt_damages_count": 0,
+            "gt_full_match": 0,
+            "gt_missed_full": 0,
+            "unmatched_predictions": 0,
+            "difficulty_tags": [
+              "clean_vehicle"
+            ],
+            "uncertainty": {
+              "image_quality": "good",
+              "photo_sufficient": true,
+              "damage_present": "no",
+              "additional_views_recommended": false,
+              "uncertainty_level": "low",
+              "uncertainty_reasons": [],
+              "insufficiency_reasons": []
+            },
+            "error_kind": null
+          },
+          {
+            "image_id": "hard_existing_damage_01009",
+            "gt_damage_present": true,
+            "predicted_damage_present": true,
+            "presence_outcome": "TP",
+            "predicted_damages_count": 5,
+            "gt_damages_count": 2,
+            "gt_full_match": 2,
+            "gt_missed_full": 0,
+            "unmatched_predictions": 3,
+            "difficulty_tags": [
+              "close_up",
+              "multiple_damages",
+              "part_junction",
+              "parts_model_misses_parts"
+            ],
+            "uncertainty": {
+              "image_quality": "good",
+              "photo_sufficient": true,
+              "damage_present": "yes",
+              "additional_views_recommended": true,
+              "uncertainty_level": "low",
+              "uncertainty_reasons": [],
+              "insufficiency_reasons": []
+            },
+            "error_kind": null
+          },
+          {
+            "image_id": "ind_FB_1",
+            "gt_damage_present": true,
+            "predicted_damage_present": true,
+            "presence_outcome": "TP",
+            "predicted_damages_count": 4,
+            "gt_damages_count": 2,
+            "gt_full_match": 2,
+            "gt_missed_full": 0,
+            "unmatched_predictions": 2,
+            "difficulty_tags": [
+              "multiple_damages",
+              "fender_absent_from_cv_classes"
+            ],
+            "uncertainty": {
+              "image_quality": "good",
+              "photo_sufficient": true,
+              "damage_present": "yes",
+              "additional_views_recommended": true,
+              "uncertainty_level": "low",
+              "uncertainty_reasons": [],
+              "insufficiency_reasons": []
+            },
+            "error_kind": null
+          },
+          {
+            "image_id": "ind_FC_1",
+            "gt_damage_present": true,
+            "predicted_damage_present": true,
+            "presence_outcome": "TP",
+            "predicted_damages_count": 2,
+            "gt_damages_count": 2,
+            "gt_full_match": 1,
+            "gt_missed_full": 1,
+            "unmatched_predictions": 0,
+            "difficulty_tags": [
+              "multiple_damages",
+              "front_close_up"
+            ],
+            "uncertainty": {
+              "image_quality": "good",
+              "photo_sufficient": true,
+              "damage_present": "yes",
+              "additional_views_recommended": true,
+              "uncertainty_level": "low",
+              "uncertainty_reasons": [],
+              "insufficiency_reasons": []
+            },
+            "error_kind": null
+          },
+          {
+            "image_id": "ind_RB_1",
+            "gt_damage_present": true,
+            "predicted_damage_present": true,
+            "presence_outcome": "TP",
+            "predicted_damages_count": 2,
+            "gt_damages_count": 1,
+            "gt_full_match": 0,
+            "gt_missed_full": 1,
+            "unmatched_predictions": 1,
+            "difficulty_tags": [
+              "rear_three_quarter"
+            ],
+            "uncertainty": {
+              "image_quality": "good",
+              "photo_sufficient": true,
+              "damage_present": "yes",
+              "additional_views_recommended": true,
+              "uncertainty_level": "low",
+              "uncertainty_reasons": [],
+              "insufficiency_reasons": []
+            },
+            "error_kind": null
+          },
+          {
+            "image_id": "ind_RC_1",
+            "gt_damage_present": true,
+            "predicted_damage_present": true,
+            "presence_outcome": "TP",
+            "predicted_damages_count": 2,
+            "gt_damages_count": 1,
+            "gt_full_match": 1,
+            "gt_missed_full": 0,
+            "unmatched_predictions": 1,
+            "difficulty_tags": [
+              "rear_three_quarter",
+              "multi_part_boundary"
+            ],
+            "uncertainty": {
+              "image_quality": "good",
+              "photo_sufficient": true,
+              "damage_present": "yes",
+              "additional_views_recommended": true,
+              "uncertainty_level": "low",
+              "uncertainty_reasons": [],
+              "insufficiency_reasons": []
+            },
+            "error_kind": null
+          },
+          {
+            "image_id": "vehide_02012020_135519image932094",
+            "gt_damage_present": true,
+            "predicted_damage_present": true,
+            "presence_outcome": "TP",
+            "predicted_damages_count": 2,
+            "gt_damages_count": 1,
+            "gt_full_match": 1,
+            "gt_missed_full": 0,
+            "unmatched_predictions": 1,
+            "difficulty_tags": [
+              "close_up",
+              "seam_junction"
+            ],
+            "uncertainty": {
+              "image_quality": "good",
+              "photo_sufficient": true,
+              "damage_present": "yes",
+              "additional_views_recommended": true,
+              "uncertainty_level": "low",
+              "uncertainty_reasons": [],
+              "insufficiency_reasons": []
+            },
+            "error_kind": null
+          },
+          {
+            "image_id": "vehide_27102020_150009image94508",
+            "gt_damage_present": true,
+            "predicted_damage_present": true,
+            "presence_outcome": "TP",
+            "predicted_damages_count": 1,
+            "gt_damages_count": 1,
+            "gt_full_match": 1,
+            "gt_missed_full": 0,
+            "unmatched_predictions": 0,
+            "difficulty_tags": [
+              "close_up",
+              "glass_dominant"
+            ],
+            "uncertainty": {
+              "image_quality": "good",
+              "photo_sufficient": true,
+              "damage_present": "yes",
+              "additional_views_recommended": true,
+              "uncertainty_level": "low",
+              "uncertainty_reasons": [],
+              "insufficiency_reasons": []
+            },
+            "error_kind": null
+          }
+        ]
+      },
+      "aborted_reason": null,
+      "run_meta": {
+        "version": "p07.run.v1",
+        "split": "dev",
+        "mode": "B",
+        "provider": "gemini",
+        "model_id": "gemini-3.5-flash-lite",
+        "is_mock": false,
+        "quality_claim": "experimental_live_run",
+        "started_unix": 1798318503.8376334,
+        "requested_images": 14,
+        "total_split_images": 14,
+        "max_crops_per_image": 4,
+        "provider_model_info": {
+          "provider": "gemini",
+          "model_id": "gemini-3.5-flash-lite",
+          "is_free_model": true,
+          "is_mock": false,
+          "free_verified_on": "2026-12-26",
+          "model_whitelist": {
+            "gemini-3.8-flash": "Google AI Studio pricing page: Free Tier 'Free of charge' (retrieved 2026-12-26)",
+            "gemini-3.6-flash": "Google AI Studio pricing page: Free Tier 'Free of charge' (retrieved 2026-12-26)",
+            "gemini-3.5-flash-lite": "Google AI Studio pricing page: Free Tier 'Free of charge' (retrieved 2026-12-26)",
+            "gemini-3.1-flash-lite": "Google AI Studio pricing page: Free Tier 'Free of charge' (retrieved 2026-12-26)",
+            "gemini-2.5-flash-lite": "Google AI Studio pricing page: Free Tier 'Free of charge'; legacy limited access (retrieved 2026-12-26)"
+          },
+          "cache_root": "eval_results_multimodal\\p071_live\\cache"
+        },
+        "not_calibrated_probability": true,
+        "repair_cost_computed": false
+      }
+    },
+    "C": {
+      "mode": "C",
+      "metrics": {
+        "mode": "C",
+        "split": "dev",
+        "provider": "gemini",
+        "model_id": "gemini-3.5-flash-lite",
+        "is_mock": false,
+        "quality_claim": "experimental_small_dev_sample",
+        "images_total": 14,
+        "images_valid_for_metrics": 14,
+        "images_failed_or_invalid": 0,
+        "images_binary_scored": 13,
+        "images_uncertain_presence_abstained": 1,
+        "image_level": {
+          "TP": 10,
+          "FP": 1,
+          "TN": 1,
+          "FN": 1,
+          "precision": 0.9091,
+          "recall": 0.9091,
+          "f1": 0.9091,
+          "false_positive_rate": 0.5,
+          "uncertain_abstained_excluded_from_binary_metrics": 1
+        },
+        "damage_level": {
+          "gt_damages_total": 15,
+          "gt_full_match": 10,
+          "gt_full_match_recall": 0.6667,
+          "gt_type_match": 12,
+          "gt_type_recall": 0.8,
+          "gt_part_match": 11,
+          "gt_part_recall": 0.7333,
+          "gt_missed_full": 5,
+          "predicted_damages_total": 23,
+          "matched_predictions": 13,
+          "type_correct_among_matched": 12,
+          "part_correct_among_matched": 11,
+          "damage_type_accuracy_among_matched": 0.9231,
+          "damage_part_accuracy_among_matched": 0.8462,
+          "unmatched_or_extra_predictions": 10,
+          "predictions_on_clean_images": 1
+        },
+        "uncertainty_handling": {
+          "damage_present_uncertain": 1,
+          "photo_insufficient": 1,
+          "additional_views_recommended": 13,
+          "uncertainty_level_high": 0,
+          "uncertainty_level_medium": 2,
+          "uncertainty_level_low": 12,
+          "hard_cases_total": 14,
+          "hard_cases_flagged_uncertain": 13
+        },
+        "validity": {
+          "valid_json_rate": 0.9333,
+          "valid_schema_rate": 0.9333,
+          "api_calls": 14,
+          "api_requests": 15
+        },
+        "latency": {
+          "n": 14,
+          "avg_ms": 7981.07,
+          "median_ms": 8148.5,
+          "p95_ms": 15302.55,
+          "min_ms": 1969.0,
+          "max_ms": 16156.0
+        },
+        "tokens": {
+          "prompt_tokens": 34145,
+          "completion_tokens": 8498,
+          "total_tokens": 42643
+        },
+        "accounting": {
+          "provider": "gemini",
+          "model_id": "gemini-3.5-flash-lite",
+          "attempts": 15,
+          "successful_calls": 14,
+          "failed_calls": 0,
+          "failed_attempts": 1,
+          "retries": 1,
+          "rate_limit_waits": 11,
+          "rate_limit_wait_seconds": 61.856,
+          "backoff_waits": 1,
+          "backoff_seconds": 1.0,
+          "json_parsed_responses": 14,
+          "invalid_json_responses": 0,
+          "schema_valid_responses": 14,
+          "schema_validation_failures": 0,
+          "usage_reported_responses": 14,
+          "prompt_tokens": 34145,
+          "completion_tokens": 8498,
+          "total_tokens": 42643,
+          "images_sent": 15,
+          "image_bytes_sent": 1005336,
+          "total_call_latency_ms": 111735.0,
+          "avg_call_latency_ms": 7981.07,
+          "errors": {
+            "schema_validation_error": 6,
+            "server_error": 1
+          },
+          "returned_models": {
+            "gemini-3.5-flash-lite": 14
+          },
+          "cache_hits": 13,
+          "cache_misses_new_requests": 1,
+          "cache_hits_restored_accounting": true
+        },
+        "localization_metrics": "not_computed_no_suitable_ground_truth_boxes_for_vlm",
+        "per_image_metrics": [
+          {
+            "image_id": "adqval_vehide_02012020_103156image673083",
+            "gt_damage_present": true,
+            "predicted_damage_present": false,
+            "presence_outcome": "FN",
+            "predicted_damages_count": 0,
+            "gt_damages_count": 1,
+            "gt_full_match": 0,
+            "gt_missed_full": 1,
+            "unmatched_predictions": 0,
+            "difficulty_tags": [
+              "close_up",
+              "dataset_label_disagrees_with_visible_evidence"
+            ],
+            "uncertainty": {
+              "image_quality": "good",
+              "photo_sufficient": true,
+              "damage_present": "no",
+              "additional_views_recommended": true,
+              "uncertainty_level": "low",
+              "uncertainty_reasons": [],
+              "insufficiency_reasons": []
+            },
+            "error_kind": null
+          },
+          {
+            "image_id": "adqval_vehide_06012020_092915image418111",
+            "gt_damage_present": true,
+            "predicted_damage_present": null,
+            "presence_outcome": "UNCERTAIN_ABSTAIN",
+            "predicted_damages_count": 0,
+            "gt_damages_count": 1,
+            "gt_full_match": 0,
+            "gt_missed_full": 1,
+            "unmatched_predictions": 0,
+            "difficulty_tags": [
+              "close_up",
+              "fender_absent_from_cv_classes"
+            ],
+            "uncertainty": {
+              "image_quality": "good",
+              "photo_sufficient": true,
+              "damage_present": "uncertain",
+              "additional_views_recommended": true,
+              "uncertainty_level": "medium",
+              "uncertainty_reasons": [
+                "The visible markings on the panel appear to be handwritten text/symbols rather than clearly identifiable physical dents or scratches."
+              ],
+              "insufficiency_reasons": []
+            },
+            "error_kind": null
+          },
+          {
+            "image_id": "adqval_vehide_14012020_161902image417059",
+            "gt_damage_present": true,
+            "predicted_damage_present": true,
+            "presence_outcome": "TP",
+            "predicted_damages_count": 2,
+            "gt_damages_count": 1,
+            "gt_full_match": 1,
+            "gt_missed_full": 0,
+            "unmatched_predictions": 1,
+            "difficulty_tags": [
+              "close_up",
+              "parts_model_zero_parts"
+            ],
+            "uncertainty": {
+              "image_quality": "good",
+              "photo_sufficient": true,
+              "damage_present": "yes",
+              "additional_views_recommended": true,
+              "uncertainty_level": "low",
+              "uncertainty_reasons": [],
+              "insufficiency_reasons": []
+            },
+            "error_kind": null
+          },
+          {
+            "image_id": "adqval_vehide_17012020_110057image668422",
+            "gt_damage_present": true,
+            "predicted_damage_present": true,
+            "presence_outcome": "TP",
+            "predicted_damages_count": 1,
+            "gt_damages_count": 1,
+            "gt_full_match": 1,
+            "gt_missed_full": 0,
+            "unmatched_predictions": 0,
+            "difficulty_tags": [
+              "close_up",
+              "lamp_glass_close_up"
+            ],
+            "uncertainty": {
+              "image_quality": "good",
+              "photo_sufficient": true,
+              "damage_present": "yes",
+              "additional_views_recommended": true,
+              "uncertainty_level": "low",
+              "uncertainty_reasons": [],
+              "insufficiency_reasons": []
+            },
+            "error_kind": null
+          },
+          {
+            "image_id": "adqval_vehide_31012020_083907image520779",
+            "gt_damage_present": true,
+            "predicted_damage_present": true,
+            "presence_outcome": "TP",
+            "predicted_damages_count": 5,
+            "gt_damages_count": 1,
+            "gt_full_match": 1,
+            "gt_missed_full": 0,
+            "unmatched_predictions": 4,
+            "difficulty_tags": [
+              "close_up",
+              "strong_reflections",
+              "parts_model_zero_parts"
+            ],
+            "uncertainty": {
+              "image_quality": "good",
+              "photo_sufficient": true,
+              "damage_present": "yes",
+              "additional_views_recommended": true,
+              "uncertainty_level": "low",
+              "uncertainty_reasons": [],
+              "insufficiency_reasons": []
+            },
+            "error_kind": null
+          },
+          {
+            "image_id": "drbimmer_F_Normal_FN_101",
+            "gt_damage_present": false,
+            "predicted_damage_present": true,
+            "presence_outcome": "FP",
+            "predicted_damages_count": 1,
+            "gt_damages_count": 0,
+            "gt_full_match": 0,
+            "gt_missed_full": 0,
+            "unmatched_predictions": 1,
+            "difficulty_tags": [
+              "clean_vehicle"
+            ],
+            "uncertainty": {
+              "image_quality": "good",
+              "photo_sufficient": true,
+              "damage_present": "yes",
+              "additional_views_recommended": true,
+              "uncertainty_level": "low",
+              "uncertainty_reasons": [],
+              "insufficiency_reasons": []
+            },
+            "error_kind": null
+          },
+          {
+            "image_id": "drbimmer_R_Normal_RN_101",
+            "gt_damage_present": false,
+            "predicted_damage_present": false,
+            "presence_outcome": "TN",
+            "predicted_damages_count": 0,
+            "gt_damages_count": 0,
+            "gt_full_match": 0,
+            "gt_missed_full": 0,
+            "unmatched_predictions": 0,
+            "difficulty_tags": [
+              "clean_vehicle"
+            ],
+            "uncertainty": {
+              "image_quality": "good",
+              "photo_sufficient": true,
+              "damage_present": "no",
+              "additional_views_recommended": false,
+              "uncertainty_level": "low",
+              "uncertainty_reasons": [],
+              "insufficiency_reasons": []
+            },
+            "error_kind": null
+          },
+          {
+            "image_id": "hard_existing_damage_01009",
+            "gt_damage_present": true,
+            "predicted_damage_present": true,
+            "presence_outcome": "TP",
+            "predicted_damages_count": 4,
+            "gt_damages_count": 2,
+            "gt_full_match": 2,
+            "gt_missed_full": 0,
+            "unmatched_predictions": 2,
+            "difficulty_tags": [
+              "close_up",
+              "multiple_damages",
+              "part_junction",
+              "parts_model_misses_parts"
+            ],
+            "uncertainty": {
+              "image_quality": "good",
+              "photo_sufficient": true,
+              "damage_present": "yes",
+              "additional_views_recommended": true,
+              "uncertainty_level": "low",
+              "uncertainty_reasons": [],
+              "insufficiency_reasons": []
+            },
+            "error_kind": null
+          },
+          {
+            "image_id": "ind_FB_1",
+            "gt_damage_present": true,
+            "predicted_damage_present": true,
+            "presence_outcome": "TP",
+            "predicted_damages_count": 3,
+            "gt_damages_count": 2,
+            "gt_full_match": 2,
+            "gt_missed_full": 0,
+            "unmatched_predictions": 1,
+            "difficulty_tags": [
+              "multiple_damages",
+              "fender_absent_from_cv_classes"
+            ],
+            "uncertainty": {
+              "image_quality": "good",
+              "photo_sufficient": true,
+              "damage_present": "yes",
+              "additional_views_recommended": true,
+              "uncertainty_level": "low",
+              "uncertainty_reasons": [],
+              "insufficiency_reasons": []
+            },
+            "error_kind": null
+          },
+          {
+            "image_id": "ind_FC_1",
+            "gt_damage_present": true,
+            "predicted_damage_present": true,
+            "presence_outcome": "TP",
+            "predicted_damages_count": 2,
+            "gt_damages_count": 2,
+            "gt_full_match": 1,
+            "gt_missed_full": 1,
+            "unmatched_predictions": 0,
+            "difficulty_tags": [
+              "multiple_damages",
+              "front_close_up"
+            ],
+            "uncertainty": {
+              "image_quality": "good",
+              "photo_sufficient": true,
+              "damage_present": "yes",
+              "additional_views_recommended": true,
+              "uncertainty_level": "low",
+              "uncertainty_reasons": [],
+              "insufficiency_reasons": []
+            },
+            "error_kind": null
+          },
+          {
+            "image_id": "ind_RB_1",
+            "gt_damage_present": true,
+            "predicted_damage_present": true,
+            "presence_outcome": "TP",
+            "predicted_damages_count": 2,
+            "gt_damages_count": 1,
+            "gt_full_match": 0,
+            "gt_missed_full": 1,
+            "unmatched_predictions": 1,
+            "difficulty_tags": [
+              "rear_three_quarter"
+            ],
+            "uncertainty": {
+              "image_quality": "good",
+              "photo_sufficient": true,
+              "damage_present": "yes",
+              "additional_views_recommended": true,
+              "uncertainty_level": "low",
+              "uncertainty_reasons": [],
+              "insufficiency_reasons": []
+            },
+            "error_kind": null
+          },
+          {
+            "image_id": "ind_RC_1",
+            "gt_damage_present": true,
+            "predicted_damage_present": true,
+            "presence_outcome": "TP",
+            "predicted_damages_count": 1,
+            "gt_damages_count": 1,
+            "gt_full_match": 1,
+            "gt_missed_full": 0,
+            "unmatched_predictions": 0,
+            "difficulty_tags": [
+              "rear_three_quarter",
+              "multi_part_boundary"
+            ],
+            "uncertainty": {
+              "image_quality": "good",
+              "photo_sufficient": true,
+              "damage_present": "yes",
+              "additional_views_recommended": true,
+              "uncertainty_level": "low",
+              "uncertainty_reasons": [],
+              "insufficiency_reasons": []
+            },
+            "error_kind": null
+          },
+          {
+            "image_id": "vehide_02012020_135519image932094",
+            "gt_damage_present": true,
+            "predicted_damage_present": true,
+            "presence_outcome": "TP",
+            "predicted_damages_count": 1,
+            "gt_damages_count": 1,
+            "gt_full_match": 0,
+            "gt_missed_full": 1,
+            "unmatched_predictions": 0,
+            "difficulty_tags": [
+              "close_up",
+              "seam_junction"
+            ],
+            "uncertainty": {
+              "image_quality": "limited",
+              "photo_sufficient": false,
+              "damage_present": "yes",
+              "additional_views_recommended": true,
+              "uncertainty_level": "medium",
+              "uncertainty_reasons": [
+                "Extreme close-up angle prevents identifying the exact vehicle part beyond generic body panel.",
+                "Lack of surrounding context for the specific body section."
+              ],
+              "insufficiency_reasons": [
+                "The photo is too close and severely cropped, showing only a very restricted portion of the vehicle body panels.",
+                "Unclear overall vehicle context and orientation."
+              ]
+            },
+            "error_kind": null
+          },
+          {
+            "image_id": "vehide_27102020_150009image94508",
+            "gt_damage_present": true,
+            "predicted_damage_present": true,
+            "presence_outcome": "TP",
+            "predicted_damages_count": 1,
+            "gt_damages_count": 1,
+            "gt_full_match": 1,
+            "gt_missed_full": 0,
+            "unmatched_predictions": 0,
+            "difficulty_tags": [
+              "close_up",
+              "glass_dominant"
+            ],
+            "uncertainty": {
+              "image_quality": "good",
+              "photo_sufficient": true,
+              "damage_present": "yes",
+              "additional_views_recommended": true,
+              "uncertainty_level": "low",
+              "uncertainty_reasons": [],
+              "insufficiency_reasons": []
+            },
+            "error_kind": null
+          }
+        ]
+      },
+      "aborted_reason": null,
+      "run_meta": {
+        "version": "p07.run.v1",
+        "split": "dev",
+        "mode": "C",
+        "provider": "gemini",
+        "model_id": "gemini-3.5-flash-lite",
+        "is_mock": false,
+        "quality_claim": "experimental_live_run",
+        "started_unix": 1798318504.3490357,
+        "requested_images": 14,
+        "total_split_images": 14,
+        "max_crops_per_image": 4,
+        "provider_model_info": {
+          "provider": "gemini",
+          "model_id": "gemini-3.5-flash-lite",
+          "is_free_model": true,
+          "is_mock": false,
+          "free_verified_on": "2026-12-26",
+          "model_whitelist": {
+            "gemini-3.8-flash": "Google AI Studio pricing page: Free Tier 'Free of charge' (retrieved 2026-12-26)",
+            "gemini-3.6-flash": "Google AI Studio pricing page: Free Tier 'Free of charge' (retrieved 2026-12-26)",
+            "gemini-3.5-flash-lite": "Google AI Studio pricing page: Free Tier 'Free of charge' (retrieved 2026-12-26)",
+            "gemini-3.1-flash-lite": "Google AI Studio pricing page: Free Tier 'Free of charge' (retrieved 2026-12-26)",
+            "gemini-2.5-flash-lite": "Google AI Studio pricing page: Free Tier 'Free of charge'; legacy limited access (retrieved 2026-12-26)"
+          },
+          "cache_root": "eval_results_multimodal\\p071_live\\cache"
+        },
+        "not_calibrated_probability": true,
+        "repair_cost_computed": false
+      }
+    }
+  }
+}

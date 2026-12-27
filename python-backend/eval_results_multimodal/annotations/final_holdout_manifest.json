@@ -1,0 +1,573 @@
+{
+  "_meta": {
+    "version": "p07.final_holdout.v1",
+    "description": "Reserved 40-photo final comparison set, disjoint from dev14, selected from existing 113 photos. NOT yet manually annotated: final metrics must not be computed until the annotation template is completed and annotation_status is 'manually_verified'. No model outputs are included.",
+    "count_images": 40,
+    "created_on": "2026-12-26",
+    "selection_policy": "24 independent images (4 per category after excluding dev14) + 16 existing images covering clean/scratch/dent/crack/glass/lamp/tire-flat. Covers whole cars, close-ups, multiple damages; human annotator must tag glare/reflections/hard angles when reviewing.",
+    "status": "pending_manual_annotation",
+    "dev14_excluded_count": 14
+  },
+  "images": [
+    {
+      "image_id": "ind_FB_2",
+      "image_path": "eval_results_independent/images/ind_FB_2.jpg",
+      "split": "final_holdout40",
+      "set": "independent_48",
+      "source_dataset": "DrBimmer/comprehensive-car-damage (HF dataset, MIT, coarse manual class label)",
+      "source_url": "https://huggingface.co/datasets/DrBimmer/comprehensive-car-damage/resolve/main/F_Breakage/FB_2.jpg",
+      "source_label_only_for_selection": {
+        "category": "F_Breakage",
+        "gt_presence": "damage",
+        "gt_damage_types": "breakage",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    },
+    {
+      "image_id": "ind_FB_3",
+      "image_path": "eval_results_independent/images/ind_FB_3.jpg",
+      "split": "final_holdout40",
+      "set": "independent_48",
+      "source_dataset": "DrBimmer/comprehensive-car-damage (HF dataset, MIT, coarse manual class label)",
+      "source_url": "https://huggingface.co/datasets/DrBimmer/comprehensive-car-damage/resolve/main/F_Breakage/FB_3.jpg",
+      "source_label_only_for_selection": {
+        "category": "F_Breakage",
+        "gt_presence": "damage",
+        "gt_damage_types": "breakage",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    },
+    {
+      "image_id": "ind_FB_4",
+      "image_path": "eval_results_independent/images/ind_FB_4.jpg",
+      "split": "final_holdout40",
+      "set": "independent_48",
+      "source_dataset": "DrBimmer/comprehensive-car-damage (HF dataset, MIT, coarse manual class label)",
+      "source_url": "https://huggingface.co/datasets/DrBimmer/comprehensive-car-damage/resolve/main/F_Breakage/FB_4.jpg",
+      "source_label_only_for_selection": {
+        "category": "F_Breakage",
+        "gt_presence": "damage",
+        "gt_damage_types": "breakage",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    },
+    {
+      "image_id": "ind_FB_5",
+      "image_path": "eval_results_independent/images/ind_FB_5.jpg",
+      "split": "final_holdout40",
+      "set": "independent_48",
+      "source_dataset": "DrBimmer/comprehensive-car-damage (HF dataset, MIT, coarse manual class label)",
+      "source_url": "https://huggingface.co/datasets/DrBimmer/comprehensive-car-damage/resolve/main/F_Breakage/FB_5.jpg",
+      "source_label_only_for_selection": {
+        "category": "F_Breakage",
+        "gt_presence": "damage",
+        "gt_damage_types": "breakage",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    },
+    {
+      "image_id": "ind_FC_2",
+      "image_path": "eval_results_independent/images/ind_FC_2.jpg",
+      "split": "final_holdout40",
+      "set": "independent_48",
+      "source_dataset": "DrBimmer/comprehensive-car-damage (HF dataset, MIT, coarse manual class label)",
+      "source_url": "https://huggingface.co/datasets/DrBimmer/comprehensive-car-damage/resolve/main/F_Crushed/FC_2.jpg",
+      "source_label_only_for_selection": {
+        "category": "F_Crushed",
+        "gt_presence": "damage",
+        "gt_damage_types": "crushed",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    },
+    {
+      "image_id": "ind_FC_3",
+      "image_path": "eval_results_independent/images/ind_FC_3.jpg",
+      "split": "final_holdout40",
+      "set": "independent_48",
+      "source_dataset": "DrBimmer/comprehensive-car-damage (HF dataset, MIT, coarse manual class label)",
+      "source_url": "https://huggingface.co/datasets/DrBimmer/comprehensive-car-damage/resolve/main/F_Crushed/FC_3.jpg",
+      "source_label_only_for_selection": {
+        "category": "F_Crushed",
+        "gt_presence": "damage",
+        "gt_damage_types": "crushed",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    },
+    {
+      "image_id": "ind_FC_4",
+      "image_path": "eval_results_independent/images/ind_FC_4.jpg",
+      "split": "final_holdout40",
+      "set": "independent_48",
+      "source_dataset": "DrBimmer/comprehensive-car-damage (HF dataset, MIT, coarse manual class label)",
+      "source_url": "https://huggingface.co/datasets/DrBimmer/comprehensive-car-damage/resolve/main/F_Crushed/FC_4.jpg",
+      "source_label_only_for_selection": {
+        "category": "F_Crushed",
+        "gt_presence": "damage",
+        "gt_damage_types": "crushed",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    },
+    {
+      "image_id": "ind_FC_5",
+      "image_path": "eval_results_independent/images/ind_FC_5.jpg",
+      "split": "final_holdout40",
+      "set": "independent_48",
+      "source_dataset": "DrBimmer/comprehensive-car-damage (HF dataset, MIT, coarse manual class label)",
+      "source_url": "https://huggingface.co/datasets/DrBimmer/comprehensive-car-damage/resolve/main/F_Crushed/FC_5.jpg",
+      "source_label_only_for_selection": {
+        "category": "F_Crushed",
+        "gt_presence": "damage",
+        "gt_damage_types": "crushed",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    },
+    {
+      "image_id": "ind_FN_1",
+      "image_path": "eval_results_independent/images/ind_FN_1.jpg",
+      "split": "final_holdout40",
+      "set": "independent_48",
+      "source_dataset": "DrBimmer/comprehensive-car-damage (HF dataset, MIT, coarse manual class label)",
+      "source_url": "https://huggingface.co/datasets/DrBimmer/comprehensive-car-damage/resolve/main/F_Normal/FN_1.jpg",
+      "source_label_only_for_selection": {
+        "category": "F_Normal",
+        "gt_presence": "no_damage",
+        "gt_damage_types": "",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    },
+    {
+      "image_id": "ind_FN_2",
+      "image_path": "eval_results_independent/images/ind_FN_2.jpg",
+      "split": "final_holdout40",
+      "set": "independent_48",
+      "source_dataset": "DrBimmer/comprehensive-car-damage (HF dataset, MIT, coarse manual class label)",
+      "source_url": "https://huggingface.co/datasets/DrBimmer/comprehensive-car-damage/resolve/main/F_Normal/FN_2.jpg",
+      "source_label_only_for_selection": {
+        "category": "F_Normal",
+        "gt_presence": "no_damage",
+        "gt_damage_types": "",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    },
+    {
+      "image_id": "ind_FN_3",
+      "image_path": "eval_results_independent/images/ind_FN_3.jpg",
+      "split": "final_holdout40",
+      "set": "independent_48",
+      "source_dataset": "DrBimmer/comprehensive-car-damage (HF dataset, MIT, coarse manual class label)",
+      "source_url": "https://huggingface.co/datasets/DrBimmer/comprehensive-car-damage/resolve/main/F_Normal/FN_3.jpg",
+      "source_label_only_for_selection": {
+        "category": "F_Normal",
+        "gt_presence": "no_damage",
+        "gt_damage_types": "",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    },
+    {
+      "image_id": "ind_FN_4",
+      "image_path": "eval_results_independent/images/ind_FN_4.jpg",
+      "split": "final_holdout40",
+      "set": "independent_48",
+      "source_dataset": "DrBimmer/comprehensive-car-damage (HF dataset, MIT, coarse manual class label)",
+      "source_url": "https://huggingface.co/datasets/DrBimmer/comprehensive-car-damage/resolve/main/F_Normal/FN_4.jpg",
+      "source_label_only_for_selection": {
+        "category": "F_Normal",
+        "gt_presence": "no_damage",
+        "gt_damage_types": "",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    },
+    {
+      "image_id": "ind_RB_2",
+      "image_path": "eval_results_independent/images/ind_RB_2.jpg",
+      "split": "final_holdout40",
+      "set": "independent_48",
+      "source_dataset": "DrBimmer/comprehensive-car-damage (HF dataset, MIT, coarse manual class label)",
+      "source_url": "https://huggingface.co/datasets/DrBimmer/comprehensive-car-damage/resolve/main/R_Breakage/RB_2.jpg",
+      "source_label_only_for_selection": {
+        "category": "R_Breakage",
+        "gt_presence": "damage",
+        "gt_damage_types": "breakage",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    },
+    {
+      "image_id": "ind_RB_3",
+      "image_path": "eval_results_independent/images/ind_RB_3.jpg",
+      "split": "final_holdout40",
+      "set": "independent_48",
+      "source_dataset": "DrBimmer/comprehensive-car-damage (HF dataset, MIT, coarse manual class label)",
+      "source_url": "https://huggingface.co/datasets/DrBimmer/comprehensive-car-damage/resolve/main/R_Breakage/RB_3.jpg",
+      "source_label_only_for_selection": {
+        "category": "R_Breakage",
+        "gt_presence": "damage",
+        "gt_damage_types": "breakage",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    },
+    {
+      "image_id": "ind_RB_4",
+      "image_path": "eval_results_independent/images/ind_RB_4.jpg",
+      "split": "final_holdout40",
+      "set": "independent_48",
+      "source_dataset": "DrBimmer/comprehensive-car-damage (HF dataset, MIT, coarse manual class label)",
+      "source_url": "https://huggingface.co/datasets/DrBimmer/comprehensive-car-damage/resolve/main/R_Breakage/RB_4.jpg",
+      "source_label_only_for_selection": {
+        "category": "R_Breakage",
+        "gt_presence": "damage",
+        "gt_damage_types": "breakage",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    },
+    {
+      "image_id": "ind_RB_5",
+      "image_path": "eval_results_independent/images/ind_RB_5.jpg",
+      "split": "final_holdout40",
+      "set": "independent_48",
+      "source_dataset": "DrBimmer/comprehensive-car-damage (HF dataset, MIT, coarse manual class label)",
+      "source_url": "https://huggingface.co/datasets/DrBimmer/comprehensive-car-damage/resolve/main/R_Breakage/RB_5.jpg",
+      "source_label_only_for_selection": {
+        "category": "R_Breakage",
+        "gt_presence": "damage",
+        "gt_damage_types": "breakage",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    },
+    {
+      "image_id": "ind_RC_2",
+      "image_path": "eval_results_independent/images/ind_RC_2.jpg",
+      "split": "final_holdout40",
+      "set": "independent_48",
+      "source_dataset": "DrBimmer/comprehensive-car-damage (HF dataset, MIT, coarse manual class label)",
+      "source_url": "https://huggingface.co/datasets/DrBimmer/comprehensive-car-damage/resolve/main/R_Crushed/RC_2.jpg",
+      "source_label_only_for_selection": {
+        "category": "R_Crushed",
+        "gt_presence": "damage",
+        "gt_damage_types": "crushed",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    },
+    {
+      "image_id": "ind_RC_3",
+      "image_path": "eval_results_independent/images/ind_RC_3.jpg",
+      "split": "final_holdout40",
+      "set": "independent_48",
+      "source_dataset": "DrBimmer/comprehensive-car-damage (HF dataset, MIT, coarse manual class label)",
+      "source_url": "https://huggingface.co/datasets/DrBimmer/comprehensive-car-damage/resolve/main/R_Crushed/RC_3.jpg",
+      "source_label_only_for_selection": {
+        "category": "R_Crushed",
+        "gt_presence": "damage",
+        "gt_damage_types": "crushed",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    },
+    {
+      "image_id": "ind_RC_4",
+      "image_path": "eval_results_independent/images/ind_RC_4.jpg",
+      "split": "final_holdout40",
+      "set": "independent_48",
+      "source_dataset": "DrBimmer/comprehensive-car-damage (HF dataset, MIT, coarse manual class label)",
+      "source_url": "https://huggingface.co/datasets/DrBimmer/comprehensive-car-damage/resolve/main/R_Crushed/RC_4.jpg",
+      "source_label_only_for_selection": {
+        "category": "R_Crushed",
+        "gt_presence": "damage",
+        "gt_damage_types": "crushed",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    },
+    {
+      "image_id": "ind_RC_5",
+      "image_path": "eval_results_independent/images/ind_RC_5.jpg",
+      "split": "final_holdout40",
+      "set": "independent_48",
+      "source_dataset": "DrBimmer/comprehensive-car-damage (HF dataset, MIT, coarse manual class label)",
+      "source_url": "https://huggingface.co/datasets/DrBimmer/comprehensive-car-damage/resolve/main/R_Crushed/RC_5.jpg",
+      "source_label_only_for_selection": {
+        "category": "R_Crushed",
+        "gt_presence": "damage",
+        "gt_damage_types": "crushed",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    },
+    {
+      "image_id": "ind_RN_1",
+      "image_path": "eval_results_independent/images/ind_RN_1.jpg",
+      "split": "final_holdout40",
+      "set": "independent_48",
+      "source_dataset": "DrBimmer/comprehensive-car-damage (HF dataset, MIT, coarse manual class label)",
+      "source_url": "https://huggingface.co/datasets/DrBimmer/comprehensive-car-damage/resolve/main/R_Normal/RN_1.jpg",
+      "source_label_only_for_selection": {
+        "category": "R_Normal",
+        "gt_presence": "no_damage",
+        "gt_damage_types": "",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    },
+    {
+      "image_id": "ind_RN_13",
+      "image_path": "eval_results_independent/images/ind_RN_13.jpg",
+      "split": "final_holdout40",
+      "set": "independent_48",
+      "source_dataset": "DrBimmer/comprehensive-car-damage (HF dataset, MIT, coarse manual class label)",
+      "source_url": "https://huggingface.co/datasets/DrBimmer/comprehensive-car-damage/resolve/main/R_Normal/RN_13.jpg",
+      "source_label_only_for_selection": {
+        "category": "R_Normal",
+        "gt_presence": "no_damage",
+        "gt_damage_types": "",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    },
+    {
+      "image_id": "ind_RN_14",
+      "image_path": "eval_results_independent/images/ind_RN_14.jpg",
+      "split": "final_holdout40",
+      "set": "independent_48",
+      "source_dataset": "DrBimmer/comprehensive-car-damage (HF dataset, MIT, coarse manual class label)",
+      "source_url": "https://huggingface.co/datasets/DrBimmer/comprehensive-car-damage/resolve/main/R_Normal/RN_14.jpg",
+      "source_label_only_for_selection": {
+        "category": "R_Normal",
+        "gt_presence": "no_damage",
+        "gt_damage_types": "",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    },
+    {
+      "image_id": "ind_RN_2",
+      "image_path": "eval_results_independent/images/ind_RN_2.jpg",
+      "split": "final_holdout40",
+      "set": "independent_48",
+      "source_dataset": "DrBimmer/comprehensive-car-damage (HF dataset, MIT, coarse manual class label)",
+      "source_url": "https://huggingface.co/datasets/DrBimmer/comprehensive-car-damage/resolve/main/R_Normal/RN_2.jpg",
+      "source_label_only_for_selection": {
+        "category": "R_Normal",
+        "gt_presence": "no_damage",
+        "gt_damage_types": "",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    },
+    {
+      "image_id": "drbimmer_F_Normal_FN_324",
+      "image_path": "eval_results_new/images/drbimmer_F_Normal_FN_324.jpg",
+      "split": "final_holdout40",
+      "set": "existing_65",
+      "source_dataset": "DrBimmer/comprehensive-car-damage (HF dataset, MIT, manual annotations)",
+      "source_url": "https://huggingface.co/datasets/DrBimmer/comprehensive-car-damage/resolve/main/F_Normal/FN_324.jpg",
+      "source_label_only_for_selection": {
+        "category": "F_Normal",
+        "gt_presence": "no_damage",
+        "gt_damage_types": "",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    },
+    {
+      "image_id": "drbimmer_R_Normal_RN_234",
+      "image_path": "eval_results_new/images/drbimmer_R_Normal_RN_234.jpg",
+      "split": "final_holdout40",
+      "set": "existing_65",
+      "source_dataset": "DrBimmer/comprehensive-car-damage (HF dataset, MIT, manual annotations)",
+      "source_url": "https://huggingface.co/datasets/DrBimmer/comprehensive-car-damage/resolve/main/R_Normal/RN_234.jpg",
+      "source_label_only_for_selection": {
+        "category": "R_Normal",
+        "gt_presence": "no_damage",
+        "gt_damage_types": "",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    },
+    {
+      "image_id": "stanfordcars_test_10",
+      "image_path": "eval_results_new/images/stanfordcars_test_10.jpg",
+      "split": "final_holdout40",
+      "set": "existing_65",
+      "source_dataset": "Stanford Cars test split (tanganke/stanford_cars HF dataset)",
+      "source_url": "https://datasets-server.huggingface.co/cached-assets/tanganke/stanford_cars/--/9abf6cf7d6dfa7b95152a0d6e791ea9435b47a40/--/default/test/10/image/image.jpg?Expires=1798316534&Signature=RwGQYpB0Ro2HOobtoIeUPUFlsDsn78hx3FrEqyVvhgMOxm3inrrjxQEmF3uPy-rFOrptRs-p76xOcBrgP~EO98vtDRy5dUjEspxW0rRcEf8v1m0TFYly4sq8jjpwpLS9pU2AoHy8TePjae4HAjTm-kLRuewuLZi0ijePqQataoAr4SqR9HNEAcp0HvNox3W483gNcdB2x6fUY3eeCYUR1LomdL0plMfdMe26VYSsBhx-ZVboMVcAepLy1X~ffVjOFHLkYgnhbw9rz4k1VBr1xSmzueFtlTakOZmNhQV3T469WTpgCihYM1nAoE~JX8wuE5nkTWPqs7EcXhuIWD4ORA__&Key-Pair-Id=K3C0L9WB6U5DUC",
+      "source_label_only_for_selection": {
+        "category": "intact",
+        "gt_presence": "no_damage",
+        "gt_damage_types": "",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    },
+    {
+      "image_id": "stanfordcars_test_60",
+      "image_path": "eval_results_new/images/stanfordcars_test_60.jpg",
+      "split": "final_holdout40",
+      "set": "existing_65",
+      "source_dataset": "Stanford Cars test split (tanganke/stanford_cars HF dataset)",
+      "source_url": "https://datasets-server.huggingface.co/cached-assets/tanganke/stanford_cars/--/9abf6cf7d6dfa7b95152a0d6e791ea9435b47a40/--/default/test/60/image/image.jpg?Expires=1798316535&Signature=IlU~ojKQa~51jXtCErLe3o38TliuEPxDvrdHiTiD-1xzYeC99O205QQFVIantxahsWkHWYuPdfgOU0yxwFAfB2fBdADRVZsb9GyiqXMisgJ-Nd2CGVajOTCTfLUmtFl5vGiFWD7hDiJM-WhYyr4~jUhp6FcTjzD~7M4ukTwgR1bKzGg-fBlSDqelRSeye66YvGKcVx92Cxo4H4d96pDY7GvJaxDJPRPo5-dSCdnfkDV87Zfl5Sud9OjCdoLYOyKUMRRRxigTGMnegWZ0DQpyaqnChr4Rky5mgnGwzqbvnyg3CpQ9jtigllSBfZIGhuz7Ithb9IsmqqBBTZai7COaMw__&Key-Pair-Id=K3C0L9WB6U5DUC",
+      "source_label_only_for_selection": {
+        "category": "intact",
+        "gt_presence": "no_damage",
+        "gt_damage_types": "",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    },
+    {
+      "image_id": "stanfordcars_train_0",
+      "image_path": "eval_results/images/stanfordcars_train_0.jpg",
+      "split": "final_holdout40",
+      "set": "existing_65",
+      "source_dataset": "Stanford Cars (HF dataset tanganke/stanford_cars)",
+      "source_url": null,
+      "source_label_only_for_selection": {
+        "category": "existing_21",
+        "gt_presence": "no_damage",
+        "gt_damage_types": "",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    },
+    {
+      "image_id": "wikimedia_intact_toyota_corolla_2019",
+      "image_path": "eval_results/images/wikimedia_intact_toyota_corolla_2019.jpg",
+      "split": "final_holdout40",
+      "set": "existing_65",
+      "source_dataset": "Wikimedia Commons (CC BY-SA 4.0)",
+      "source_url": null,
+      "source_label_only_for_selection": {
+        "category": "existing_21",
+        "gt_presence": "no_damage",
+        "gt_damage_types": "",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    },
+    {
+      "image_id": "adqval_vehide_06012020_095206image610450",
+      "image_path": "eval_results_new/images/adqval_vehide_06012020_095206image610450.jpg",
+      "split": "final_holdout40",
+      "set": "existing_65",
+      "source_dataset": "tugberkkalay/autodamageiq-vehicle-damage-dataset val (CC-BY-4.0, VehiDE origin) via benchmark samples.csv",
+      "source_url": "https://huggingface.co/datasets/tugberkkalay/autodamageiq-vehicle-damage-dataset/resolve/main/images/val/vehide_06012020_095206image610450.jpg",
+      "source_label_only_for_selection": {
+        "category": "scratch",
+        "gt_presence": "damage",
+        "gt_damage_types": "scratch",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    },
+    {
+      "image_id": "adqval_vehide_07012020_084629image782254",
+      "image_path": "eval_results_new/images/adqval_vehide_07012020_084629image782254.jpg",
+      "split": "final_holdout40",
+      "set": "existing_65",
+      "source_dataset": "tugberkkalay/autodamageiq-vehicle-damage-dataset val (CC-BY-4.0, VehiDE origin) via benchmark samples.csv",
+      "source_url": "https://huggingface.co/datasets/tugberkkalay/autodamageiq-vehicle-damage-dataset/resolve/main/images/val/vehide_07012020_084629image782254.jpg",
+      "source_label_only_for_selection": {
+        "category": "scratch",
+        "gt_presence": "damage",
+        "gt_damage_types": "scratch",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    },
+    {
+      "image_id": "vehide_11012020_145230image276137",
+      "image_path": "eval_results/images/vehide_11012020_145230image276137.jpg",
+      "split": "final_holdout40",
+      "set": "existing_65",
+      "source_dataset": "tugberkkalay/autodamageiq-vehicle-damage-dataset (val, VehiDE origin)",
+      "source_url": null,
+      "source_label_only_for_selection": {
+        "category": "existing_21",
+        "gt_presence": "damage",
+        "gt_damage_types": "scratch",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    },
+    {
+      "image_id": "adqval_vehide_02012020_141737image209389",
+      "image_path": "eval_results_new/images/adqval_vehide_02012020_141737image209389.jpg",
+      "split": "final_holdout40",
+      "set": "existing_65",
+      "source_dataset": "tugberkkalay/autodamageiq-vehicle-damage-dataset val (CC-BY-4.0, VehiDE origin) via benchmark samples.csv",
+      "source_url": "https://huggingface.co/datasets/tugberkkalay/autodamageiq-vehicle-damage-dataset/resolve/main/images/val/vehide_02012020_141737image209389.jpg",
+      "source_label_only_for_selection": {
+        "category": "dent",
+        "gt_presence": "damage",
+        "gt_damage_types": "dent",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    },
+    {
+      "image_id": "adqval_vehide_09012020_092011image675854",
+      "image_path": "eval_results_new/images/adqval_vehide_09012020_092011image675854.jpg",
+      "split": "final_holdout40",
+      "set": "existing_65",
+      "source_dataset": "tugberkkalay/autodamageiq-vehicle-damage-dataset val (CC-BY-4.0, VehiDE origin) via benchmark samples.csv",
+      "source_url": "https://huggingface.co/datasets/tugberkkalay/autodamageiq-vehicle-damage-dataset/resolve/main/images/val/vehide_09012020_092011image675854.jpg",
+      "source_label_only_for_selection": {
+        "category": "dent",
+        "gt_presence": "damage",
+        "gt_damage_types": "dent",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    },
+    {
+      "image_id": "adqval_vehide_16112020_100414image218819",
+      "image_path": "eval_results_new/images/adqval_vehide_16112020_100414image218819.jpg",
+      "split": "final_holdout40",
+      "set": "existing_65",
+      "source_dataset": "tugberkkalay/autodamageiq-vehicle-damage-dataset val (CC-BY-4.0, VehiDE origin) via benchmark samples.csv",
+      "source_url": "https://huggingface.co/datasets/tugberkkalay/autodamageiq-vehicle-damage-dataset/resolve/main/images/val/vehide_16112020_100414image218819.jpg",
+      "source_label_only_for_selection": {
+        "category": "crack",
+        "gt_presence": "damage",
+        "gt_damage_types": "crack",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    },
+    {
+      "image_id": "vehide_06012020_113108image505739",
+      "image_path": "eval_results/images/vehide_06012020_113108image505739.jpg",
+      "split": "final_holdout40",
+      "set": "existing_65",
+      "source_dataset": "tugberkkalay/autodamageiq-vehicle-damage-dataset (val, VehiDE origin)",
+      "source_url": null,
+      "source_label_only_for_selection": {
+        "category": "existing_21",
+        "gt_presence": "damage",
+        "gt_damage_types": "crack",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    },
+    {
+      "image_id": "adqval_vehide_09032020_140053image395818",
+      "image_path": "eval_results_new/images/adqval_vehide_09032020_140053image395818.jpg",
+      "split": "final_holdout40",
+      "set": "existing_65",
+      "source_dataset": "tugberkkalay/autodamageiq-vehicle-damage-dataset val (CC-BY-4.0, VehiDE origin) via benchmark samples.csv",
+      "source_url": "https://huggingface.co/datasets/tugberkkalay/autodamageiq-vehicle-damage-dataset/resolve/main/images/val/vehide_09032020_140053image395818.jpg",
+      "source_label_only_for_selection": {
+        "category": "glass_shatter",
+        "gt_presence": "damage",
+        "gt_damage_types": "glass_shatter",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    },
+    {
+      "image_id": "hard_existing_damage_01105",
+      "image_path": "eval_results_new/images/hard_existing_damage_01105.jpg",
+      "split": "final_holdout40",
+      "set": "existing_65",
+      "source_dataset": "AutoDamageIQ train (CarDD-origin, CC-BY-4.0) via benchmark hard manifest",
+      "source_url": "https://huggingface.co/datasets/tugberkkalay/autodamageiq-vehicle-damage-dataset/resolve/main/images/train/existing_damage_01105.jpg",
+      "source_label_only_for_selection": {
+        "category": "lamp_broken",
+        "gt_presence": "damage",
+        "gt_damage_types": "lamp_broken",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    },
+    {
+      "image_id": "hard_existing_damage_01179",
+      "image_path": "eval_results_new/images/hard_existing_damage_01179.jpg",
+      "split": "final_holdout40",
+      "set": "existing_65",
+      "source_dataset": "AutoDamageIQ train (CarDD-origin, CC-BY-4.0) via benchmark hard manifest",
+      "source_url": "https://huggingface.co/datasets/tugberkkalay/autodamageiq-vehicle-damage-dataset/resolve/main/images/train/existing_damage_01179.jpg",
+      "source_label_only_for_selection": {
+        "category": "tire_flat",
+        "gt_presence": "damage",
+        "gt_damage_types": "tire_flat",
+        "note": "Coarse source dataset label used only to check coverage; NOT the final manual annotation and NOT model output."
+      }
+    }
+  ]
+}

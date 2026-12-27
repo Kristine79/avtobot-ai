@@ -1,0 +1,157 @@
+{
+  "ok": true,
+  "provider": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "model_returned": "gemini-3.5-flash-lite",
+  "mode": "B",
+  "latency_ms": 8375.0,
+  "attempts": 1,
+  "error_kind": null,
+  "error": null,
+  "valid_json": true,
+  "valid_schema": true,
+  "usage": {
+    "prompt_tokens": 1606,
+    "completion_tokens": 823,
+    "total_tokens": 2429
+  },
+  "warnings": [
+    "revalidated_offline_after_version_normalization"
+  ],
+  "is_mock": false,
+  "images_count": 1,
+  "parsed": {
+    "schema_version": "p07.vision.v1",
+    "image_quality": "good",
+    "photo_sufficient": true,
+    "insufficiency_reasons": [],
+    "additional_views_recommended": true,
+    "recommended_views": [
+      "close-up of front bumper scratches",
+      "side profile view",
+      "rear view"
+    ],
+    "vehicle_view": "front_three_quarter",
+    "visible_parts": [
+      {
+        "part_name": "front bumper",
+        "visibility": "clear",
+        "evidence": "Clearly visible at the front of the vehicle, housing the grille and lower areas."
+      },
+      {
+        "part_name": "hood",
+        "visibility": "clear",
+        "evidence": "Large white panel centrally located above the grille and headlights."
+      },
+      {
+        "part_name": "windshield",
+        "visibility": "clear",
+        "evidence": "Large glass area spanning the front of the cabin."
+      },
+      {
+        "part_name": "front left light",
+        "visibility": "clear",
+        "evidence": "Headlight assembly visible on the left side of the vehicle front."
+      },
+      {
+        "part_name": "front right light",
+        "visibility": "clear",
+        "evidence": "Headlight assembly visible on the right side of the vehicle front."
+      },
+      {
+        "part_name": "front grille",
+        "visibility": "clear",
+        "evidence": "Mesh grille positioned centrally on the front bumper."
+      },
+      {
+        "part_name": "front door",
+        "visibility": "clear",
+        "evidence": "Front side door panel visible on the right side of the vehicle."
+      },
+      {
+        "part_name": "rear door",
+        "visibility": "clear",
+        "evidence": "Rear side door panel visible behind the front door."
+      },
+      {
+        "part_name": "front wheel",
+        "visibility": "clear",
+        "evidence": "Front wheel and tire assembly visible on the right side."
+      },
+      {
+        "part_name": "side mirror",
+        "visibility": "clear",
+        "evidence": "Side mirror housing mounted on the right front door frame."
+      }
+    ],
+    "damage_present": "yes",
+    "damages": [
+      {
+        "damage_type": "scratch",
+        "part_name": "front bumper",
+        "approximate_location": "lower center-left of the front bumper",
+        "visible_severity": "minor",
+        "certainty": "probable",
+        "evidence": "A faint horizontal mark or scrape is visible on the lower painted portion of the front bumper.",
+        "artifact_likelihood": "none"
+      }
+    ],
+    "artifacts": [
+      {
+        "kind": "reflection",
+        "location": "windshield and side windows",
+        "affects_interpretation": false
+      },
+      {
+        "kind": "glare",
+        "location": "upper surfaces of hood and roof",
+        "affects_interpretation": false
+      }
+    ],
+    "uncertainty_level": "low",
+    "uncertainty_reasons": [],
+    "limitations": [
+      "Only the front three-quarter view is visible; other sides of the vehicle cannot be assessed."
+    ],
+    "notes": [
+      "The vehicle appears generally clean with minor scuffing on the front bumper."
+    ]
+  },
+  "raw_text": "{\n  \"schema_version\": \"1.0\",\n  \"image_quality\": \"good\",\n  \"photo_sufficient\": true,\n  \"insufficiency_reasons\": [],\n  \"additional_views_recommended\": true,\n  \"recommended_views\": [\n    \"close-up of front bumper scratches\",\n    \"side profile view\",\n    \"rear view\"\n  ],\n  \"vehicle_view\": \"front_three_quarter\",\n  \"visible_parts\": [\n    {\n      \"part_name\": \"front bumper\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Clearly visible at the front of the vehicle, housing the grille and lower areas.\"\n    },\n    {\n      \"part_name\": \"hood\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Large white panel centrally located above the grille and headlights.\"\n    },\n    {\n      \"part_name\": \"windshield\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Large glass area spanning the front of the cabin.\"\n    },\n    {\n      \"part_name\": \"front left light\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Headlight assembly visible on the left side of the vehicle front.\"\n    },\n    {\n      \"part_name\": \"front right light\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Headlight assembly visible on the right side of the vehicle front.\"\n    },\n    {\n      \"part_name\": \"front grille\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Mesh grille positioned centrally on the front bumper.\"\n    },\n    {\n      \"part_name\": \"front door\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Front side door panel visible on the right side of the vehicle.\"\n    },\n    {\n      \"part_name\": \"rear door\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Rear side door panel visible behind the front door.\"\n    },\n    {\n      \"part_name\": \"front wheel\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Front wheel and tire assembly visible on the right side.\"\n    },\n    {\n      \"part_name\": \"side mirror\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Side mirror housing mounted on the right front door frame.\"\n    }\n  ],\n  \"damage_present\": \"yes\",\n  \"damages\": [\n    {\n      \"damage_type\": \"scratch\",\n      \"part_name\": \"front bumper\",\n      \"approximate_location\": \"lower center-left of the front bumper\",\n      \"visible_severity\": \"minor\",\n      \"certainty\": \"probable\",\n      \"evidence\": \"A faint horizontal mark or scrape is visible on the lower painted portion of the front bumper.\",\n      \"artifact_likelihood\": \"none\"\n    }\n  ],\n  \"artifacts\": [\n    {\n      \"kind\": \"reflection\",\n      \"location\": \"windshield and side windows\",\n      \"affects_interpretation\": false\n    },\n    {\n      \"kind\": \"glare\",\n      \"location\": \"upper surfaces of hood and roof\",\n      \"affects_interpretation\": false\n    }\n  ],\n  \"uncertainty_level\": \"low\",\n  \"uncertainty_reasons\": [],\n  \"limitations\": [\n    \"Only the front three-quarter view is visible; other sides of the vehicle cannot be assessed.\"\n  ],\n  \"notes\": [\n    \"The vehicle appears generally clean with minor scuffing on the front bumper.\"\n  ]\n}",
+  "cache_meta": {
+    "version": "p071.cache.v1",
+    "key_hash": "a8adda59bf8161fab130",
+    "material": "{\"image_id\": \"drbimmer_F_Normal_FN_101\", \"images_sha256\": \"cf373099478416b746805244787e3fa93d69a1fad89a7ea7bb86ef09f44ba638\", \"mode\": \"B\", \"model_id\": \"gemini-3.5-flash-lite\", \"prompt_sha256\": \"ff0a8f6c48cf99f8727e1ea6e656bb355686cc4c6f3da9256c963ee7ba321ff4\", \"provider\": \"gemini\", \"response_model\": \"VisionAnalysis\", \"schema_sha256\": \"1602607f75dc99a1f5089b1e28c8406bd15ada605dae69bce0358ed0e0f83ba6\", \"version\": \"p071.cache.v1\"}",
+    "cached_utc": "2026-12-26T20:50:34.504321+00:00",
+    "image_id": "drbimmer_F_Normal_FN_101",
+    "mode": "B",
+    "model_id": "gemini-3.5-flash-lite",
+    "response_model": "VisionAnalysis"
+  },
+  "accounting_delta": {
+    "attempts": 1.0,
+    "successful_calls": 1,
+    "failed_calls": 0,
+    "failed_attempts": 0,
+    "retries": 0.0,
+    "rate_limit_waits": 1.0,
+    "rate_limit_wait_seconds": 5.563,
+    "backoff_waits": 0.0,
+    "backoff_seconds": 0.0,
+    "json_parsed_responses": 1.0,
+    "invalid_json_responses": 0.0,
+    "schema_valid_responses": 1,
+    "schema_validation_failures": 0,
+    "usage_reported_responses": 1.0,
+    "prompt_tokens": 1606.0,
+    "completion_tokens": 823.0,
+    "total_tokens": 2429.0,
+    "images_sent": 1.0,
+    "image_bytes_sent": 105474.0,
+    "total_call_latency_ms": 8375.0,
+    "errors": {},
+    "returned_models": {
+      "gemini-3.5-flash-lite": 1
+    }
+  }
+}

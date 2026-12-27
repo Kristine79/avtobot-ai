@@ -1,0 +1,8 @@
+{
+  "model_id": "gemini-3.8-flash",
+  "provider": "gemini",
+  "stage": "primary3",
+  "is_mock": false,
+  "quality_claim": "live_small_dev_sample",
+  "mode_summaries": {}
+}

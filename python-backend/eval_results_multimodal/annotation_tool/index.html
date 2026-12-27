@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AvtoBot P0.7.2 — ручная разметка final holdout</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <div>
+        <h1>Ручная разметка автомобилей</h1>
+        <p>40 фотографий · локальный инструмент · без внешних API и предсказаний моделей</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="progress-wrap" aria-live="polite">
+        <span id="progressText">0 / 40</span>
+        <div class="progress-bar"><div id="progressBar"></div></div>
+      </div>
+      <span id="saveStatus" class="save-status">Загрузка…</span>
+      <button id="saveBtn" class="btn secondary" type="button">Сохранить</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <input id="searchInput" type="search" placeholder="Поиск по ID фото…" aria-label="Поиск по ID">
+        <div class="filters" role="group" aria-label="Фильтр списка">
+          <button class="filter active" data-filter="all" type="button">Все</button>
+          <button class="filter" data-filter="todo" type="button">Не готово</button>
+          <button class="filter" data-filter="done" type="button">Готово</button>
+        </div>
+      </div>
+      <div id="imageList" class="image-list"></div>
+    </aside>
+
+    <main class="main">
+      <section class="viewer-card">
+        <div class="viewer-head">
+          <div>
+            <h2 id="currentId">—</h2>
+            <p id="currentMeta" class="muted"></p>
+          </div>
+          <div class="nav-buttons">
+            <button id="prevBtn" class="btn secondary" type="button">← Назад</button>
+            <button id="nextBtn" class="btn secondary" type="button">Далее →</button>
+            <button id="zoomOpenBtn" class="btn primary" type="button">🔍 Увеличить фото</button>
+            <a id="openOriginal" class="btn secondary" target="_blank" rel="noopener">Открыть оригинал ↗</a>
+          </div>
+        </div>
+        <div class="photo-wrap" id="photoWrap">
+          <img id="photo" alt="Оригинальная фотография автомобиля для ручной разметки" title="Нажмите, чтобы увеличить">
+        </div>
+        <p class="photo-hint">Нажмите на фотографию или кнопку «Увеличить фото», чтобы рассмотреть мелкие царапины и детали. Колёсико мыши в окне увеличения меняет масштаб; фото можно прокручивать.</p>
+      </section>
+
+      <section class="form-card">
+        <div class="section">
+          <h3>1. Есть ли на фото видимые повреждения?</h3>
+          <div class="radio-grid" role="radiogroup" aria-label="Наличие видимых повреждений">
+            <label class="choice"><input type="radio" name="presence" value="yes"> <span>Есть повреждения</span></label>
+            <label class="choice"><input type="radio" name="presence" value="no"> <span>Нет видимых повреждений</span></label>
+            <label class="choice"><input type="radio" name="presence" value="uncertain"> <span>Не уверена / не уверен</span></label>
+            <label class="choice"><input type="radio" name="presence" value="insufficient"> <span>Недостаточно информации</span></label>
+          </div>
+          <p class="hint">Оценивайте только то, что видно на фотографии. Не определяйте скрытые повреждения и не считайте стоимость ремонта. «Не уверена» и «Недостаточно информации» сохраняются как сомнение; для финального экспорта нужно будет выбрать «Есть» или «Нет» (или скачать черновик JSON).</p>
+        </div>
+
+        <div class="section">
+          <h3>2. Какие детали автомобиля видны на фото?</h3>
+          <p class="hint">Отметьте все хорошо различимые детали. Можно выбрать несколько.</p>
+          <div id="visibleParts" class="chip-grid"></div>
+          <label class="field-label" for="extraVisibleParts">Другие видимые детали (через запятую)</label>
+          <input id="extraVisibleParts" type="text" placeholder="например: решётка радиатора, порог">
+        </div>
+
+        <div class="section" id="damagesSection">
+          <div class="section-head">
+            <div>
+              <h3>3. Что именно повреждено?</h3>
+              <p class="hint">Для каждого повреждения отметьте тип, повреждённую деталь (можно несколько), сторону автомобиля (если её видно) и приблизительную видимую степень.</p>
+            </div>
+            <button id="addDamageBtn" class="btn primary" type="button">+ Добавить повреждение</button>
+          </div>
+          <div id="damagesList" class="damages-list"></div>
+          <p id="noDamagesHint" class="empty-hint" hidden>Повреждений нет или наличие ещё не выбрано.</p>
+        </div>
+
+        <div class="section">
+          <h3>4. Неопределённость, сложные условия и заметки</h3>
+          <label class="check-line"><input id="uncertainCheck" type="checkbox"> <span>Есть неопределённость / сомнения в разметке</span></label>
+          <p class="field-label">Что затрудняет оценку? (отметьте подходящее)</p>
+          <div class="tags-grid" id="difficultyTags"></div>
+          <label class="field-label" for="uncertaintyNotes">Опишите сомнение или каких ракурсов не хватает</label>
+          <textarea id="uncertaintyNotes" rows="2" placeholder="Например: сильные блики на двери, не видно стык крыла и двери, фото размыто…"></textarea>
+          <label class="field-label" for="notes">Любые дополнительные заметки</label>
+          <textarea id="notes" rows="2" placeholder="Например: загрязнение кузова, часть детали вне кадра"></textarea>
+          <label class="field-label" for="annotator">Кто разметил (имя или инициалы)</label>
+          <input id="annotator" type="text" placeholder="например: Иван">
+        </div>
+
+        <div class="section status-section">
+          <div>
+            <h3>5. Готовность и экспорт</h3>
+            <p id="completenessText" class="muted"></p>
+          </div>
+          <label class="check-line confirm-line">
+            <input id="confirmManual" type="checkbox">
+            <span>Подтверждаю: разметка выполнена мной вручную по фотографиям, без копирования предсказаний CV/LLM</span>
+          </label>
+          <div class="export-row">
+            <button id="exportDraftBtn" class="btn secondary" type="button">Скачать JSON (черновик)</button>
+            <button id="exportBtn" class="btn primary" type="button" disabled>Экспортировать финальный JSON</button>
+          </div>
+          <p class="hint">Финальный экспорт доступен, когда все 40 фото размечены и подтверждены вручную; JSON сохраняется в локальном формате benchmark. Прогресс автоматически сохраняется на локальном сервере.</p>
+          <p id="exportStatus" class="muted"></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="zoomModal" class="zoom-modal" hidden role="dialog" aria-modal="true" aria-label="Увеличенный просмотр фотографии">
+    <div class="zoom-toolbar">
+      <strong id="zoomTitle">Фото</strong>
+      <div class="zoom-controls">
+        <button id="zoomOutBtn" class="btn secondary" type="button">− Уменьшить</button>
+        <span id="zoomValue" class="zoom-value">100%</span>
+        <button id="zoomInBtn" class="btn secondary" type="button">+ Увеличить</button>
+        <button id="zoomFitBtn" class="btn secondary" type="button">Вписать</button>
+        <button id="zoomCloseBtn" class="btn primary" type="button">Закрыть (Esc)</button>
+      </div>
+    </div>
+    <div id="zoomStage" class="zoom-stage">
+      <img id="zoomImage" alt="Увеличенная фотография автомобиля">
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+{
+  "ok": true,
+  "provider": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "model_returned": "gemini-3.5-flash-lite",
+  "mode": "C",
+  "latency_ms": 7625.0,
+  "attempts": 1,
+  "error_kind": null,
+  "error": null,
+  "valid_json": true,
+  "valid_schema": true,
+  "usage": {
+    "prompt_tokens": 1956,
+    "completion_tokens": 442,
+    "total_tokens": 2398
+  },
+  "warnings": [],
+  "is_mock": false,
+  "images_count": 1,
+  "parsed": {
+    "schema_version": "p07.vision.v1",
+    "image_quality": "good",
+    "photo_sufficient": true,
+    "insufficiency_reasons": [],
+    "additional_views_recommended": true,
+    "recommended_views": [
+      "wider view of the rear of the vehicle",
+      "close-up of the surrounding body panels"
+    ],
+    "vehicle_view": "close_up",
+    "visible_parts": [
+      {
+        "part_name": "rear window",
+        "visibility": "partial",
+        "evidence": "Shattered glass area visible in the center and left of the image."
+      },
+      {
+        "part_name": "rear light",
+        "visibility": "partial",
+        "evidence": "Red lens section visible on the far left of the image."
+      }
+    ],
+    "damage_present": "yes",
+    "damages": [
+      {
+        "damage_type": "glass_shatter",
+        "part_name": "rear window",
+        "approximate_location": "center and left of the image",
+        "visible_severity": "severe",
+        "certainty": "certain",
+        "evidence": "Extensive shattering and missing pieces of automotive glass on the rear window.",
+        "artifact_likelihood": "none"
+      }
+    ],
+    "artifacts": [
+      {
+        "kind": "glare",
+        "location": "on the body panel at the bottom right",
+        "affects_interpretation": false
+      }
+    ],
+    "uncertainty_level": "low",
+    "uncertainty_reasons": [],
+    "limitations": [
+      "Cannot see the entire vehicle or assess other parts from this close-up crop."
+    ],
+    "notes": [
+      "CV finding correctly identified glass shatter on the rear part of the vehicle."
+    ]
+  },
+  "raw_text": "{\n  \"schema_version\": \"1.0\",\n  \"image_quality\": \"good\",\n  \"photo_sufficient\": true,\n  \"insufficiency_reasons\": [],\n  \"additional_views_recommended\": true,\n  \"recommended_views\": [\n    \"wider view of the rear of the vehicle\",\n    \"close-up of the surrounding body panels\"\n  ],\n  \"vehicle_view\": \"close_up\",\n  \"visible_parts\": [\n    {\n      \"part_name\": \"rear window\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Shattered glass area visible in the center and left of the image.\"\n    },\n    {\n      \"part_name\": \"rear light\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Red lens section visible on the far left of the image.\"\n    }\n  ],\n  \"damage_present\": \"yes\",\n  \"damages\": [\n    {\n      \"damage_type\": \"glass_shatter\",\n      \"part_name\": \"rear window\",\n      \"approximate_location\": \"center and left of the image\",\n      \"visible_severity\": \"severe\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Extensive shattering and missing pieces of automotive glass on the rear window.\",\n      \"artifact_likelihood\": \"none\"\n    }\n  ],\n  \"artifacts\": [\n    {\n      \"kind\": \"glare\",\n      \"location\": \"on the body panel at the bottom right\",\n      \"affects_interpretation\": false\n    }\n  ],\n  \"uncertainty_level\": \"low\",\n  \"uncertainty_reasons\": [],\n  \"limitations\": [\n    \"Cannot see the entire vehicle or assess other parts from this close-up crop.\"\n  ],\n  \"notes\": [\n    \"CV finding correctly identified glass shatter on the rear part of the vehicle.\"\n  ]\n}",
+  "cache_meta": {
+    "version": "p071.cache.v1",
+    "key_hash": "872a5eb0dd9169646f9c",
+    "material": "{\"image_id\": \"vehide_27102020_150009image94508\", \"images_sha256\": \"035f5a6aef107ab8e580e3df2d47b947adce7f7ea1fb2fb8a0fe950079a00458\", \"mode\": \"C\", \"model_id\": \"gemini-3.5-flash-lite\", \"prompt_sha256\": \"7cbb0ab7e0946fe254da89d67f3e8c74765cf845b03556eb035986823f53396b\", \"provider\": \"gemini\", \"response_model\": \"VisionAnalysis\", \"schema_sha256\": \"1602607f75dc99a1f5089b1e28c8406bd15ada605dae69bce0358ed0e0f83ba6\", \"version\": \"p071.cache.v1\"}",
+    "cached_utc": "2026-12-26T20:54:40.364049+00:00",
+    "image_id": "vehide_27102020_150009image94508",
+    "mode": "C",
+    "model_id": "gemini-3.5-flash-lite",
+    "response_model": "VisionAnalysis"
+  },
+  "accounting_delta": {
+    "attempts": 1.0,
+    "successful_calls": 1.0,
+    "failed_calls": 0.0,
+    "failed_attempts": 0.0,
+    "retries": 0.0,
+    "rate_limit_waits": 1.0,
+    "rate_limit_wait_seconds": 5.703,
+    "backoff_waits": 0.0,
+    "backoff_seconds": 0.0,
+    "json_parsed_responses": 1.0,
+    "invalid_json_responses": 0.0,
+    "schema_valid_responses": 1.0,
+    "schema_validation_failures": 0.0,
+    "usage_reported_responses": 1.0,
+    "prompt_tokens": 1956.0,
+    "completion_tokens": 442.0,
+    "total_tokens": 2398.0,
+    "images_sent": 1.0,
+    "image_bytes_sent": 79180.0,
+    "total_call_latency_ms": 7625.0,
+    "errors": {},
+    "returned_models": {
+      "gemini-3.5-flash-lite": 1
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "ok": true,
+  "provider": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "model_returned": "gemini-3.5-flash-lite",
+  "mode": "C",
+  "latency_ms": 3047.0,
+  "attempts": 1,
+  "error_kind": null,
+  "error": null,
+  "valid_json": true,
+  "valid_schema": true,
+  "usage": {
+    "prompt_tokens": 2140,
+    "completion_tokens": 936,
+    "total_tokens": 3076
+  },
+  "warnings": [
+    "revalidated_offline_after_version_normalization"
+  ],
+  "is_mock": false,
+  "images_count": 1,
+  "parsed": {
+    "schema_version": "p07.vision.v1",
+    "image_quality": "good",
+    "photo_sufficient": true,
+    "insufficiency_reasons": [],
+    "additional_views_recommended": true,
+    "recommended_views": [
+      "wider view of the vehicle side to see full context",
+      "close-up of the door handles and surrounding panels"
+    ],
+    "vehicle_view": "side",
+    "visible_parts": [
+      {
+        "part_name": "front door",
+        "visibility": "clear",
+        "evidence": "Clearly visible on the left side of the frame with a door handle and panel surface."
+      },
+      {
+        "part_name": "rear door",
+        "visibility": "clear",
+        "evidence": "Clearly visible taking up the right and center portion of the frame."
+      },
+      {
+        "part_name": "side mirror",
+        "visibility": "partial",
+        "evidence": "Partially visible in the upper left corner."
+      },
+      {
+        "part_name": "running board",
+        "visibility": "clear",
+        "evidence": "Visible along the lower portion of the doors."
+      },
+      {
+        "part_name": "front wheel",
+        "visibility": "partial",
+        "evidence": "Visible on the lower left edge of the image."
+      }
+    ],
+    "damage_present": "yes",
+    "damages": [
+      {
+        "damage_type": "dent",
+        "part_name": "front door",
+        "approximate_location": "center-left of the image",
+        "visible_severity": "moderate",
+        "certainty": "certain",
+        "evidence": "A noticeable indentation and depression on the body panel.",
+        "artifact_likelihood": "none"
+      },
+      {
+        "damage_type": "dent",
+        "part_name": "rear door",
+        "approximate_location": "lower left area of the rear door, spanning the door seam",
+        "visible_severity": "severe",
+        "certainty": "certain",
+        "evidence": "Severe inward crushing and deformation visible near the lower portion where the doors meet.",
+        "artifact_likelihood": "none"
+      },
+      {
+        "damage_type": "scratch",
+        "part_name": "front door",
+        "approximate_location": "upper center-left of the image",
+        "visible_severity": "minor",
+        "certainty": "certain",
+        "evidence": "Horizontal white surface lines and paint scrape across the indented area.",
+        "artifact_likelihood": "none"
+      },
+      {
+        "damage_type": "scratch",
+        "part_name": "rear door",
+        "approximate_location": "lower right to center of the image",
+        "visible_severity": "minor",
+        "certainty": "certain",
+        "evidence": "Diagonal white scratch line running across the lower section of the rear door panel.",
+        "artifact_likelihood": "none"
+      },
+      {
+        "damage_type": "paint_damage",
+        "part_name": "front door",
+        "approximate_location": "center-left",
+        "visible_severity": "minor",
+        "certainty": "certain",
+        "evidence": "Chipping and removal of orange paint showing lighter underlayer within the dented area.",
+        "artifact_likelihood": "none"
+      }
+    ],
+    "artifacts": [
+      {
+        "kind": "reflection",
+        "location": "center and right side of the orange body panel",
+        "affects_interpretation": false
+      }
+    ],
+    "uncertainty_level": "low",
+    "uncertainty_reasons": [],
+    "limitations": [
+      "Cannot assess internal door components or structure behind the outer sheet metal from this external view."
+    ],
+    "notes": [
+      "Visible dents and scratches are clearly supported by the image."
+    ]
+  },
+  "raw_text": "{\n  \"schema_version\": \"1.0\",\n  \"image_quality\": \"good\",\n  \"photo_sufficient\": true,\n  \"insufficiency_reasons\": [],\n  \"additional_views_recommended\": true,\n  \"recommended_views\": [\n    \"wider view of the vehicle side to see full context\",\n    \"close-up of the door handles and surrounding panels\"\n  ],\n  \"vehicle_view\": \"side\",\n  \"visible_parts\": [\n    {\n      \"part_name\": \"front door\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Clearly visible on the left side of the frame with a door handle and panel surface.\"\n    },\n    {\n      \"part_name\": \"rear door\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Clearly visible taking up the right and center portion of the frame.\"\n    },\n    {\n      \"part_name\": \"side mirror\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Partially visible in the upper left corner.\"\n    },\n    {\n      \"part_name\": \"running board\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Visible along the lower portion of the doors.\"\n    },\n    {\n      \"part_name\": \"front wheel\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Visible on the lower left edge of the image.\"\n    }\n  ],\n  \"damage_present\": \"yes\",\n  \"damages\": [\n    {\n      \"damage_type\": \"dent\",\n      \"part_name\": \"front door\",\n      \"approximate_location\": \"center-left of the image\",\n      \"visible_severity\": \"moderate\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"A noticeable indentation and depression on the body panel.\",\n      \"artifact_likelihood\": \"none\"\n    },\n    {\n      \"damage_type\": \"dent\",\n      \"part_name\": \"rear door\",\n      \"approximate_location\": \"lower left area of the rear door, spanning the door seam\",\n      \"visible_severity\": \"severe\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Severe inward crushing and deformation visible near the lower portion where the doors meet.\",\n      \"artifact_likelihood\": \"none\"\n    },\n    {\n      \"damage_type\": \"scratch\",\n      \"part_name\": \"front door\",\n      \"approximate_location\": \"upper center-left of the image\",\n      \"visible_severity\": \"minor\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Horizontal white surface lines and paint scrape across the indented area.\",\n      \"artifact_likelihood\": \"none\"\n    },\n    {\n      \"damage_type\": \"scratch\",\n      \"part_name\": \"rear door\",\n      \"approximate_location\": \"lower right to center of the image\",\n      \"visible_severity\": \"minor\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Diagonal white scratch line running across the lower section of the rear door panel.\",\n      \"artifact_likelihood\": \"none\"\n    },\n    {\n      \"damage_type\": \"paint_damage\",\n      \"part_name\": \"front door\",\n      \"approximate_location\": \"center-left\",\n      \"visible_severity\": \"minor\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Chipping and removal of orange paint showing lighter underlayer within the dented area.\",\n      \"artifact_likelihood\": \"none\"\n    }\n  ],\n  \"artifacts\": [\n    {\n      \"kind\": \"reflection\",\n      \"location\": \"center and right side of the orange body panel\",\n      \"affects_interpretation\": false\n    }\n  ],\n  \"uncertainty_level\": \"low\",\n  \"uncertainty_reasons\": [],\n  \"limitations\": [\n    \"Cannot assess internal door components or structure behind the outer sheet metal from this external view.\"\n  ],\n  \"notes\": [\n    \"Visible dents and scratches are clearly supported by the image.\"\n  ]\n}",
+  "cache_meta": {
+    "version": "p071.cache.v1",
+    "key_hash": "008860d5d822c02a7fc7",
+    "material": "{\"image_id\": \"adqval_vehide_31012020_083907image520779\", \"images_sha256\": \"3b5101fbe86d43b49565e8eb7f2421d6847a24945430826a856a0293916672f2\", \"mode\": \"C\", \"model_id\": \"gemini-3.5-flash-lite\", \"prompt_sha256\": \"51b9c78e5b5b2ff12c67f4b3eb63714325ffd92577693eab13c1310b0f59a94b\", \"provider\": \"gemini\", \"response_model\": \"VisionAnalysis\", \"schema_sha256\": \"1602607f75dc99a1f5089b1e28c8406bd15ada605dae69bce0358ed0e0f83ba6\", \"version\": \"p071.cache.v1\"}",
+    "cached_utc": "2026-12-26T20:50:45.248357+00:00",
+    "image_id": "adqval_vehide_31012020_083907image520779",
+    "mode": "C",
+    "model_id": "gemini-3.5-flash-lite",
+    "response_model": "VisionAnalysis"
+  },
+  "accounting_delta": {
+    "attempts": 1.0,
+    "successful_calls": 1,
+    "failed_calls": 0,
+    "failed_attempts": 0,
+    "retries": 0.0,
+    "rate_limit_waits": 0.0,
+    "rate_limit_wait_seconds": 0.0,
+    "backoff_waits": 0.0,
+    "backoff_seconds": 0.0,
+    "json_parsed_responses": 1.0,
+    "invalid_json_responses": 0.0,
+    "schema_valid_responses": 1,
+    "schema_validation_failures": 0,
+    "usage_reported_responses": 1.0,
+    "prompt_tokens": 2140.0,
+    "completion_tokens": 936.0,
+    "total_tokens": 3076.0,
+    "images_sent": 1.0,
+    "image_bytes_sent": 46870.0,
+    "total_call_latency_ms": 3047.0,
+    "errors": {},
+    "returned_models": {
+      "gemini-3.5-flash-lite": 1
+    }
+  }
+}

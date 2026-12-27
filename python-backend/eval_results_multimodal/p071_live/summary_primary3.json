@@ -1,0 +1,24 @@
+{
+  "stage": "primary3",
+  "models": {
+    "gemini-3.8-flash": {
+      "model_id": "gemini-3.8-flash",
+      "provider": "gemini",
+      "stage": "primary3",
+      "is_mock": false,
+      "quality_claim": "live_small_dev_sample",
+      "mode_summaries": {}
+    },
+    "gemini-3.5-flash-lite": {
+      "model_id": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "stage": "primary3",
+      "is_mock": false,
+      "quality_claim": "live_small_dev_sample",
+      "mode_summaries": {}
+    }
+  },
+  "generated_utc": "2026-12-26T20:51:22.095706+00:00",
+  "is_mock": false,
+  "quality_claim": "live_small_dev_sample"
+}

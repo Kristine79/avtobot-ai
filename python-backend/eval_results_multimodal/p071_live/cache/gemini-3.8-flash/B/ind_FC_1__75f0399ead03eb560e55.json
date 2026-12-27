@@ -1,0 +1,142 @@
+{
+  "ok": true,
+  "provider": "gemini",
+  "model_id": "gemini-3.8-flash",
+  "model_returned": "gemini-3.8-flash",
+  "mode": "B",
+  "latency_ms": 25468.0,
+  "attempts": 1,
+  "error_kind": null,
+  "error": null,
+  "valid_json": true,
+  "valid_schema": true,
+  "usage": {
+    "prompt_tokens": 1606,
+    "completion_tokens": 1401,
+    "total_tokens": 3007
+  },
+  "warnings": [
+    "revalidated_offline_after_version_normalization"
+  ],
+  "is_mock": false,
+  "images_count": 1,
+  "parsed": {
+    "schema_version": "p07.vision.v1",
+    "image_quality": "good",
+    "photo_sufficient": true,
+    "insufficiency_reasons": [],
+    "additional_views_recommended": true,
+    "recommended_views": [
+      "close-up of lower hood edge and upper bumper above grille",
+      "side profile view to check hood alignment and gap consistency",
+      "engine compartment inspection view with hood open"
+    ],
+    "vehicle_view": "front",
+    "visible_parts": [
+      {
+        "part_name": "hood",
+        "visibility": "clear",
+        "evidence": "Large white horizontal panel covering the engine compartment."
+      },
+      {
+        "part_name": "front bumper",
+        "visibility": "clear",
+        "evidence": "Full front bumper assembly visible, including lower valance."
+      },
+      {
+        "part_name": "radiator grille",
+        "visibility": "clear",
+        "evidence": "Central black mesh grille with metallic accents and brand emblem."
+      },
+      {
+        "part_name": "headlight",
+        "visibility": "clear",
+        "evidence": "Both left and right front headlight assemblies clearly visible."
+      },
+      {
+        "part_name": "windshield",
+        "visibility": "partial",
+        "evidence": "Lower and middle sections of the front windshield visible above the hood."
+      },
+      {
+        "part_name": "side mirror",
+        "visibility": "partial",
+        "evidence": "Upper housings of both side mirrors visible in background."
+      }
+    ],
+    "damage_present": "yes",
+    "damages": [
+      {
+        "damage_type": "dent",
+        "part_name": "hood",
+        "approximate_location": "center-left along the lower leading edge of the hood",
+        "visible_severity": "moderate",
+        "certainty": "certain",
+        "evidence": "Visible upward buckling and deformation along the lower edge of the hood panel.",
+        "artifact_likelihood": "none"
+      },
+      {
+        "damage_type": "paint_damage",
+        "part_name": "front bumper",
+        "approximate_location": "center-left, on the upper fascia directly below the deformed hood edge",
+        "visible_severity": "minor",
+        "certainty": "certain",
+        "evidence": "Visible scraping, surface scuffing, and paint flaking/chipping on the bumper cover surface.",
+        "artifact_likelihood": "none"
+      }
+    ],
+    "artifacts": [
+      {
+        "kind": "reflection",
+        "location": "across the center and upper portions of the hood and windshield",
+        "affects_interpretation": false
+      }
+    ],
+    "uncertainty_level": "low",
+    "uncertainty_reasons": [],
+    "limitations": [
+      "Underlying radiator support, hood latch mechanism, and internal structural components cannot be inspected from the exterior view.",
+      "Vehicle sides, undercarriage, and rear are outside the image frame."
+    ],
+    "notes": [
+      "Misalignment is noticeable in the shut line gap between the leading edge of the hood and the front bumper."
+    ]
+  },
+  "raw_text": "{\n  \"schema_version\": \"1.0\",\n  \"image_quality\": \"good\",\n  \"photo_sufficient\": true,\n  \"insufficiency_reasons\": [],\n  \"additional_views_recommended\": true,\n  \"recommended_views\": [\n    \"close-up of lower hood edge and upper bumper above grille\",\n    \"side profile view to check hood alignment and gap consistency\",\n    \"engine compartment inspection view with hood open\"\n  ],\n  \"vehicle_view\": \"front\",\n  \"visible_parts\": [\n    {\n      \"part_name\": \"hood\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Large white horizontal panel covering the engine compartment.\"\n    },\n    {\n      \"part_name\": \"front bumper\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Full front bumper assembly visible, including lower valance.\"\n    },\n    {\n      \"part_name\": \"radiator grille\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Central black mesh grille with metallic accents and brand emblem.\"\n    },\n    {\n      \"part_name\": \"headlight\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Both left and right front headlight assemblies clearly visible.\"\n    },\n    {\n      \"part_name\": \"windshield\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Lower and middle sections of the front windshield visible above the hood.\"\n    },\n    {\n      \"part_name\": \"side mirror\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Upper housings of both side mirrors visible in background.\"\n    }\n  ],\n  \"damage_present\": \"yes\",\n  \"damages\": [\n    {\n      \"damage_type\": \"dent\",\n      \"part_name\": \"hood\",\n      \"approximate_location\": \"center-left along the lower leading edge of the hood\",\n      \"visible_severity\": \"moderate\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Visible upward buckling and deformation along the lower edge of the hood panel.\",\n      \"artifact_likelihood\": \"none\"\n    },\n    {\n      \"damage_type\": \"paint_damage\",\n      \"part_name\": \"front bumper\",\n      \"approximate_location\": \"center-left, on the upper fascia directly below the deformed hood edge\",\n      \"visible_severity\": \"minor\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Visible scraping, surface scuffing, and paint flaking/chipping on the bumper cover surface.\",\n      \"artifact_likelihood\": \"none\"\n    }\n  ],\n  \"artifacts\": [\n    {\n      \"kind\": \"reflection\",\n      \"location\": \"across the center and upper portions of the hood and windshield\",\n      \"affects_interpretation\": false\n    }\n  ],\n  \"uncertainty_level\": \"low\",\n  \"uncertainty_reasons\": [],\n  \"limitations\": [\n    \"Underlying radiator support, hood latch mechanism, and internal structural components cannot be inspected from the exterior view.\",\n    \"Vehicle sides, undercarriage, and rear are outside the image frame.\"\n  ],\n  \"notes\": [\n    \"Misalignment is noticeable in the shut line gap between the leading edge of the hood and the front bumper.\"\n  ]\n}",
+  "cache_meta": {
+    "version": "p071.cache.v1",
+    "key_hash": "75f0399ead03eb560e55",
+    "material": "{\"image_id\": \"ind_FC_1\", \"images_sha256\": \"9dc2fd8a36a9bbbb25734e6b2891d1aee060735ac8dfacc30615402d6ecfa46d\", \"mode\": \"B\", \"model_id\": \"gemini-3.8-flash\", \"prompt_sha256\": \"ff0a8f6c48cf99f8727e1ea6e656bb355686cc4c6f3da9256c963ee7ba321ff4\", \"provider\": \"gemini\", \"response_model\": \"VisionAnalysis\", \"schema_sha256\": \"1602607f75dc99a1f5089b1e28c8406bd15ada605dae69bce0358ed0e0f83ba6\", \"version\": \"p071.cache.v1\"}",
+    "cached_utc": "2026-12-26T20:47:22.537155+00:00",
+    "image_id": "ind_FC_1",
+    "mode": "B",
+    "model_id": "gemini-3.8-flash",
+    "response_model": "VisionAnalysis"
+  },
+  "accounting_delta": {
+    "attempts": 1.0,
+    "successful_calls": 1,
+    "failed_calls": 0,
+    "failed_attempts": 0,
+    "retries": 0.0,
+    "rate_limit_waits": 0.0,
+    "rate_limit_wait_seconds": 0.0,
+    "backoff_waits": 0.0,
+    "backoff_seconds": 0.0,
+    "json_parsed_responses": 1.0,
+    "invalid_json_responses": 0.0,
+    "schema_valid_responses": 1,
+    "schema_validation_failures": 0,
+    "usage_reported_responses": 1.0,
+    "prompt_tokens": 1606.0,
+    "completion_tokens": 1401.0,
+    "total_tokens": 3007.0,
+    "images_sent": 1.0,
+    "image_bytes_sent": 65448.0,
+    "total_call_latency_ms": 25468.0,
+    "errors": {},
+    "returned_models": {
+      "gemini-3.8-flash": 1
+    }
+  }
+}

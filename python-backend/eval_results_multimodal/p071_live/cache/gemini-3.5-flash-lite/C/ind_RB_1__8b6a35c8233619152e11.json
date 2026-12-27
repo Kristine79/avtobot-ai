@@ -1,0 +1,143 @@
+{
+  "ok": true,
+  "provider": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "model_returned": "gemini-3.5-flash-lite",
+  "mode": "C",
+  "latency_ms": 16156.0,
+  "attempts": 2,
+  "error_kind": null,
+  "error": null,
+  "valid_json": true,
+  "valid_schema": true,
+  "usage": {
+    "prompt_tokens": 2562,
+    "completion_tokens": 722,
+    "total_tokens": 3284
+  },
+  "warnings": [
+    "revalidated_offline_after_version_normalization"
+  ],
+  "is_mock": false,
+  "images_count": 1,
+  "parsed": {
+    "schema_version": "p07.vision.v1",
+    "image_quality": "good",
+    "photo_sufficient": true,
+    "insufficiency_reasons": [],
+    "additional_views_recommended": true,
+    "recommended_views": [
+      "close-up of rear bumper left side damage",
+      "side profile of left rear quarter panel and wheel"
+    ],
+    "vehicle_view": "rear",
+    "visible_parts": [
+      {
+        "part_name": "rear bumper",
+        "visibility": "clear",
+        "evidence": "Entire lower rear bumper is clearly visible across the lower portion of the image."
+      },
+      {
+        "part_name": "tailgate",
+        "visibility": "clear",
+        "evidence": "Trunk lid/tailgate is fully visible in the upper-center portion of the vehicle."
+      },
+      {
+        "part_name": "rear glass",
+        "visibility": "clear",
+        "evidence": "Rear windshield is fully visible at the top center."
+      },
+      {
+        "part_name": "rear left light",
+        "visibility": "clear",
+        "evidence": "Tail light assembly on the left side of the vehicle view is clearly visible."
+      },
+      {
+        "part_name": "rear right light",
+        "visibility": "clear",
+        "evidence": "Tail light assembly on the right side of the vehicle view is clearly visible."
+      }
+    ],
+    "damage_present": "yes",
+    "damages": [
+      {
+        "damage_type": "dent",
+        "part_name": "rear bumper",
+        "approximate_location": "lower left corner of the bumper",
+        "visible_severity": "moderate",
+        "certainty": "certain",
+        "evidence": "Visible indentation, creasing, and displacement on the left side of the rear bumper.",
+        "artifact_likelihood": "none"
+      },
+      {
+        "damage_type": "breakage",
+        "part_name": "rear bumper",
+        "approximate_location": "lower left near exhaust trim area",
+        "visible_severity": "moderate",
+        "certainty": "certain",
+        "evidence": "Crack and structural separation/breakage around the lower left section of the rear bumper.",
+        "artifact_likelihood": "none"
+      }
+    ],
+    "artifacts": [
+      {
+        "kind": "reflection",
+        "location": "on the rear glass and roof",
+        "affects_interpretation": false
+      },
+      {
+        "kind": "shadow",
+        "location": "ground area beneath and around the vehicle",
+        "affects_interpretation": false
+      }
+    ],
+    "uncertainty_level": "low",
+    "uncertainty_reasons": [],
+    "limitations": [
+      "Cannot inspect hidden components underneath the rear bumper.",
+      "Cannot determine internal frame damage from external photo alone."
+    ],
+    "notes": [
+      "Clear physical deformation and breakage are visible on the left side of the rear bumper."
+    ]
+  },
+  "raw_text": "{\n  \"schema_version\": \"v1.0\",\n  \"image_quality\": \"good\",\n  \"photo_sufficient\": true,\n  \"insufficiency_reasons\": [],\n  \"additional_views_recommended\": true,\n  \"recommended_views\": [\n    \"close-up of rear bumper left side damage\",\n    \"side profile of left rear quarter panel and wheel\"\n  ],\n  \"vehicle_view\": \"rear\",\n  \"visible_parts\": [\n    {\n      \"part_name\": \"rear bumper\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Entire lower rear bumper is clearly visible across the lower portion of the image.\"\n    },\n    {\n      \"part_name\": \"tailgate\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Trunk lid/tailgate is fully visible in the upper-center portion of the vehicle.\"\n    },\n    {\n      \"part_name\": \"rear glass\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Rear windshield is fully visible at the top center.\"\n    },\n    {\n      \"part_name\": \"rear left light\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Tail light assembly on the left side of the vehicle view is clearly visible.\"\n    },\n    {\n      \"part_name\": \"rear right light\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Tail light assembly on the right side of the vehicle view is clearly visible.\"\n    }\n  ],\n  \"damage_present\": \"yes\",\n  \"damages\": [\n    {\n      \"damage_type\": \"dent\",\n      \"part_name\": \"rear bumper\",\n      \"approximate_location\": \"lower left corner of the bumper\",\n      \"visible_severity\": \"moderate\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Visible indentation, creasing, and displacement on the left side of the rear bumper.\",\n      \"artifact_likelihood\": \"none\"\n    },\n    {\n      \"damage_type\": \"breakage\",\n      \"part_name\": \"rear bumper\",\n      \"approximate_location\": \"lower left near exhaust trim area\",\n      \"visible_severity\": \"moderate\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Crack and structural separation/breakage around the lower left section of the rear bumper.\",\n      \"artifact_likelihood\": \"none\"\n    }\n  ],\n  \"artifacts\": [\n    {\n      \"kind\": \"reflection\",\n      \"location\": \"on the rear glass and roof\",\n      \"affects_interpretation\": false\n    },\n    {\n      \"kind\": \"shadow\",\n      \"location\": \"ground area beneath and around the vehicle\",\n      \"affects_interpretation\": false\n    }\n  ],\n  \"uncertainty_level\": \"low\",\n  \"uncertainty_reasons\": [],\n  \"limitations\": [\n    \"Cannot inspect hidden components underneath the rear bumper.\",\n    \"Cannot determine internal frame damage from external photo alone.\"\n  ],\n  \"notes\": [\n    \"Clear physical deformation and breakage are visible on the left side of the rear bumper.\"\n  ]\n}",
+  "cache_meta": {
+    "version": "p071.cache.v1",
+    "key_hash": "8b6a35c8233619152e11",
+    "material": "{\"image_id\": \"ind_RB_1\", \"images_sha256\": \"e98a67be4f9711d3b8a17b96277b82316f00291c9ae76e993f1372f039127464\", \"mode\": \"C\", \"model_id\": \"gemini-3.5-flash-lite\", \"prompt_sha256\": \"86155d9844e0477edede55203055d33cb88916dd613ed48b1b6321045705ec80\", \"provider\": \"gemini\", \"response_model\": \"VisionAnalysis\", \"schema_sha256\": \"1602607f75dc99a1f5089b1e28c8406bd15ada605dae69bce0358ed0e0f83ba6\", \"version\": \"p071.cache.v1\"}",
+    "cached_utc": "2026-12-26T20:54:15.421302+00:00",
+    "image_id": "ind_RB_1",
+    "mode": "C",
+    "model_id": "gemini-3.5-flash-lite",
+    "response_model": "VisionAnalysis"
+  },
+  "accounting_delta": {
+    "attempts": 2.0,
+    "successful_calls": 1,
+    "failed_calls": 0,
+    "failed_attempts": 1,
+    "retries": 1.0,
+    "rate_limit_waits": 2.0,
+    "rate_limit_wait_seconds": 10.53,
+    "backoff_waits": 1.0,
+    "backoff_seconds": 1.0,
+    "json_parsed_responses": 1.0,
+    "invalid_json_responses": 0.0,
+    "schema_valid_responses": 1,
+    "schema_validation_failures": 0,
+    "usage_reported_responses": 1.0,
+    "prompt_tokens": 2562.0,
+    "completion_tokens": 722.0,
+    "total_tokens": 3284.0,
+    "images_sent": 2.0,
+    "image_bytes_sent": 174298.0,
+    "total_call_latency_ms": 16156.0,
+    "errors": {
+      "server_error": 1
+    },
+    "returned_models": {
+      "gemini-3.5-flash-lite": 1
+    }
+  }
+}

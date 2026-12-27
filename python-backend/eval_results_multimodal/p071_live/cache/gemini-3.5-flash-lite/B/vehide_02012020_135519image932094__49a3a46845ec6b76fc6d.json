@@ -1,0 +1,123 @@
+{
+  "ok": true,
+  "provider": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "model_returned": "gemini-3.5-flash-lite",
+  "mode": "B",
+  "latency_ms": 7766.0,
+  "attempts": 1,
+  "error_kind": null,
+  "error": null,
+  "valid_json": true,
+  "valid_schema": true,
+  "usage": {
+    "prompt_tokens": 1606,
+    "completion_tokens": 568,
+    "total_tokens": 2174
+  },
+  "warnings": [],
+  "is_mock": false,
+  "images_count": 1,
+  "parsed": {
+    "schema_version": "p07.vision.v1",
+    "image_quality": "good",
+    "photo_sufficient": true,
+    "insufficiency_reasons": [],
+    "additional_views_recommended": true,
+    "recommended_views": [
+      "wide view of the entire roof and side pillar",
+      "close-up of the glass area"
+    ],
+    "vehicle_view": "close_up",
+    "visible_parts": [
+      {
+        "part_name": "roof",
+        "visibility": "partial",
+        "evidence": "Visible sheet metal surface with multiple creases and dents in the upper left portion of the image."
+      },
+      {
+        "part_name": "pillar",
+        "visibility": "partial",
+        "evidence": "Dark structural bar running diagonally across the image."
+      },
+      {
+        "part_name": "windshield",
+        "visibility": "partial",
+        "evidence": "Glass edge with some shattering visible on the right side."
+      }
+    ],
+    "damage_present": "yes",
+    "damages": [
+      {
+        "damage_type": "dent",
+        "part_name": "roof",
+        "approximate_location": "upper left to center of the image",
+        "visible_severity": "severe",
+        "certainty": "certain",
+        "evidence": "Deep inward deformation and creases in the metal sheet of the roof.",
+        "artifact_likelihood": "none"
+      },
+      {
+        "damage_type": "glass_shatter",
+        "part_name": "windshield",
+        "approximate_location": "far right edge of the image",
+        "visible_severity": "severe",
+        "certainty": "certain",
+        "evidence": "Shattered glass structure visible near the frame edge.",
+        "artifact_likelihood": "none"
+      }
+    ],
+    "artifacts": [
+      {
+        "kind": "glare",
+        "location": "whitish spots on the roof and metal parts",
+        "affects_interpretation": false
+      }
+    ],
+    "uncertainty_level": "low",
+    "uncertainty_reasons": [],
+    "limitations": [
+      "Cannot see the entire vehicle or assess hidden structural damage beyond the visible areas."
+    ],
+    "notes": [
+      "Image shows severe deformation of the roof panel and shattered glass."
+    ]
+  },
+  "raw_text": "{\n  \"schema_version\": \"1.0\",\n  \"image_quality\": \"good\",\n  \"photo_sufficient\": true,\n  \"insufficiency_reasons\": [],\n  \"additional_views_recommended\": true,\n  \"recommended_views\": [\n    \"wide view of the entire roof and side pillar\",\n    \"close-up of the glass area\"\n  ],\n  \"vehicle_view\": \"close_up\",\n  \"visible_parts\": [\n    {\n      \"part_name\": \"roof\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Visible sheet metal surface with multiple creases and dents in the upper left portion of the image.\"\n    },\n    {\n      \"part_name\": \"pillar\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Dark structural bar running diagonally across the image.\"\n    },\n    {\n      \"part_name\": \"windshield\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Glass edge with some shattering visible on the right side.\"\n    }\n  ],\n  \"damage_present\": \"yes\",\n  \"damages\": [\n    {\n      \"damage_type\": \"dent\",\n      \"part_name\": \"roof\",\n      \"approximate_location\": \"upper left to center of the image\",\n      \"visible_severity\": \"severe\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Deep inward deformation and creases in the metal sheet of the roof.\",\n      \"artifact_likelihood\": \"none\"\n    },\n    {\n      \"damage_type\": \"glass_shatter\",\n      \"part_name\": \"windshield\",\n      \"approximate_location\": \"far right edge of the image\",\n      \"visible_severity\": \"severe\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Shattered glass structure visible near the frame edge.\",\n      \"artifact_likelihood\": \"none\"\n    }\n  ],\n  \"artifacts\": [\n    {\n      \"kind\": \"glare\",\n      \"location\": \"whitish spots on the roof and metal parts\",\n      \"affects_interpretation\": false\n    }\n  ],\n  \"uncertainty_level\": \"low\",\n  \"uncertainty_reasons\": [],\n  \"limitations\": [\n    \"Cannot see the entire vehicle or assess hidden structural damage beyond the visible areas.\"\n  ],\n  \"notes\": [\n    \"Image shows severe deformation of the roof panel and shattered glass.\"\n  ]\n}",
+  "cache_meta": {
+    "version": "p071.cache.v1",
+    "key_hash": "49a3a46845ec6b76fc6d",
+    "material": "{\"image_id\": \"vehide_02012020_135519image932094\", \"images_sha256\": \"4cc2562d4e0dcb652cc8bb0472802aa8769584f183063289e2801d192641f268\", \"mode\": \"B\", \"model_id\": \"gemini-3.5-flash-lite\", \"prompt_sha256\": \"ff0a8f6c48cf99f8727e1ea6e656bb355686cc4c6f3da9256c963ee7ba321ff4\", \"provider\": \"gemini\", \"response_model\": \"VisionAnalysis\", \"schema_sha256\": \"1602607f75dc99a1f5089b1e28c8406bd15ada605dae69bce0358ed0e0f83ba6\", \"version\": \"p071.cache.v1\"}",
+    "cached_utc": "2026-12-26T20:52:51.938352+00:00",
+    "image_id": "vehide_02012020_135519image932094",
+    "mode": "B",
+    "model_id": "gemini-3.5-flash-lite",
+    "response_model": "VisionAnalysis"
+  },
+  "accounting_delta": {
+    "attempts": 1.0,
+    "successful_calls": 1.0,
+    "failed_calls": 0.0,
+    "failed_attempts": 0.0,
+    "retries": 0.0,
+    "rate_limit_waits": 1.0,
+    "rate_limit_wait_seconds": 5.0,
+    "backoff_waits": 0.0,
+    "backoff_seconds": 0.0,
+    "json_parsed_responses": 1.0,
+    "invalid_json_responses": 0.0,
+    "schema_valid_responses": 1.0,
+    "schema_validation_failures": 0.0,
+    "usage_reported_responses": 1.0,
+    "prompt_tokens": 1606.0,
+    "completion_tokens": 568.0,
+    "total_tokens": 2174.0,
+    "images_sent": 1.0,
+    "image_bytes_sent": 40776.0,
+    "total_call_latency_ms": 7766.0,
+    "errors": {},
+    "returned_models": {
+      "gemini-3.5-flash-lite": 1
+    }
+  }
+}

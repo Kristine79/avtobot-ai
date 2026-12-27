@@ -1,0 +1,122 @@
+{
+  "ok": true,
+  "provider": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "model_returned": "gemini-3.5-flash-lite",
+  "mode": "C",
+  "latency_ms": 8359.0,
+  "attempts": 1,
+  "error_kind": null,
+  "error": null,
+  "valid_json": true,
+  "valid_schema": true,
+  "usage": {
+    "prompt_tokens": 2396,
+    "completion_tokens": 546,
+    "total_tokens": 2942
+  },
+  "warnings": [],
+  "is_mock": false,
+  "images_count": 1,
+  "parsed": {
+    "schema_version": "p07.vision.v1",
+    "image_quality": "good",
+    "photo_sufficient": true,
+    "insufficiency_reasons": [],
+    "additional_views_recommended": true,
+    "recommended_views": [
+      "wider view of the vehicle side to determine exact panel context"
+    ],
+    "vehicle_view": "side",
+    "visible_parts": [
+      {
+        "part_name": "door panel",
+        "visibility": "clear",
+        "evidence": "Large central white body panel with door handles visible."
+      },
+      {
+        "part_name": "tire",
+        "visibility": "partial",
+        "evidence": "Lower right corner shows a portion of a tire."
+      }
+    ],
+    "damage_present": "yes",
+    "damages": [
+      {
+        "damage_type": "dent",
+        "part_name": "door panel",
+        "approximate_location": "upper left to center of the door panel",
+        "visible_severity": "moderate",
+        "certainty": "certain",
+        "evidence": "Visible indentation and contour distortion on the body panel, accompanied by handwritten markings.",
+        "artifact_likelihood": "none"
+      },
+      {
+        "damage_type": "scratch",
+        "part_name": "door panel",
+        "approximate_location": "lower center of the door panel",
+        "visible_severity": "minor",
+        "certainty": "certain",
+        "evidence": "Surface abrasion and paint scrape visible near the bottom of the indentation.",
+        "artifact_likelihood": "none"
+      }
+    ],
+    "artifacts": [
+      {
+        "kind": "other",
+        "location": "written text on the door panel",
+        "affects_interpretation": false
+      },
+      {
+        "kind": "glare",
+        "location": "upper chrome trim and reflective paint surfaces",
+        "affects_interpretation": false
+      }
+    ],
+    "uncertainty_level": "low",
+    "uncertainty_reasons": [],
+    "limitations": [
+      "Exact vehicle make and model cannot be determined from this close-up crop."
+    ],
+    "notes": [
+      "Handwritten notes and markings are present directly on the damaged panel."
+    ]
+  },
+  "raw_text": "{\n  \"schema_version\": \"1.0\",\n  \"image_quality\": \"good\",\n  \"photo_sufficient\": true,\n  \"insufficiency_reasons\": [],\n  \"additional_views_recommended\": true,\n  \"recommended_views\": [\n    \"wider view of the vehicle side to determine exact panel context\"\n  ],\n  \"vehicle_view\": \"side\",\n  \"visible_parts\": [\n    {\n      \"part_name\": \"door panel\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Large central white body panel with door handles visible.\"\n    },\n    {\n      \"part_name\": \"tire\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Lower right corner shows a portion of a tire.\"\n    }\n  ],\n  \"damage_present\": \"yes\",\n  \"damages\": [\n    {\n      \"damage_type\": \"dent\",\n      \"part_name\": \"door panel\",\n      \"approximate_location\": \"upper left to center of the door panel\",\n      \"visible_severity\": \"moderate\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Visible indentation and contour distortion on the body panel, accompanied by handwritten markings.\",\n      \"artifact_likelihood\": \"none\"\n    },\n    {\n      \"damage_type\": \"scratch\",\n      \"part_name\": \"door panel\",\n      \"approximate_location\": \"lower center of the door panel\",\n      \"visible_severity\": \"minor\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Surface abrasion and paint scrape visible near the bottom of the indentation.\",\n      \"artifact_likelihood\": \"none\"\n    }\n  ],\n  \"artifacts\": [\n    {\n      \"kind\": \"other\",\n      \"location\": \"written text on the door panel\",\n      \"affects_interpretation\": false\n    },\n    {\n      \"kind\": \"glare\",\n      \"location\": \"upper chrome trim and reflective paint surfaces\",\n      \"affects_interpretation\": false\n    }\n  ],\n  \"uncertainty_level\": \"low\",\n  \"uncertainty_reasons\": [],\n  \"limitations\": [\n    \"Exact vehicle make and model cannot be determined from this close-up crop.\"\n  ],\n  \"notes\": [\n    \"Handwritten notes and markings are present directly on the damaged panel.\"\n  ]\n}",
+  "cache_meta": {
+    "version": "p071.cache.v1",
+    "key_hash": "af2d0309c6ba4db24fbb",
+    "material": "{\"image_id\": \"adqval_vehide_14012020_161902image417059\", \"images_sha256\": \"b656e3d79d47edbf092a07a0d3cac8b600dee09edd44eb2a93e90e53e5a31862\", \"mode\": \"C\", \"model_id\": \"gemini-3.5-flash-lite\", \"prompt_sha256\": \"30097fd23caa70c858f8607c4fc17d133a38872d24f0ef712c286e1ebb4ee1c9\", \"provider\": \"gemini\", \"response_model\": \"VisionAnalysis\", \"schema_sha256\": \"1602607f75dc99a1f5089b1e28c8406bd15ada605dae69bce0358ed0e0f83ba6\", \"version\": \"p071.cache.v1\"}",
+    "cached_utc": "2026-12-26T20:53:18.705654+00:00",
+    "image_id": "adqval_vehide_14012020_161902image417059",
+    "mode": "C",
+    "model_id": "gemini-3.5-flash-lite",
+    "response_model": "VisionAnalysis"
+  },
+  "accounting_delta": {
+    "attempts": 1.0,
+    "successful_calls": 1.0,
+    "failed_calls": 0.0,
+    "failed_attempts": 0.0,
+    "retries": 0.0,
+    "rate_limit_waits": 1.0,
+    "rate_limit_wait_seconds": 5.937,
+    "backoff_waits": 0.0,
+    "backoff_seconds": 0.0,
+    "json_parsed_responses": 1.0,
+    "invalid_json_responses": 0.0,
+    "schema_valid_responses": 1.0,
+    "schema_validation_failures": 0.0,
+    "usage_reported_responses": 1.0,
+    "prompt_tokens": 2396.0,
+    "completion_tokens": 546.0,
+    "total_tokens": 2942.0,
+    "images_sent": 1.0,
+    "image_bytes_sent": 28162.0,
+    "total_call_latency_ms": 8359.0,
+    "errors": {},
+    "returned_models": {
+      "gemini-3.5-flash-lite": 1
+    }
+  }
+}

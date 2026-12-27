@@ -1,0 +1,492 @@
+{
+  "per_model": {
+    "yolo11_int8": {
+      "images": 65,
+      "ok": 65,
+      "errors": 0,
+      "error_details": [],
+      "images_with_findings": 43,
+      "findings_total": 108,
+      "latency_s": {
+        "avg": 4.265,
+        "median": 3.708,
+        "p95": 7.858,
+        "min": 2.703,
+        "max": 11.513
+      },
+      "model_id": "sosa123454321/cekicin-damage-yolo11m-neg-onnx",
+      "model_version": "ee27c2556a5c873ce2ff959eb7e491bad60c23a8/model_quant.onnx",
+      "sets": {
+        "existing_21": {
+          "clean_n": 6,
+          "clean_false_positive_n": 1,
+          "clean_false_positive_rate_pct": 16.7,
+          "clean_false_positive_ids": [
+            "wikimedia_intact_toyota_corolla_2019"
+          ],
+          "damaged_n": 15,
+          "damaged_detected_any_n": 12,
+          "damaged_detected_any_rate_pct": 80.0,
+          "damaged_missed_n": 3,
+          "damaged_missed_ids": [
+            "vehide_13012020_104110image38031",
+            "vehide_11012020_145230image276137",
+            "vehide_03112020_091350image116821"
+          ]
+        },
+        "new_44": {
+          "clean_n": 8,
+          "clean_false_positive_n": 2,
+          "clean_false_positive_rate_pct": 25.0,
+          "clean_false_positive_ids": [
+            "drbimmer_F_Normal_FN_101",
+            "drbimmer_F_Normal_FN_324"
+          ],
+          "damaged_n": 36,
+          "damaged_detected_any_n": 28,
+          "damaged_detected_any_rate_pct": 77.8,
+          "damaged_missed_n": 8,
+          "damaged_missed_ids": [
+            "drbimmer_R_Breakage_RB_101",
+            "adqval_vehide_09012020_092011image675854",
+            "adqval_vehide_13012020_094259image284906",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_18032020_090910image616044",
+            "adqval_vehide_21102020_155937image921723",
+            "adqval_vehide_09032020_140053image395818",
+            "adqval_vehide_29102020_083226image564897"
+          ]
+        },
+        "all": {
+          "clean_n": 14,
+          "clean_false_positive_n": 3,
+          "clean_false_positive_rate_pct": 21.4,
+          "clean_false_positive_ids": [
+            "wikimedia_intact_toyota_corolla_2019",
+            "drbimmer_F_Normal_FN_101",
+            "drbimmer_F_Normal_FN_324"
+          ],
+          "damaged_n": 51,
+          "damaged_detected_any_n": 40,
+          "damaged_detected_any_rate_pct": 78.4,
+          "damaged_missed_n": 11,
+          "damaged_missed_ids": [
+            "vehide_13012020_104110image38031",
+            "vehide_11012020_145230image276137",
+            "vehide_03112020_091350image116821",
+            "drbimmer_R_Breakage_RB_101",
+            "adqval_vehide_09012020_092011image675854",
+            "adqval_vehide_13012020_094259image284906",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_18032020_090910image616044",
+            "adqval_vehide_21102020_155937image921723",
+            "adqval_vehide_09032020_140053image395818",
+            "adqval_vehide_29102020_083226image564897"
+          ]
+        }
+      },
+      "fine_gt": {
+        "images_n": 43,
+        "any_class_correct_n": 29,
+        "any_class_correct_rate_pct": 67.4,
+        "per_gt_type_present": {
+          "dent": 19,
+          "scratch": 19,
+          "crack": 12,
+          "glass_shatter": 10,
+          "lamp_broken": 3,
+          "tire_flat": 2
+        },
+        "per_gt_type_detected": {
+          "dent": 4,
+          "scratch": 16,
+          "crack": 3,
+          "glass_shatter": 4,
+          "lamp_broken": 3,
+          "tire_flat": 2
+        },
+        "per_gt_type_missed_ids": {
+          "crack": [
+            "vehide_28102020_090154image311950",
+            "vehide_03112020_091350image116821",
+            "vehide_f93765833de3c6bd9ff2",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_18032020_090910image616044",
+            "adqval_vehide_21102020_155937image921723",
+            "adqval_vehide_15102020_151612image766549",
+            "adqval_vehide_8951_8_36_25_0210AE3A",
+            "adqval_vehide_31012020_135451image338187"
+          ],
+          "glass_shatter": [
+            "vehide_02012020_135519image932094",
+            "vehide_f93765833de3c6bd9ff2",
+            "vehide_03012020_094441image843937",
+            "vehide_02122020_154441image977510",
+            "adqval_vehide_09032020_140053image395818",
+            "adqval_vehide_29102020_083226image564897"
+          ],
+          "dent": [
+            "vehide_11069_14_55_38_7C18FECF",
+            "vehide_13012020_104110image38031",
+            "vehide_03112020_091350image116821",
+            "vehide_f93765833de3c6bd9ff2",
+            "vehide_21102020_090349image597887",
+            "vehide_02122020_154441image977510",
+            "vehide_24102020_155258image246334",
+            "vehide_04012020_084316image494684",
+            "adqval_vehide_09012020_092011image675854",
+            "adqval_vehide_02012020_141737image209389",
+            "adqval_vehide_02012020_103156image673083",
+            "adqval_vehide_13012020_094259image284906",
+            "adqval_vehide_15102020_151612image766549",
+            "adqval_vehide_8951_8_36_25_0210AE3A",
+            "adqval_vehide_17012020_110057image668422"
+          ],
+          "scratch": [
+            "vehide_13012020_104110image38031",
+            "vehide_11012020_145230image276137",
+            "vehide_03112020_091350image116821"
+          ]
+        },
+        "extra_predicted_types_not_in_gt_n": 25
+      }
+    },
+    "yolo11_fp16": {
+      "images": 65,
+      "ok": 65,
+      "errors": 0,
+      "error_details": [],
+      "images_with_findings": 41,
+      "findings_total": 100,
+      "latency_s": {
+        "avg": 4.284,
+        "median": 3.553,
+        "p95": 9.248,
+        "min": 2.673,
+        "max": 11.787
+      },
+      "model_id": "sosa123454321/cekicin-damage-yolo11m-neg-onnx",
+      "model_version": "ee27c2556a5c873ce2ff959eb7e491bad60c23a8/model_fp16w.onnx",
+      "sets": {
+        "existing_21": {
+          "clean_n": 6,
+          "clean_false_positive_n": 1,
+          "clean_false_positive_rate_pct": 16.7,
+          "clean_false_positive_ids": [
+            "wikimedia_intact_toyota_corolla_2019"
+          ],
+          "damaged_n": 15,
+          "damaged_detected_any_n": 11,
+          "damaged_detected_any_rate_pct": 73.3,
+          "damaged_missed_n": 4,
+          "damaged_missed_ids": [
+            "vehide_13012020_104110image38031",
+            "vehide_06012020_113108image505739",
+            "vehide_03112020_091350image116821",
+            "vehide_03012020_094441image843937"
+          ]
+        },
+        "new_44": {
+          "clean_n": 8,
+          "clean_false_positive_n": 1,
+          "clean_false_positive_rate_pct": 12.5,
+          "clean_false_positive_ids": [
+            "drbimmer_F_Normal_FN_324"
+          ],
+          "damaged_n": 36,
+          "damaged_detected_any_n": 28,
+          "damaged_detected_any_rate_pct": 77.8,
+          "damaged_missed_n": 8,
+          "damaged_missed_ids": [
+            "drbimmer_F_Breakage_FB_324",
+            "drbimmer_R_Breakage_RB_235",
+            "adqval_vehide_07012020_084629image782254",
+            "adqval_vehide_13012020_094259image284906",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_21102020_155937image921723",
+            "adqval_vehide_09032020_140053image395818",
+            "adqval_vehide_29102020_083226image564897"
+          ]
+        },
+        "all": {
+          "clean_n": 14,
+          "clean_false_positive_n": 2,
+          "clean_false_positive_rate_pct": 14.3,
+          "clean_false_positive_ids": [
+            "wikimedia_intact_toyota_corolla_2019",
+            "drbimmer_F_Normal_FN_324"
+          ],
+          "damaged_n": 51,
+          "damaged_detected_any_n": 39,
+          "damaged_detected_any_rate_pct": 76.5,
+          "damaged_missed_n": 12,
+          "damaged_missed_ids": [
+            "vehide_13012020_104110image38031",
+            "vehide_06012020_113108image505739",
+            "vehide_03112020_091350image116821",
+            "vehide_03012020_094441image843937",
+            "drbimmer_F_Breakage_FB_324",
+            "drbimmer_R_Breakage_RB_235",
+            "adqval_vehide_07012020_084629image782254",
+            "adqval_vehide_13012020_094259image284906",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_21102020_155937image921723",
+            "adqval_vehide_09032020_140053image395818",
+            "adqval_vehide_29102020_083226image564897"
+          ]
+        }
+      },
+      "fine_gt": {
+        "images_n": 43,
+        "any_class_correct_n": 28,
+        "any_class_correct_rate_pct": 65.1,
+        "per_gt_type_present": {
+          "dent": 19,
+          "scratch": 19,
+          "crack": 12,
+          "glass_shatter": 10,
+          "lamp_broken": 3,
+          "tire_flat": 2
+        },
+        "per_gt_type_detected": {
+          "dent": 8,
+          "scratch": 12,
+          "crack": 5,
+          "glass_shatter": 5,
+          "lamp_broken": 3,
+          "tire_flat": 2
+        },
+        "per_gt_type_missed_ids": {
+          "glass_shatter": [
+            "vehide_02012020_135519image932094",
+            "vehide_f93765833de3c6bd9ff2",
+            "vehide_03012020_094441image843937",
+            "adqval_vehide_09032020_140053image395818",
+            "adqval_vehide_29102020_083226image564897"
+          ],
+          "dent": [
+            "vehide_11069_14_55_38_7C18FECF",
+            "vehide_13012020_104110image38031",
+            "vehide_03112020_091350image116821",
+            "vehide_f93765833de3c6bd9ff2",
+            "vehide_21102020_090349image597887",
+            "vehide_02122020_154441image977510",
+            "vehide_24102020_155258image246334",
+            "adqval_vehide_02012020_103156image673083",
+            "adqval_vehide_14012020_161902image417059",
+            "adqval_vehide_13012020_094259image284906",
+            "adqval_vehide_17012020_110057image668422"
+          ],
+          "scratch": [
+            "vehide_13012020_104110image38031",
+            "vehide_11012020_145230image276137",
+            "vehide_22102020_095637image140253",
+            "vehide_03112020_091350image116821",
+            "vehide_f93765833de3c6bd9ff2",
+            "adqval_vehide_07012020_084629image782254",
+            "adqval_vehide_06012020_095206image610450"
+          ],
+          "crack": [
+            "vehide_06012020_113108image505739",
+            "vehide_03112020_091350image116821",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_18032020_090910image616044",
+            "adqval_vehide_21102020_155937image921723",
+            "adqval_vehide_15102020_151612image766549",
+            "adqval_vehide_31012020_135451image338187"
+          ]
+        },
+        "extra_predicted_types_not_in_gt_n": 23
+      }
+    },
+    "cardd_seg_int8": {
+      "images": 65,
+      "ok": 65,
+      "errors": 0,
+      "error_details": [],
+      "images_with_findings": 47,
+      "findings_total": 91,
+      "latency_s": {
+        "avg": 2.371,
+        "median": 2.236,
+        "p95": 2.822,
+        "min": 1.486,
+        "max": 9.191,
+        "preprocess_ms": 33.46,
+        "inference_ms": 2303.91,
+        "postprocess_ms": 32.87
+      },
+      "model_id": "sosa123454321/cekicin-cardd-yolov8s-seg-onnx",
+      "model_version": "e1d63c46f21c8d92b8a21d7860a5fbbaf0f1e195/model_quant.onnx",
+      "sets": {
+        "existing_21": {
+          "clean_n": 6,
+          "clean_false_positive_n": 3,
+          "clean_false_positive_rate_pct": 50.0,
+          "clean_false_positive_ids": [
+            "stanfordcars_train_0",
+            "stanfordcars_train_120",
+            "stanfordcars_train_200"
+          ],
+          "damaged_n": 15,
+          "damaged_detected_any_n": 13,
+          "damaged_detected_any_rate_pct": 86.7,
+          "damaged_missed_n": 2,
+          "damaged_missed_ids": [
+            "vehide_13012020_104110image38031",
+            "vehide_03012020_094441image843937"
+          ]
+        },
+        "new_44": {
+          "clean_n": 8,
+          "clean_false_positive_n": 3,
+          "clean_false_positive_rate_pct": 37.5,
+          "clean_false_positive_ids": [
+            "drbimmer_F_Normal_FN_101",
+            "drbimmer_F_Normal_FN_324",
+            "stanfordcars_test_60"
+          ],
+          "damaged_n": 36,
+          "damaged_detected_any_n": 28,
+          "damaged_detected_any_rate_pct": 77.8,
+          "damaged_missed_n": 8,
+          "damaged_missed_ids": [
+            "drbimmer_F_Breakage_FB_324",
+            "adqval_vehide_07012020_084629image782254",
+            "adqval_vehide_08012020_104756image826836",
+            "adqval_vehide_09012020_092011image675854",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_18032020_090910image616044",
+            "adqval_vehide_21102020_155937image921723",
+            "adqval_vehide_8951_8_36_25_0210AE3A"
+          ]
+        },
+        "all": {
+          "clean_n": 14,
+          "clean_false_positive_n": 6,
+          "clean_false_positive_rate_pct": 42.9,
+          "clean_false_positive_ids": [
+            "stanfordcars_train_0",
+            "stanfordcars_train_120",
+            "stanfordcars_train_200",
+            "drbimmer_F_Normal_FN_101",
+            "drbimmer_F_Normal_FN_324",
+            "stanfordcars_test_60"
+          ],
+          "damaged_n": 51,
+          "damaged_detected_any_n": 41,
+          "damaged_detected_any_rate_pct": 80.4,
+          "damaged_missed_n": 10,
+          "damaged_missed_ids": [
+            "vehide_13012020_104110image38031",
+            "vehide_03012020_094441image843937",
+            "drbimmer_F_Breakage_FB_324",
+            "adqval_vehide_07012020_084629image782254",
+            "adqval_vehide_08012020_104756image826836",
+            "adqval_vehide_09012020_092011image675854",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_18032020_090910image616044",
+            "adqval_vehide_21102020_155937image921723",
+            "adqval_vehide_8951_8_36_25_0210AE3A"
+          ]
+        }
+      },
+      "fine_gt": {
+        "images_n": 43,
+        "any_class_correct_n": 25,
+        "any_class_correct_rate_pct": 58.1,
+        "per_gt_type_present": {
+          "dent": 19,
+          "scratch": 19,
+          "crack": 12,
+          "glass_shatter": 10,
+          "lamp_broken": 3,
+          "tire_flat": 2
+        },
+        "per_gt_type_detected": {
+          "dent": 7,
+          "crack": 4,
+          "scratch": 11,
+          "glass_shatter": 5,
+          "lamp_broken": 1,
+          "tire_flat": 2
+        },
+        "per_gt_type_missed_ids": {
+          "scratch": [
+            "vehide_28102020_090154image311950",
+            "vehide_13012020_104110image38031",
+            "vehide_22102020_095637image140253",
+            "vehide_f93765833de3c6bd9ff2",
+            "adqval_vehide_07012020_084629image782254",
+            "adqval_vehide_08012020_104756image826836",
+            "adqval_vehide_31012020_134259image461583",
+            "adqval_vehide_8951_8_36_25_0210AE3A"
+          ],
+          "glass_shatter": [
+            "vehide_02012020_135519image932094",
+            "vehide_f93765833de3c6bd9ff2",
+            "vehide_03012020_094441image843937",
+            "vehide_02122020_154441image977510",
+            "adqval_vehide_29102020_083226image564897"
+          ],
+          "crack": [
+            "vehide_11069_14_55_38_7C18FECF",
+            "vehide_22102020_095637image140253",
+            "vehide_06012020_113108image505739",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_18032020_090910image616044",
+            "adqval_vehide_21102020_155937image921723",
+            "adqval_vehide_8951_8_36_25_0210AE3A",
+            "adqval_vehide_31012020_135451image338187"
+          ],
+          "dent": [
+            "vehide_13012020_104110image38031",
+            "vehide_03112020_091350image116821",
+            "vehide_21102020_090349image597887",
+            "vehide_02122020_154441image977510",
+            "vehide_24102020_155258image246334",
+            "vehide_04012020_084316image494684",
+            "adqval_vehide_09012020_092011image675854",
+            "adqval_vehide_02012020_141737image209389",
+            "adqval_vehide_02012020_103156image673083",
+            "adqval_vehide_15102020_151612image766549",
+            "adqval_vehide_8951_8_36_25_0210AE3A",
+            "adqval_vehide_17012020_110057image668422"
+          ],
+          "lamp_broken": [
+            "hard_existing_damage_01203",
+            "hard_existing_damage_01105"
+          ]
+        },
+        "extra_predicted_types_not_in_gt_n": 26
+      }
+    }
+  },
+  "fusion_proxy": {
+    "images": 65,
+    "by_model_any": {
+      "yolo11_int8": 43,
+      "yolo11_fp16": 41,
+      "cardd_seg_int8": 47
+    },
+    "pair_union_any": {
+      "yolo11_int8+cardd_seg_int8": 53,
+      "yolo11_fp16+cardd_seg_int8": 52,
+      "yolo11_int8+yolo11_fp16": 47
+    },
+    "pair_clean_fp": {
+      "yolo11_int8+cardd_seg_int8": {
+        "clean_n": 14,
+        "fp_n": 7
+      },
+      "yolo11_fp16+cardd_seg_int8": {
+        "clean_n": 14,
+        "fp_n": 7
+      },
+      "yolo11_int8+yolo11_fp16": {
+        "clean_n": 14,
+        "fp_n": 3
+      }
+    }
+  }
+}

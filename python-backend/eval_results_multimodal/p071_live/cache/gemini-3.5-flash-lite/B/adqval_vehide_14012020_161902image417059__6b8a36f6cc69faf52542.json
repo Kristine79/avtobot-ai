@@ -1,0 +1,118 @@
+{
+  "ok": true,
+  "provider": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "model_returned": "gemini-3.5-flash-lite",
+  "mode": "B",
+  "latency_ms": 8125.0,
+  "attempts": 1,
+  "error_kind": null,
+  "error": null,
+  "valid_json": true,
+  "valid_schema": true,
+  "usage": {
+    "prompt_tokens": 1606,
+    "completion_tokens": 527,
+    "total_tokens": 2133
+  },
+  "warnings": [],
+  "is_mock": false,
+  "images_count": 1,
+  "parsed": {
+    "schema_version": "p07.vision.v1",
+    "image_quality": "good",
+    "photo_sufficient": true,
+    "insufficiency_reasons": [],
+    "additional_views_recommended": true,
+    "recommended_views": [
+      "wider view of the side of the vehicle",
+      "close-up of the front door and rear door interface"
+    ],
+    "vehicle_view": "side",
+    "visible_parts": [
+      {
+        "part_name": "door",
+        "visibility": "clear",
+        "evidence": "Large central panel showing door surface, handle, and window sill trim."
+      },
+      {
+        "part_name": "door handle",
+        "visibility": "clear",
+        "evidence": "Chrome-accented door handle visible near the top right and upper left of the frame."
+      }
+    ],
+    "damage_present": "yes",
+    "damages": [
+      {
+        "damage_type": "dent",
+        "part_name": "door",
+        "approximate_location": "left and center of the image",
+        "visible_severity": "moderate",
+        "certainty": "certain",
+        "evidence": "Visible inward depression and indentation on the body panel, accompanied by handwritten pen markings.",
+        "artifact_likelihood": "none"
+      },
+      {
+        "damage_type": "scratch",
+        "part_name": "door",
+        "approximate_location": "lower middle of the image",
+        "visible_severity": "minor",
+        "certainty": "certain",
+        "evidence": "Surface abrasion and paint disturbance running horizontally across the dented area.",
+        "artifact_likelihood": "none"
+      }
+    ],
+    "artifacts": [
+      {
+        "kind": "other",
+        "location": "written text directly on the door panel",
+        "affects_interpretation": false
+      }
+    ],
+    "uncertainty_level": "low",
+    "uncertainty_reasons": [],
+    "limitations": [
+      "Cannot assess internal door components or structural reinforcement from this exterior view."
+    ],
+    "notes": [
+      "Handwritten annotations are present on the door panel in blue ink."
+    ]
+  },
+  "raw_text": "{\n  \"schema_version\": \"1.0\",\n  \"image_quality\": \"good\",\n  \"photo_sufficient\": true,\n  \"insufficiency_reasons\": [],\n  \"additional_views_recommended\": true,\n  \"recommended_views\": [\n    \"wider view of the side of the vehicle\",\n    \"close-up of the front door and rear door interface\"\n  ],\n  \"vehicle_view\": \"side\",\n  \"visible_parts\": [\n    {\n      \"part_name\": \"door\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Large central panel showing door surface, handle, and window sill trim.\"\n    },\n    {\n      \"part_name\": \"door handle\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Chrome-accented door handle visible near the top right and upper left of the frame.\"\n    }\n  ],\n  \"damage_present\": \"yes\",\n  \"damages\": [\n    {\n      \"damage_type\": \"dent\",\n      \"part_name\": \"door\",\n      \"approximate_location\": \"left and center of the image\",\n      \"visible_severity\": \"moderate\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Visible inward depression and indentation on the body panel, accompanied by handwritten pen markings.\",\n      \"artifact_likelihood\": \"none\"\n    },\n    {\n      \"damage_type\": \"scratch\",\n      \"part_name\": \"door\",\n      \"approximate_location\": \"lower middle of the image\",\n      \"visible_severity\": \"minor\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Surface abrasion and paint disturbance running horizontally across the dented area.\",\n      \"artifact_likelihood\": \"none\"\n    }\n  ],\n  \"artifacts\": [\n    {\n      \"kind\": \"other\",\n      \"location\": \"written text directly on the door panel\",\n      \"affects_interpretation\": false\n    }\n  ],\n  \"uncertainty_level\": \"low\",\n  \"uncertainty_reasons\": [],\n  \"limitations\": [\n    \"Cannot assess internal door components or structural reinforcement from this exterior view.\"\n  ],\n  \"notes\": [\n    \"Handwritten annotations are present on the door panel in blue ink.\"\n  ]\n}",
+  "cache_meta": {
+    "version": "p071.cache.v1",
+    "key_hash": "6b8a36f6cc69faf52542",
+    "material": "{\"image_id\": \"adqval_vehide_14012020_161902image417059\", \"images_sha256\": \"b656e3d79d47edbf092a07a0d3cac8b600dee09edd44eb2a93e90e53e5a31862\", \"mode\": \"B\", \"model_id\": \"gemini-3.5-flash-lite\", \"prompt_sha256\": \"ff0a8f6c48cf99f8727e1ea6e656bb355686cc4c6f3da9256c963ee7ba321ff4\", \"provider\": \"gemini\", \"response_model\": \"VisionAnalysis\", \"schema_sha256\": \"1602607f75dc99a1f5089b1e28c8406bd15ada605dae69bce0358ed0e0f83ba6\", \"version\": \"p071.cache.v1\"}",
+    "cached_utc": "2026-12-26T20:51:55.900824+00:00",
+    "image_id": "adqval_vehide_14012020_161902image417059",
+    "mode": "B",
+    "model_id": "gemini-3.5-flash-lite",
+    "response_model": "VisionAnalysis"
+  },
+  "accounting_delta": {
+    "attempts": 1.0,
+    "successful_calls": 1.0,
+    "failed_calls": 0.0,
+    "failed_attempts": 0.0,
+    "retries": 0.0,
+    "rate_limit_waits": 1.0,
+    "rate_limit_wait_seconds": 5.281,
+    "backoff_waits": 0.0,
+    "backoff_seconds": 0.0,
+    "json_parsed_responses": 1.0,
+    "invalid_json_responses": 0.0,
+    "schema_valid_responses": 1.0,
+    "schema_validation_failures": 0.0,
+    "usage_reported_responses": 1.0,
+    "prompt_tokens": 1606.0,
+    "completion_tokens": 527.0,
+    "total_tokens": 2133.0,
+    "images_sent": 1.0,
+    "image_bytes_sent": 28162.0,
+    "total_call_latency_ms": 8125.0,
+    "errors": {},
+    "returned_models": {
+      "gemini-3.5-flash-lite": 1
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "version": "p071.provider_checks.v1",
+  "checked_on": "2026-12-26",
+  "provider": "Google AI Studio / Gemini API",
+  "api_key_source": "local python-backend/.env P07_GEMINI_API_KEY (value not stored/printed)",
+  "billing": "No billing enabled by benchmark; no paid models/fallbacks used; only verified free-tier models allowlisted.",
+  "live_model_list_probe": {
+    "endpoint": "GET https://generativelanguage.googleapis.com/v1beta/models?pageSize=200",
+    "http_status": 200,
+    "total_models_returned": 75,
+    "probe_artifact": "eval_results_multimodal/p071_live/model_probe.json",
+    "selected_models_available": {
+      "gemini-3.8-flash": {
+        "display_name": "Gemini 3.8 Flash",
+        "supported_generation_methods": ["generateContent", "countTokens", "createCachedContent", "batchGenerateContent"],
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536,
+        "role": "most capable available free Flash model",
+        "free_tier_confirmed": true,
+        "free_tier_source": "https://ai.google.dev/gemini-api/docs/pricing (retrieved 2026-12-26): Free Tier 'Free of charge' for Gemini 3.8 Flash"
+      },
+      "gemini-3.5-flash-lite": {
+        "display_name": "Gemini 3.5 Flash Lite",
+        "supported_generation_methods": ["generateContent", "countTokens", "createCachedContent", "batchGenerateContent"],
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536,
+        "role": "free Flash-Lite model for comparison",
+        "free_tier_confirmed": true,
+        "free_tier_source": "https://ai.google.dev/gemini-api/docs/pricing (retrieved 2026-12-26): Free Tier 'Free of charge' for Gemini 3.5 Flash-Lite"
+      }
+    }
+  },
+  "image_support": {
+    "confirmed": true,
+    "source": "https://ai.google.dev/gemini-api/docs/image-understanding",
+    "formats": ["PNG", "JPEG", "WEBP", "HEIC", "HEIF"],
+    "inline_request_limit": "20 MB total inline request size",
+    "multiple_images_supported": true,
+    "adapter_limits": {"max_image_side_px": 1024, "max_image_bytes": 1500000, "max_images_per_request": 5}
+  },
+  "structured_output": {
+    "confirmed": true,
+    "source": "https://ai.google.dev/gemini-api/docs/structured-output",
+    "mechanism": "generationConfig.responseMimeType=application/json + responseJsonSchema; client-side Pydantic validation",
+    "schema_subset_limit": "JSON Schema subset; some constraints ignored server-side; validate client-side",
+    "live_observation": "Models returned syntactically valid JSON and schema-compliant fields, but emitted schema_version variants '1.0', '1.0.0', 'v1.0' despite schema const; normalized client-side without changing JSON schema/cache keys."
+  },
+  "free_quotas": {
+    "confirmed_free_tier": true,
+    "source": "https://ai.google.dev/gemini-api/docs/pricing and https://ai.google.dev/gemini-api/docs/rate-limits",
+    "rate_limits_documentation": "Exact active free-tier RPM/TPM/RPD are shown per project in AI Studio (https://aistudio.google.com/rate-limit); docs do not publish fixed numbers for these models; limits are not guaranteed and RPD resets at midnight Pacific.",
+    "enforcement_in_adapter": "Conservative local interval 8s between request starts; 429 rate_limited is not retried (retry_rate_limit=false for live runner) and stops further requests; all responses cached to avoid repeat quota spend.",
+    "free_tier_terms": "Free-tier content may be used to improve Google products; do not upload sensitive personal data.",
+    "region": "Russia is not in the official available-regions list; run key/requests in a supported region. No billing/payment attached by this script."
+  },
+  "sources": [
+    "https://ai.google.dev/gemini-api/docs/pricing",
+    "https://ai.google.dev/gemini-api/docs/rate-limits",
+    "https://ai.google.dev/gemini-api/docs/available-regions",
+    "https://ai.google.dev/gemini-api/docs/structured-output",
+    "https://ai.google.dev/gemini-api/docs/image-understanding"
+  ]
+}

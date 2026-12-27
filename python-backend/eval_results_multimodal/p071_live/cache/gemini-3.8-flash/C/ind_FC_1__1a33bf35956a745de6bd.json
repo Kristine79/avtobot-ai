@@ -1,0 +1,147 @@
+{
+  "ok": true,
+  "provider": "gemini",
+  "model_id": "gemini-3.8-flash",
+  "model_returned": "gemini-3.8-flash",
+  "mode": "C",
+  "latency_ms": 45484.0,
+  "attempts": 1,
+  "error_kind": null,
+  "error": null,
+  "valid_json": true,
+  "valid_schema": true,
+  "usage": {
+    "prompt_tokens": 2858,
+    "completion_tokens": 1397,
+    "total_tokens": 4255
+  },
+  "warnings": [
+    "revalidated_offline_after_version_normalization"
+  ],
+  "is_mock": false,
+  "images_count": 1,
+  "parsed": {
+    "schema_version": "p07.vision.v1",
+    "image_quality": "good",
+    "photo_sufficient": true,
+    "insufficiency_reasons": [],
+    "additional_views_recommended": true,
+    "recommended_views": [
+      "close-up photo of the deformed hood leading edge",
+      "close-up of the scuffed upper front bumper cover above the grille",
+      "under-hood inspection view to check latch and radiator support alignment"
+    ],
+    "vehicle_view": "front",
+    "visible_parts": [
+      {
+        "part_name": "hood",
+        "visibility": "clear",
+        "evidence": "Entire front surface and leading edge of the white hood are visible across the center and upper image."
+      },
+      {
+        "part_name": "front bumper",
+        "visibility": "clear",
+        "evidence": "Front bumper cover, upper fascia area surrounding the emblem, and lower valance are visible across the center and lower image."
+      },
+      {
+        "part_name": "radiator grille",
+        "visibility": "clear",
+        "evidence": "Central grille with chrome/metallic inserts located between the headlights and below the hood/emblem."
+      },
+      {
+        "part_name": "front left headlight",
+        "visibility": "clear",
+        "evidence": "Headlight assembly mounted on the vehicle's right side (viewer's left)."
+      },
+      {
+        "part_name": "front right headlight",
+        "visibility": "clear",
+        "evidence": "Headlight assembly mounted on the vehicle's left side (viewer's right)."
+      },
+      {
+        "part_name": "windshield",
+        "visibility": "clear",
+        "evidence": "Upper portion of the windshield visible behind the hood."
+      }
+    ],
+    "damage_present": "yes",
+    "damages": [
+      {
+        "damage_type": "dent",
+        "part_name": "hood",
+        "approximate_location": "center-left, along the lower leading edge of the hood",
+        "visible_severity": "moderate",
+        "certainty": "certain",
+        "evidence": "A distinct upward deformation and buckling along the lower lip/edge of the hood directly left of the central emblem.",
+        "artifact_likelihood": "none"
+      },
+      {
+        "damage_type": "scratch",
+        "part_name": "front bumper",
+        "approximate_location": "center-left, on the bumper panel directly below the hood crease and to the left of the emblem",
+        "visible_severity": "moderate",
+        "certainty": "certain",
+        "evidence": "Multiple scuff marks, scratches, and chipped/flaking white paint on the bumper surface above the grille.",
+        "artifact_likelihood": "none"
+      }
+    ],
+    "artifacts": [
+      {
+        "kind": "reflection",
+        "location": "across windshield and hood surface",
+        "affects_interpretation": false
+      },
+      {
+        "kind": "shadow",
+        "location": "under the hood edge and inside the lower bumper air dam",
+        "affects_interpretation": false
+      }
+    ],
+    "uncertainty_level": "low",
+    "uncertainty_reasons": [],
+    "limitations": [
+      "Internal radiator, radiator support, and latch mechanism condition cannot be determined from this exterior angle.",
+      "Bumper mounting clips and internal bracket integrity behind the bumper cover cannot be inspected."
+    ],
+    "notes": [
+      "Impact appears localized to the leading edge of the hood and upper bumper fascia left of center."
+    ]
+  },
+  "raw_text": "{\n  \"schema_version\": \"1.0\",\n  \"image_quality\": \"good\",\n  \"photo_sufficient\": true,\n  \"insufficiency_reasons\": [],\n  \"additional_views_recommended\": true,\n  \"recommended_views\": [\n    \"close-up photo of the deformed hood leading edge\",\n    \"close-up of the scuffed upper front bumper cover above the grille\",\n    \"under-hood inspection view to check latch and radiator support alignment\"\n  ],\n  \"vehicle_view\": \"front\",\n  \"visible_parts\": [\n    {\n      \"part_name\": \"hood\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Entire front surface and leading edge of the white hood are visible across the center and upper image.\"\n    },\n    {\n      \"part_name\": \"front bumper\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Front bumper cover, upper fascia area surrounding the emblem, and lower valance are visible across the center and lower image.\"\n    },\n    {\n      \"part_name\": \"radiator grille\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Central grille with chrome/metallic inserts located between the headlights and below the hood/emblem.\"\n    },\n    {\n      \"part_name\": \"front left headlight\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Headlight assembly mounted on the vehicle's right side (viewer's left).\"\n    },\n    {\n      \"part_name\": \"front right headlight\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Headlight assembly mounted on the vehicle's left side (viewer's right).\"\n    },\n    {\n      \"part_name\": \"windshield\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Upper portion of the windshield visible behind the hood.\"\n    }\n  ],\n  \"damage_present\": \"yes\",\n  \"damages\": [\n    {\n      \"damage_type\": \"dent\",\n      \"part_name\": \"hood\",\n      \"approximate_location\": \"center-left, along the lower leading edge of the hood\",\n      \"visible_severity\": \"moderate\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"A distinct upward deformation and buckling along the lower lip/edge of the hood directly left of the central emblem.\",\n      \"artifact_likelihood\": \"none\"\n    },\n    {\n      \"damage_type\": \"scratch\",\n      \"part_name\": \"front bumper\",\n      \"approximate_location\": \"center-left, on the bumper panel directly below the hood crease and to the left of the emblem\",\n      \"visible_severity\": \"moderate\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Multiple scuff marks, scratches, and chipped/flaking white paint on the bumper surface above the grille.\",\n      \"artifact_likelihood\": \"none\"\n    }\n  ],\n  \"artifacts\": [\n    {\n      \"kind\": \"reflection\",\n      \"location\": \"across windshield and hood surface\",\n      \"affects_interpretation\": false\n    },\n    {\n      \"kind\": \"shadow\",\n      \"location\": \"under the hood edge and inside the lower bumper air dam\",\n      \"affects_interpretation\": false\n    }\n  ],\n  \"uncertainty_level\": \"low\",\n  \"uncertainty_reasons\": [],\n  \"limitations\": [\n    \"Internal radiator, radiator support, and latch mechanism condition cannot be determined from this exterior angle.\",\n    \"Bumper mounting clips and internal bracket integrity behind the bumper cover cannot be inspected.\"\n  ],\n  \"notes\": [\n    \"Impact appears localized to the leading edge of the hood and upper bumper fascia left of center.\"\n  ]\n}",
+  "cache_meta": {
+    "version": "p071.cache.v1",
+    "key_hash": "1a33bf35956a745de6bd",
+    "material": "{\"image_id\": \"ind_FC_1\", \"images_sha256\": \"9dc2fd8a36a9bbbb25734e6b2891d1aee060735ac8dfacc30615402d6ecfa46d\", \"mode\": \"C\", \"model_id\": \"gemini-3.8-flash\", \"prompt_sha256\": \"2aacb78e049caf396c29c74928d1aaa06b1ec196df113b8cb487c7e5aa712afe\", \"provider\": \"gemini\", \"response_model\": \"VisionAnalysis\", \"schema_sha256\": \"1602607f75dc99a1f5089b1e28c8406bd15ada605dae69bce0358ed0e0f83ba6\", \"version\": \"p071.cache.v1\"}",
+    "cached_utc": "2026-12-26T20:50:23.660703+00:00",
+    "image_id": "ind_FC_1",
+    "mode": "C",
+    "model_id": "gemini-3.8-flash",
+    "response_model": "VisionAnalysis"
+  },
+  "accounting_delta": {
+    "attempts": 1.0,
+    "successful_calls": 1,
+    "failed_calls": 0,
+    "failed_attempts": 0,
+    "retries": 0.0,
+    "rate_limit_waits": 0.0,
+    "rate_limit_wait_seconds": 0.0,
+    "backoff_waits": 0.0,
+    "backoff_seconds": 0.0,
+    "json_parsed_responses": 1.0,
+    "invalid_json_responses": 0.0,
+    "schema_valid_responses": 1,
+    "schema_validation_failures": 0,
+    "usage_reported_responses": 1.0,
+    "prompt_tokens": 2858.0,
+    "completion_tokens": 1397.0,
+    "total_tokens": 4255.0,
+    "images_sent": 1.0,
+    "image_bytes_sent": 65448.0,
+    "total_call_latency_ms": 45484.0,
+    "errors": {},
+    "returned_models": {
+      "gemini-3.8-flash": 1
+    }
+  }
+}

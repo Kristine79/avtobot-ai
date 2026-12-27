@@ -1,0 +1,292 @@
+{
+  "version": "p072.holdout_audit.v1",
+  "generated_on": "2026-12-27",
+  "no_model_predictions_opened": true,
+  "no_api_calls": true,
+  "counts": {
+    "dev_images": 14,
+    "final_images": 40,
+    "all_known_images": 113,
+    "missing_image_files": []
+  },
+  "overlap": {
+    "id_overlap_dev_final": [],
+    "exact_sha256_overlap_dev_final": [],
+    "exact_duplicates_all": [],
+    "exact_duplicates_within_final": [],
+    "dhash_candidate_pairs_dev_final_le24": [],
+    "closest_dhash_pairs_dev_final_top10": [
+      {
+        "dev": "ind_RC_1",
+        "final": "ind_RC_4",
+        "dhash_distance": 94
+      },
+      {
+        "dev": "drbimmer_R_Normal_RN_101",
+        "final": "ind_RC_2",
+        "dhash_distance": 96
+      },
+      {
+        "dev": "adqval_vehide_31012020_083907image520779",
+        "final": "adqval_vehide_09032020_140053image395818",
+        "dhash_distance": 100
+      },
+      {
+        "dev": "drbimmer_R_Normal_RN_101",
+        "final": "ind_FN_1",
+        "dhash_distance": 101
+      },
+      {
+        "dev": "hard_existing_damage_01009",
+        "final": "ind_RC_2",
+        "dhash_distance": 102
+      },
+      {
+        "dev": "vehide_27102020_150009image94508",
+        "final": "adqval_vehide_07012020_084629image782254",
+        "dhash_distance": 102
+      },
+      {
+        "dev": "drbimmer_R_Normal_RN_101",
+        "final": "ind_RC_4",
+        "dhash_distance": 103
+      },
+      {
+        "dev": "ind_FC_1",
+        "final": "ind_FB_5",
+        "dhash_distance": 103
+      },
+      {
+        "dev": "ind_RC_1",
+        "final": "ind_RC_2",
+        "dhash_distance": 103
+      },
+      {
+        "dev": "adqval_vehide_31012020_083907image520779",
+        "final": "ind_RB_3",
+        "dhash_distance": 104
+      }
+    ],
+    "min_dhash_distance_dev_final": 94,
+    "dhash_candidate_pairs_within_final_le24": [],
+    "closest_dhash_pairs_within_final_top10": [
+      {
+        "a": "adqval_vehide_06012020_095206image610450",
+        "b": "adqval_vehide_16112020_100414image218819",
+        "dhash_distance": 93
+      },
+      {
+        "a": "adqval_vehide_06012020_095206image610450",
+        "b": "adqval_vehide_09012020_092011image675854",
+        "dhash_distance": 95
+      },
+      {
+        "a": "adqval_vehide_09012020_092011image675854",
+        "b": "ind_RN_2",
+        "dhash_distance": 98
+      },
+      {
+        "a": "hard_existing_damage_01105",
+        "b": "ind_FN_4",
+        "dhash_distance": 98
+      },
+      {
+        "a": "adqval_vehide_09032020_140053image395818",
+        "b": "vehide_11012020_145230image276137",
+        "dhash_distance": 99
+      },
+      {
+        "a": "ind_RN_14",
+        "b": "vehide_06012020_113108image505739",
+        "dhash_distance": 99
+      },
+      {
+        "a": "hard_existing_damage_01179",
+        "b": "ind_RN_14",
+        "dhash_distance": 100
+      },
+      {
+        "a": "ind_FB_2",
+        "b": "ind_FC_5",
+        "dhash_distance": 100
+      },
+      {
+        "a": "hard_existing_damage_01105",
+        "b": "hard_existing_damage_01179",
+        "dhash_distance": 101
+      },
+      {
+        "a": "ind_FC_2",
+        "b": "ind_RC_3",
+        "dhash_distance": 101
+      }
+    ],
+    "dhash_bit_length": 256,
+    "dhash_note": "dHash is a perceptual similarity screen (256 bits); distance is approximate and not proof of same vehicle. Exact duplicates are checked by SHA256.",
+    "series_overlap_dev_final": [
+      {
+        "series_type": "hard_existing_damage_prefix",
+        "series_key": "hard_existing_damage",
+        "dev_ids": [
+          "hard_existing_damage_01009"
+        ],
+        "final_ids": [
+          "hard_existing_damage_01105",
+          "hard_existing_damage_01179"
+        ]
+      },
+      {
+        "series_type": "independent_category",
+        "series_key": "ind_FB",
+        "dev_ids": [
+          "ind_FB_1"
+        ],
+        "final_ids": [
+          "ind_FB_2",
+          "ind_FB_3",
+          "ind_FB_4",
+          "ind_FB_5"
+        ]
+      },
+      {
+        "series_type": "independent_category",
+        "series_key": "ind_FC",
+        "dev_ids": [
+          "ind_FC_1"
+        ],
+        "final_ids": [
+          "ind_FC_2",
+          "ind_FC_3",
+          "ind_FC_4",
+          "ind_FC_5"
+        ]
+      },
+      {
+        "series_type": "independent_category",
+        "series_key": "ind_RB",
+        "dev_ids": [
+          "ind_RB_1"
+        ],
+        "final_ids": [
+          "ind_RB_2",
+          "ind_RB_3",
+          "ind_RB_4",
+          "ind_RB_5"
+        ]
+      },
+      {
+        "series_type": "independent_category",
+        "series_key": "ind_RC",
+        "dev_ids": [
+          "ind_RC_1"
+        ],
+        "final_ids": [
+          "ind_RC_2",
+          "ind_RC_3",
+          "ind_RC_4",
+          "ind_RC_5"
+        ]
+      },
+      {
+        "series_type": "other",
+        "series_key": "drbimmer",
+        "dev_ids": [
+          "drbimmer_F_Normal_FN_101",
+          "drbimmer_R_Normal_RN_101"
+        ],
+        "final_ids": [
+          "drbimmer_F_Normal_FN_324",
+          "drbimmer_R_Normal_RN_234"
+        ]
+      },
+      {
+        "series_type": "vehide_date",
+        "series_key": "adqval_vehide_02012020",
+        "dev_ids": [
+          "adqval_vehide_02012020_103156image673083"
+        ],
+        "final_ids": [
+          "adqval_vehide_02012020_141737image209389"
+        ]
+      },
+      {
+        "series_type": "vehide_date",
+        "series_key": "adqval_vehide_06012020",
+        "dev_ids": [
+          "adqval_vehide_06012020_092915image418111"
+        ],
+        "final_ids": [
+          "adqval_vehide_06012020_095206image610450"
+        ]
+      }
+    ],
+    "series_group_counts_dev": {
+      "vehide_date": 7,
+      "other": 2,
+      "hard_existing_damage_prefix": 1,
+      "independent_category": 4
+    },
+    "series_group_counts_final": {
+      "vehide_date": 8,
+      "other": 2,
+      "hard_existing_damage_prefix": 2,
+      "independent_category": 24,
+      "stanford_cars_split": 3,
+      "wikimedia": 1
+    },
+    "vehicle_level_note": "Source manifests do not provide a vehicle VIN/ID; vehicle-level independence cannot be guaranteed from filenames or image hashes. Shared filename-series prefixes are reported above; they may contain different vehicles/photos."
+  },
+  "final_holdout_distribution_from_frozen_manifest": {
+    "sources": {
+      "DrBimmer/comprehensive-car-damage (HF dataset, MIT, coarse manual class label)": 24,
+      "DrBimmer/comprehensive-car-damage (HF dataset, MIT, manual annotations)": 2,
+      "Stanford Cars test split (tanganke/stanford_cars HF dataset)": 2,
+      "Stanford Cars (HF dataset tanganke/stanford_cars)": 1,
+      "Wikimedia Commons (CC BY-SA 4.0)": 1,
+      "tugberkkalay/autodamageiq-vehicle-damage-dataset val (CC-BY-4.0, VehiDE origin) via benchmark samples.csv": 6,
+      "tugberkkalay/autodamageiq-vehicle-damage-dataset (val, VehiDE origin)": 2,
+      "AutoDamageIQ train (CarDD-origin, CC-BY-4.0) via benchmark hard manifest": 2
+    },
+    "coarse_source_categories": {
+      "F_Breakage": 4,
+      "F_Crushed": 4,
+      "F_Normal": 5,
+      "R_Breakage": 4,
+      "R_Crushed": 4,
+      "R_Normal": 5,
+      "intact": 2,
+      "existing_21": 4,
+      "scratch": 2,
+      "dent": 2,
+      "crack": 1,
+      "glass_shatter": 1,
+      "lamp_broken": 1,
+      "tire_flat": 1
+    },
+    "annotation_template_status_counts": {
+      "pending_manual_review": 40
+    }
+  },
+  "dev_distribution": {
+    "damage_present_true": 12,
+    "damage_present_false": 2,
+    "damage_units": 15,
+    "difficulty_tags": {
+      "close_up": 8,
+      "dataset_label_disagrees_with_visible_evidence": 1,
+      "fender_absent_from_cv_classes": 2,
+      "parts_model_zero_parts": 2,
+      "lamp_glass_close_up": 1,
+      "strong_reflections": 1,
+      "clean_vehicle": 2,
+      "multiple_damages": 3,
+      "part_junction": 1,
+      "parts_model_misses_parts": 1,
+      "front_close_up": 1,
+      "rear_three_quarter": 2,
+      "multi_part_boundary": 1,
+      "seam_junction": 1,
+      "glass_dominant": 1
+    }
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "ok": true,
+  "provider": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "model_returned": "gemini-3.5-flash-lite",
+  "mode": "B",
+  "latency_ms": 7656.0,
+  "attempts": 1,
+  "error_kind": null,
+  "error": null,
+  "valid_json": true,
+  "valid_schema": true,
+  "usage": {
+    "prompt_tokens": 1606,
+    "completion_tokens": 701,
+    "total_tokens": 2307
+  },
+  "warnings": [
+    "revalidated_offline_after_version_normalization"
+  ],
+  "is_mock": false,
+  "images_count": 1,
+  "parsed": {
+    "schema_version": "p07.vision.v1",
+    "image_quality": "good",
+    "photo_sufficient": true,
+    "insufficiency_reasons": [],
+    "additional_views_recommended": true,
+    "recommended_views": [
+      "close-up of hood damage and front grille area",
+      "front-side angle view"
+    ],
+    "vehicle_view": "front",
+    "visible_parts": [
+      {
+        "part_name": "hood",
+        "visibility": "clear",
+        "evidence": "Large central panel clearly showing deformation and paint damage at the front edge."
+      },
+      {
+        "part_name": "front grille",
+        "visibility": "clear",
+        "evidence": "Large grille assembly with chrome surround positioned centrally below the hood."
+      },
+      {
+        "part_name": "front bumper",
+        "visibility": "clear",
+        "evidence": "Lower front bumper assembly visible below the grille and headlights."
+      },
+      {
+        "part_name": "front light",
+        "visibility": "clear",
+        "evidence": "Headlights visible on both the left and right sides of the front fascia."
+      },
+      {
+        "part_name": "windshield",
+        "visibility": "partial",
+        "evidence": "Upper portion of the windshield visible at the top edge of the frame."
+      }
+    ],
+    "damage_present": "yes",
+    "damages": [
+      {
+        "damage_type": "dent",
+        "part_name": "hood",
+        "approximate_location": "center top edge of the grille, slightly to the left",
+        "visible_severity": "moderate",
+        "certainty": "certain",
+        "evidence": "Visible inward bending and creasing of the metal sheet along the front edge of the hood.",
+        "artifact_likelihood": "none"
+      },
+      {
+        "damage_type": "paint_damage",
+        "part_name": "hood",
+        "approximate_location": "upper left area above the grille",
+        "visible_severity": "minor",
+        "certainty": "certain",
+        "evidence": "Chipped paint and surface scuffing visible adjacent to the dented area.",
+        "artifact_likelihood": "none"
+      }
+    ],
+    "artifacts": [
+      {
+        "kind": "glare",
+        "location": "upper center of the hood and windshield",
+        "affects_interpretation": false
+      },
+      {
+        "kind": "shadow",
+        "location": "lower areas under the front bumper",
+        "affects_interpretation": false
+      }
+    ],
+    "uncertainty_level": "low",
+    "uncertainty_reasons": [],
+    "limitations": [
+      "Internal mechanical or structural damage cannot be assessed from exterior photos."
+    ],
+    "notes": [
+      "Visible damage is concentrated on the front edge of the hood above the grille."
+    ]
+  },
+  "raw_text": "{\n  \"schema_version\": \"1.0\",\n  \"image_quality\": \"good\",\n  \"photo_sufficient\": true,\n  \"insufficiency_reasons\": [],\n  \"additional_views_recommended\": true,\n  \"recommended_views\": [\n    \"close-up of hood damage and front grille area\",\n    \"front-side angle view\"\n  ],\n  \"vehicle_view\": \"front\",\n  \"visible_parts\": [\n    {\n      \"part_name\": \"hood\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Large central panel clearly showing deformation and paint damage at the front edge.\"\n    },\n    {\n      \"part_name\": \"front grille\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Large grille assembly with chrome surround positioned centrally below the hood.\"\n    },\n    {\n      \"part_name\": \"front bumper\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Lower front bumper assembly visible below the grille and headlights.\"\n    },\n    {\n      \"part_name\": \"front light\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Headlights visible on both the left and right sides of the front fascia.\"\n    },\n    {\n      \"part_name\": \"windshield\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Upper portion of the windshield visible at the top edge of the frame.\"\n    }\n  ],\n  \"damage_present\": \"yes\",\n  \"damages\": [\n    {\n      \"damage_type\": \"dent\",\n      \"part_name\": \"hood\",\n      \"approximate_location\": \"center top edge of the grille, slightly to the left\",\n      \"visible_severity\": \"moderate\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Visible inward bending and creasing of the metal sheet along the front edge of the hood.\",\n      \"artifact_likelihood\": \"none\"\n    },\n    {\n      \"damage_type\": \"paint_damage\",\n      \"part_name\": \"hood\",\n      \"approximate_location\": \"upper left area above the grille\",\n      \"visible_severity\": \"minor\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Chipped paint and surface scuffing visible adjacent to the dented area.\",\n      \"artifact_likelihood\": \"none\"\n    }\n  ],\n  \"artifacts\": [\n    {\n      \"kind\": \"glare\",\n      \"location\": \"upper center of the hood and windshield\",\n      \"affects_interpretation\": false\n    },\n    {\n      \"kind\": \"shadow\",\n      \"location\": \"lower areas under the front bumper\",\n      \"affects_interpretation\": false\n    }\n  ],\n  \"uncertainty_level\": \"low\",\n  \"uncertainty_reasons\": [],\n  \"limitations\": [\n    \"Internal mechanical or structural damage cannot be assessed from exterior photos.\"\n  ],\n  \"notes\": [\n    \"Visible damage is concentrated on the front edge of the hood above the grille.\"\n  ]\n}",
+  "cache_meta": {
+    "version": "p071.cache.v1",
+    "key_hash": "23a25d1255b4e5548b0e",
+    "material": "{\"image_id\": \"ind_FC_1\", \"images_sha256\": \"9dc2fd8a36a9bbbb25734e6b2891d1aee060735ac8dfacc30615402d6ecfa46d\", \"mode\": \"B\", \"model_id\": \"gemini-3.5-flash-lite\", \"prompt_sha256\": \"ff0a8f6c48cf99f8727e1ea6e656bb355686cc4c6f3da9256c963ee7ba321ff4\", \"provider\": \"gemini\", \"response_model\": \"VisionAnalysis\", \"schema_sha256\": \"1602607f75dc99a1f5089b1e28c8406bd15ada605dae69bce0358ed0e0f83ba6\", \"version\": \"p071.cache.v1\"}",
+    "cached_utc": "2026-12-26T20:50:42.183290+00:00",
+    "image_id": "ind_FC_1",
+    "mode": "B",
+    "model_id": "gemini-3.5-flash-lite",
+    "response_model": "VisionAnalysis"
+  },
+  "accounting_delta": {
+    "attempts": 1.0,
+    "successful_calls": 1,
+    "failed_calls": 0,
+    "failed_attempts": 0,
+    "retries": 0.0,
+    "rate_limit_waits": 1.0,
+    "rate_limit_wait_seconds": 5.172,
+    "backoff_waits": 0.0,
+    "backoff_seconds": 0.0,
+    "json_parsed_responses": 1.0,
+    "invalid_json_responses": 0.0,
+    "schema_valid_responses": 1,
+    "schema_validation_failures": 0,
+    "usage_reported_responses": 1.0,
+    "prompt_tokens": 1606.0,
+    "completion_tokens": 701.0,
+    "total_tokens": 2307.0,
+    "images_sent": 1.0,
+    "image_bytes_sent": 65448.0,
+    "total_call_latency_ms": 7656.0,
+    "errors": {},
+    "returned_models": {
+      "gemini-3.5-flash-lite": 1
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "ok": true,
+  "provider": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "model_returned": "gemini-3.5-flash-lite",
+  "mode": "B",
+  "latency_ms": 3172.0,
+  "attempts": 1,
+  "error_kind": null,
+  "error": null,
+  "valid_json": true,
+  "valid_schema": true,
+  "usage": {
+    "prompt_tokens": 1606,
+    "completion_tokens": 545,
+    "total_tokens": 2151
+  },
+  "warnings": [],
+  "is_mock": false,
+  "images_count": 1,
+  "parsed": {
+    "schema_version": "p07.vision.v1",
+    "image_quality": "good",
+    "photo_sufficient": true,
+    "insufficiency_reasons": [],
+    "additional_views_recommended": true,
+    "recommended_views": [
+      "wider view of the front section",
+      "view of the whole front side panel"
+    ],
+    "vehicle_view": "front_three_quarter",
+    "visible_parts": [
+      {
+        "part_name": "front light",
+        "visibility": "clear",
+        "evidence": "Clearly visible headlight assembly on the left side of the image."
+      },
+      {
+        "part_name": "front bumper",
+        "visibility": "partial",
+        "evidence": "Lower front portion below the headlight and fender."
+      },
+      {
+        "part_name": "front fender",
+        "visibility": "clear",
+        "evidence": "Red painted body panel surrounding the wheel arch and adjacent to the headlight."
+      },
+      {
+        "part_name": "hood",
+        "visibility": "partial",
+        "evidence": "Upper red painted panel above the headlight and fender."
+      },
+      {
+        "part_name": "wheel and tire",
+        "visibility": "partial",
+        "evidence": "Tire and alloy wheel visible at the bottom of the frame."
+      }
+    ],
+    "damage_present": "uncertain",
+    "damages": [],
+    "artifacts": [
+      {
+        "kind": "other",
+        "location": "Handwritten chalk or marker markings on the fender, front light, and bumper areas",
+        "affects_interpretation": true
+      },
+      {
+        "kind": "reflection",
+        "location": "Surface of the headlight and body panel reflecting the environment",
+        "affects_interpretation": true
+      }
+    ],
+    "uncertainty_level": "medium",
+    "uncertainty_reasons": [
+      "Handwritten marks on the car body obscure the surface condition and make it difficult to determine if there are actual scratches or paint damage underneath."
+    ],
+    "limitations": [
+      "Cannot determine exact extent of paint damage or scratches due to handwritten markings covering the panel."
+    ],
+    "notes": [
+      "The photo contains handwritten inscriptions or markings on the vehicle body."
+    ]
+  },
+  "raw_text": "{\n  \"schema_version\": \"1.0\",\n  \"image_quality\": \"good\",\n  \"photo_sufficient\": true,\n  \"insufficiency_reasons\": [],\n  \"additional_views_recommended\": true,\n  \"recommended_views\": [\n    \"wider view of the front section\",\n    \"view of the whole front side panel\"\n  ],\n  \"vehicle_view\": \"front_three_quarter\",\n  \"visible_parts\": [\n    {\n      \"part_name\": \"front light\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Clearly visible headlight assembly on the left side of the image.\"\n    },\n    {\n      \"part_name\": \"front bumper\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Lower front portion below the headlight and fender.\"\n    },\n    {\n      \"part_name\": \"front fender\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Red painted body panel surrounding the wheel arch and adjacent to the headlight.\"\n    },\n    {\n      \"part_name\": \"hood\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Upper red painted panel above the headlight and fender.\"\n    },\n    {\n      \"part_name\": \"wheel and tire\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Tire and alloy wheel visible at the bottom of the frame.\"\n    }\n  ],\n  \"damage_present\": \"uncertain\",\n  \"damages\": [],\n  \"artifacts\": [\n    {\n      \"kind\": \"other\",\n      \"location\": \"Handwritten chalk or marker markings on the fender, front light, and bumper areas\",\n      \"affects_interpretation\": true\n    },\n    {\n      \"kind\": \"reflection\",\n      \"location\": \"Surface of the headlight and body panel reflecting the environment\",\n      \"affects_interpretation\": true\n    }\n  ],\n  \"uncertainty_level\": \"medium\",\n  \"uncertainty_reasons\": [\n    \"Handwritten marks on the car body obscure the surface condition and make it difficult to determine if there are actual scratches or paint damage underneath.\"\n  ],\n  \"limitations\": [\n    \"Cannot determine exact extent of paint damage or scratches due to handwritten markings covering the panel.\"\n  ],\n  \"notes\": [\n    \"The photo contains handwritten inscriptions or markings on the vehicle body.\"\n  ]\n}",
+  "cache_meta": {
+    "version": "p071.cache.v1",
+    "key_hash": "5ce8244ba01e226851f1",
+    "material": "{\"image_id\": \"adqval_vehide_06012020_092915image418111\", \"images_sha256\": \"9904ed6bb6aa61c0e2d576c60d1e9fc03fd4bf7860b781dfb50835539d30f5e1\", \"mode\": \"B\", \"model_id\": \"gemini-3.5-flash-lite\", \"prompt_sha256\": \"ff0a8f6c48cf99f8727e1ea6e656bb355686cc4c6f3da9256c963ee7ba321ff4\", \"provider\": \"gemini\", \"response_model\": \"VisionAnalysis\", \"schema_sha256\": \"1602607f75dc99a1f5089b1e28c8406bd15ada605dae69bce0358ed0e0f83ba6\", \"version\": \"p071.cache.v1\"}",
+    "cached_utc": "2026-12-26T20:51:47.707853+00:00",
+    "image_id": "adqval_vehide_06012020_092915image418111",
+    "mode": "B",
+    "model_id": "gemini-3.5-flash-lite",
+    "response_model": "VisionAnalysis"
+  },
+  "accounting_delta": {
+    "attempts": 1.0,
+    "successful_calls": 1.0,
+    "failed_calls": 0.0,
+    "failed_attempts": 0.0,
+    "retries": 0.0,
+    "rate_limit_waits": 1.0,
+    "rate_limit_wait_seconds": 0.516,
+    "backoff_waits": 0.0,
+    "backoff_seconds": 0.0,
+    "json_parsed_responses": 1.0,
+    "invalid_json_responses": 0.0,
+    "schema_valid_responses": 1.0,
+    "schema_validation_failures": 0.0,
+    "usage_reported_responses": 1.0,
+    "prompt_tokens": 1606.0,
+    "completion_tokens": 545.0,
+    "total_tokens": 2151.0,
+    "images_sent": 1.0,
+    "image_bytes_sent": 40125.0,
+    "total_call_latency_ms": 3172.0,
+    "errors": {},
+    "returned_models": {
+      "gemini-3.5-flash-lite": 1
+    }
+  }
+}

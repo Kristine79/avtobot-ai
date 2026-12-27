@@ -1,0 +1,133 @@
+{
+  "ok": true,
+  "provider": "gemini",
+  "model_id": "gemini-3.8-flash",
+  "model_returned": "gemini-3.8-flash",
+  "mode": "C",
+  "latency_ms": 85656.0,
+  "attempts": 1,
+  "error_kind": null,
+  "error": null,
+  "valid_json": true,
+  "valid_schema": true,
+  "usage": {
+    "prompt_tokens": 2456,
+    "completion_tokens": 1787,
+    "total_tokens": 4243
+  },
+  "warnings": [
+    "revalidated_offline_after_version_normalization"
+  ],
+  "is_mock": false,
+  "images_count": 1,
+  "parsed": {
+    "schema_version": "p07.vision.v1",
+    "image_quality": "good",
+    "photo_sufficient": true,
+    "insufficiency_reasons": [],
+    "additional_views_recommended": false,
+    "recommended_views": [],
+    "vehicle_view": "front_three_quarter",
+    "visible_parts": [
+      {
+        "part_name": "hood",
+        "visibility": "clear",
+        "evidence": "Entire top surface of the hood is clearly visible with prominent reflections."
+      },
+      {
+        "part_name": "front bumper",
+        "visibility": "clear",
+        "evidence": "Front bumper cover and lower grille area fully visible across the front."
+      },
+      {
+        "part_name": "grille",
+        "visibility": "clear",
+        "evidence": "Upper mesh grille and surrounding trim with emblem clearly visible."
+      },
+      {
+        "part_name": "front left headlight",
+        "visibility": "clear",
+        "evidence": "Swept-back headlight housing on the vehicle left side is fully visible with clear lens."
+      },
+      {
+        "part_name": "windshield",
+        "visibility": "clear",
+        "evidence": "Front windshield glass visible with reflections and wipers at base."
+      },
+      {
+        "part_name": "front left wheel",
+        "visibility": "clear",
+        "evidence": "Alloy wheel and inflated tire on the front left clearly visible."
+      },
+      {
+        "part_name": "front left door",
+        "visibility": "partial",
+        "evidence": "Visible along the side profile."
+      },
+      {
+        "part_name": "side mirror",
+        "visibility": "clear",
+        "evidence": "Vehicle left side mirror housing clearly visible on the front door."
+      }
+    ],
+    "damage_present": "no",
+    "damages": [],
+    "artifacts": [
+      {
+        "kind": "reflection",
+        "location": "across hood and windshield",
+        "affects_interpretation": true
+      },
+      {
+        "kind": "glare",
+        "location": "pavement and lower side panels",
+        "affects_interpretation": false
+      }
+    ],
+    "uncertainty_level": "low",
+    "uncertainty_reasons": [],
+    "limitations": [
+      "Opposite side (vehicle right), rear, interior, and undercarriage cannot be assessed from this photo."
+    ],
+    "notes": [
+      "CV finding of scratch on the hood corresponds to curved environmental reflections on the glossy paint rather than genuine physical damage."
+    ]
+  },
+  "raw_text": "{\n  \"schema_version\": \"1.0.0\",\n  \"image_quality\": \"good\",\n  \"photo_sufficient\": true,\n  \"insufficiency_reasons\": [],\n  \"additional_views_recommended\": false,\n  \"recommended_views\": [],\n  \"vehicle_view\": \"front_three_quarter\",\n  \"visible_parts\": [\n    {\n      \"part_name\": \"hood\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Entire top surface of the hood is clearly visible with prominent reflections.\"\n    },\n    {\n      \"part_name\": \"front bumper\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Front bumper cover and lower grille area fully visible across the front.\"\n    },\n    {\n      \"part_name\": \"grille\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Upper mesh grille and surrounding trim with emblem clearly visible.\"\n    },\n    {\n      \"part_name\": \"front left headlight\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Swept-back headlight housing on the vehicle left side is fully visible with clear lens.\"\n    },\n    {\n      \"part_name\": \"windshield\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Front windshield glass visible with reflections and wipers at base.\"\n    },\n    {\n      \"part_name\": \"front left wheel\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Alloy wheel and inflated tire on the front left clearly visible.\"\n    },\n    {\n      \"part_name\": \"front left door\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Visible along the side profile.\"\n    },\n    {\n      \"part_name\": \"side mirror\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Vehicle left side mirror housing clearly visible on the front door.\"\n    }\n  ],\n  \"damage_present\": \"no\",\n  \"damages\": [],\n  \"artifacts\": [\n    {\n      \"kind\": \"reflection\",\n      \"location\": \"across hood and windshield\",\n      \"affects_interpretation\": true\n    },\n    {\n      \"kind\": \"glare\",\n      \"location\": \"pavement and lower side panels\",\n      \"affects_interpretation\": false\n    }\n  ],\n  \"uncertainty_level\": \"low\",\n  \"uncertainty_reasons\": [],\n  \"limitations\": [\n    \"Opposite side (vehicle right), rear, interior, and undercarriage cannot be assessed from this photo.\"\n  ],\n  \"notes\": [\n    \"CV finding of scratch on the hood corresponds to curved environmental reflections on the glossy paint rather than genuine physical damage.\"\n  ]\n}",
+  "cache_meta": {
+    "version": "p071.cache.v1",
+    "key_hash": "8ea4d2315e036f563379",
+    "material": "{\"image_id\": \"drbimmer_F_Normal_FN_101\", \"images_sha256\": \"cf373099478416b746805244787e3fa93d69a1fad89a7ea7bb86ef09f44ba638\", \"mode\": \"C\", \"model_id\": \"gemini-3.8-flash\", \"prompt_sha256\": \"3b0cd703f823001c79fd686875ac6fa858643038af2dfe192c05393411b2e359\", \"provider\": \"gemini\", \"response_model\": \"VisionAnalysis\", \"schema_sha256\": \"1602607f75dc99a1f5089b1e28c8406bd15ada605dae69bce0358ed0e0f83ba6\", \"version\": \"p071.cache.v1\"}",
+    "cached_utc": "2026-12-26T20:49:38.155108+00:00",
+    "image_id": "drbimmer_F_Normal_FN_101",
+    "mode": "C",
+    "model_id": "gemini-3.8-flash",
+    "response_model": "VisionAnalysis"
+  },
+  "accounting_delta": {
+    "attempts": 1.0,
+    "successful_calls": 1,
+    "failed_calls": 0,
+    "failed_attempts": 0,
+    "retries": 0.0,
+    "rate_limit_waits": 0.0,
+    "rate_limit_wait_seconds": 0.0,
+    "backoff_waits": 0.0,
+    "backoff_seconds": 0.0,
+    "json_parsed_responses": 1.0,
+    "invalid_json_responses": 0.0,
+    "schema_valid_responses": 1,
+    "schema_validation_failures": 0,
+    "usage_reported_responses": 1.0,
+    "prompt_tokens": 2456.0,
+    "completion_tokens": 1787.0,
+    "total_tokens": 4243.0,
+    "images_sent": 1.0,
+    "image_bytes_sent": 105474.0,
+    "total_call_latency_ms": 85656.0,
+    "errors": {},
+    "returned_models": {
+      "gemini-3.8-flash": 1
+    }
+  }
+}

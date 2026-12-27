@@ -1,0 +1,146 @@
+{
+  "ok": true,
+  "provider": "gemini",
+  "model_id": "gemini-3.8-flash",
+  "model_returned": "gemini-3.8-flash",
+  "mode": "C",
+  "latency_ms": 49890.0,
+  "attempts": 1,
+  "error_kind": null,
+  "error": null,
+  "valid_json": true,
+  "valid_schema": true,
+  "usage": {
+    "prompt_tokens": 2140,
+    "completion_tokens": 1922,
+    "total_tokens": 4062
+  },
+  "warnings": [
+    "revalidated_offline_after_version_normalization"
+  ],
+  "is_mock": false,
+  "images_count": 1,
+  "parsed": {
+    "schema_version": "p07.vision.v1",
+    "image_quality": "good",
+    "photo_sufficient": false,
+    "insufficiency_reasons": [
+      "The camera angle is steep and close-up, cutting off the full profile of the vehicle, the rear of the vehicle, and the full extent of the front door."
+    ],
+    "additional_views_recommended": true,
+    "recommended_views": [
+      "Full side profile of the vehicle showing both doors and adjacent panels straight-on",
+      "Close-up inspection of the door gap and lower rocker panel/running board mounting points"
+    ],
+    "vehicle_view": "side",
+    "visible_parts": [
+      {
+        "part_name": "rear door",
+        "visibility": "partial",
+        "evidence": "Orange side door panel extending from the vertical door seam across the center and right side of the frame."
+      },
+      {
+        "part_name": "front door",
+        "visibility": "partial",
+        "evidence": "Orange door panel on the left with door handle visible near the upper seam."
+      },
+      {
+        "part_name": "running board",
+        "visibility": "partial",
+        "evidence": "Black side step visible along the lower left edge below the doors."
+      },
+      {
+        "part_name": "side mirror",
+        "visibility": "partial",
+        "evidence": "Base and housing of the side mirror visible at the upper left edge."
+      },
+      {
+        "part_name": "tire",
+        "visibility": "partial",
+        "evidence": "Section of tire visible at the extreme lower left edge."
+      }
+    ],
+    "damage_present": "yes",
+    "damages": [
+      {
+        "damage_type": "dent",
+        "part_name": "rear door",
+        "approximate_location": "center-left of the image along the door seam",
+        "visible_severity": "severe",
+        "certainty": "certain",
+        "evidence": "Deep inward deformation, creasing, and metal buckling along the leading vertical edge and middle section of the door panel.",
+        "artifact_likelihood": "none"
+      },
+      {
+        "damage_type": "paint_damage",
+        "part_name": "rear door",
+        "approximate_location": "center-left across the creased dent",
+        "visible_severity": "moderate",
+        "certainty": "certain",
+        "evidence": "Paint abrasion and gouging exposing the lighter undercoat along the upper crease of the dent.",
+        "artifact_likelihood": "none"
+      },
+      {
+        "damage_type": "scratch",
+        "part_name": "rear door",
+        "approximate_location": "lower center to bottom of the door panel",
+        "visible_severity": "minor",
+        "certainty": "certain",
+        "evidence": "Thin, light-colored diagonal scratch mark running downward through the paint finish.",
+        "artifact_likelihood": "reflection"
+      }
+    ],
+    "artifacts": [
+      {
+        "kind": "reflection",
+        "location": "across the center and right glossy surfaces of the door panel",
+        "affects_interpretation": true
+      }
+    ],
+    "uncertainty_level": "low",
+    "uncertainty_reasons": [],
+    "limitations": [
+      "Internal door mechanisms, intrusion beams, and structural hinge pillars cannot be assessed from this external photograph."
+    ],
+    "notes": [
+      "Prominent reflections of people standing nearby appear on the glossy orange finish; care was taken to distinguish these reflections from surface damage."
+    ]
+  },
+  "raw_text": "{\n  \"schema_version\": \"1.0\",\n  \"image_quality\": \"good\",\n  \"photo_sufficient\": false,\n  \"insufficiency_reasons\": [\n    \"The camera angle is steep and close-up, cutting off the full profile of the vehicle, the rear of the vehicle, and the full extent of the front door.\"\n  ],\n  \"additional_views_recommended\": true,\n  \"recommended_views\": [\n    \"Full side profile of the vehicle showing both doors and adjacent panels straight-on\",\n    \"Close-up inspection of the door gap and lower rocker panel/running board mounting points\"\n  ],\n  \"vehicle_view\": \"side\",\n  \"visible_parts\": [\n    {\n      \"part_name\": \"rear door\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Orange side door panel extending from the vertical door seam across the center and right side of the frame.\"\n    },\n    {\n      \"part_name\": \"front door\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Orange door panel on the left with door handle visible near the upper seam.\"\n    },\n    {\n      \"part_name\": \"running board\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Black side step visible along the lower left edge below the doors.\"\n    },\n    {\n      \"part_name\": \"side mirror\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Base and housing of the side mirror visible at the upper left edge.\"\n    },\n    {\n      \"part_name\": \"tire\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Section of tire visible at the extreme lower left edge.\"\n    }\n  ],\n  \"damage_present\": \"yes\",\n  \"damages\": [\n    {\n      \"damage_type\": \"dent\",\n      \"part_name\": \"rear door\",\n      \"approximate_location\": \"center-left of the image along the door seam\",\n      \"visible_severity\": \"severe\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Deep inward deformation, creasing, and metal buckling along the leading vertical edge and middle section of the door panel.\",\n      \"artifact_likelihood\": \"none\"\n    },\n    {\n      \"damage_type\": \"paint_damage\",\n      \"part_name\": \"rear door\",\n      \"approximate_location\": \"center-left across the creased dent\",\n      \"visible_severity\": \"moderate\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Paint abrasion and gouging exposing the lighter undercoat along the upper crease of the dent.\",\n      \"artifact_likelihood\": \"none\"\n    },\n    {\n      \"damage_type\": \"scratch\",\n      \"part_name\": \"rear door\",\n      \"approximate_location\": \"lower center to bottom of the door panel\",\n      \"visible_severity\": \"minor\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Thin, light-colored diagonal scratch mark running downward through the paint finish.\",\n      \"artifact_likelihood\": \"reflection\"\n    }\n  ],\n  \"artifacts\": [\n    {\n      \"kind\": \"reflection\",\n      \"location\": \"across the center and right glossy surfaces of the door panel\",\n      \"affects_interpretation\": true\n    }\n  ],\n  \"uncertainty_level\": \"low\",\n  \"uncertainty_reasons\": [],\n  \"limitations\": [\n    \"Internal door mechanisms, intrusion beams, and structural hinge pillars cannot be assessed from this external photograph.\"\n  ],\n  \"notes\": [\n    \"Prominent reflections of people standing nearby appear on the glossy orange finish; care was taken to distinguish these reflections from surface damage.\"\n  ]\n}",
+  "cache_meta": {
+    "version": "p071.cache.v1",
+    "key_hash": "46d33823b0459c1c3dbb",
+    "material": "{\"image_id\": \"adqval_vehide_31012020_083907image520779\", \"images_sha256\": \"3b5101fbe86d43b49565e8eb7f2421d6847a24945430826a856a0293916672f2\", \"mode\": \"C\", \"model_id\": \"gemini-3.8-flash\", \"prompt_sha256\": \"51b9c78e5b5b2ff12c67f4b3eb63714325ffd92577693eab13c1310b0f59a94b\", \"provider\": \"gemini\", \"response_model\": \"VisionAnalysis\", \"schema_sha256\": \"1602607f75dc99a1f5089b1e28c8406bd15ada605dae69bce0358ed0e0f83ba6\", \"version\": \"p071.cache.v1\"}",
+    "cached_utc": "2026-12-26T20:48:12.450109+00:00",
+    "image_id": "adqval_vehide_31012020_083907image520779",
+    "mode": "C",
+    "model_id": "gemini-3.8-flash",
+    "response_model": "VisionAnalysis"
+  },
+  "accounting_delta": {
+    "attempts": 1.0,
+    "successful_calls": 1,
+    "failed_calls": 0,
+    "failed_attempts": 0,
+    "retries": 0.0,
+    "rate_limit_waits": 0.0,
+    "rate_limit_wait_seconds": 0.0,
+    "backoff_waits": 0.0,
+    "backoff_seconds": 0.0,
+    "json_parsed_responses": 1.0,
+    "invalid_json_responses": 0.0,
+    "schema_valid_responses": 1,
+    "schema_validation_failures": 0,
+    "usage_reported_responses": 1.0,
+    "prompt_tokens": 2140.0,
+    "completion_tokens": 1922.0,
+    "total_tokens": 4062.0,
+    "images_sent": 1.0,
+    "image_bytes_sent": 46870.0,
+    "total_call_latency_ms": 49890.0,
+    "errors": {},
+    "returned_models": {
+      "gemini-3.8-flash": 1
+    }
+  }
+}

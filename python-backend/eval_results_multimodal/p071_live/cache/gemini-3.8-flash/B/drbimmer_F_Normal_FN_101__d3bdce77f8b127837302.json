@@ -1,0 +1,166 @@
+{
+  "ok": true,
+  "provider": "gemini",
+  "model_id": "gemini-3.8-flash",
+  "model_returned": "gemini-3.8-flash",
+  "mode": "B",
+  "latency_ms": 33781.0,
+  "attempts": 1,
+  "error_kind": null,
+  "error": null,
+  "valid_json": true,
+  "valid_schema": true,
+  "usage": {
+    "prompt_tokens": 1606,
+    "completion_tokens": 1503,
+    "total_tokens": 3109
+  },
+  "warnings": [
+    "revalidated_offline_after_version_normalization"
+  ],
+  "is_mock": false,
+  "images_count": 1,
+  "parsed": {
+    "schema_version": "p07.vision.v1",
+    "image_quality": "good",
+    "photo_sufficient": true,
+    "insufficiency_reasons": [],
+    "additional_views_recommended": true,
+    "recommended_views": [
+      "rear view",
+      "opposite side full view",
+      "close-up of front bumper lower fascia"
+    ],
+    "vehicle_view": "front_three_quarter",
+    "visible_parts": [
+      {
+        "part_name": "front bumper",
+        "visibility": "clear",
+        "evidence": "Entire front bumper assembly, license plate bracket, lower intake, and fog light bezels are visible."
+      },
+      {
+        "part_name": "hood",
+        "visibility": "clear",
+        "evidence": "Complete hood panel is in view with glossy white finish."
+      },
+      {
+        "part_name": "front headlight",
+        "visibility": "clear",
+        "evidence": "Clear view of the left front headlight assembly and lens."
+      },
+      {
+        "part_name": "radiator grille",
+        "visibility": "clear",
+        "evidence": "Center mesh grille with surround trim and badge is fully visible."
+      },
+      {
+        "part_name": "windshield",
+        "visibility": "clear",
+        "evidence": "Front windshield glass and wipers visible."
+      },
+      {
+        "part_name": "front left fender",
+        "visibility": "clear",
+        "evidence": "Front quarter panel/fender framing the wheel well is fully visible."
+      },
+      {
+        "part_name": "front left wheel",
+        "visibility": "clear",
+        "evidence": "Alloy wheel and inflated tire visible on the vehicle left side."
+      },
+      {
+        "part_name": "left side mirror",
+        "visibility": "clear",
+        "evidence": "Body-colored side mirror housing with integrated indicator visible."
+      },
+      {
+        "part_name": "front left door",
+        "visibility": "clear",
+        "evidence": "Front side door panel with window and handle visible."
+      },
+      {
+        "part_name": "rear left door",
+        "visibility": "partial",
+        "evidence": "Portion of the rear side door panel visible along the flank."
+      }
+    ],
+    "damage_present": "yes",
+    "damages": [
+      {
+        "damage_type": "scratch",
+        "part_name": "front bumper",
+        "approximate_location": "lower left-center area below the headlight",
+        "visible_severity": "minor",
+        "certainty": "probable",
+        "evidence": "Thin horizontal linear surface mark/scratch visible on the front bumper contour below the headlight unit.",
+        "artifact_likelihood": "none"
+      },
+      {
+        "damage_type": "paint_damage",
+        "part_name": "front bumper",
+        "approximate_location": "lower left bumper surface above lower lip",
+        "visible_severity": "minor",
+        "certainty": "uncertain",
+        "evidence": "Faint yellowish/dark superficial discoloration or rubbing mark, possibly dirt or paint scuff.",
+        "artifact_likelihood": "other"
+      }
+    ],
+    "artifacts": [
+      {
+        "kind": "reflection",
+        "location": "across hood, windshield, and side doors",
+        "affects_interpretation": false
+      },
+      {
+        "kind": "glare",
+        "location": "pavement and right edge of frame",
+        "affects_interpretation": false
+      }
+    ],
+    "uncertainty_level": "low",
+    "uncertainty_reasons": [],
+    "limitations": [
+      "Opposite side, rear section, roof details, underbody, and internal components are not visible."
+    ],
+    "notes": [
+      "Overall vehicle exterior appears mostly intact with minor cosmetic surface blemishes on the front bumper cover."
+    ]
+  },
+  "raw_text": "{\n  \"schema_version\": \"1.0\",\n  \"image_quality\": \"good\",\n  \"photo_sufficient\": true,\n  \"insufficiency_reasons\": [],\n  \"additional_views_recommended\": true,\n  \"recommended_views\": [\n    \"rear view\",\n    \"opposite side full view\",\n    \"close-up of front bumper lower fascia\"\n  ],\n  \"vehicle_view\": \"front_three_quarter\",\n  \"visible_parts\": [\n    {\n      \"part_name\": \"front bumper\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Entire front bumper assembly, license plate bracket, lower intake, and fog light bezels are visible.\"\n    },\n    {\n      \"part_name\": \"hood\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Complete hood panel is in view with glossy white finish.\"\n    },\n    {\n      \"part_name\": \"front headlight\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Clear view of the left front headlight assembly and lens.\"\n    },\n    {\n      \"part_name\": \"radiator grille\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Center mesh grille with surround trim and badge is fully visible.\"\n    },\n    {\n      \"part_name\": \"windshield\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Front windshield glass and wipers visible.\"\n    },\n    {\n      \"part_name\": \"front left fender\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Front quarter panel/fender framing the wheel well is fully visible.\"\n    },\n    {\n      \"part_name\": \"front left wheel\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Alloy wheel and inflated tire visible on the vehicle left side.\"\n    },\n    {\n      \"part_name\": \"left side mirror\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Body-colored side mirror housing with integrated indicator visible.\"\n    },\n    {\n      \"part_name\": \"front left door\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Front side door panel with window and handle visible.\"\n    },\n    {\n      \"part_name\": \"rear left door\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Portion of the rear side door panel visible along the flank.\"\n    }\n  ],\n  \"damage_present\": \"yes\",\n  \"damages\": [\n    {\n      \"damage_type\": \"scratch\",\n      \"part_name\": \"front bumper\",\n      \"approximate_location\": \"lower left-center area below the headlight\",\n      \"visible_severity\": \"minor\",\n      \"certainty\": \"probable\",\n      \"evidence\": \"Thin horizontal linear surface mark/scratch visible on the front bumper contour below the headlight unit.\",\n      \"artifact_likelihood\": \"none\"\n    },\n    {\n      \"damage_type\": \"paint_damage\",\n      \"part_name\": \"front bumper\",\n      \"approximate_location\": \"lower left bumper surface above lower lip\",\n      \"visible_severity\": \"minor\",\n      \"certainty\": \"uncertain\",\n      \"evidence\": \"Faint yellowish/dark superficial discoloration or rubbing mark, possibly dirt or paint scuff.\",\n      \"artifact_likelihood\": \"other\"\n    }\n  ],\n  \"artifacts\": [\n    {\n      \"kind\": \"reflection\",\n      \"location\": \"across hood, windshield, and side doors\",\n      \"affects_interpretation\": false\n    },\n    {\n      \"kind\": \"glare\",\n      \"location\": \"pavement and right edge of frame\",\n      \"affects_interpretation\": false\n    }\n  ],\n  \"uncertainty_level\": \"low\",\n  \"uncertainty_reasons\": [],\n  \"limitations\": [\n    \"Opposite side, rear section, roof details, underbody, and internal components are not visible.\"\n  ],\n  \"notes\": [\n    \"Overall vehicle exterior appears mostly intact with minor cosmetic surface blemishes on the front bumper cover.\"\n  ]\n}",
+  "cache_meta": {
+    "version": "p071.cache.v1",
+    "key_hash": "d3bdce77f8b127837302",
+    "material": "{\"image_id\": \"drbimmer_F_Normal_FN_101\", \"images_sha256\": \"cf373099478416b746805244787e3fa93d69a1fad89a7ea7bb86ef09f44ba638\", \"mode\": \"B\", \"model_id\": \"gemini-3.8-flash\", \"prompt_sha256\": \"ff0a8f6c48cf99f8727e1ea6e656bb355686cc4c6f3da9256c963ee7ba321ff4\", \"provider\": \"gemini\", \"response_model\": \"VisionAnalysis\", \"schema_sha256\": \"1602607f75dc99a1f5089b1e28c8406bd15ada605dae69bce0358ed0e0f83ba6\", \"version\": \"p071.cache.v1\"}",
+    "cached_utc": "2026-12-26T20:46:57.026019+00:00",
+    "image_id": "drbimmer_F_Normal_FN_101",
+    "mode": "B",
+    "model_id": "gemini-3.8-flash",
+    "response_model": "VisionAnalysis"
+  },
+  "accounting_delta": {
+    "attempts": 1.0,
+    "successful_calls": 1,
+    "failed_calls": 0,
+    "failed_attempts": 0,
+    "retries": 0.0,
+    "rate_limit_waits": 0.0,
+    "rate_limit_wait_seconds": 0.0,
+    "backoff_waits": 0.0,
+    "backoff_seconds": 0.0,
+    "json_parsed_responses": 1.0,
+    "invalid_json_responses": 0.0,
+    "schema_valid_responses": 1,
+    "schema_validation_failures": 0,
+    "usage_reported_responses": 1.0,
+    "prompt_tokens": 1606.0,
+    "completion_tokens": 1503.0,
+    "total_tokens": 3109.0,
+    "images_sent": 1.0,
+    "image_bytes_sent": 105474.0,
+    "total_call_latency_ms": 33781.0,
+    "errors": {},
+    "returned_models": {
+      "gemini-3.8-flash": 1
+    }
+  }
+}

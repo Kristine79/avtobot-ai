@@ -1,0 +1,122 @@
+[
+  {
+    "image_id": "vehide_28102020_090154image311950",
+    "source_dataset": "tugberkkalay/autodamageiq-vehicle-damage-dataset (val, VehiDE origin)",
+    "source_path": "images/val/vehide_28102020_090154image311950.jpg",
+    "image_url": "https://huggingface.co/datasets/tugberkkalay/autodamageiq-vehicle-damage-dataset/resolve/main/images/val/vehide_28102020_090154image311950.jpg",
+    "gt_damage_types": "crack|dent|scratch",
+    "gt_boxes_yolo": "[[\"crack\", 0.6384, 0.1224, 0.0714, 0.0754], [\"crack\", 0.7822, 0.5446, 0.4306, 0.916], [\"scratch\", 0.4353, 0.666, 0.5828, 0.4656], [\"scratch\", 0.7269, 0.3743, 0.1047, 0.0582], [\"dent\", 0.47, 0.6515, 0.6156, 0.6918], [\"scratch\", 0.9405, 0.961, 0.1161, 0.0238], [\"dent\", 0.7929, 0.1455, 0.0977, 0.0728]]"
+  },
+  {
+    "image_id": "vehide_02012020_135519image932094",
+    "source_dataset": "tugberkkalay/autodamageiq-vehicle-damage-dataset (val, VehiDE origin)",
+    "source_path": "images/val/vehide_02012020_135519image932094.jpg",
+    "image_url": "https://huggingface.co/datasets/tugberkkalay/autodamageiq-vehicle-damage-dataset/resolve/main/images/val/vehide_02012020_135519image932094.jpg",
+    "gt_damage_types": "dent|glass_shatter",
+    "gt_boxes_yolo": "[[\"dent\", 0.3669, 0.265, 0.4888, 0.5267], [\"glass_shatter\", 0.925, 0.605, 0.145, 0.79], [\"dent\", 0.8037, 0.3867, 0.145, 0.2167], [\"dent\", 0.7706, 0.7325, 0.2762, 0.5317]]"
+  },
+  {
+    "image_id": "vehide_11069_14_55_38_7C18FECF",
+    "source_dataset": "tugberkkalay/autodamageiq-vehicle-damage-dataset (val, VehiDE origin)",
+    "source_path": "images/val/vehide_11069_14_55_38_7C18FECF.jpg",
+    "image_url": "https://huggingface.co/datasets/tugberkkalay/autodamageiq-vehicle-damage-dataset/resolve/main/images/val/vehide_11069_14_55_38_7C18FECF.jpg",
+    "gt_damage_types": "crack|dent|scratch",
+    "gt_boxes_yolo": "[[\"crack\", 0.5169, 0.421, 0.7319, 0.334], [\"scratch\", 0.4276, 0.135, 0.0909, 0.11], [\"crack\", 0.4322, 0.677, 0.0601, 0.046], [\"dent\", 0.4738, 0.631, 0.3683, 0.266], [\"dent\", 0.6425, 0.666, 0.4869, 0.256]]"
+  },
+  {
+    "image_id": "vehide_13012020_104110image38031",
+    "source_dataset": "tugberkkalay/autodamageiq-vehicle-damage-dataset (val, VehiDE origin)",
+    "source_path": "images/val/vehide_13012020_104110image38031.jpg",
+    "image_url": "https://huggingface.co/datasets/tugberkkalay/autodamageiq-vehicle-damage-dataset/resolve/main/images/val/vehide_13012020_104110image38031.jpg",
+    "gt_damage_types": "dent|scratch",
+    "gt_boxes_yolo": "[[\"dent\", 0.73, 0.2558, 0.54, 0.5117], [\"scratch\", 0.9381, 0.2158, 0.1237, 0.0317]]"
+  },
+  {
+    "image_id": "vehide_11012020_145230image276137",
+    "source_dataset": "tugberkkalay/autodamageiq-vehicle-damage-dataset (val, VehiDE origin)",
+    "source_path": "images/val/vehide_11012020_145230image276137.jpg",
+    "image_url": "https://huggingface.co/datasets/tugberkkalay/autodamageiq-vehicle-damage-dataset/resolve/main/images/val/vehide_11012020_145230image276137.jpg",
+    "gt_damage_types": "scratch",
+    "gt_boxes_yolo": "[[\"scratch\", 0.5317, 0.7768, 0.125, 0.0549]]"
+  },
+  {
+    "image_id": "vehide_22102020_095637image140253",
+    "source_dataset": "tugberkkalay/autodamageiq-vehicle-damage-dataset (val, VehiDE origin)",
+    "source_path": "images/val/vehide_22102020_095637image140253.jpg",
+    "image_url": "https://huggingface.co/datasets/tugberkkalay/autodamageiq-vehicle-damage-dataset/resolve/main/images/val/vehide_22102020_095637image140253.jpg",
+    "gt_damage_types": "crack|scratch",
+    "gt_boxes_yolo": "[[\"crack\", 0.4259, 0.5458, 0.3566, 0.3366], [\"scratch\", 0.3211, 0.1871, 0.0355, 0.3709], [\"scratch\", 0.6847, 0.2382, 0.1734, 0.4714], [\"crack\", 0.6342, 0.6528, 0.0257, 0.0163], [\"scratch\", 0.5665, 0.6499, 0.0509, 0.0237]]"
+  },
+  {
+    "image_id": "vehide_06012020_113108image505739",
+    "source_dataset": "tugberkkalay/autodamageiq-vehicle-damage-dataset (val, VehiDE origin)",
+    "source_path": "images/val/vehide_06012020_113108image505739.jpg",
+    "image_url": "https://huggingface.co/datasets/tugberkkalay/autodamageiq-vehicle-damage-dataset/resolve/main/images/val/vehide_06012020_113108image505739.jpg",
+    "gt_damage_types": "crack",
+    "gt_boxes_yolo": "[[\"crack\", 0.6057, 0.3591, 0.0129, 0.0237]]"
+  },
+  {
+    "image_id": "vehide_03112020_091350image116821",
+    "source_dataset": "tugberkkalay/autodamageiq-vehicle-damage-dataset (val, VehiDE origin)",
+    "source_path": "images/val/vehide_03112020_091350image116821.jpg",
+    "image_url": "https://huggingface.co/datasets/tugberkkalay/autodamageiq-vehicle-damage-dataset/resolve/main/images/val/vehide_03112020_091350image116821.jpg",
+    "gt_damage_types": "crack|dent|scratch",
+    "gt_boxes_yolo": "[[\"crack\", 0.5627, 0.3231, 0.0739, 0.0747], [\"dent\", 0.5694, 0.3767, 0.1528, 0.088], [\"scratch\", 0.6543, 0.4521, 0.121, 0.0628], [\"scratch\", 0.161, 0.3588, 0.0412, 0.0443], [\"scratch\", 0.4931, 0.2533, 0.251, 0.1442], [\"scratch\", 0.3723, 0.256, 0.3537, 0.1164], [\"scratch\", 0.5057, 0.2712, 0.1999, 0.0886], [\"scratch\", 0.6183, 0.1948, 0.1235, 0.1157], [\"crack\", 0.7051, 0.3657, 0.0223, 0.0172], [\"scratch\", 0.5997, 0.6968, 0.0486, 0.0813], [\"scratch\", 0.7225, 0.8165, 0.0332, 0.0337]]"
+  },
+  {
+    "image_id": "vehide_27102020_150009image94508",
+    "source_dataset": "tugberkkalay/autodamageiq-vehicle-damage-dataset (val, VehiDE origin)",
+    "source_path": "images/val/vehide_27102020_150009image94508.jpg",
+    "image_url": "https://huggingface.co/datasets/tugberkkalay/autodamageiq-vehicle-damage-dataset/resolve/main/images/val/vehide_27102020_150009image94508.jpg",
+    "gt_damage_types": "glass_shatter",
+    "gt_boxes_yolo": "[[\"glass_shatter\", 0.5709, 0.5007, 0.8591, 0.9987]]"
+  },
+  {
+    "image_id": "vehide_f93765833de3c6bd9ff2",
+    "source_dataset": "tugberkkalay/autodamageiq-vehicle-damage-dataset (val, VehiDE origin)",
+    "source_path": "images/val/vehide_f93765833de3c6bd9ff2.jpg",
+    "image_url": "https://huggingface.co/datasets/tugberkkalay/autodamageiq-vehicle-damage-dataset/resolve/main/images/val/vehide_f93765833de3c6bd9ff2.jpg",
+    "gt_damage_types": "crack|dent|glass_shatter|scratch",
+    "gt_boxes_yolo": "[[\"glass_shatter\", 0.5234, 0.351, 0.4703, 0.1354], [\"dent\", 0.2922, 0.4734, 0.0781, 0.0885], [\"scratch\", 0.3441, 0.676, 0.0086, 0.0292], [\"dent\", 0.2684, 0.6125, 0.1039, 0.1604], [\"scratch\", 0.2316, 0.5161, 0.0508, 0.0281], [\"scratch\", 0.3492, 0.5917, 0.0141, 0.025], [\"crack\", 0.3336, 0.7, 0.0094, 0.0292], [\"scratch\", 0.3344, 0.726, 0.0187, 0.0063]]"
+  },
+  {
+    "image_id": "vehide_03012020_094441image843937",
+    "source_dataset": "tugberkkalay/autodamageiq-vehicle-damage-dataset (val, VehiDE origin)",
+    "source_path": "images/val/vehide_03012020_094441image843937.jpg",
+    "image_url": "https://huggingface.co/datasets/tugberkkalay/autodamageiq-vehicle-damage-dataset/resolve/main/images/val/vehide_03012020_094441image843937.jpg",
+    "gt_damage_types": "glass_shatter",
+    "gt_boxes_yolo": "[[\"glass_shatter\", 0.4965, 0.1663, 0.9931, 0.3327]]"
+  },
+  {
+    "image_id": "vehide_21102020_090349image597887",
+    "source_dataset": "tugberkkalay/autodamageiq-vehicle-damage-dataset (val, VehiDE origin)",
+    "source_path": "images/val/vehide_21102020_090349image597887.jpg",
+    "image_url": "https://huggingface.co/datasets/tugberkkalay/autodamageiq-vehicle-damage-dataset/resolve/main/images/val/vehide_21102020_090349image597887.jpg",
+    "gt_damage_types": "dent|scratch",
+    "gt_boxes_yolo": "[[\"dent\", 0.6121, 0.2876, 0.7733, 0.5735], [\"scratch\", 0.7132, 0.5723, 0.5221, 0.6511]]"
+  },
+  {
+    "image_id": "vehide_02122020_154441image977510",
+    "source_dataset": "tugberkkalay/autodamageiq-vehicle-damage-dataset (val, VehiDE origin)",
+    "source_path": "images/val/vehide_02122020_154441image977510.jpg",
+    "image_url": "https://huggingface.co/datasets/tugberkkalay/autodamageiq-vehicle-damage-dataset/resolve/main/images/val/vehide_02122020_154441image977510.jpg",
+    "gt_damage_types": "dent|glass_shatter",
+    "gt_boxes_yolo": "[[\"glass_shatter\", 0.658, 0.2404, 0.683, 0.4782], [\"glass_shatter\", 0.6806, 0.7364, 0.6359, 0.375], [\"dent\", 0.7083, 0.5575, 0.1081, 0.1587]]"
+  },
+  {
+    "image_id": "vehide_24102020_155258image246334",
+    "source_dataset": "tugberkkalay/autodamageiq-vehicle-damage-dataset (val, VehiDE origin)",
+    "source_path": "images/val/vehide_24102020_155258image246334.jpg",
+    "image_url": "https://huggingface.co/datasets/tugberkkalay/autodamageiq-vehicle-damage-dataset/resolve/main/images/val/vehide_24102020_155258image246334.jpg",
+    "gt_damage_types": "dent|glass_shatter",
+    "gt_boxes_yolo": "[[\"glass_shatter\", 0.3906, 0.6667, 0.2137, 0.3033], [\"dent\", 0.3431, 0.8433, 0.1588, 0.1467]]"
+  },
+  {
+    "image_id": "vehide_04012020_084316image494684",
+    "source_dataset": "tugberkkalay/autodamageiq-vehicle-damage-dataset (val, VehiDE origin)",
+    "source_path": "images/val/vehide_04012020_084316image494684.jpg",
+    "image_url": "https://huggingface.co/datasets/tugberkkalay/autodamageiq-vehicle-damage-dataset/resolve/main/images/val/vehide_04012020_084316image494684.jpg",
+    "gt_damage_types": "dent|scratch",
+    "gt_boxes_yolo": "[[\"dent\", 0.5613, 0.6083, 0.5175, 0.2733], [\"scratch\", 0.7931, 0.8125, 0.0462, 0.1483], [\"scratch\", 0.9106, 0.7858, 0.1187, 0.0283], [\"scratch\", 0.8588, 0.7292, 0.04, 0.0317]]"
+  }
+]

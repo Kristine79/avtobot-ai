@@ -1,0 +1,24 @@
+[
+  {
+    "mode": "parts",
+    "rss_after_import_mb": 26.1,
+    "rss_after_models_loaded_mb": 98.5,
+    "rss_after_inference_mb": 123.3,
+    "load_s": 1.33,
+    "sample_wall_ms": 832.1,
+    "sample_cpu_ms": 812.5,
+    "sample_parts": 9,
+    "sample_mappings": null
+  },
+  {
+    "mode": "pipeline",
+    "rss_after_import_mb": 26.3,
+    "rss_after_models_loaded_mb": 490.9,
+    "rss_after_inference_mb": 758.8,
+    "load_s": 11.45,
+    "sample_wall_ms": 7893.8,
+    "sample_cpu_ms": 7796.9,
+    "sample_parts": 9,
+    "sample_mappings": 1
+  }
+]

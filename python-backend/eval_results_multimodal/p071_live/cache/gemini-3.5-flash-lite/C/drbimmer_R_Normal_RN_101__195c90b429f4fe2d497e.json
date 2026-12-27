@@ -1,0 +1,106 @@
+{
+  "ok": true,
+  "provider": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "model_returned": "gemini-3.5-flash-lite",
+  "mode": "C",
+  "latency_ms": 8235.0,
+  "attempts": 1,
+  "error_kind": null,
+  "error": null,
+  "valid_json": true,
+  "valid_schema": true,
+  "usage": {
+    "prompt_tokens": 2060,
+    "completion_tokens": 397,
+    "total_tokens": 2457
+  },
+  "warnings": [],
+  "is_mock": false,
+  "images_count": 1,
+  "parsed": {
+    "schema_version": "p07.vision.v1",
+    "image_quality": "good",
+    "photo_sufficient": true,
+    "insufficiency_reasons": [],
+    "additional_views_recommended": false,
+    "recommended_views": [],
+    "vehicle_view": "rear",
+    "visible_parts": [
+      {
+        "part_name": "trunk",
+        "visibility": "clear",
+        "evidence": "Center portion of the rear hatch/trunk lid with Kia emblem is clearly visible."
+      },
+      {
+        "part_name": "back glass",
+        "visibility": "clear",
+        "evidence": "Rear windshield with wiper is clearly visible at the top."
+      },
+      {
+        "part_name": "back bumper",
+        "visibility": "clear",
+        "evidence": "Lower rear bumper section with license plate area is clearly visible."
+      },
+      {
+        "part_name": "rear light",
+        "visibility": "clear",
+        "evidence": "Both left and right rear combination lamps are clearly visible."
+      }
+    ],
+    "damage_present": "no",
+    "damages": [],
+    "artifacts": [
+      {
+        "kind": "reflection",
+        "location": "on the body panels and rear glass",
+        "affects_interpretation": false
+      }
+    ],
+    "uncertainty_level": "low",
+    "uncertainty_reasons": [],
+    "limitations": [
+      "Only rear view is shown; other sides of the vehicle cannot be assessed."
+    ],
+    "notes": [
+      "No visible dents, scratches, or cracks observed on the rear of the vehicle."
+    ]
+  },
+  "raw_text": "{\n  \"schema_version\": \"1.0\",\n  \"image_quality\": \"good\",\n  \"photo_sufficient\": true,\n  \"insufficiency_reasons\": [],\n  \"additional_views_recommended\": false,\n  \"recommended_views\": [],\n  \"vehicle_view\": \"rear\",\n  \"visible_parts\": [\n    {\n      \"part_name\": \"trunk\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Center portion of the rear hatch/trunk lid with Kia emblem is clearly visible.\"\n    },\n    {\n      \"part_name\": \"back glass\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Rear windshield with wiper is clearly visible at the top.\"\n    },\n    {\n      \"part_name\": \"back bumper\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Lower rear bumper section with license plate area is clearly visible.\"\n    },\n    {\n      \"part_name\": \"rear light\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Both left and right rear combination lamps are clearly visible.\"\n    }\n  ],\n  \"damage_present\": \"no\",\n  \"damages\": [],\n  \"artifacts\": [\n    {\n      \"kind\": \"reflection\",\n      \"location\": \"on the body panels and rear glass\",\n      \"affects_interpretation\": false\n    }\n  ],\n  \"uncertainty_level\": \"low\",\n  \"uncertainty_reasons\": [],\n  \"limitations\": [\n    \"Only rear view is shown; other sides of the vehicle cannot be assessed.\"\n  ],\n  \"notes\": [\n    \"No visible dents, scratches, or cracks observed on the rear of the vehicle.\"\n  ]\n}",
+  "cache_meta": {
+    "version": "p071.cache.v1",
+    "key_hash": "195c90b429f4fe2d497e",
+    "material": "{\"image_id\": \"drbimmer_R_Normal_RN_101\", \"images_sha256\": \"42c89787214ff0bf122cbc5ab217b456c072a44a0ee6dd701d0a3f9c27a97aff\", \"mode\": \"C\", \"model_id\": \"gemini-3.5-flash-lite\", \"prompt_sha256\": \"b0d781a707284d6920be6302e17f169ff18b160c62011b75ea4c20c4cf194965\", \"provider\": \"gemini\", \"response_model\": \"VisionAnalysis\", \"schema_sha256\": \"1602607f75dc99a1f5089b1e28c8406bd15ada605dae69bce0358ed0e0f83ba6\", \"version\": \"p071.cache.v1\"}",
+    "cached_utc": "2026-12-26T20:53:42.022947+00:00",
+    "image_id": "drbimmer_R_Normal_RN_101",
+    "mode": "C",
+    "model_id": "gemini-3.5-flash-lite",
+    "response_model": "VisionAnalysis"
+  },
+  "accounting_delta": {
+    "attempts": 1.0,
+    "successful_calls": 1.0,
+    "failed_calls": 0.0,
+    "failed_attempts": 0.0,
+    "retries": 0.0,
+    "rate_limit_waits": 1.0,
+    "rate_limit_wait_seconds": 6.547,
+    "backoff_waits": 0.0,
+    "backoff_seconds": 0.0,
+    "json_parsed_responses": 1.0,
+    "invalid_json_responses": 0.0,
+    "schema_valid_responses": 1.0,
+    "schema_validation_failures": 0.0,
+    "usage_reported_responses": 1.0,
+    "prompt_tokens": 2060.0,
+    "completion_tokens": 397.0,
+    "total_tokens": 2457.0,
+    "images_sent": 1.0,
+    "image_bytes_sent": 52919.0,
+    "total_call_latency_ms": 8235.0,
+    "errors": {},
+    "returned_models": {
+      "gemini-3.5-flash-lite": 1
+    }
+  }
+}

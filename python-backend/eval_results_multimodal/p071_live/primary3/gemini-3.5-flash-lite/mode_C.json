@@ -1,0 +1,2123 @@
+{
+  "run_meta": {
+    "version": "p07.run.v1",
+    "split": "dev",
+    "mode": "C",
+    "provider": "gemini",
+    "model_id": "gemini-3.5-flash-lite",
+    "is_mock": false,
+    "quality_claim": "experimental_live_run",
+    "started_unix": 1798318282.022703,
+    "requested_images": 3,
+    "total_split_images": 3,
+    "max_crops_per_image": 4,
+    "provider_model_info": {
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "is_free_model": true,
+      "is_mock": false,
+      "free_verified_on": "2026-12-26",
+      "model_whitelist": {
+        "gemini-3.8-flash": "Google AI Studio pricing page: Free Tier 'Free of charge' (retrieved 2026-12-26)",
+        "gemini-3.6-flash": "Google AI Studio pricing page: Free Tier 'Free of charge' (retrieved 2026-12-26)",
+        "gemini-3.5-flash-lite": "Google AI Studio pricing page: Free Tier 'Free of charge' (retrieved 2026-12-26)",
+        "gemini-3.1-flash-lite": "Google AI Studio pricing page: Free Tier 'Free of charge' (retrieved 2026-12-26)",
+        "gemini-2.5-flash-lite": "Google AI Studio pricing page: Free Tier 'Free of charge'; legacy limited access (retrieved 2026-12-26)"
+      },
+      "cache_root": "eval_results_multimodal\\p071_live\\cache"
+    },
+    "not_calibrated_probability": true,
+    "repair_cost_computed": false
+  },
+  "accounting": {
+    "provider": "gemini",
+    "model_id": "gemini-3.5-flash-lite",
+    "attempts": 3,
+    "successful_calls": 3,
+    "failed_calls": 0,
+    "failed_attempts": 0,
+    "retries": 0,
+    "rate_limit_waits": 2,
+    "rate_limit_wait_seconds": 10.687,
+    "backoff_waits": 0,
+    "backoff_seconds": 0.0,
+    "json_parsed_responses": 3,
+    "invalid_json_responses": 0,
+    "schema_valid_responses": 3,
+    "schema_validation_failures": 0,
+    "usage_reported_responses": 3,
+    "prompt_tokens": 7454,
+    "completion_tokens": 2262,
+    "total_tokens": 9716,
+    "images_sent": 3,
+    "image_bytes_sent": 217792,
+    "total_call_latency_ms": 18344.0,
+    "avg_call_latency_ms": 6114.67,
+    "errors": {
+      "schema_validation_error": 3
+    },
+    "returned_models": {
+      "gemini-3.5-flash-lite": 3
+    },
+    "cache_hits": 3,
+    "cache_misses_new_requests": 0,
+    "cache_hits_restored_accounting": true
+  },
+  "results": [
+    {
+      "image_id": "adqval_vehide_31012020_083907image520779",
+      "mode": "C",
+      "image_path": "eval_results_new/images/adqval_vehide_31012020_083907image520779.jpg",
+      "original_prep": {
+        "label": "original",
+        "width": 640,
+        "height": 480,
+        "original_width": 640,
+        "original_height": 480,
+        "resized": false,
+        "bytes": 46870,
+        "mime_type": "image/jpeg",
+        "source_bbox": null
+      },
+      "crop_preps": [],
+      "prep_warnings": [],
+      "api_calls": 1,
+      "api_requests": 1,
+      "latency_ms": 3047.0,
+      "error_kind": null,
+      "error": null,
+      "analysis": {
+        "schema_version": "p07.vision.v1",
+        "image_quality": "good",
+        "photo_sufficient": true,
+        "insufficiency_reasons": [],
+        "additional_views_recommended": true,
+        "recommended_views": [
+          "wider view of the vehicle side to see full context",
+          "close-up of the door handles and surrounding panels"
+        ],
+        "vehicle_view": "side",
+        "visible_parts": [
+          {
+            "part_name": "front door",
+            "visibility": "clear",
+            "evidence": "Clearly visible on the left side of the frame with a door handle and panel surface."
+          },
+          {
+            "part_name": "rear door",
+            "visibility": "clear",
+            "evidence": "Clearly visible taking up the right and center portion of the frame."
+          },
+          {
+            "part_name": "side mirror",
+            "visibility": "partial",
+            "evidence": "Partially visible in the upper left corner."
+          },
+          {
+            "part_name": "running board",
+            "visibility": "clear",
+            "evidence": "Visible along the lower portion of the doors."
+          },
+          {
+            "part_name": "front wheel",
+            "visibility": "partial",
+            "evidence": "Visible on the lower left edge of the image."
+          }
+        ],
+        "damage_present": "yes",
+        "damages": [
+          {
+            "damage_type": "dent",
+            "part_name": "front door",
+            "approximate_location": "center-left of the image",
+            "visible_severity": "moderate",
+            "certainty": "certain",
+            "evidence": "A noticeable indentation and depression on the body panel.",
+            "artifact_likelihood": "none"
+          },
+          {
+            "damage_type": "dent",
+            "part_name": "rear door",
+            "approximate_location": "lower left area of the rear door, spanning the door seam",
+            "visible_severity": "severe",
+            "certainty": "certain",
+            "evidence": "Severe inward crushing and deformation visible near the lower portion where the doors meet.",
+            "artifact_likelihood": "none"
+          },
+          {
+            "damage_type": "scratch",
+            "part_name": "front door",
+            "approximate_location": "upper center-left of the image",
+            "visible_severity": "minor",
+            "certainty": "certain",
+            "evidence": "Horizontal white surface lines and paint scrape across the indented area.",
+            "artifact_likelihood": "none"
+          },
+          {
+            "damage_type": "scratch",
+            "part_name": "rear door",
+            "approximate_location": "lower right to center of the image",
+            "visible_severity": "minor",
+            "certainty": "certain",
+            "evidence": "Diagonal white scratch line running across the lower section of the rear door panel.",
+            "artifact_likelihood": "none"
+          },
+          {
+            "damage_type": "paint_damage",
+            "part_name": "front door",
+            "approximate_location": "center-left",
+            "visible_severity": "minor",
+            "certainty": "certain",
+            "evidence": "Chipping and removal of orange paint showing lighter underlayer within the dented area.",
+            "artifact_likelihood": "none"
+          }
+        ],
+        "artifacts": [
+          {
+            "kind": "reflection",
+            "location": "center and right side of the orange body panel",
+            "affects_interpretation": false
+          }
+        ],
+        "uncertainty_level": "low",
+        "uncertainty_reasons": [],
+        "limitations": [
+          "Cannot assess internal door components or structure behind the outer sheet metal from this external view."
+        ],
+        "notes": [
+          "Visible dents and scratches are clearly supported by the image."
+        ]
+      },
+      "predicted_damage_present": true,
+      "predicted_damages": [
+        {
+          "source": "vision_llm",
+          "damage_index": 0,
+          "damage_type": "dent",
+          "canonical_type": "dent",
+          "part_name": "front door",
+          "part_groups": [
+            "front_door"
+          ],
+          "certainty": "certain",
+          "visible_severity": "moderate",
+          "artifact_likelihood": "none",
+          "approximate_location": "center-left of the image"
+        },
+        {
+          "source": "vision_llm",
+          "damage_index": 1,
+          "damage_type": "dent",
+          "canonical_type": "dent",
+          "part_name": "rear door",
+          "part_groups": [
+            "back_door"
+          ],
+          "certainty": "certain",
+          "visible_severity": "severe",
+          "artifact_likelihood": "none",
+          "approximate_location": "lower left area of the rear door, spanning the door seam"
+        },
+        {
+          "source": "vision_llm",
+          "damage_index": 2,
+          "damage_type": "scratch",
+          "canonical_type": "scratch",
+          "part_name": "front door",
+          "part_groups": [
+            "front_door"
+          ],
+          "certainty": "certain",
+          "visible_severity": "minor",
+          "artifact_likelihood": "none",
+          "approximate_location": "upper center-left of the image"
+        },
+        {
+          "source": "vision_llm",
+          "damage_index": 3,
+          "damage_type": "scratch",
+          "canonical_type": "scratch",
+          "part_name": "rear door",
+          "part_groups": [
+            "back_door"
+          ],
+          "certainty": "certain",
+          "visible_severity": "minor",
+          "artifact_likelihood": "none",
+          "approximate_location": "lower right to center of the image"
+        },
+        {
+          "source": "vision_llm",
+          "damage_index": 4,
+          "damage_type": "paint_damage",
+          "canonical_type": "paint_damage",
+          "part_name": "front door",
+          "part_groups": [
+            "front_door"
+          ],
+          "certainty": "certain",
+          "visible_severity": "minor",
+          "artifact_likelihood": "none",
+          "approximate_location": "center-left"
+        }
+      ],
+      "uncertainty": {
+        "image_quality": "good",
+        "photo_sufficient": true,
+        "damage_present": "yes",
+        "additional_views_recommended": true,
+        "uncertainty_level": "low",
+        "uncertainty_reasons": [],
+        "insufficiency_reasons": []
+      },
+      "guard": {
+        "mode": "C",
+        "provider": "gemini",
+        "model_id": "gemini-3.5-flash-lite",
+        "image_id": "adqval_vehide_31012020_083907image520779",
+        "provenance": {
+          "cv": {
+            "source": "cv_pipeline",
+            "pipeline": "C",
+            "image_id": "adqval_vehide_31012020_083907image520779"
+          },
+          "vlm": {
+            "source": "vision_llm",
+            "provider": "gemini",
+            "model_id": "gemini-3.5-flash-lite",
+            "mode": "C"
+          }
+        },
+        "summary": {
+          "image_relation": "both_positive",
+          "cv_findings_count": 3,
+          "llm_damages_count": 5,
+          "agreement_count": 3,
+          "conflict_count": 0,
+          "cv_only_count": 0,
+          "llm_only_count": 2,
+          "uncertain_llm_count": 0,
+          "needs_additional_photo": true,
+          "cv_findings_removed": 0,
+          "cv_findings_retained": 3
+        },
+        "warnings": [
+          "agreement_between_models_is_not_proof_of_correctness",
+          "cv_findings_are_never_auto_removed",
+          "model_certainty_and_scores_are_not_calibrated_probabilities",
+          "additional_photo_recommended",
+          "llm_only_findings_require_review"
+        ],
+        "relationships": [
+          {
+            "relationship": "agreed_type_only_part_unknown",
+            "cv": {
+              "index": 0,
+              "label": "dent",
+              "canonical_type": "dent",
+              "confidence_uncalibrated": 0.757,
+              "bbox_xyxy": [
+                159.79,
+                60.04,
+                325.28,
+                398.61
+              ],
+              "mapping_status": "unassigned",
+              "mapping_confidence_uncalibrated": null,
+              "primary_part": null,
+              "primary_part_group": "unknown",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "no_parts_detected_by_model"
+              ]
+            },
+            "vlm": {
+              "index": 0,
+              "damage_type": "dent",
+              "canonical_type": "dent",
+              "part_name": "front door",
+              "part_groups": [
+                "front_door"
+              ],
+              "approximate_location": "center-left of the image",
+              "visible_severity": "moderate",
+              "certainty": "certain",
+              "evidence": "A noticeable indentation and depression on the body panel.",
+              "artifact_likelihood": "none"
+            },
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "adqval_vehide_31012020_083907image520779"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "gemini",
+                "model_id": "gemini-3.5-flash-lite",
+                "mode": "C"
+              }
+            },
+            "reasons": [
+              "exact_type",
+              "unknown_part"
+            ],
+            "is_calibrated_probability": false
+          },
+          {
+            "relationship": "agreed_type_only_part_unknown",
+            "cv": {
+              "index": 1,
+              "label": "scratch",
+              "canonical_type": "scratch",
+              "confidence_uncalibrated": 0.28,
+              "bbox_xyxy": [
+                157.84,
+                4.28,
+                638.89,
+                410.56
+              ],
+              "mapping_status": "unassigned",
+              "mapping_confidence_uncalibrated": null,
+              "primary_part": null,
+              "primary_part_group": "unknown",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "no_parts_detected_by_model"
+              ]
+            },
+            "vlm": {
+              "index": 2,
+              "damage_type": "scratch",
+              "canonical_type": "scratch",
+              "part_name": "front door",
+              "part_groups": [
+                "front_door"
+              ],
+              "approximate_location": "upper center-left of the image",
+              "visible_severity": "minor",
+              "certainty": "certain",
+              "evidence": "Horizontal white surface lines and paint scrape across the indented area.",
+              "artifact_likelihood": "none"
+            },
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "adqval_vehide_31012020_083907image520779"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "gemini",
+                "model_id": "gemini-3.5-flash-lite",
+                "mode": "C"
+              }
+            },
+            "reasons": [
+              "exact_type",
+              "unknown_part"
+            ],
+            "is_calibrated_probability": false
+          },
+          {
+            "relationship": "agreed_type_only_part_unknown",
+            "cv": {
+              "index": 2,
+              "label": "scratch",
+              "canonical_type": "scratch",
+              "confidence_uncalibrated": 0.1645,
+              "bbox_xyxy": [
+                282.38,
+                353.65,
+                348.84,
+                409.07
+              ],
+              "mapping_status": "unassigned",
+              "mapping_confidence_uncalibrated": null,
+              "primary_part": null,
+              "primary_part_group": "unknown",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "no_parts_detected_by_model"
+              ]
+            },
+            "vlm": {
+              "index": 3,
+              "damage_type": "scratch",
+              "canonical_type": "scratch",
+              "part_name": "rear door",
+              "part_groups": [
+                "back_door"
+              ],
+              "approximate_location": "lower right to center of the image",
+              "visible_severity": "minor",
+              "certainty": "certain",
+              "evidence": "Diagonal white scratch line running across the lower section of the rear door panel.",
+              "artifact_likelihood": "none"
+            },
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "adqval_vehide_31012020_083907image520779"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "gemini",
+                "model_id": "gemini-3.5-flash-lite",
+                "mode": "C"
+              }
+            },
+            "reasons": [
+              "exact_type",
+              "unknown_part"
+            ],
+            "is_calibrated_probability": false
+          },
+          {
+            "relationship": "llm_only_not_found_by_cv",
+            "cv": null,
+            "vlm": {
+              "index": 1,
+              "damage_type": "dent",
+              "canonical_type": "dent",
+              "part_name": "rear door",
+              "part_groups": [
+                "back_door"
+              ],
+              "approximate_location": "lower left area of the rear door, spanning the door seam",
+              "visible_severity": "severe",
+              "certainty": "certain",
+              "evidence": "Severe inward crushing and deformation visible near the lower portion where the doors meet.",
+              "artifact_likelihood": "none"
+            },
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "adqval_vehide_31012020_083907image520779"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "gemini",
+                "model_id": "gemini-3.5-flash-lite",
+                "mode": "C"
+              }
+            },
+            "reasons": [
+              "not_in_cv_is_not_proof_of_hallucination"
+            ],
+            "is_calibrated_probability": false
+          },
+          {
+            "relationship": "llm_only_not_found_by_cv",
+            "cv": null,
+            "vlm": {
+              "index": 4,
+              "damage_type": "paint_damage",
+              "canonical_type": "paint_damage",
+              "part_name": "front door",
+              "part_groups": [
+                "front_door"
+              ],
+              "approximate_location": "center-left",
+              "visible_severity": "minor",
+              "certainty": "certain",
+              "evidence": "Chipping and removal of orange paint showing lighter underlayer within the dented area.",
+              "artifact_likelihood": "none"
+            },
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "adqval_vehide_31012020_083907image520779"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "gemini",
+                "model_id": "gemini-3.5-flash-lite",
+                "mode": "C"
+              }
+            },
+            "reasons": [
+              "not_in_cv_is_not_proof_of_hallucination"
+            ],
+            "is_calibrated_probability": false
+          }
+        ],
+        "cv_findings_original": [
+          {
+            "index": 0,
+            "label": "dent",
+            "canonical_type": "dent",
+            "confidence_uncalibrated": 0.757,
+            "bbox_xyxy": [
+              159.79,
+              60.04,
+              325.28,
+              398.61
+            ],
+            "mapping_status": "unassigned",
+            "mapping_confidence_uncalibrated": null,
+            "primary_part": null,
+            "primary_part_group": "unknown",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "no_parts_detected_by_model"
+            ]
+          },
+          {
+            "index": 1,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.28,
+            "bbox_xyxy": [
+              157.84,
+              4.28,
+              638.89,
+              410.56
+            ],
+            "mapping_status": "unassigned",
+            "mapping_confidence_uncalibrated": null,
+            "primary_part": null,
+            "primary_part_group": "unknown",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "no_parts_detected_by_model"
+            ]
+          },
+          {
+            "index": 2,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.1645,
+            "bbox_xyxy": [
+              282.38,
+              353.65,
+              348.84,
+              409.07
+            ],
+            "mapping_status": "unassigned",
+            "mapping_confidence_uncalibrated": null,
+            "primary_part": null,
+            "primary_part_group": "unknown",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "no_parts_detected_by_model"
+            ]
+          }
+        ],
+        "cv_findings_retained": [
+          {
+            "index": 0,
+            "label": "dent",
+            "canonical_type": "dent",
+            "confidence_uncalibrated": 0.757,
+            "bbox_xyxy": [
+              159.79,
+              60.04,
+              325.28,
+              398.61
+            ],
+            "mapping_status": "unassigned",
+            "mapping_confidence_uncalibrated": null,
+            "primary_part": null,
+            "primary_part_group": "unknown",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "no_parts_detected_by_model"
+            ]
+          },
+          {
+            "index": 1,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.28,
+            "bbox_xyxy": [
+              157.84,
+              4.28,
+              638.89,
+              410.56
+            ],
+            "mapping_status": "unassigned",
+            "mapping_confidence_uncalibrated": null,
+            "primary_part": null,
+            "primary_part_group": "unknown",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "no_parts_detected_by_model"
+            ]
+          },
+          {
+            "index": 2,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.1645,
+            "bbox_xyxy": [
+              282.38,
+              353.65,
+              348.84,
+              409.07
+            ],
+            "mapping_status": "unassigned",
+            "mapping_confidence_uncalibrated": null,
+            "primary_part": null,
+            "primary_part_group": "unknown",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "no_parts_detected_by_model"
+            ]
+          }
+        ],
+        "cv_findings_removed": [],
+        "llm_damages_original": [
+          {
+            "index": 0,
+            "damage_type": "dent",
+            "canonical_type": "dent",
+            "part_name": "front door",
+            "part_groups": [
+              "front_door"
+            ],
+            "approximate_location": "center-left of the image",
+            "visible_severity": "moderate",
+            "certainty": "certain",
+            "evidence": "A noticeable indentation and depression on the body panel.",
+            "artifact_likelihood": "none"
+          },
+          {
+            "index": 1,
+            "damage_type": "dent",
+            "canonical_type": "dent",
+            "part_name": "rear door",
+            "part_groups": [
+              "back_door"
+            ],
+            "approximate_location": "lower left area of the rear door, spanning the door seam",
+            "visible_severity": "severe",
+            "certainty": "certain",
+            "evidence": "Severe inward crushing and deformation visible near the lower portion where the doors meet.",
+            "artifact_likelihood": "none"
+          },
+          {
+            "index": 2,
+            "damage_type": "scratch",
+            "canonical_type": "scratch",
+            "part_name": "front door",
+            "part_groups": [
+              "front_door"
+            ],
+            "approximate_location": "upper center-left of the image",
+            "visible_severity": "minor",
+            "certainty": "certain",
+            "evidence": "Horizontal white surface lines and paint scrape across the indented area.",
+            "artifact_likelihood": "none"
+          },
+          {
+            "index": 3,
+            "damage_type": "scratch",
+            "canonical_type": "scratch",
+            "part_name": "rear door",
+            "part_groups": [
+              "back_door"
+            ],
+            "approximate_location": "lower right to center of the image",
+            "visible_severity": "minor",
+            "certainty": "certain",
+            "evidence": "Diagonal white scratch line running across the lower section of the rear door panel.",
+            "artifact_likelihood": "none"
+          },
+          {
+            "index": 4,
+            "damage_type": "paint_damage",
+            "canonical_type": "paint_damage",
+            "part_name": "front door",
+            "part_groups": [
+              "front_door"
+            ],
+            "approximate_location": "center-left",
+            "visible_severity": "minor",
+            "certainty": "certain",
+            "evidence": "Chipping and removal of orange paint showing lighter underlayer within the dented area.",
+            "artifact_likelihood": "none"
+          }
+        ],
+        "is_calibrated_probability": false
+      },
+      "verification": null,
+      "skipped": false,
+      "skipped_reason": null,
+      "call": {
+        "ok": true,
+        "provider": "gemini",
+        "model_id": "gemini-3.5-flash-lite",
+        "model_returned": "gemini-3.5-flash-lite",
+        "mode": "C",
+        "latency_ms": 3047.0,
+        "attempts": 1,
+        "error_kind": null,
+        "error": null,
+        "valid_json": true,
+        "valid_schema": true,
+        "usage": {
+          "prompt_tokens": 2140,
+          "completion_tokens": 936,
+          "total_tokens": 3076
+        },
+        "warnings": [
+          "revalidated_offline_after_version_normalization",
+          "served_from_local_cache"
+        ],
+        "is_mock": false,
+        "images_count": 1,
+        "parsed": {
+          "schema_version": "p07.vision.v1",
+          "image_quality": "good",
+          "photo_sufficient": true,
+          "insufficiency_reasons": [],
+          "additional_views_recommended": true,
+          "recommended_views": [
+            "wider view of the vehicle side to see full context",
+            "close-up of the door handles and surrounding panels"
+          ],
+          "vehicle_view": "side",
+          "visible_parts": [
+            {
+              "part_name": "front door",
+              "visibility": "clear",
+              "evidence": "Clearly visible on the left side of the frame with a door handle and panel surface."
+            },
+            {
+              "part_name": "rear door",
+              "visibility": "clear",
+              "evidence": "Clearly visible taking up the right and center portion of the frame."
+            },
+            {
+              "part_name": "side mirror",
+              "visibility": "partial",
+              "evidence": "Partially visible in the upper left corner."
+            },
+            {
+              "part_name": "running board",
+              "visibility": "clear",
+              "evidence": "Visible along the lower portion of the doors."
+            },
+            {
+              "part_name": "front wheel",
+              "visibility": "partial",
+              "evidence": "Visible on the lower left edge of the image."
+            }
+          ],
+          "damage_present": "yes",
+          "damages": [
+            {
+              "damage_type": "dent",
+              "part_name": "front door",
+              "approximate_location": "center-left of the image",
+              "visible_severity": "moderate",
+              "certainty": "certain",
+              "evidence": "A noticeable indentation and depression on the body panel.",
+              "artifact_likelihood": "none"
+            },
+            {
+              "damage_type": "dent",
+              "part_name": "rear door",
+              "approximate_location": "lower left area of the rear door, spanning the door seam",
+              "visible_severity": "severe",
+              "certainty": "certain",
+              "evidence": "Severe inward crushing and deformation visible near the lower portion where the doors meet.",
+              "artifact_likelihood": "none"
+            },
+            {
+              "damage_type": "scratch",
+              "part_name": "front door",
+              "approximate_location": "upper center-left of the image",
+              "visible_severity": "minor",
+              "certainty": "certain",
+              "evidence": "Horizontal white surface lines and paint scrape across the indented area.",
+              "artifact_likelihood": "none"
+            },
+            {
+              "damage_type": "scratch",
+              "part_name": "rear door",
+              "approximate_location": "lower right to center of the image",
+              "visible_severity": "minor",
+              "certainty": "certain",
+              "evidence": "Diagonal white scratch line running across the lower section of the rear door panel.",
+              "artifact_likelihood": "none"
+            },
+            {
+              "damage_type": "paint_damage",
+              "part_name": "front door",
+              "approximate_location": "center-left",
+              "visible_severity": "minor",
+              "certainty": "certain",
+              "evidence": "Chipping and removal of orange paint showing lighter underlayer within the dented area.",
+              "artifact_likelihood": "none"
+            }
+          ],
+          "artifacts": [
+            {
+              "kind": "reflection",
+              "location": "center and right side of the orange body panel",
+              "affects_interpretation": false
+            }
+          ],
+          "uncertainty_level": "low",
+          "uncertainty_reasons": [],
+          "limitations": [
+            "Cannot assess internal door components or structure behind the outer sheet metal from this external view."
+          ],
+          "notes": [
+            "Visible dents and scratches are clearly supported by the image."
+          ]
+        },
+        "raw_text": "{\n  \"schema_version\": \"1.0\",\n  \"image_quality\": \"good\",\n  \"photo_sufficient\": true,\n  \"insufficiency_reasons\": [],\n  \"additional_views_recommended\": true,\n  \"recommended_views\": [\n    \"wider view of the vehicle side to see full context\",\n    \"close-up of the door handles and surrounding panels\"\n  ],\n  \"vehicle_view\": \"side\",\n  \"visible_parts\": [\n    {\n      \"part_name\": \"front door\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Clearly visible on the left side of the frame with a door handle and panel surface.\"\n    },\n    {\n      \"part_name\": \"rear door\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Clearly visible taking up the right and center portion of the frame.\"\n    },\n    {\n      \"part_name\": \"side mirror\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Partially visible in the upper left corner.\"\n    },\n    {\n      \"part_name\": \"running board\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Visible along the lower portion of the doors.\"\n    },\n    {\n      \"part_name\": \"front wheel\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Visible on the lower left edge of the image.\"\n    }\n  ],\n  \"damage_present\": \"yes\",\n  \"damages\": [\n    {\n      \"damage_type\": \"dent\",\n      \"part_name\": \"front door\",\n      \"approximate_location\": \"center-left of the image\",\n      \"visible_severity\": \"moderate\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"A noticeable indentation and depression on the body panel.\",\n      \"artifact_likelihood\": \"none\"\n    },\n    {\n      \"damage_type\": \"dent\",\n      \"part_name\": \"rear door\",\n      \"approximate_location\": \"lower left area of the rear door, spanning the door seam\",\n      \"visible_severity\": \"severe\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Severe inward crushing and deformation visible near the lower portion where the doors meet.\",\n      \"artifact_likelihood\": \"none\"\n    },\n    {\n      \"damage_type\": \"scratch\",\n      \"part_name\": \"front door\",\n      \"approximate_location\": \"upper center-left of the image\",\n      \"visible_severity\": \"minor\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Horizontal white surface lines and paint scrape across the indented area.\",\n      \"artifact_likelihood\": \"none\"\n    },\n    {\n      \"damage_type\": \"scratch\",\n      \"part_name\": \"rear door\",\n      \"approximate_location\": \"lower right to center of the image\",\n      \"visible_severity\": \"minor\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Diagonal white scratch line running across the lower section of the rear door panel.\",\n      \"artifact_likelihood\": \"none\"\n    },\n    {\n      \"damage_type\": \"paint_damage\",\n      \"part_name\": \"front door\",\n      \"approximate_location\": \"center-left\",\n      \"visible_severity\": \"minor\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Chipping and removal of orange paint showing lighter underlayer within the dented area.\",\n      \"artifact_likelihood\": \"none\"\n    }\n  ],\n  \"artifacts\": [\n    {\n      \"kind\": \"reflection\",\n      \"location\": \"center and right side of the orange body panel\",\n      \"affects_interpretation\": false\n    }\n  ],\n  \"uncertainty_level\": \"low\",\n  \"uncertainty_reasons\": [],\n  \"limitations\": [\n    \"Cannot assess internal door components or structure behind the outer sheet metal from this external view.\"\n  ],\n  \"notes\": [\n    \"Visible dents and scratches are clearly supported by the image.\"\n  ]\n}"
+      },
+      "model_returned": "gemini-3.5-flash-lite",
+      "images_sent": 1,
+      "scoring": {
+        "gt_damages": [
+          {
+            "gt_id": "d1",
+            "description": "dent/scratch on front door",
+            "acceptable_damage_types": [
+              "dent",
+              "scratch"
+            ],
+            "expected_part_groups": [
+              "front_door"
+            ],
+            "matched_prediction_index": 0,
+            "full_match": true,
+            "type_match": true,
+            "part_match": true,
+            "matched_full_match": true,
+            "matched_type_match": true,
+            "matched_part_match": true
+          }
+        ],
+        "matched_pairs": [
+          {
+            "gt_id": "d1",
+            "prediction_index": 0,
+            "full_match": true,
+            "type_match": true,
+            "part_match": true,
+            "predicted_type": "dent",
+            "predicted_part": "front door"
+          }
+        ],
+        "unmatched_predictions": [
+          {
+            "source": "vision_llm",
+            "damage_index": 1,
+            "damage_type": "dent",
+            "canonical_type": "dent",
+            "part_name": "rear door",
+            "part_groups": [
+              "back_door"
+            ],
+            "certainty": "certain",
+            "visible_severity": "severe",
+            "artifact_likelihood": "none",
+            "approximate_location": "lower left area of the rear door, spanning the door seam"
+          },
+          {
+            "source": "vision_llm",
+            "damage_index": 2,
+            "damage_type": "scratch",
+            "canonical_type": "scratch",
+            "part_name": "front door",
+            "part_groups": [
+              "front_door"
+            ],
+            "certainty": "certain",
+            "visible_severity": "minor",
+            "artifact_likelihood": "none",
+            "approximate_location": "upper center-left of the image"
+          },
+          {
+            "source": "vision_llm",
+            "damage_index": 3,
+            "damage_type": "scratch",
+            "canonical_type": "scratch",
+            "part_name": "rear door",
+            "part_groups": [
+              "back_door"
+            ],
+            "certainty": "certain",
+            "visible_severity": "minor",
+            "artifact_likelihood": "none",
+            "approximate_location": "lower right to center of the image"
+          },
+          {
+            "source": "vision_llm",
+            "damage_index": 4,
+            "damage_type": "paint_damage",
+            "canonical_type": "paint_damage",
+            "part_name": "front door",
+            "part_groups": [
+              "front_door"
+            ],
+            "certainty": "certain",
+            "visible_severity": "minor",
+            "artifact_likelihood": "none",
+            "approximate_location": "center-left"
+          }
+        ],
+        "gt_total": 1,
+        "gt_full_match": 1,
+        "gt_type_match": 1,
+        "gt_part_match": 1,
+        "gt_missed_full": 0
+      }
+    },
+    {
+      "image_id": "drbimmer_F_Normal_FN_101",
+      "mode": "C",
+      "image_path": "eval_results_new/images/drbimmer_F_Normal_FN_101.jpg",
+      "original_prep": {
+        "label": "original",
+        "width": 800,
+        "height": 600,
+        "original_width": 800,
+        "original_height": 600,
+        "resized": false,
+        "bytes": 105474,
+        "mime_type": "image/jpeg",
+        "source_bbox": null
+      },
+      "crop_preps": [],
+      "prep_warnings": [],
+      "api_calls": 1,
+      "api_requests": 1,
+      "latency_ms": 7172.0,
+      "error_kind": null,
+      "error": null,
+      "analysis": {
+        "schema_version": "p07.vision.v1",
+        "image_quality": "good",
+        "photo_sufficient": true,
+        "insufficiency_reasons": [],
+        "additional_views_recommended": true,
+        "recommended_views": [
+          "close-up of front bumper scratches",
+          "close-up of front right side"
+        ],
+        "vehicle_view": "front_three_quarter",
+        "visible_parts": [
+          {
+            "part_name": "hood",
+            "visibility": "clear",
+            "evidence": "Clearly visible spanning the front upper center portion of the image."
+          },
+          {
+            "part_name": "front bumper",
+            "visibility": "clear",
+            "evidence": "Clearly visible at the lower front portion of the vehicle."
+          },
+          {
+            "part_name": "windshield",
+            "visibility": "clear",
+            "evidence": "Visible above the hood reflecting surrounding structures."
+          },
+          {
+            "part_name": "front right light",
+            "visibility": "clear",
+            "evidence": "Visible headlight assembly on the right side of the vehicle front."
+          },
+          {
+            "part_name": "front left door",
+            "visibility": "clear",
+            "evidence": "Visible along the side profile of the car."
+          },
+          {
+            "part_name": "front wheel",
+            "visibility": "clear",
+            "evidence": "Visible front alloy wheel and tire."
+          }
+        ],
+        "damage_present": "yes",
+        "damages": [
+          {
+            "damage_type": "scratch",
+            "part_name": "front bumper",
+            "approximate_location": "lower left portion of the front bumper",
+            "visible_severity": "minor",
+            "certainty": "probable",
+            "evidence": "Light scuff or scratch marks visible on the painted surface of the front bumper.",
+            "artifact_likelihood": "none"
+          }
+        ],
+        "artifacts": [
+          {
+            "kind": "reflection",
+            "location": "windshield and side windows",
+            "affects_interpretation": false
+          },
+          {
+            "kind": "glare",
+            "location": "hood and side panels",
+            "affects_interpretation": false
+          }
+        ],
+        "uncertainty_level": "low",
+        "uncertainty_reasons": [],
+        "limitations": [
+          "Internal or structural damage cannot be assessed from exterior photos."
+        ],
+        "notes": [
+          "Minor surface scuffs noted on the front bumper; CV finding on the hood is evaluated as reflection/glare rather than an actual scratch."
+        ]
+      },
+      "predicted_damage_present": true,
+      "predicted_damages": [
+        {
+          "source": "vision_llm",
+          "damage_index": 0,
+          "damage_type": "scratch",
+          "canonical_type": "scratch",
+          "part_name": "front bumper",
+          "part_groups": [
+            "front_bumper"
+          ],
+          "certainty": "probable",
+          "visible_severity": "minor",
+          "artifact_likelihood": "none",
+          "approximate_location": "lower left portion of the front bumper"
+        }
+      ],
+      "uncertainty": {
+        "image_quality": "good",
+        "photo_sufficient": true,
+        "damage_present": "yes",
+        "additional_views_recommended": true,
+        "uncertainty_level": "low",
+        "uncertainty_reasons": [],
+        "insufficiency_reasons": []
+      },
+      "guard": {
+        "mode": "C",
+        "provider": "gemini",
+        "model_id": "gemini-3.5-flash-lite",
+        "image_id": "drbimmer_F_Normal_FN_101",
+        "provenance": {
+          "cv": {
+            "source": "cv_pipeline",
+            "pipeline": "C",
+            "image_id": "drbimmer_F_Normal_FN_101"
+          },
+          "vlm": {
+            "source": "vision_llm",
+            "provider": "gemini",
+            "model_id": "gemini-3.5-flash-lite",
+            "mode": "C"
+          }
+        },
+        "summary": {
+          "image_relation": "both_positive",
+          "cv_findings_count": 1,
+          "llm_damages_count": 1,
+          "agreement_count": 0,
+          "conflict_count": 0,
+          "cv_only_count": 1,
+          "llm_only_count": 1,
+          "uncertain_llm_count": 0,
+          "needs_additional_photo": true,
+          "cv_findings_removed": 0,
+          "cv_findings_retained": 1
+        },
+        "warnings": [
+          "agreement_between_models_is_not_proof_of_correctness",
+          "cv_findings_are_never_auto_removed",
+          "model_certainty_and_scores_are_not_calibrated_probabilities",
+          "additional_photo_recommended",
+          "llm_only_findings_require_review"
+        ],
+        "relationships": [
+          {
+            "relationship": "cv_only_unconfirmed_by_llm",
+            "cv": {
+              "index": 0,
+              "label": "scratch",
+              "canonical_type": "scratch",
+              "confidence_uncalibrated": 0.7738,
+              "bbox_xyxy": [
+                188.42,
+                160.74,
+                438.19,
+                286.36
+              ],
+              "mapping_status": "probable",
+              "mapping_confidence_uncalibrated": 0.7884,
+              "primary_part": "hood",
+              "primary_part_group": "hood",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "moderate_overlap_or_bbox_only",
+                "bbox_only_cannot_confirm_part"
+              ]
+            },
+            "vlm": null,
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "drbimmer_F_Normal_FN_101"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "gemini",
+                "model_id": "gemini-3.5-flash-lite",
+                "mode": "C"
+              }
+            },
+            "reasons": [
+              "cv_finding_retained",
+              "not_confirmed_is_not_disproof"
+            ],
+            "is_calibrated_probability": false
+          },
+          {
+            "relationship": "llm_only_not_found_by_cv",
+            "cv": null,
+            "vlm": {
+              "index": 0,
+              "damage_type": "scratch",
+              "canonical_type": "scratch",
+              "part_name": "front bumper",
+              "part_groups": [
+                "front_bumper"
+              ],
+              "approximate_location": "lower left portion of the front bumper",
+              "visible_severity": "minor",
+              "certainty": "probable",
+              "evidence": "Light scuff or scratch marks visible on the painted surface of the front bumper.",
+              "artifact_likelihood": "none"
+            },
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "drbimmer_F_Normal_FN_101"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "gemini",
+                "model_id": "gemini-3.5-flash-lite",
+                "mode": "C"
+              }
+            },
+            "reasons": [
+              "not_in_cv_is_not_proof_of_hallucination"
+            ],
+            "is_calibrated_probability": false
+          }
+        ],
+        "cv_findings_original": [
+          {
+            "index": 0,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.7738,
+            "bbox_xyxy": [
+              188.42,
+              160.74,
+              438.19,
+              286.36
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.7884,
+            "primary_part": "hood",
+            "primary_part_group": "hood",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          }
+        ],
+        "cv_findings_retained": [
+          {
+            "index": 0,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.7738,
+            "bbox_xyxy": [
+              188.42,
+              160.74,
+              438.19,
+              286.36
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.7884,
+            "primary_part": "hood",
+            "primary_part_group": "hood",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          }
+        ],
+        "cv_findings_removed": [],
+        "llm_damages_original": [
+          {
+            "index": 0,
+            "damage_type": "scratch",
+            "canonical_type": "scratch",
+            "part_name": "front bumper",
+            "part_groups": [
+              "front_bumper"
+            ],
+            "approximate_location": "lower left portion of the front bumper",
+            "visible_severity": "minor",
+            "certainty": "probable",
+            "evidence": "Light scuff or scratch marks visible on the painted surface of the front bumper.",
+            "artifact_likelihood": "none"
+          }
+        ],
+        "is_calibrated_probability": false
+      },
+      "verification": null,
+      "skipped": false,
+      "skipped_reason": null,
+      "call": {
+        "ok": true,
+        "provider": "gemini",
+        "model_id": "gemini-3.5-flash-lite",
+        "model_returned": "gemini-3.5-flash-lite",
+        "mode": "C",
+        "latency_ms": 7172.0,
+        "attempts": 1,
+        "error_kind": null,
+        "error": null,
+        "valid_json": true,
+        "valid_schema": true,
+        "usage": {
+          "prompt_tokens": 2456,
+          "completion_tokens": 638,
+          "total_tokens": 3094
+        },
+        "warnings": [
+          "revalidated_offline_after_version_normalization",
+          "served_from_local_cache"
+        ],
+        "is_mock": false,
+        "images_count": 1,
+        "parsed": {
+          "schema_version": "p07.vision.v1",
+          "image_quality": "good",
+          "photo_sufficient": true,
+          "insufficiency_reasons": [],
+          "additional_views_recommended": true,
+          "recommended_views": [
+            "close-up of front bumper scratches",
+            "close-up of front right side"
+          ],
+          "vehicle_view": "front_three_quarter",
+          "visible_parts": [
+            {
+              "part_name": "hood",
+              "visibility": "clear",
+              "evidence": "Clearly visible spanning the front upper center portion of the image."
+            },
+            {
+              "part_name": "front bumper",
+              "visibility": "clear",
+              "evidence": "Clearly visible at the lower front portion of the vehicle."
+            },
+            {
+              "part_name": "windshield",
+              "visibility": "clear",
+              "evidence": "Visible above the hood reflecting surrounding structures."
+            },
+            {
+              "part_name": "front right light",
+              "visibility": "clear",
+              "evidence": "Visible headlight assembly on the right side of the vehicle front."
+            },
+            {
+              "part_name": "front left door",
+              "visibility": "clear",
+              "evidence": "Visible along the side profile of the car."
+            },
+            {
+              "part_name": "front wheel",
+              "visibility": "clear",
+              "evidence": "Visible front alloy wheel and tire."
+            }
+          ],
+          "damage_present": "yes",
+          "damages": [
+            {
+              "damage_type": "scratch",
+              "part_name": "front bumper",
+              "approximate_location": "lower left portion of the front bumper",
+              "visible_severity": "minor",
+              "certainty": "probable",
+              "evidence": "Light scuff or scratch marks visible on the painted surface of the front bumper.",
+              "artifact_likelihood": "none"
+            }
+          ],
+          "artifacts": [
+            {
+              "kind": "reflection",
+              "location": "windshield and side windows",
+              "affects_interpretation": false
+            },
+            {
+              "kind": "glare",
+              "location": "hood and side panels",
+              "affects_interpretation": false
+            }
+          ],
+          "uncertainty_level": "low",
+          "uncertainty_reasons": [],
+          "limitations": [
+            "Internal or structural damage cannot be assessed from exterior photos."
+          ],
+          "notes": [
+            "Minor surface scuffs noted on the front bumper; CV finding on the hood is evaluated as reflection/glare rather than an actual scratch."
+          ]
+        },
+        "raw_text": "{\n  \"schema_version\": \"1.0\",\n  \"image_quality\": \"good\",\n  \"photo_sufficient\": true,\n  \"insufficiency_reasons\": [],\n  \"additional_views_recommended\": true,\n  \"recommended_views\": [\n    \"close-up of front bumper scratches\",\n    \"close-up of front right side\"\n  ],\n  \"vehicle_view\": \"front_three_quarter\",\n  \"visible_parts\": [\n    {\n      \"part_name\": \"hood\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Clearly visible spanning the front upper center portion of the image.\"\n    },\n    {\n      \"part_name\": \"front bumper\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Clearly visible at the lower front portion of the vehicle.\"\n    },\n    {\n      \"part_name\": \"windshield\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Visible above the hood reflecting surrounding structures.\"\n    },\n    {\n      \"part_name\": \"front right light\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Visible headlight assembly on the right side of the vehicle front.\"\n    },\n    {\n      \"part_name\": \"front left door\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Visible along the side profile of the car.\"\n    },\n    {\n      \"part_name\": \"front wheel\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Visible front alloy wheel and tire.\"\n    }\n  ],\n  \"damage_present\": \"yes\",\n  \"damages\": [\n    {\n      \"damage_type\": \"scratch\",\n      \"part_name\": \"front bumper\",\n      \"approximate_location\": \"lower left portion of the front bumper\",\n      \"visible_severity\": \"minor\",\n      \"certainty\": \"probable\",\n      \"evidence\": \"Light scuff or scratch marks visible on the painted surface of the front bumper.\",\n      \"artifact_likelihood\": \"none\"\n    }\n  ],\n  \"artifacts\": [\n    {\n      \"kind\": \"reflection\",\n      \"location\": \"windshield and side windows\",\n      \"affects_interpretation\": false\n    },\n    {\n      \"kind\": \"glare\",\n      \"location\": \"hood and side panels\",\n      \"affects_interpretation\": false\n    }\n  ],\n  \"uncertainty_level\": \"low\",\n  \"uncertainty_reasons\": [],\n  \"limitations\": [\n    \"Internal or structural damage cannot be assessed from exterior photos.\"\n  ],\n  \"notes\": [\n    \"Minor surface scuffs noted on the front bumper; CV finding on the hood is evaluated as reflection/glare rather than an actual scratch.\"\n  ]\n}"
+      },
+      "model_returned": "gemini-3.5-flash-lite",
+      "images_sent": 1,
+      "scoring": {
+        "gt_damages": [],
+        "matched_pairs": [],
+        "unmatched_predictions": [
+          {
+            "source": "vision_llm",
+            "damage_index": 0,
+            "damage_type": "scratch",
+            "canonical_type": "scratch",
+            "part_name": "front bumper",
+            "part_groups": [
+              "front_bumper"
+            ],
+            "certainty": "probable",
+            "visible_severity": "minor",
+            "artifact_likelihood": "none",
+            "approximate_location": "lower left portion of the front bumper"
+          }
+        ],
+        "gt_total": 0,
+        "gt_full_match": 0,
+        "gt_type_match": 0,
+        "gt_part_match": 0,
+        "gt_missed_full": 0
+      }
+    },
+    {
+      "image_id": "ind_FC_1",
+      "mode": "C",
+      "image_path": "eval_results_independent/images/ind_FC_1.jpg",
+      "original_prep": {
+        "label": "original",
+        "width": 800,
+        "height": 600,
+        "original_width": 800,
+        "original_height": 600,
+        "resized": false,
+        "bytes": 65448,
+        "mime_type": "image/jpeg",
+        "source_bbox": null
+      },
+      "crop_preps": [],
+      "prep_warnings": [],
+      "api_calls": 1,
+      "api_requests": 1,
+      "latency_ms": 8125.0,
+      "error_kind": null,
+      "error": null,
+      "analysis": {
+        "schema_version": "p07.vision.v1",
+        "image_quality": "good",
+        "photo_sufficient": true,
+        "insufficiency_reasons": [],
+        "additional_views_recommended": true,
+        "recommended_views": [
+          "close-up of front bumper damage",
+          "side profile view"
+        ],
+        "vehicle_view": "front",
+        "visible_parts": [
+          {
+            "part_name": "hood",
+            "visibility": "clear",
+            "evidence": "Clearly visible white hood centrally located with Kia logo."
+          },
+          {
+            "part_name": "front bumper",
+            "visibility": "clear",
+            "evidence": "Front bumper with grille and license plate placeholder visible at the lower portion."
+          },
+          {
+            "part_name": "windshield",
+            "visibility": "clear",
+            "evidence": "Upper portion showing windshield glass reflecting indoor lighting."
+          },
+          {
+            "part_name": "front left light",
+            "visibility": "clear",
+            "evidence": "Headlight assembly visible on the right side of the image."
+          },
+          {
+            "part_name": "front right light",
+            "visibility": "clear",
+            "evidence": "Headlight assembly visible on the left side of the image."
+          }
+        ],
+        "damage_present": "yes",
+        "damages": [
+          {
+            "damage_type": "dent",
+            "part_name": "hood",
+            "approximate_location": "upper left to center of the hood edge",
+            "visible_severity": "moderate",
+            "certainty": "certain",
+            "evidence": "A noticeable indentation and deformation along the front lip of the hood.",
+            "artifact_likelihood": "none"
+          },
+          {
+            "damage_type": "paint_damage",
+            "part_name": "hood",
+            "approximate_location": "left side near the front edge of the hood",
+            "visible_severity": "moderate",
+            "certainty": "certain",
+            "evidence": "Scuffing and paint chipping/discoloration visible near the dented edge.",
+            "artifact_likelihood": "none"
+          }
+        ],
+        "artifacts": [
+          {
+            "kind": "reflection",
+            "location": "windshield and top portion of the hood",
+            "affects_interpretation": false
+          },
+          {
+            "kind": "glare",
+            "location": "center of the hood surface",
+            "affects_interpretation": false
+          }
+        ],
+        "uncertainty_level": "low",
+        "uncertainty_reasons": [],
+        "limitations": [
+          "Internal structural damage behind the hood and front bumper cannot be assessed from external photos."
+        ],
+        "notes": [
+          "Dent and paint damage clearly visible on the front edge of the hood."
+        ]
+      },
+      "predicted_damage_present": true,
+      "predicted_damages": [
+        {
+          "source": "vision_llm",
+          "damage_index": 0,
+          "damage_type": "dent",
+          "canonical_type": "dent",
+          "part_name": "hood",
+          "part_groups": [
+            "hood"
+          ],
+          "certainty": "certain",
+          "visible_severity": "moderate",
+          "artifact_likelihood": "none",
+          "approximate_location": "upper left to center of the hood edge"
+        },
+        {
+          "source": "vision_llm",
+          "damage_index": 1,
+          "damage_type": "paint_damage",
+          "canonical_type": "paint_damage",
+          "part_name": "hood",
+          "part_groups": [
+            "hood"
+          ],
+          "certainty": "certain",
+          "visible_severity": "moderate",
+          "artifact_likelihood": "none",
+          "approximate_location": "left side near the front edge of the hood"
+        }
+      ],
+      "uncertainty": {
+        "image_quality": "good",
+        "photo_sufficient": true,
+        "damage_present": "yes",
+        "additional_views_recommended": true,
+        "uncertainty_level": "low",
+        "uncertainty_reasons": [],
+        "insufficiency_reasons": []
+      },
+      "guard": {
+        "mode": "C",
+        "provider": "gemini",
+        "model_id": "gemini-3.5-flash-lite",
+        "image_id": "ind_FC_1",
+        "provenance": {
+          "cv": {
+            "source": "cv_pipeline",
+            "pipeline": "C",
+            "image_id": "ind_FC_1"
+          },
+          "vlm": {
+            "source": "vision_llm",
+            "provider": "gemini",
+            "model_id": "gemini-3.5-flash-lite",
+            "mode": "C"
+          }
+        },
+        "summary": {
+          "image_relation": "both_positive",
+          "cv_findings_count": 3,
+          "llm_damages_count": 2,
+          "agreement_count": 2,
+          "conflict_count": 0,
+          "cv_only_count": 1,
+          "llm_only_count": 0,
+          "uncertain_llm_count": 0,
+          "needs_additional_photo": true,
+          "cv_findings_removed": 0,
+          "cv_findings_retained": 3
+        },
+        "warnings": [
+          "agreement_between_models_is_not_proof_of_correctness",
+          "cv_findings_are_never_auto_removed",
+          "model_certainty_and_scores_are_not_calibrated_probabilities",
+          "additional_photo_recommended"
+        ],
+        "relationships": [
+          {
+            "relationship": "agreed_exact_type",
+            "cv": {
+              "index": 0,
+              "label": "dent",
+              "canonical_type": "dent",
+              "confidence_uncalibrated": 0.5346,
+              "bbox_xyxy": [
+                69.74,
+                160.68,
+                132.99,
+                222.02
+              ],
+              "mapping_status": "probable",
+              "mapping_confidence_uncalibrated": 0.5687,
+              "primary_part": "hood",
+              "primary_part_group": "hood",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "moderate_overlap_or_bbox_only",
+                "bbox_only_cannot_confirm_part"
+              ]
+            },
+            "vlm": {
+              "index": 0,
+              "damage_type": "dent",
+              "canonical_type": "dent",
+              "part_name": "hood",
+              "part_groups": [
+                "hood"
+              ],
+              "approximate_location": "upper left to center of the hood edge",
+              "visible_severity": "moderate",
+              "certainty": "certain",
+              "evidence": "A noticeable indentation and deformation along the front lip of the hood.",
+              "artifact_likelihood": "none"
+            },
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "ind_FC_1"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "gemini",
+                "model_id": "gemini-3.5-flash-lite",
+                "mode": "C"
+              }
+            },
+            "reasons": [
+              "exact_type",
+              "exact_part"
+            ],
+            "is_calibrated_probability": false
+          },
+          {
+            "relationship": "agreed_compatible_type",
+            "cv": {
+              "index": 1,
+              "label": "scratch",
+              "canonical_type": "scratch",
+              "confidence_uncalibrated": 0.4549,
+              "bbox_xyxy": [
+                199.49,
+                198.64,
+                418.47,
+                223.92
+              ],
+              "mapping_status": "probable",
+              "mapping_confidence_uncalibrated": 0.8145,
+              "primary_part": "hood",
+              "primary_part_group": "hood",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "moderate_overlap_or_bbox_only",
+                "bbox_only_cannot_confirm_part"
+              ]
+            },
+            "vlm": {
+              "index": 1,
+              "damage_type": "paint_damage",
+              "canonical_type": "paint_damage",
+              "part_name": "hood",
+              "part_groups": [
+                "hood"
+              ],
+              "approximate_location": "left side near the front edge of the hood",
+              "visible_severity": "moderate",
+              "certainty": "certain",
+              "evidence": "Scuffing and paint chipping/discoloration visible near the dented edge.",
+              "artifact_likelihood": "none"
+            },
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "ind_FC_1"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "gemini",
+                "model_id": "gemini-3.5-flash-lite",
+                "mode": "C"
+              }
+            },
+            "reasons": [
+              "compatible_type",
+              "exact_part"
+            ],
+            "is_calibrated_probability": false
+          },
+          {
+            "relationship": "cv_only_unconfirmed_by_llm",
+            "cv": {
+              "index": 2,
+              "label": "scratch",
+              "canonical_type": "scratch",
+              "confidence_uncalibrated": 0.3508,
+              "bbox_xyxy": [
+                186.45,
+                239.9,
+                297.92,
+                283.6
+              ],
+              "mapping_status": "probable",
+              "mapping_confidence_uncalibrated": 0.7157,
+              "primary_part": "hood",
+              "primary_part_group": "hood",
+              "alternative_parts": [
+                "front_bumper"
+              ],
+              "has_damage_mask": false,
+              "reasons": [
+                "moderate_overlap_or_bbox_only",
+                "bbox_only_cannot_confirm_part"
+              ]
+            },
+            "vlm": null,
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "ind_FC_1"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "gemini",
+                "model_id": "gemini-3.5-flash-lite",
+                "mode": "C"
+              }
+            },
+            "reasons": [
+              "cv_finding_retained",
+              "not_confirmed_is_not_disproof"
+            ],
+            "is_calibrated_probability": false
+          }
+        ],
+        "cv_findings_original": [
+          {
+            "index": 0,
+            "label": "dent",
+            "canonical_type": "dent",
+            "confidence_uncalibrated": 0.5346,
+            "bbox_xyxy": [
+              69.74,
+              160.68,
+              132.99,
+              222.02
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.5687,
+            "primary_part": "hood",
+            "primary_part_group": "hood",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          },
+          {
+            "index": 1,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.4549,
+            "bbox_xyxy": [
+              199.49,
+              198.64,
+              418.47,
+              223.92
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.8145,
+            "primary_part": "hood",
+            "primary_part_group": "hood",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          },
+          {
+            "index": 2,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.3508,
+            "bbox_xyxy": [
+              186.45,
+              239.9,
+              297.92,
+              283.6
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.7157,
+            "primary_part": "hood",
+            "primary_part_group": "hood",
+            "alternative_parts": [
+              "front_bumper"
+            ],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          }
+        ],
+        "cv_findings_retained": [
+          {
+            "index": 0,
+            "label": "dent",
+            "canonical_type": "dent",
+            "confidence_uncalibrated": 0.5346,
+            "bbox_xyxy": [
+              69.74,
+              160.68,
+              132.99,
+              222.02
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.5687,
+            "primary_part": "hood",
+            "primary_part_group": "hood",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          },
+          {
+            "index": 1,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.4549,
+            "bbox_xyxy": [
+              199.49,
+              198.64,
+              418.47,
+              223.92
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.8145,
+            "primary_part": "hood",
+            "primary_part_group": "hood",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          },
+          {
+            "index": 2,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.3508,
+            "bbox_xyxy": [
+              186.45,
+              239.9,
+              297.92,
+              283.6
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.7157,
+            "primary_part": "hood",
+            "primary_part_group": "hood",
+            "alternative_parts": [
+              "front_bumper"
+            ],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          }
+        ],
+        "cv_findings_removed": [],
+        "llm_damages_original": [
+          {
+            "index": 0,
+            "damage_type": "dent",
+            "canonical_type": "dent",
+            "part_name": "hood",
+            "part_groups": [
+              "hood"
+            ],
+            "approximate_location": "upper left to center of the hood edge",
+            "visible_severity": "moderate",
+            "certainty": "certain",
+            "evidence": "A noticeable indentation and deformation along the front lip of the hood.",
+            "artifact_likelihood": "none"
+          },
+          {
+            "index": 1,
+            "damage_type": "paint_damage",
+            "canonical_type": "paint_damage",
+            "part_name": "hood",
+            "part_groups": [
+              "hood"
+            ],
+            "approximate_location": "left side near the front edge of the hood",
+            "visible_severity": "moderate",
+            "certainty": "certain",
+            "evidence": "Scuffing and paint chipping/discoloration visible near the dented edge.",
+            "artifact_likelihood": "none"
+          }
+        ],
+        "is_calibrated_probability": false
+      },
+      "verification": null,
+      "skipped": false,
+      "skipped_reason": null,
+      "call": {
+        "ok": true,
+        "provider": "gemini",
+        "model_id": "gemini-3.5-flash-lite",
+        "model_returned": "gemini-3.5-flash-lite",
+        "mode": "C",
+        "latency_ms": 8125.0,
+        "attempts": 1,
+        "error_kind": null,
+        "error": null,
+        "valid_json": true,
+        "valid_schema": true,
+        "usage": {
+          "prompt_tokens": 2858,
+          "completion_tokens": 688,
+          "total_tokens": 3546
+        },
+        "warnings": [
+          "revalidated_offline_after_version_normalization",
+          "served_from_local_cache"
+        ],
+        "is_mock": false,
+        "images_count": 1,
+        "parsed": {
+          "schema_version": "p07.vision.v1",
+          "image_quality": "good",
+          "photo_sufficient": true,
+          "insufficiency_reasons": [],
+          "additional_views_recommended": true,
+          "recommended_views": [
+            "close-up of front bumper damage",
+            "side profile view"
+          ],
+          "vehicle_view": "front",
+          "visible_parts": [
+            {
+              "part_name": "hood",
+              "visibility": "clear",
+              "evidence": "Clearly visible white hood centrally located with Kia logo."
+            },
+            {
+              "part_name": "front bumper",
+              "visibility": "clear",
+              "evidence": "Front bumper with grille and license plate placeholder visible at the lower portion."
+            },
+            {
+              "part_name": "windshield",
+              "visibility": "clear",
+              "evidence": "Upper portion showing windshield glass reflecting indoor lighting."
+            },
+            {
+              "part_name": "front left light",
+              "visibility": "clear",
+              "evidence": "Headlight assembly visible on the right side of the image."
+            },
+            {
+              "part_name": "front right light",
+              "visibility": "clear",
+              "evidence": "Headlight assembly visible on the left side of the image."
+            }
+          ],
+          "damage_present": "yes",
+          "damages": [
+            {
+              "damage_type": "dent",
+              "part_name": "hood",
+              "approximate_location": "upper left to center of the hood edge",
+              "visible_severity": "moderate",
+              "certainty": "certain",
+              "evidence": "A noticeable indentation and deformation along the front lip of the hood.",
+              "artifact_likelihood": "none"
+            },
+            {
+              "damage_type": "paint_damage",
+              "part_name": "hood",
+              "approximate_location": "left side near the front edge of the hood",
+              "visible_severity": "moderate",
+              "certainty": "certain",
+              "evidence": "Scuffing and paint chipping/discoloration visible near the dented edge.",
+              "artifact_likelihood": "none"
+            }
+          ],
+          "artifacts": [
+            {
+              "kind": "reflection",
+              "location": "windshield and top portion of the hood",
+              "affects_interpretation": false
+            },
+            {
+              "kind": "glare",
+              "location": "center of the hood surface",
+              "affects_interpretation": false
+            }
+          ],
+          "uncertainty_level": "low",
+          "uncertainty_reasons": [],
+          "limitations": [
+            "Internal structural damage behind the hood and front bumper cannot be assessed from external photos."
+          ],
+          "notes": [
+            "Dent and paint damage clearly visible on the front edge of the hood."
+          ]
+        },
+        "raw_text": "{\n  \"schema_version\": \"1.0\",\n  \"image_quality\": \"good\",\n  \"photo_sufficient\": true,\n  \"insufficiency_reasons\": [],\n  \"additional_views_recommended\": true,\n  \"recommended_views\": [\n    \"close-up of front bumper damage\",\n    \"side profile view\"\n  ],\n  \"vehicle_view\": \"front\",\n  \"visible_parts\": [\n    {\n      \"part_name\": \"hood\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Clearly visible white hood centrally located with Kia logo.\"\n    },\n    {\n      \"part_name\": \"front bumper\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Front bumper with grille and license plate placeholder visible at the lower portion.\"\n    },\n    {\n      \"part_name\": \"windshield\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Upper portion showing windshield glass reflecting indoor lighting.\"\n    },\n    {\n      \"part_name\": \"front left light\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Headlight assembly visible on the right side of the image.\"\n    },\n    {\n      \"part_name\": \"front right light\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Headlight assembly visible on the left side of the image.\"\n    }\n  ],\n  \"damage_present\": \"yes\",\n  \"damages\": [\n    {\n      \"damage_type\": \"dent\",\n      \"part_name\": \"hood\",\n      \"approximate_location\": \"upper left to center of the hood edge\",\n      \"visible_severity\": \"moderate\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"A noticeable indentation and deformation along the front lip of the hood.\",\n      \"artifact_likelihood\": \"none\"\n    },\n    {\n      \"damage_type\": \"paint_damage\",\n      \"part_name\": \"hood\",\n      \"approximate_location\": \"left side near the front edge of the hood\",\n      \"visible_severity\": \"moderate\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Scuffing and paint chipping/discoloration visible near the dented edge.\",\n      \"artifact_likelihood\": \"none\"\n    }\n  ],\n  \"artifacts\": [\n    {\n      \"kind\": \"reflection\",\n      \"location\": \"windshield and top portion of the hood\",\n      \"affects_interpretation\": false\n    },\n    {\n      \"kind\": \"glare\",\n      \"location\": \"center of the hood surface\",\n      \"affects_interpretation\": false\n    }\n  ],\n  \"uncertainty_level\": \"low\",\n  \"uncertainty_reasons\": [],\n  \"limitations\": [\n    \"Internal structural damage behind the hood and front bumper cannot be assessed from external photos.\"\n  ],\n  \"notes\": [\n    \"Dent and paint damage clearly visible on the front edge of the hood.\"\n  ]\n}"
+      },
+      "model_returned": "gemini-3.5-flash-lite",
+      "images_sent": 1,
+      "scoring": {
+        "gt_damages": [
+          {
+            "gt_id": "d1",
+            "description": "crushed hood/upper front",
+            "acceptable_damage_types": [
+              "crushed",
+              "breakage",
+              "dent"
+            ],
+            "expected_part_groups": [
+              "hood"
+            ],
+            "matched_prediction_index": 0,
+            "full_match": true,
+            "type_match": true,
+            "part_match": true,
+            "matched_full_match": true,
+            "matched_type_match": true,
+            "matched_part_match": true
+          },
+          {
+            "gt_id": "d2",
+            "description": "damaged front bumper",
+            "acceptable_damage_types": [
+              "breakage",
+              "dent",
+              "scratch",
+              "crushed"
+            ],
+            "expected_part_groups": [
+              "front_bumper"
+            ],
+            "matched_prediction_index": 1,
+            "full_match": false,
+            "type_match": true,
+            "part_match": false,
+            "matched_full_match": false,
+            "matched_type_match": true,
+            "matched_part_match": false
+          }
+        ],
+        "matched_pairs": [
+          {
+            "gt_id": "d1",
+            "prediction_index": 0,
+            "full_match": true,
+            "type_match": true,
+            "part_match": true,
+            "predicted_type": "dent",
+            "predicted_part": "hood"
+          },
+          {
+            "gt_id": "d2",
+            "prediction_index": 1,
+            "full_match": false,
+            "type_match": true,
+            "part_match": false,
+            "predicted_type": "paint_damage",
+            "predicted_part": "hood"
+          }
+        ],
+        "unmatched_predictions": [],
+        "gt_total": 2,
+        "gt_full_match": 1,
+        "gt_type_match": 2,
+        "gt_part_match": 1,
+        "gt_missed_full": 1
+      }
+    }
+  ],
+  "aborted_reason": null
+}

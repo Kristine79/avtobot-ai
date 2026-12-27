@@ -1,0 +1,52 @@
+{
+  "version": "p071.final_config_freeze.v1",
+  "created_utc": "2026-12-26T21:07:16.314503+00:00",
+  "final_split": "final_holdout40",
+  "annotation_requirement": "Do not run final benchmark until final_holdout_annotations_TEMPLATE.json has _meta.status='manually_verified' and annotation_status='manually_verified' for all 40 images.",
+  "models": {
+    "flash": "gemini-3.8-flash",
+    "flash_lite": "gemini-3.5-flash-lite"
+  },
+  "modes": {
+    "A": "existing CV pipeline Fusion C + Car Parts + Damage Mapping",
+    "B": "Vision LLM only (no CV)",
+    "C": "Vision LLM + CV JSON",
+    "D": "Vision LLM + CV JSON + up to 4 crops",
+    "E": "Vision LLM verifier only for ambiguous CV candidates"
+  },
+  "parameters": {
+    "temperature": 0.0,
+    "max_output_tokens": 2048,
+    "timeout_s": 90.0,
+    "max_retries_live": 1,
+    "rate_limit_interval_s": 8.0,
+    "retry_rate_limit": false,
+    "max_image_side_px": 1024,
+    "max_image_bytes": 1500000,
+    "max_crops_per_image": 4,
+    "max_crop_side_px": 768,
+    "budget_rub": 0,
+    "paid_fallback_allowed": false,
+    "repair_cost_implemented": false
+  },
+  "hashes": {
+    "prompts_sha256": {
+      "system": "024e33fc5fe6a420d4101186429ba1bb0b4e446dbb847718645834a0845e6a2d",
+      "verifier_system": "386a316c1c5501f23bcc2c6a8a1c8e5236f56169a7b9a57394521bb3f1ee7bb7",
+      "mode_B": "ff0a8f6c48cf99f8727e1ea6e656bb355686cc4c6f3da9256c963ee7ba321ff4",
+      "mode_C_template": "eeafd06761cefcde0b559692954d4323fa960cbc6b9ce78c05525c3f650bca84",
+      "mode_D_template": "37dc366fcbcdec71bd122b81d0da087449be10cf2f2ddac6cc9d311ea40bf0a3",
+      "mode_E_template": "1df8bb7c1a82892f1949c85b14e6647ba329fabf5a0d20843e780f62c05c8ab7"
+    },
+    "VisionAnalysis_schema_sha256": "1602607f75dc99a1f5089b1e28c8406bd15ada605dae69bce0358ed0e0f83ba6",
+    "VerificationResult_schema_sha256": "afac0ff9ad5fadd11a0c78e984810c4d3f32fb2dff3ba1901d0bcf1ede0d0ee3",
+    "files_sha256": {
+      "vision_prompts.py": "ae9e90114999637a470d894262e947a33a1b48aa4419ee6f97229944eae1fe45",
+      "vision_llm_schemas.py": "e4ca056e9f2400a70a5756ebb33a9247bdcae25d9a915cdcc8ac46de4db9e3ae",
+      "vision_llm_providers.py": "fbd53b68dadd4e741742437e8069e7538b85629a67253a4e8cde6225ab452d29",
+      "multimodal_guard.py": "ed481b977b9e6fa37483778eac0eefce96a46125c74e61bf491e7a1be227146c",
+      "multimodal_benchmark.py": "5cda6e78940f652fcab9705aa16a8d3eff43801912204d56a808fea0173ea8e2",
+      "scripts/run_p071_live.py": "327391f0f15014dbc3bbd36ac7f2a0791dd6a2c43bd04336cd348793477e50f6"
+    }
+  }
+}

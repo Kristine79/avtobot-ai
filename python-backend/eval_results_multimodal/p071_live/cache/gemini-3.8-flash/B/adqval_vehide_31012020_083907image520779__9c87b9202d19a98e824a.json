@@ -1,0 +1,147 @@
+{
+  "ok": true,
+  "provider": "gemini",
+  "model_id": "gemini-3.8-flash",
+  "model_returned": "gemini-3.8-flash",
+  "mode": "B",
+  "latency_ms": 10547.0,
+  "attempts": 1,
+  "error_kind": null,
+  "error": null,
+  "valid_json": true,
+  "valid_schema": true,
+  "usage": {
+    "prompt_tokens": 1606,
+    "completion_tokens": 1335,
+    "total_tokens": 2941
+  },
+  "warnings": [
+    "revalidated_offline_after_version_normalization"
+  ],
+  "is_mock": false,
+  "images_count": 1,
+  "parsed": {
+    "schema_version": "p07.vision.v1",
+    "image_quality": "good",
+    "photo_sufficient": true,
+    "insufficiency_reasons": [],
+    "additional_views_recommended": true,
+    "recommended_views": [
+      "Full side profile view of the vehicle",
+      "Perpendicular straight-on photo of the doors to evaluate panel gaps and depth of deformation"
+    ],
+    "vehicle_view": "side",
+    "visible_parts": [
+      {
+        "part_name": "front door",
+        "visibility": "partial",
+        "evidence": "Visible on the left portion of the frame including door handle and edge near door seam."
+      },
+      {
+        "part_name": "rear door",
+        "visibility": "clear",
+        "evidence": "Central and right portions of the orange vehicle side body panel."
+      },
+      {
+        "part_name": "running board",
+        "visibility": "clear",
+        "evidence": "Black side step visible along the bottom edge of the vehicle."
+      },
+      {
+        "part_name": "side mirror",
+        "visibility": "partial",
+        "evidence": "Bottom portion of the black side mirror housing visible at the top left."
+      }
+    ],
+    "damage_present": "yes",
+    "damages": [
+      {
+        "damage_type": "dent",
+        "part_name": "rear door",
+        "approximate_location": "center-left to middle of frame on door panel",
+        "visible_severity": "severe",
+        "certainty": "certain",
+        "evidence": "Deep indentation and folded metal deformation along the leading edge and middle section of the door panel.",
+        "artifact_likelihood": "none"
+      },
+      {
+        "damage_type": "scratch",
+        "part_name": "rear door",
+        "approximate_location": "lower middle to bottom center",
+        "visible_severity": "minor",
+        "certainty": "certain",
+        "evidence": "Thin white diagonal scratch extending downwards towards the bottom of the door.",
+        "artifact_likelihood": "none"
+      },
+      {
+        "damage_type": "paint_damage",
+        "part_name": "rear door",
+        "approximate_location": "center-left, across the upper part of the dent",
+        "visible_severity": "moderate",
+        "certainty": "certain",
+        "evidence": "Horizontal scraping exposing primer or clearcoat scuffing across the upper contour of the dent.",
+        "artifact_likelihood": "none"
+      },
+      {
+        "damage_type": "dent",
+        "part_name": "front door",
+        "approximate_location": "left of center along the door seam",
+        "visible_severity": "moderate",
+        "certainty": "probable",
+        "evidence": "Deformation and scuff marks along the rear edge of the front door near the panel gap.",
+        "artifact_likelihood": "none"
+      }
+    ],
+    "artifacts": [
+      {
+        "kind": "reflection",
+        "location": "across the entire orange door surface",
+        "affects_interpretation": true
+      }
+    ],
+    "uncertainty_level": "low",
+    "uncertainty_reasons": [],
+    "limitations": [
+      "Internal door frame, hinges, impact bar, and door latch mechanisms cannot be evaluated from this exterior perspective.",
+      "Reflections of bystanders obscure small surface scratches or micro-abrasions."
+    ],
+    "notes": []
+  },
+  "raw_text": "{\n  \"schema_version\": \"1.0\",\n  \"image_quality\": \"good\",\n  \"photo_sufficient\": true,\n  \"insufficiency_reasons\": [],\n  \"additional_views_recommended\": true,\n  \"recommended_views\": [\n    \"Full side profile view of the vehicle\",\n    \"Perpendicular straight-on photo of the doors to evaluate panel gaps and depth of deformation\"\n  ],\n  \"vehicle_view\": \"side\",\n  \"visible_parts\": [\n    {\n      \"part_name\": \"front door\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Visible on the left portion of the frame including door handle and edge near door seam.\"\n    },\n    {\n      \"part_name\": \"rear door\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Central and right portions of the orange vehicle side body panel.\"\n    },\n    {\n      \"part_name\": \"running board\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Black side step visible along the bottom edge of the vehicle.\"\n    },\n    {\n      \"part_name\": \"side mirror\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Bottom portion of the black side mirror housing visible at the top left.\"\n    }\n  ],\n  \"damage_present\": \"yes\",\n  \"damages\": [\n    {\n      \"damage_type\": \"dent\",\n      \"part_name\": \"rear door\",\n      \"approximate_location\": \"center-left to middle of frame on door panel\",\n      \"visible_severity\": \"severe\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Deep indentation and folded metal deformation along the leading edge and middle section of the door panel.\",\n      \"artifact_likelihood\": \"none\"\n    },\n    {\n      \"damage_type\": \"scratch\",\n      \"part_name\": \"rear door\",\n      \"approximate_location\": \"lower middle to bottom center\",\n      \"visible_severity\": \"minor\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Thin white diagonal scratch extending downwards towards the bottom of the door.\",\n      \"artifact_likelihood\": \"none\"\n    },\n    {\n      \"damage_type\": \"paint_damage\",\n      \"part_name\": \"rear door\",\n      \"approximate_location\": \"center-left, across the upper part of the dent\",\n      \"visible_severity\": \"moderate\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Horizontal scraping exposing primer or clearcoat scuffing across the upper contour of the dent.\",\n      \"artifact_likelihood\": \"none\"\n    },\n    {\n      \"damage_type\": \"dent\",\n      \"part_name\": \"front door\",\n      \"approximate_location\": \"left of center along the door seam\",\n      \"visible_severity\": \"moderate\",\n      \"certainty\": \"probable\",\n      \"evidence\": \"Deformation and scuff marks along the rear edge of the front door near the panel gap.\",\n      \"artifact_likelihood\": \"none\"\n    }\n  ],\n  \"artifacts\": [\n    {\n      \"kind\": \"reflection\",\n      \"location\": \"across the entire orange door surface\",\n      \"affects_interpretation\": true\n    }\n  ],\n  \"uncertainty_level\": \"low\",\n  \"uncertainty_reasons\": [],\n  \"limitations\": [\n    \"Internal door frame, hinges, impact bar, and door latch mechanisms cannot be evaluated from this exterior perspective.\",\n    \"Reflections of bystanders obscure small surface scratches or micro-abrasions.\"\n  ],\n  \"notes\": []\n}",
+  "cache_meta": {
+    "version": "p071.cache.v1",
+    "key_hash": "9c87b9202d19a98e824a",
+    "material": "{\"image_id\": \"adqval_vehide_31012020_083907image520779\", \"images_sha256\": \"3b5101fbe86d43b49565e8eb7f2421d6847a24945430826a856a0293916672f2\", \"mode\": \"B\", \"model_id\": \"gemini-3.8-flash\", \"prompt_sha256\": \"ff0a8f6c48cf99f8727e1ea6e656bb355686cc4c6f3da9256c963ee7ba321ff4\", \"provider\": \"gemini\", \"response_model\": \"VisionAnalysis\", \"schema_sha256\": \"1602607f75dc99a1f5089b1e28c8406bd15ada605dae69bce0358ed0e0f83ba6\", \"version\": \"p071.cache.v1\"}",
+    "cached_utc": "2026-12-26T20:46:23.210684+00:00",
+    "image_id": "adqval_vehide_31012020_083907image520779",
+    "mode": "B",
+    "model_id": "gemini-3.8-flash",
+    "response_model": "VisionAnalysis"
+  },
+  "accounting_delta": {
+    "attempts": 1.0,
+    "successful_calls": 1,
+    "failed_calls": 0,
+    "failed_attempts": 0,
+    "retries": 0.0,
+    "rate_limit_waits": 0.0,
+    "rate_limit_wait_seconds": 0.0,
+    "backoff_waits": 0.0,
+    "backoff_seconds": 0.0,
+    "json_parsed_responses": 1.0,
+    "invalid_json_responses": 0.0,
+    "schema_valid_responses": 1,
+    "schema_validation_failures": 0,
+    "usage_reported_responses": 1.0,
+    "prompt_tokens": 1606.0,
+    "completion_tokens": 1335.0,
+    "total_tokens": 2941.0,
+    "images_sent": 1.0,
+    "image_bytes_sent": 46870.0,
+    "total_call_latency_ms": 10547.0,
+    "errors": {},
+    "returned_models": {
+      "gemini-3.8-flash": 1
+    }
+  }
+}

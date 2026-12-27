@@ -1,0 +1,118 @@
+{
+  "ok": true,
+  "provider": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "model_returned": "gemini-3.5-flash-lite",
+  "mode": "C",
+  "latency_ms": 7985.0,
+  "attempts": 1,
+  "error_kind": null,
+  "error": null,
+  "valid_json": true,
+  "valid_schema": true,
+  "usage": {
+    "prompt_tokens": 2075,
+    "completion_tokens": 508,
+    "total_tokens": 2583
+  },
+  "warnings": [
+    "revalidated_offline_after_version_normalization"
+  ],
+  "is_mock": false,
+  "images_count": 1,
+  "parsed": {
+    "schema_version": "p07.vision.v1",
+    "image_quality": "good",
+    "photo_sufficient": true,
+    "insufficiency_reasons": [],
+    "additional_views_recommended": true,
+    "recommended_views": [
+      "wider view of the front section",
+      "view of the entire side panel"
+    ],
+    "vehicle_view": "front_three_quarter",
+    "visible_parts": [
+      {
+        "part_name": "front light",
+        "visibility": "clear",
+        "evidence": "Headlight assembly is clearly visible in the upper left portion of the image."
+      },
+      {
+        "part_name": "front bumper",
+        "visibility": "clear",
+        "evidence": "Painted bumper section is visible below the headlight and wheel arch."
+      },
+      {
+        "part_name": "wheel",
+        "visibility": "clear",
+        "evidence": "Car wheel with tire and alloy rim is clearly visible at the bottom of the image."
+      },
+      {
+        "part_name": "fender",
+        "visibility": "clear",
+        "evidence": "Painted fender panel above the wheel arch with hand-written markings."
+      }
+    ],
+    "damage_present": "uncertain",
+    "damages": [],
+    "artifacts": [
+      {
+        "kind": "other",
+        "location": "Hand-written chalk or marker inscriptions on the painted surface",
+        "affects_interpretation": true
+      },
+      {
+        "kind": "reflection",
+        "location": "Surface reflections on the upper body and headlight lens",
+        "affects_interpretation": false
+      }
+    ],
+    "uncertainty_level": "medium",
+    "uncertainty_reasons": [
+      "The visible markings on the panel appear to be handwritten text/symbols rather than clearly identifiable physical dents or scratches."
+    ],
+    "limitations": [
+      "Cannot determine if the handwritten marks cover underlying physical damage due to the lack of clear surface contour analysis from this single close angle."
+    ],
+    "notes": [
+      "The image contains handwritten annotations on the car body."
+    ]
+  },
+  "raw_text": "{\n  \"schema_version\": \"v1.0\",\n  \"image_quality\": \"good\",\n  \"photo_sufficient\": true,\n  \"insufficiency_reasons\": [],\n  \"additional_views_recommended\": true,\n  \"recommended_views\": [\n    \"wider view of the front section\",\n    \"view of the entire side panel\"\n  ],\n  \"vehicle_view\": \"front_three_quarter\",\n  \"visible_parts\": [\n    {\n      \"part_name\": \"front light\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Headlight assembly is clearly visible in the upper left portion of the image.\"\n    },\n    {\n      \"part_name\": \"front bumper\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Painted bumper section is visible below the headlight and wheel arch.\"\n    },\n    {\n      \"part_name\": \"wheel\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Car wheel with tire and alloy rim is clearly visible at the bottom of the image.\"\n    },\n    {\n      \"part_name\": \"fender\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Painted fender panel above the wheel arch with hand-written markings.\"\n    }\n  ],\n  \"damage_present\": \"uncertain\",\n  \"damages\": [],\n  \"artifacts\": [\n    {\n      \"kind\": \"other\",\n      \"location\": \"Hand-written chalk or marker inscriptions on the painted surface\",\n      \"affects_interpretation\": true\n    },\n    {\n      \"kind\": \"reflection\",\n      \"location\": \"Surface reflections on the upper body and headlight lens\",\n      \"affects_interpretation\": false\n    }\n  ],\n  \"uncertainty_level\": \"medium\",\n  \"uncertainty_reasons\": [\n    \"The visible markings on the panel appear to be handwritten text/symbols rather than clearly identifiable physical dents or scratches.\"\n  ],\n  \"limitations\": [\n    \"Cannot determine if the handwritten marks cover underlying physical damage due to the lack of clear surface contour analysis from this single close angle.\"\n  ],\n  \"notes\": [\n    \"The image contains handwritten annotations on the car body.\"\n  ]\n}",
+  "cache_meta": {
+    "version": "p071.cache.v1",
+    "key_hash": "c7e193ed8b8256c688b7",
+    "material": "{\"image_id\": \"adqval_vehide_06012020_092915image418111\", \"images_sha256\": \"9904ed6bb6aa61c0e2d576c60d1e9fc03fd4bf7860b781dfb50835539d30f5e1\", \"mode\": \"C\", \"model_id\": \"gemini-3.5-flash-lite\", \"prompt_sha256\": \"e5d30334337eea143cfa43eb2fabf04b37c0c204ced3f7fb6a67dcfa49fe101c\", \"provider\": \"gemini\", \"response_model\": \"VisionAnalysis\", \"schema_sha256\": \"1602607f75dc99a1f5089b1e28c8406bd15ada605dae69bce0358ed0e0f83ba6\", \"version\": \"p071.cache.v1\"}",
+    "cached_utc": "2026-12-26T20:53:10.309187+00:00",
+    "image_id": "adqval_vehide_06012020_092915image418111",
+    "mode": "C",
+    "model_id": "gemini-3.5-flash-lite",
+    "response_model": "VisionAnalysis"
+  },
+  "accounting_delta": {
+    "attempts": 1.0,
+    "successful_calls": 1,
+    "failed_calls": 0,
+    "failed_attempts": 0,
+    "retries": 0.0,
+    "rate_limit_waits": 1.0,
+    "rate_limit_wait_seconds": 5.953,
+    "backoff_waits": 0.0,
+    "backoff_seconds": 0.0,
+    "json_parsed_responses": 1.0,
+    "invalid_json_responses": 0.0,
+    "schema_valid_responses": 1,
+    "schema_validation_failures": 0,
+    "usage_reported_responses": 1.0,
+    "prompt_tokens": 2075.0,
+    "completion_tokens": 508.0,
+    "total_tokens": 2583.0,
+    "images_sent": 1.0,
+    "image_bytes_sent": 40125.0,
+    "total_call_latency_ms": 7985.0,
+    "errors": {},
+    "returned_models": {
+      "gemini-3.5-flash-lite": 1
+    }
+  }
+}

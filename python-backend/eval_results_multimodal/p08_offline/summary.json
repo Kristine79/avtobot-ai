@@ -1,0 +1,209 @@
+{
+  "version": "p08_offline.v1",
+  "engine_version": "p08.evidence_fusion.v1",
+  "no_new_api_calls": true,
+  "dataset": "dev14",
+  "cache_files_used": 14,
+  "comparison": {
+    "A_cv": {
+      "images": 14,
+      "precision": 0.9231,
+      "recall": 1.0,
+      "f1": 0.96,
+      "fpr": 0.5,
+      "tp": 12,
+      "fp": 1,
+      "tn": 1,
+      "fn": 0,
+      "gt_damages": 15,
+      "gt_full_match": 5,
+      "gt_full_match_recall": 0.3333,
+      "gt_missed_full": 10,
+      "predicted_damages": 33,
+      "extra_unmatched": 18,
+      "type_acc_matched": 1.0,
+      "part_acc_matched": 0.3333
+    },
+    "B_flash_lite_cached": {
+      "images": 14,
+      "precision": 0.9167,
+      "recall": 1.0,
+      "f1": 0.9565,
+      "fpr": 0.5,
+      "tp": 11,
+      "fp": 1,
+      "tn": 1,
+      "fn": 0,
+      "gt_damages": 15,
+      "gt_full_match": 12,
+      "gt_full_match_recall": 0.8,
+      "gt_missed_full": 3,
+      "predicted_damages": 26,
+      "extra_unmatched": 12,
+      "type_acc_matched": 0.9286,
+      "part_acc_matched": 0.9286
+    },
+    "F_all_claims": {
+      "images": 14,
+      "precision": 0.9167,
+      "recall": 1.0,
+      "f1": 0.9565,
+      "fpr": 0.5,
+      "tp": 11,
+      "fp": 1,
+      "tn": 1,
+      "fn": 0,
+      "gt_damages": 15,
+      "gt_full_match": 6,
+      "gt_full_match_recall": 0.4,
+      "gt_missed_full": 9,
+      "predicted_damages": 38,
+      "extra_unmatched": 23,
+      "type_acc_matched": 1.0,
+      "part_acc_matched": 0.4
+    },
+    "F_confirmed_or_probable": {
+      "images": 14,
+      "precision": 1.0,
+      "recall": 0.3636,
+      "f1": 0.5333,
+      "fpr": 0.0,
+      "tp": 4,
+      "fp": 0,
+      "tn": 2,
+      "fn": 7,
+      "gt_damages": 15,
+      "gt_full_match": 4,
+      "gt_full_match_recall": 0.2667,
+      "gt_missed_full": 11,
+      "predicted_damages": 6,
+      "extra_unmatched": 0,
+      "type_acc_matched": 0.8333,
+      "part_acc_matched": 0.8333
+    },
+    "F_confirmed_only": {
+      "images": 14,
+      "precision": 1.0,
+      "recall": 0.3636,
+      "f1": 0.5333,
+      "fpr": 0.0,
+      "tp": 4,
+      "fp": 0,
+      "tn": 2,
+      "fn": 7,
+      "gt_damages": 15,
+      "gt_full_match": 4,
+      "gt_full_match_recall": 0.2667,
+      "gt_missed_full": 11,
+      "predicted_damages": 6,
+      "extra_unmatched": 0,
+      "type_acc_matched": 0.8333,
+      "part_acc_matched": 0.8333
+    }
+  },
+  "f_all_summary": {
+    "variant": "all_claims",
+    "included_statuses": "all",
+    "fusion_summary": {
+      "claims_total": 38,
+      "status_counts": {
+        "uncertain": 32,
+        "confirmed": 6
+      },
+      "conflict_count": 15,
+      "needs_review_count": 32,
+      "eligible_for_preliminary_estimate": 6,
+      "requires_user_confirmation": 32,
+      "excluded_from_auto_estimate": 0,
+      "claims_with_cv_and_llm": 21,
+      "claims_cv_only": 12,
+      "claims_llm_only": 5
+    },
+    "accepted_subset_statuses": [
+      "confirmed",
+      "probable"
+    ],
+    "accepted_predicted_total": 6,
+    "accepted_gt_full_match": 4,
+    "accepted_gt_total": 15,
+    "accepted_gt_full_match_recall": 0.2667,
+    "accepted_matched_predictions": 6,
+    "accepted_type_correct_among_matched": 5,
+    "accepted_part_correct_among_matched": 5,
+    "accepted_unmatched_or_extra_predictions": 0,
+    "accepted_precision_proxy_tp_over_predicted": 1.0,
+    "denominators_note": "gt_* denominators are manual GT damage units; predicted totals are claims after status filter; accepted subset = confirmed+probable"
+  },
+  "f_confirmed_or_probable_summary": {
+    "variant": "confirmed_or_probable",
+    "included_statuses": [
+      "confirmed",
+      "probable"
+    ],
+    "fusion_summary": {
+      "claims_total": 38,
+      "status_counts": {
+        "uncertain": 32,
+        "confirmed": 6
+      },
+      "conflict_count": 15,
+      "needs_review_count": 32,
+      "eligible_for_preliminary_estimate": 6,
+      "requires_user_confirmation": 32,
+      "excluded_from_auto_estimate": 0,
+      "claims_with_cv_and_llm": 21,
+      "claims_cv_only": 12,
+      "claims_llm_only": 5
+    },
+    "accepted_subset_statuses": [
+      "confirmed",
+      "probable"
+    ],
+    "accepted_predicted_total": 6,
+    "accepted_gt_full_match": 4,
+    "accepted_gt_total": 15,
+    "accepted_gt_full_match_recall": 0.2667,
+    "accepted_matched_predictions": 6,
+    "accepted_type_correct_among_matched": 5,
+    "accepted_part_correct_among_matched": 5,
+    "accepted_unmatched_or_extra_predictions": 0,
+    "accepted_precision_proxy_tp_over_predicted": 1.0,
+    "denominators_note": "gt_* denominators are manual GT damage units; predicted totals are claims after status filter; accepted subset = confirmed+probable"
+  },
+  "f_confirmed_only_summary": {
+    "variant": "confirmed_only",
+    "included_statuses": [
+      "confirmed"
+    ],
+    "fusion_summary": {
+      "claims_total": 38,
+      "status_counts": {
+        "uncertain": 32,
+        "confirmed": 6
+      },
+      "conflict_count": 15,
+      "needs_review_count": 32,
+      "eligible_for_preliminary_estimate": 6,
+      "requires_user_confirmation": 32,
+      "excluded_from_auto_estimate": 0,
+      "claims_with_cv_and_llm": 21,
+      "claims_cv_only": 12,
+      "claims_llm_only": 5
+    },
+    "accepted_subset_statuses": [
+      "confirmed",
+      "probable"
+    ],
+    "accepted_predicted_total": 6,
+    "accepted_gt_full_match": 4,
+    "accepted_gt_total": 15,
+    "accepted_gt_full_match_recall": 0.2667,
+    "accepted_matched_predictions": 6,
+    "accepted_type_correct_among_matched": 5,
+    "accepted_part_correct_among_matched": 5,
+    "accepted_unmatched_or_extra_predictions": 0,
+    "accepted_precision_proxy_tp_over_predicted": 1.0,
+    "denominators_note": "gt_* denominators are manual GT damage units; predicted totals are claims after status filter; accepted subset = confirmed+probable"
+  },
+  "elapsed_s": 0.14
+}

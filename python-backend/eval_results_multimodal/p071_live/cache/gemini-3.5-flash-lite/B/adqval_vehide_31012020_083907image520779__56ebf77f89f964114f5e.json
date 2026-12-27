@@ -1,0 +1,125 @@
+{
+  "ok": true,
+  "provider": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "model_returned": "gemini-3.5-flash-lite",
+  "mode": "B",
+  "latency_ms": 2406.0,
+  "attempts": 1,
+  "error_kind": null,
+  "error": null,
+  "valid_json": true,
+  "valid_schema": true,
+  "usage": {
+    "prompt_tokens": 1606,
+    "completion_tokens": 590,
+    "total_tokens": 2196
+  },
+  "warnings": [
+    "revalidated_offline_after_version_normalization"
+  ],
+  "is_mock": false,
+  "images_count": 1,
+  "parsed": {
+    "schema_version": "p07.vision.v1",
+    "image_quality": "good",
+    "photo_sufficient": true,
+    "insufficiency_reasons": [],
+    "additional_views_recommended": true,
+    "recommended_views": [
+      "wider view of the entire side of the vehicle",
+      "close-up of the door handles and surrounding panels"
+    ],
+    "vehicle_view": "side",
+    "visible_parts": [
+      {
+        "part_name": "front door",
+        "visibility": "clear",
+        "evidence": "Visible orange painted exterior door panel showing door handle and outer contours."
+      },
+      {
+        "part_name": "rear door",
+        "visibility": "clear",
+        "evidence": "Visible orange painted exterior door panel adjacent to the front door."
+      },
+      {
+        "part_name": "running board",
+        "visibility": "partial",
+        "evidence": "Black side step/running board visible at the lower left of the frame."
+      }
+    ],
+    "damage_present": "yes",
+    "damages": [
+      {
+        "damage_type": "dent",
+        "part_name": "front door",
+        "approximate_location": "middle section of the front door near the panel edge",
+        "visible_severity": "moderate",
+        "certainty": "certain",
+        "evidence": "Noticeable inward depression and distortion in the sheet metal along the door edge.",
+        "artifact_likelihood": "none"
+      },
+      {
+        "damage_type": "scratch",
+        "part_name": "rear door",
+        "approximate_location": "lower right to center of the image on the rear door panel",
+        "visible_severity": "minor",
+        "certainty": "certain",
+        "evidence": "Clearly visible white linear line indicating a surface scratch on the orange paint.",
+        "artifact_likelihood": "none"
+      }
+    ],
+    "artifacts": [
+      {
+        "kind": "reflection",
+        "location": "center and right side of the painted body panels",
+        "affects_interpretation": false
+      }
+    ],
+    "uncertainty_level": "low",
+    "uncertainty_reasons": [],
+    "limitations": [
+      "Internal mechanism or structural integrity of the doors cannot be assessed from this external photograph."
+    ],
+    "notes": [
+      "Visible surface damage includes a dent on the front door and a scratch on the rear door."
+    ]
+  },
+  "raw_text": "{\n  \"schema_version\": \"1.0\",\n  \"image_quality\": \"good\",\n  \"photo_sufficient\": true,\n  \"insufficiency_reasons\": [],\n  \"additional_views_recommended\": true,\n  \"recommended_views\": [\n    \"wider view of the entire side of the vehicle\",\n    \"close-up of the door handles and surrounding panels\"\n  ],\n  \"vehicle_view\": \"side\",\n  \"visible_parts\": [\n    {\n      \"part_name\": \"front door\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Visible orange painted exterior door panel showing door handle and outer contours.\"\n    },\n    {\n      \"part_name\": \"rear door\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Visible orange painted exterior door panel adjacent to the front door.\"\n    },\n    {\n      \"part_name\": \"running board\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Black side step/running board visible at the lower left of the frame.\"\n    }\n  ],\n  \"damage_present\": \"yes\",\n  \"damages\": [\n    {\n      \"damage_type\": \"dent\",\n      \"part_name\": \"front door\",\n      \"approximate_location\": \"middle section of the front door near the panel edge\",\n      \"visible_severity\": \"moderate\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Noticeable inward depression and distortion in the sheet metal along the door edge.\",\n      \"artifact_likelihood\": \"none\"\n    },\n    {\n      \"damage_type\": \"scratch\",\n      \"part_name\": \"rear door\",\n      \"approximate_location\": \"lower right to center of the image on the rear door panel\",\n      \"visible_severity\": \"minor\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Clearly visible white linear line indicating a surface scratch on the orange paint.\",\n      \"artifact_likelihood\": \"none\"\n    }\n  ],\n  \"artifacts\": [\n    {\n      \"kind\": \"reflection\",\n      \"location\": \"center and right side of the painted body panels\",\n      \"affects_interpretation\": false\n    }\n  ],\n  \"uncertainty_level\": \"low\",\n  \"uncertainty_reasons\": [],\n  \"limitations\": [\n    \"Internal mechanism or structural integrity of the doors cannot be assessed from this external photograph.\"\n  ],\n  \"notes\": [\n    \"Visible surface damage includes a dent on the front door and a scratch on the rear door.\"\n  ]\n}",
+  "cache_meta": {
+    "version": "p071.cache.v1",
+    "key_hash": "56ebf77f89f964114f5e",
+    "material": "{\"image_id\": \"adqval_vehide_31012020_083907image520779\", \"images_sha256\": \"3b5101fbe86d43b49565e8eb7f2421d6847a24945430826a856a0293916672f2\", \"mode\": \"B\", \"model_id\": \"gemini-3.5-flash-lite\", \"prompt_sha256\": \"ff0a8f6c48cf99f8727e1ea6e656bb355686cc4c6f3da9256c963ee7ba321ff4\", \"provider\": \"gemini\", \"response_model\": \"VisionAnalysis\", \"schema_sha256\": \"1602607f75dc99a1f5089b1e28c8406bd15ada605dae69bce0358ed0e0f83ba6\", \"version\": \"p071.cache.v1\"}",
+    "cached_utc": "2026-12-26T20:50:26.101318+00:00",
+    "image_id": "adqval_vehide_31012020_083907image520779",
+    "mode": "B",
+    "model_id": "gemini-3.5-flash-lite",
+    "response_model": "VisionAnalysis"
+  },
+  "accounting_delta": {
+    "attempts": 1.0,
+    "successful_calls": 1,
+    "failed_calls": 0,
+    "failed_attempts": 0,
+    "retries": 0.0,
+    "rate_limit_waits": 0.0,
+    "rate_limit_wait_seconds": 0.0,
+    "backoff_waits": 0.0,
+    "backoff_seconds": 0.0,
+    "json_parsed_responses": 1.0,
+    "invalid_json_responses": 0.0,
+    "schema_valid_responses": 1,
+    "schema_validation_failures": 0,
+    "usage_reported_responses": 1.0,
+    "prompt_tokens": 1606.0,
+    "completion_tokens": 590.0,
+    "total_tokens": 2196.0,
+    "images_sent": 1.0,
+    "image_bytes_sent": 46870.0,
+    "total_call_latency_ms": 2406.0,
+    "errors": {},
+    "returned_models": {
+      "gemini-3.5-flash-lite": 1
+    }
+  }
+}

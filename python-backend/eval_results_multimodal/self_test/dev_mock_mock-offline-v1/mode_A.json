@@ -1,0 +1,3909 @@
+{
+  "run_meta": {
+    "version": "p07.run.v1",
+    "split": "dev",
+    "mode": "A",
+    "provider": "cv_pipeline",
+    "model_id": "fusion:C+car_parts_seg+damage_mapper",
+    "is_mock": false,
+    "quality_claim": "experimental_small_dev_sample",
+    "source": "eval_results_parts_mapping/results.json"
+  },
+  "mode_result": {
+    "mode": "A",
+    "description": "Existing CV pipeline only (saved P0.6 Fusion C + Car Parts + Mapping).",
+    "metrics": {
+      "mode": "A",
+      "split": "dev",
+      "provider": "cv_pipeline",
+      "model_id": "fusion:C+car_parts",
+      "is_mock": false,
+      "quality_claim": "experimental_small_dev_sample",
+      "images_total": 14,
+      "images_valid_for_metrics": 14,
+      "images_failed_or_invalid": 0,
+      "images_binary_scored": 14,
+      "images_uncertain_presence_abstained": 0,
+      "image_level": {
+        "TP": 12,
+        "FP": 1,
+        "TN": 1,
+        "FN": 0,
+        "precision": 0.9231,
+        "recall": 1.0,
+        "f1": 0.96,
+        "false_positive_rate": 0.5,
+        "uncertain_abstained_excluded_from_binary_metrics": 0
+      },
+      "damage_level": {
+        "gt_damages_total": 15,
+        "gt_full_match": 5,
+        "gt_full_match_recall": 0.3333,
+        "gt_type_match": 15,
+        "gt_type_recall": 1.0,
+        "gt_part_match": 6,
+        "gt_part_recall": 0.4,
+        "gt_missed_full": 10,
+        "predicted_damages_total": 33,
+        "matched_predictions": 15,
+        "type_correct_among_matched": 15,
+        "part_correct_among_matched": 5,
+        "damage_type_accuracy_among_matched": 1.0,
+        "damage_part_accuracy_among_matched": 0.3333,
+        "unmatched_or_extra_predictions": 18,
+        "predictions_on_clean_images": 1
+      },
+      "uncertainty_handling": {
+        "uncertainty_handling_supported": false,
+        "note": "CV pipeline has no calibrated uncertainty output; mapping needs_review is reported separately per image.",
+        "cv_mapping_needs_review_total": 33
+      },
+      "validity": {
+        "valid_json_rate": null,
+        "valid_schema_rate": null,
+        "api_calls": 0,
+        "api_requests": 0
+      },
+      "latency": {
+        "n": 14,
+        "avg_ms": 12742.23,
+        "median_ms": 11595.78,
+        "p95_ms": 16346.05,
+        "min_ms": 10399.77,
+        "max_ms": 18903.6
+      },
+      "tokens": null,
+      "accounting": null,
+      "localization_metrics": "existing_cv_bbox_metrics_not_recomputed_here_see_P05",
+      "per_image_metrics": [
+        {
+          "image_id": "adqval_vehide_02012020_103156image673083",
+          "gt_damage_present": true,
+          "predicted_damage_present": true,
+          "presence_outcome": "TP",
+          "predicted_damages_count": 3,
+          "gt_damages_count": 1,
+          "gt_full_match": 0,
+          "gt_missed_full": 1,
+          "unmatched_predictions": 2,
+          "difficulty_tags": [
+            "close_up",
+            "dataset_label_disagrees_with_visible_evidence"
+          ],
+          "uncertainty": {},
+          "error_kind": null
+        },
+        {
+          "image_id": "adqval_vehide_06012020_092915image418111",
+          "gt_damage_present": true,
+          "predicted_damage_present": true,
+          "presence_outcome": "TP",
+          "predicted_damages_count": 1,
+          "gt_damages_count": 1,
+          "gt_full_match": 0,
+          "gt_missed_full": 1,
+          "unmatched_predictions": 0,
+          "difficulty_tags": [
+            "close_up",
+            "fender_absent_from_cv_classes"
+          ],
+          "uncertainty": {},
+          "error_kind": null
+        },
+        {
+          "image_id": "adqval_vehide_14012020_161902image417059",
+          "gt_damage_present": true,
+          "predicted_damage_present": true,
+          "presence_outcome": "TP",
+          "predicted_damages_count": 3,
+          "gt_damages_count": 1,
+          "gt_full_match": 0,
+          "gt_missed_full": 1,
+          "unmatched_predictions": 2,
+          "difficulty_tags": [
+            "close_up",
+            "parts_model_zero_parts"
+          ],
+          "uncertainty": {},
+          "error_kind": null
+        },
+        {
+          "image_id": "adqval_vehide_17012020_110057image668422",
+          "gt_damage_present": true,
+          "predicted_damage_present": true,
+          "presence_outcome": "TP",
+          "predicted_damages_count": 1,
+          "gt_damages_count": 1,
+          "gt_full_match": 0,
+          "gt_missed_full": 1,
+          "unmatched_predictions": 0,
+          "difficulty_tags": [
+            "close_up",
+            "lamp_glass_close_up"
+          ],
+          "uncertainty": {},
+          "error_kind": null
+        },
+        {
+          "image_id": "adqval_vehide_31012020_083907image520779",
+          "gt_damage_present": true,
+          "predicted_damage_present": true,
+          "presence_outcome": "TP",
+          "predicted_damages_count": 3,
+          "gt_damages_count": 1,
+          "gt_full_match": 0,
+          "gt_missed_full": 1,
+          "unmatched_predictions": 2,
+          "difficulty_tags": [
+            "close_up",
+            "strong_reflections",
+            "parts_model_zero_parts"
+          ],
+          "uncertainty": {},
+          "error_kind": null
+        },
+        {
+          "image_id": "drbimmer_F_Normal_FN_101",
+          "gt_damage_present": false,
+          "predicted_damage_present": true,
+          "presence_outcome": "FP",
+          "predicted_damages_count": 1,
+          "gt_damages_count": 0,
+          "gt_full_match": 0,
+          "gt_missed_full": 0,
+          "unmatched_predictions": 1,
+          "difficulty_tags": [
+            "clean_vehicle"
+          ],
+          "uncertainty": {},
+          "error_kind": null
+        },
+        {
+          "image_id": "drbimmer_R_Normal_RN_101",
+          "gt_damage_present": false,
+          "predicted_damage_present": false,
+          "presence_outcome": "TN",
+          "predicted_damages_count": 0,
+          "gt_damages_count": 0,
+          "gt_full_match": 0,
+          "gt_missed_full": 0,
+          "unmatched_predictions": 0,
+          "difficulty_tags": [
+            "clean_vehicle"
+          ],
+          "uncertainty": {},
+          "error_kind": null
+        },
+        {
+          "image_id": "hard_existing_damage_01009",
+          "gt_damage_present": true,
+          "predicted_damage_present": true,
+          "presence_outcome": "TP",
+          "predicted_damages_count": 6,
+          "gt_damages_count": 2,
+          "gt_full_match": 0,
+          "gt_missed_full": 2,
+          "unmatched_predictions": 4,
+          "difficulty_tags": [
+            "close_up",
+            "multiple_damages",
+            "part_junction",
+            "parts_model_misses_parts"
+          ],
+          "uncertainty": {},
+          "error_kind": null
+        },
+        {
+          "image_id": "ind_FB_1",
+          "gt_damage_present": true,
+          "predicted_damage_present": true,
+          "presence_outcome": "TP",
+          "predicted_damages_count": 3,
+          "gt_damages_count": 2,
+          "gt_full_match": 2,
+          "gt_missed_full": 0,
+          "unmatched_predictions": 1,
+          "difficulty_tags": [
+            "multiple_damages",
+            "fender_absent_from_cv_classes"
+          ],
+          "uncertainty": {},
+          "error_kind": null
+        },
+        {
+          "image_id": "ind_FC_1",
+          "gt_damage_present": true,
+          "predicted_damage_present": true,
+          "presence_outcome": "TP",
+          "predicted_damages_count": 3,
+          "gt_damages_count": 2,
+          "gt_full_match": 1,
+          "gt_missed_full": 1,
+          "unmatched_predictions": 1,
+          "difficulty_tags": [
+            "multiple_damages",
+            "front_close_up"
+          ],
+          "uncertainty": {},
+          "error_kind": null
+        },
+        {
+          "image_id": "ind_RB_1",
+          "gt_damage_present": true,
+          "predicted_damage_present": true,
+          "presence_outcome": "TP",
+          "predicted_damages_count": 2,
+          "gt_damages_count": 1,
+          "gt_full_match": 0,
+          "gt_missed_full": 1,
+          "unmatched_predictions": 1,
+          "difficulty_tags": [
+            "rear_three_quarter"
+          ],
+          "uncertainty": {},
+          "error_kind": null
+        },
+        {
+          "image_id": "ind_RC_1",
+          "gt_damage_present": true,
+          "predicted_damage_present": true,
+          "presence_outcome": "TP",
+          "predicted_damages_count": 3,
+          "gt_damages_count": 1,
+          "gt_full_match": 1,
+          "gt_missed_full": 0,
+          "unmatched_predictions": 2,
+          "difficulty_tags": [
+            "rear_three_quarter",
+            "multi_part_boundary"
+          ],
+          "uncertainty": {},
+          "error_kind": null
+        },
+        {
+          "image_id": "vehide_02012020_135519image932094",
+          "gt_damage_present": true,
+          "predicted_damage_present": true,
+          "presence_outcome": "TP",
+          "predicted_damages_count": 3,
+          "gt_damages_count": 1,
+          "gt_full_match": 1,
+          "gt_missed_full": 0,
+          "unmatched_predictions": 2,
+          "difficulty_tags": [
+            "close_up",
+            "seam_junction"
+          ],
+          "uncertainty": {},
+          "error_kind": null
+        },
+        {
+          "image_id": "vehide_27102020_150009image94508",
+          "gt_damage_present": true,
+          "predicted_damage_present": true,
+          "presence_outcome": "TP",
+          "predicted_damages_count": 1,
+          "gt_damages_count": 1,
+          "gt_full_match": 0,
+          "gt_missed_full": 1,
+          "unmatched_predictions": 0,
+          "difficulty_tags": [
+            "close_up",
+            "glass_dominant"
+          ],
+          "uncertainty": {},
+          "error_kind": null
+        }
+      ]
+    },
+    "per_image": [
+      {
+        "image_id": "adqval_vehide_02012020_103156image673083",
+        "mode": "A",
+        "image_path": "eval_results_new/images/adqval_vehide_02012020_103156image673083.jpg",
+        "gt_damage_present": true,
+        "predicted_damage_present": true,
+        "predicted_damages": [
+          {
+            "source": "cv_pipeline",
+            "damage_index": 0,
+            "damage_type": "lamp_broken",
+            "canonical_type": "lamp_broken",
+            "part_name": "tailgate",
+            "part_groups": [
+              "trunk_or_tailgate"
+            ],
+            "mapping_status": "probable",
+            "confidence_uncalibrated": 0.9803,
+            "bbox_xyxy": [
+              290.15,
+              91.1,
+              631.19,
+              402.42
+            ]
+          },
+          {
+            "source": "cv_pipeline",
+            "damage_index": 1,
+            "damage_type": "lamp_broken",
+            "canonical_type": "lamp_broken",
+            "part_name": "tailgate",
+            "part_groups": [
+              "trunk_or_tailgate"
+            ],
+            "mapping_status": "probable",
+            "confidence_uncalibrated": 0.9218,
+            "bbox_xyxy": [
+              0.06,
+              109.09,
+              311.56,
+              388.7
+            ]
+          },
+          {
+            "source": "cv_pipeline",
+            "damage_index": 2,
+            "damage_type": "scratch",
+            "canonical_type": "scratch",
+            "part_name": "back_bumper",
+            "part_groups": [
+              "back_bumper"
+            ],
+            "mapping_status": "probable",
+            "confidence_uncalibrated": 0.2484,
+            "bbox_xyxy": [
+              601.18,
+              403.29,
+              639.94,
+              477.68
+            ]
+          }
+        ],
+        "gt_damages_count": 1,
+        "scoring": {
+          "gt_damages": [
+            {
+              "gt_id": "d1",
+              "description": "marked/scratched rear lamp housing",
+              "acceptable_damage_types": [
+                "scratch",
+                "breakage",
+                "lamp_broken"
+              ],
+              "expected_part_groups": [
+                "back_light"
+              ],
+              "matched_prediction_index": 0,
+              "full_match": false,
+              "type_match": true,
+              "part_match": false,
+              "matched_full_match": false,
+              "matched_type_match": true,
+              "matched_part_match": false
+            }
+          ],
+          "matched_pairs": [
+            {
+              "gt_id": "d1",
+              "prediction_index": 0,
+              "full_match": false,
+              "type_match": true,
+              "part_match": false,
+              "predicted_type": "lamp_broken",
+              "predicted_part": "tailgate"
+            }
+          ],
+          "unmatched_predictions": [
+            {
+              "source": "cv_pipeline",
+              "damage_index": 1,
+              "damage_type": "lamp_broken",
+              "canonical_type": "lamp_broken",
+              "part_name": "tailgate",
+              "part_groups": [
+                "trunk_or_tailgate"
+              ],
+              "mapping_status": "probable",
+              "confidence_uncalibrated": 0.9218,
+              "bbox_xyxy": [
+                0.06,
+                109.09,
+                311.56,
+                388.7
+              ]
+            },
+            {
+              "source": "cv_pipeline",
+              "damage_index": 2,
+              "damage_type": "scratch",
+              "canonical_type": "scratch",
+              "part_name": "back_bumper",
+              "part_groups": [
+                "back_bumper"
+              ],
+              "mapping_status": "probable",
+              "confidence_uncalibrated": 0.2484,
+              "bbox_xyxy": [
+                601.18,
+                403.29,
+                639.94,
+                477.68
+              ]
+            }
+          ],
+          "gt_total": 1,
+          "gt_full_match": 0,
+          "gt_type_match": 1,
+          "gt_part_match": 0,
+          "gt_missed_full": 1
+        },
+        "mapping_status_counts": {
+          "probable": 3
+        },
+        "cv_mapping_needs_review_count": 3,
+        "warnings": [],
+        "latency_ms": 10999.97,
+        "fusion_latency_ms": 9890.76,
+        "parts_latency_ms": 1109.21
+      },
+      {
+        "image_id": "adqval_vehide_06012020_092915image418111",
+        "mode": "A",
+        "image_path": "eval_results_new/images/adqval_vehide_06012020_092915image418111.jpg",
+        "gt_damage_present": true,
+        "predicted_damage_present": true,
+        "predicted_damages": [
+          {
+            "source": "cv_pipeline",
+            "damage_index": 0,
+            "damage_type": "scratch",
+            "canonical_type": "scratch",
+            "part_name": "back_bumper",
+            "part_groups": [
+              "back_bumper"
+            ],
+            "mapping_status": "probable",
+            "confidence_uncalibrated": 0.5144,
+            "bbox_xyxy": [
+              0.49,
+              299.14,
+              107.32,
+              361.5
+            ]
+          }
+        ],
+        "gt_damages_count": 1,
+        "scoring": {
+          "gt_damages": [
+            {
+              "gt_id": "d1",
+              "description": "scratch on front fender/door area",
+              "acceptable_damage_types": [
+                "scratch"
+              ],
+              "expected_part_groups": [
+                "front_bumper",
+                "front_door"
+              ],
+              "matched_prediction_index": 0,
+              "full_match": false,
+              "type_match": true,
+              "part_match": false,
+              "matched_full_match": false,
+              "matched_type_match": true,
+              "matched_part_match": false
+            }
+          ],
+          "matched_pairs": [
+            {
+              "gt_id": "d1",
+              "prediction_index": 0,
+              "full_match": false,
+              "type_match": true,
+              "part_match": false,
+              "predicted_type": "scratch",
+              "predicted_part": "back_bumper"
+            }
+          ],
+          "unmatched_predictions": [],
+          "gt_total": 1,
+          "gt_full_match": 0,
+          "gt_type_match": 1,
+          "gt_part_match": 0,
+          "gt_missed_full": 1
+        },
+        "mapping_status_counts": {
+          "probable": 1
+        },
+        "cv_mapping_needs_review_count": 1,
+        "warnings": [],
+        "latency_ms": 11250.1,
+        "fusion_latency_ms": 10218.63,
+        "parts_latency_ms": 1031.47
+      },
+      {
+        "image_id": "adqval_vehide_14012020_161902image417059",
+        "mode": "A",
+        "image_path": "eval_results_new/images/adqval_vehide_14012020_161902image417059.jpg",
+        "gt_damage_present": true,
+        "predicted_damage_present": true,
+        "predicted_damages": [
+          {
+            "source": "cv_pipeline",
+            "damage_index": 0,
+            "damage_type": "scratch",
+            "canonical_type": "scratch",
+            "part_name": "trunk",
+            "part_groups": [
+              "trunk_or_tailgate"
+            ],
+            "mapping_status": "probable",
+            "confidence_uncalibrated": 0.4596,
+            "bbox_xyxy": [
+              123.97,
+              86.83,
+              454.32,
+              421.98
+            ]
+          },
+          {
+            "source": "cv_pipeline",
+            "damage_index": 1,
+            "damage_type": "dent",
+            "canonical_type": "dent",
+            "part_name": "trunk",
+            "part_groups": [
+              "trunk_or_tailgate"
+            ],
+            "mapping_status": "probable",
+            "confidence_uncalibrated": 0.3327,
+            "bbox_xyxy": [
+              125.74,
+              265.42,
+              267.46,
+              417.92
+            ]
+          },
+          {
+            "source": "cv_pipeline",
+            "damage_index": 2,
+            "damage_type": "scratch",
+            "canonical_type": "scratch",
+            "part_name": "trunk",
+            "part_groups": [
+              "trunk_or_tailgate"
+            ],
+            "mapping_status": "ambiguous",
+            "confidence_uncalibrated": 0.2115,
+            "bbox_xyxy": [
+              152.89,
+              85.37,
+              454.18,
+              190.29
+            ]
+          }
+        ],
+        "gt_damages_count": 1,
+        "scoring": {
+          "gt_damages": [
+            {
+              "gt_id": "d1",
+              "description": "dent/scratch on door",
+              "acceptable_damage_types": [
+                "dent",
+                "scratch"
+              ],
+              "expected_part_groups": [
+                "front_door"
+              ],
+              "matched_prediction_index": 0,
+              "full_match": false,
+              "type_match": true,
+              "part_match": false,
+              "matched_full_match": false,
+              "matched_type_match": true,
+              "matched_part_match": false
+            }
+          ],
+          "matched_pairs": [
+            {
+              "gt_id": "d1",
+              "prediction_index": 0,
+              "full_match": false,
+              "type_match": true,
+              "part_match": false,
+              "predicted_type": "scratch",
+              "predicted_part": "trunk"
+            }
+          ],
+          "unmatched_predictions": [
+            {
+              "source": "cv_pipeline",
+              "damage_index": 1,
+              "damage_type": "dent",
+              "canonical_type": "dent",
+              "part_name": "trunk",
+              "part_groups": [
+                "trunk_or_tailgate"
+              ],
+              "mapping_status": "probable",
+              "confidence_uncalibrated": 0.3327,
+              "bbox_xyxy": [
+                125.74,
+                265.42,
+                267.46,
+                417.92
+              ]
+            },
+            {
+              "source": "cv_pipeline",
+              "damage_index": 2,
+              "damage_type": "scratch",
+              "canonical_type": "scratch",
+              "part_name": "trunk",
+              "part_groups": [
+                "trunk_or_tailgate"
+              ],
+              "mapping_status": "ambiguous",
+              "confidence_uncalibrated": 0.2115,
+              "bbox_xyxy": [
+                152.89,
+                85.37,
+                454.18,
+                190.29
+              ]
+            }
+          ],
+          "gt_total": 1,
+          "gt_full_match": 0,
+          "gt_type_match": 1,
+          "gt_part_match": 0,
+          "gt_missed_full": 1
+        },
+        "mapping_status_counts": {
+          "probable": 2,
+          "ambiguous": 1
+        },
+        "cv_mapping_needs_review_count": 3,
+        "warnings": [
+          "ambiguous_damage_part_mappings:1"
+        ],
+        "latency_ms": 10736.74,
+        "fusion_latency_ms": 9740.14,
+        "parts_latency_ms": 996.6
+      },
+      {
+        "image_id": "adqval_vehide_17012020_110057image668422",
+        "mode": "A",
+        "image_path": "eval_results_new/images/adqval_vehide_17012020_110057image668422.jpg",
+        "gt_damage_present": true,
+        "predicted_damage_present": true,
+        "predicted_damages": [
+          {
+            "source": "cv_pipeline",
+            "damage_index": 0,
+            "damage_type": "scratch",
+            "canonical_type": "scratch",
+            "part_name": "back_bumper",
+            "part_groups": [
+              "back_bumper"
+            ],
+            "mapping_status": "ambiguous",
+            "confidence_uncalibrated": 0.5046,
+            "bbox_xyxy": [
+              0.0,
+              79.03,
+              638.68,
+              475.73
+            ]
+          }
+        ],
+        "gt_damages_count": 1,
+        "scoring": {
+          "gt_damages": [
+            {
+              "gt_id": "d1",
+              "description": "scratched/cracked front lamp",
+              "acceptable_damage_types": [
+                "scratch",
+                "crack",
+                "lamp_broken"
+              ],
+              "expected_part_groups": [
+                "front_light"
+              ],
+              "matched_prediction_index": 0,
+              "full_match": false,
+              "type_match": true,
+              "part_match": false,
+              "matched_full_match": false,
+              "matched_type_match": true,
+              "matched_part_match": false
+            }
+          ],
+          "matched_pairs": [
+            {
+              "gt_id": "d1",
+              "prediction_index": 0,
+              "full_match": false,
+              "type_match": true,
+              "part_match": false,
+              "predicted_type": "scratch",
+              "predicted_part": "back_bumper"
+            }
+          ],
+          "unmatched_predictions": [],
+          "gt_total": 1,
+          "gt_full_match": 0,
+          "gt_type_match": 1,
+          "gt_part_match": 0,
+          "gt_missed_full": 1
+        },
+        "mapping_status_counts": {
+          "ambiguous": 1
+        },
+        "cv_mapping_needs_review_count": 1,
+        "warnings": [
+          "ambiguous_damage_part_mappings:1"
+        ],
+        "latency_ms": 11554.59,
+        "fusion_latency_ms": 10629.52,
+        "parts_latency_ms": 925.07
+      },
+      {
+        "image_id": "adqval_vehide_31012020_083907image520779",
+        "mode": "A",
+        "image_path": "eval_results_new/images/adqval_vehide_31012020_083907image520779.jpg",
+        "gt_damage_present": true,
+        "predicted_damage_present": true,
+        "predicted_damages": [
+          {
+            "source": "cv_pipeline",
+            "damage_index": 0,
+            "damage_type": "dent",
+            "canonical_type": "dent",
+            "part_name": null,
+            "part_groups": [
+              "unknown"
+            ],
+            "mapping_status": "unassigned",
+            "confidence_uncalibrated": 0.757,
+            "bbox_xyxy": [
+              159.79,
+              60.04,
+              325.28,
+              398.61
+            ]
+          },
+          {
+            "source": "cv_pipeline",
+            "damage_index": 1,
+            "damage_type": "scratch",
+            "canonical_type": "scratch",
+            "part_name": null,
+            "part_groups": [
+              "unknown"
+            ],
+            "mapping_status": "unassigned",
+            "confidence_uncalibrated": 0.28,
+            "bbox_xyxy": [
+              157.84,
+              4.28,
+              638.89,
+              410.56
+            ]
+          },
+          {
+            "source": "cv_pipeline",
+            "damage_index": 2,
+            "damage_type": "scratch",
+            "canonical_type": "scratch",
+            "part_name": null,
+            "part_groups": [
+              "unknown"
+            ],
+            "mapping_status": "unassigned",
+            "confidence_uncalibrated": 0.1645,
+            "bbox_xyxy": [
+              282.38,
+              353.65,
+              348.84,
+              409.07
+            ]
+          }
+        ],
+        "gt_damages_count": 1,
+        "scoring": {
+          "gt_damages": [
+            {
+              "gt_id": "d1",
+              "description": "dent/scratch on front door",
+              "acceptable_damage_types": [
+                "dent",
+                "scratch"
+              ],
+              "expected_part_groups": [
+                "front_door"
+              ],
+              "matched_prediction_index": 0,
+              "full_match": false,
+              "type_match": true,
+              "part_match": false,
+              "matched_full_match": false,
+              "matched_type_match": true,
+              "matched_part_match": false
+            }
+          ],
+          "matched_pairs": [
+            {
+              "gt_id": "d1",
+              "prediction_index": 0,
+              "full_match": false,
+              "type_match": true,
+              "part_match": false,
+              "predicted_type": "dent",
+              "predicted_part": null
+            }
+          ],
+          "unmatched_predictions": [
+            {
+              "source": "cv_pipeline",
+              "damage_index": 1,
+              "damage_type": "scratch",
+              "canonical_type": "scratch",
+              "part_name": null,
+              "part_groups": [
+                "unknown"
+              ],
+              "mapping_status": "unassigned",
+              "confidence_uncalibrated": 0.28,
+              "bbox_xyxy": [
+                157.84,
+                4.28,
+                638.89,
+                410.56
+              ]
+            },
+            {
+              "source": "cv_pipeline",
+              "damage_index": 2,
+              "damage_type": "scratch",
+              "canonical_type": "scratch",
+              "part_name": null,
+              "part_groups": [
+                "unknown"
+              ],
+              "mapping_status": "unassigned",
+              "confidence_uncalibrated": 0.1645,
+              "bbox_xyxy": [
+                282.38,
+                353.65,
+                348.84,
+                409.07
+              ]
+            }
+          ],
+          "gt_total": 1,
+          "gt_full_match": 0,
+          "gt_type_match": 1,
+          "gt_part_match": 0,
+          "gt_missed_full": 1
+        },
+        "mapping_status_counts": {
+          "unassigned": 3
+        },
+        "cv_mapping_needs_review_count": 3,
+        "warnings": [
+          "unassigned_damage_part_mappings:3"
+        ],
+        "latency_ms": 10399.77,
+        "fusion_latency_ms": 9468.85,
+        "parts_latency_ms": 930.92
+      },
+      {
+        "image_id": "drbimmer_F_Normal_FN_101",
+        "mode": "A",
+        "image_path": "eval_results_new/images/drbimmer_F_Normal_FN_101.jpg",
+        "gt_damage_present": false,
+        "predicted_damage_present": true,
+        "predicted_damages": [
+          {
+            "source": "cv_pipeline",
+            "damage_index": 0,
+            "damage_type": "scratch",
+            "canonical_type": "scratch",
+            "part_name": "hood",
+            "part_groups": [
+              "hood"
+            ],
+            "mapping_status": "probable",
+            "confidence_uncalibrated": 0.7738,
+            "bbox_xyxy": [
+              188.42,
+              160.74,
+              438.19,
+              286.36
+            ]
+          }
+        ],
+        "gt_damages_count": 0,
+        "scoring": {
+          "gt_damages": [],
+          "matched_pairs": [],
+          "unmatched_predictions": [
+            {
+              "source": "cv_pipeline",
+              "damage_index": 0,
+              "damage_type": "scratch",
+              "canonical_type": "scratch",
+              "part_name": "hood",
+              "part_groups": [
+                "hood"
+              ],
+              "mapping_status": "probable",
+              "confidence_uncalibrated": 0.7738,
+              "bbox_xyxy": [
+                188.42,
+                160.74,
+                438.19,
+                286.36
+              ]
+            }
+          ],
+          "gt_total": 0,
+          "gt_full_match": 0,
+          "gt_type_match": 0,
+          "gt_part_match": 0,
+          "gt_missed_full": 0
+        },
+        "mapping_status_counts": {
+          "probable": 1
+        },
+        "cv_mapping_needs_review_count": 1,
+        "warnings": [],
+        "latency_ms": 14051.8,
+        "fusion_latency_ms": 12841.58,
+        "parts_latency_ms": 1210.22
+      },
+      {
+        "image_id": "drbimmer_R_Normal_RN_101",
+        "mode": "A",
+        "image_path": "eval_results_new/images/drbimmer_R_Normal_RN_101.jpg",
+        "gt_damage_present": false,
+        "predicted_damage_present": false,
+        "predicted_damages": [],
+        "gt_damages_count": 0,
+        "scoring": {
+          "gt_damages": [],
+          "matched_pairs": [],
+          "unmatched_predictions": [],
+          "gt_total": 0,
+          "gt_full_match": 0,
+          "gt_type_match": 0,
+          "gt_part_match": 0,
+          "gt_missed_full": 0
+        },
+        "mapping_status_counts": {},
+        "cv_mapping_needs_review_count": 0,
+        "warnings": [],
+        "latency_ms": 14131.92,
+        "fusion_latency_ms": 12846.25,
+        "parts_latency_ms": 1285.67
+      },
+      {
+        "image_id": "hard_existing_damage_01009",
+        "mode": "A",
+        "image_path": "eval_results_new/images/hard_existing_damage_01009.jpg",
+        "gt_damage_present": true,
+        "predicted_damage_present": true,
+        "predicted_damages": [
+          {
+            "source": "cv_pipeline",
+            "damage_index": 0,
+            "damage_type": "lamp_broken",
+            "canonical_type": "lamp_broken",
+            "part_name": null,
+            "part_groups": [
+              "unknown"
+            ],
+            "mapping_status": "unassigned",
+            "confidence_uncalibrated": 1.0,
+            "bbox_xyxy": [
+              186.23,
+              153.9,
+              444.86,
+              276.65
+            ]
+          },
+          {
+            "source": "cv_pipeline",
+            "damage_index": 1,
+            "damage_type": "dent",
+            "canonical_type": "dent",
+            "part_name": "back_glass",
+            "part_groups": [
+              "back_glass"
+            ],
+            "mapping_status": "ambiguous",
+            "confidence_uncalibrated": 0.8994,
+            "bbox_xyxy": [
+              0.22,
+              0.0,
+              496.43,
+              226.78
+            ]
+          },
+          {
+            "source": "cv_pipeline",
+            "damage_index": 2,
+            "damage_type": "crack",
+            "canonical_type": "crack",
+            "part_name": null,
+            "part_groups": [
+              "unknown"
+            ],
+            "mapping_status": "unassigned",
+            "confidence_uncalibrated": 0.8983,
+            "bbox_xyxy": [
+              221.1,
+              258.26,
+              244.65,
+              321.92
+            ]
+          },
+          {
+            "source": "cv_pipeline",
+            "damage_index": 3,
+            "damage_type": "scratch",
+            "canonical_type": "scratch",
+            "part_name": null,
+            "part_groups": [
+              "unknown"
+            ],
+            "mapping_status": "unassigned",
+            "confidence_uncalibrated": 0.6864,
+            "bbox_xyxy": [
+              47.17,
+              291.82,
+              399.24,
+              431.61
+            ]
+          },
+          {
+            "source": "cv_pipeline",
+            "damage_index": 4,
+            "damage_type": "scratch",
+            "canonical_type": "scratch",
+            "part_name": null,
+            "part_groups": [
+              "unknown"
+            ],
+            "mapping_status": "unassigned",
+            "confidence_uncalibrated": 0.2867,
+            "bbox_xyxy": [
+              611.04,
+              259.45,
+              640.0,
+              397.49
+            ]
+          },
+          {
+            "source": "cv_pipeline",
+            "damage_index": 5,
+            "damage_type": "dent",
+            "canonical_type": "dent",
+            "part_name": "back_right_door",
+            "part_groups": [
+              "back_door"
+            ],
+            "mapping_status": "ambiguous",
+            "confidence_uncalibrated": 0.1706,
+            "bbox_xyxy": [
+              447.52,
+              6.56,
+              635.99,
+              231.63
+            ]
+          }
+        ],
+        "gt_damages_count": 2,
+        "scoring": {
+          "gt_damages": [
+            {
+              "gt_id": "d1",
+              "description": "shattered front light and bent hood edge",
+              "acceptable_damage_types": [
+                "glass_shatter",
+                "lamp_broken",
+                "breakage",
+                "dent"
+              ],
+              "expected_part_groups": [
+                "front_light",
+                "hood"
+              ],
+              "matched_prediction_index": 0,
+              "full_match": false,
+              "type_match": true,
+              "part_match": false,
+              "matched_full_match": false,
+              "matched_type_match": true,
+              "matched_part_match": false
+            },
+            {
+              "gt_id": "d2",
+              "description": "damaged front bumper corner",
+              "acceptable_damage_types": [
+                "breakage",
+                "dent",
+                "scratch"
+              ],
+              "expected_part_groups": [
+                "front_bumper"
+              ],
+              "matched_prediction_index": 1,
+              "full_match": false,
+              "type_match": true,
+              "part_match": false,
+              "matched_full_match": false,
+              "matched_type_match": true,
+              "matched_part_match": false
+            }
+          ],
+          "matched_pairs": [
+            {
+              "gt_id": "d1",
+              "prediction_index": 0,
+              "full_match": false,
+              "type_match": true,
+              "part_match": false,
+              "predicted_type": "lamp_broken",
+              "predicted_part": null
+            },
+            {
+              "gt_id": "d2",
+              "prediction_index": 1,
+              "full_match": false,
+              "type_match": true,
+              "part_match": false,
+              "predicted_type": "dent",
+              "predicted_part": "back_glass"
+            }
+          ],
+          "unmatched_predictions": [
+            {
+              "source": "cv_pipeline",
+              "damage_index": 2,
+              "damage_type": "crack",
+              "canonical_type": "crack",
+              "part_name": null,
+              "part_groups": [
+                "unknown"
+              ],
+              "mapping_status": "unassigned",
+              "confidence_uncalibrated": 0.8983,
+              "bbox_xyxy": [
+                221.1,
+                258.26,
+                244.65,
+                321.92
+              ]
+            },
+            {
+              "source": "cv_pipeline",
+              "damage_index": 3,
+              "damage_type": "scratch",
+              "canonical_type": "scratch",
+              "part_name": null,
+              "part_groups": [
+                "unknown"
+              ],
+              "mapping_status": "unassigned",
+              "confidence_uncalibrated": 0.6864,
+              "bbox_xyxy": [
+                47.17,
+                291.82,
+                399.24,
+                431.61
+              ]
+            },
+            {
+              "source": "cv_pipeline",
+              "damage_index": 4,
+              "damage_type": "scratch",
+              "canonical_type": "scratch",
+              "part_name": null,
+              "part_groups": [
+                "unknown"
+              ],
+              "mapping_status": "unassigned",
+              "confidence_uncalibrated": 0.2867,
+              "bbox_xyxy": [
+                611.04,
+                259.45,
+                640.0,
+                397.49
+              ]
+            },
+            {
+              "source": "cv_pipeline",
+              "damage_index": 5,
+              "damage_type": "dent",
+              "canonical_type": "dent",
+              "part_name": "back_right_door",
+              "part_groups": [
+                "back_door"
+              ],
+              "mapping_status": "ambiguous",
+              "confidence_uncalibrated": 0.1706,
+              "bbox_xyxy": [
+                447.52,
+                6.56,
+                635.99,
+                231.63
+              ]
+            }
+          ],
+          "gt_total": 2,
+          "gt_full_match": 0,
+          "gt_type_match": 2,
+          "gt_part_match": 0,
+          "gt_missed_full": 2
+        },
+        "mapping_status_counts": {
+          "unassigned": 4,
+          "ambiguous": 2
+        },
+        "cv_mapping_needs_review_count": 6,
+        "warnings": [
+          "ambiguous_damage_part_mappings:2",
+          "unassigned_damage_part_mappings:4"
+        ],
+        "latency_ms": 11636.97,
+        "fusion_latency_ms": 10716.86,
+        "parts_latency_ms": 920.11
+      },
+      {
+        "image_id": "ind_FB_1",
+        "mode": "A",
+        "image_path": "eval_results_independent/images/ind_FB_1.jpg",
+        "gt_damage_present": true,
+        "predicted_damage_present": true,
+        "predicted_damages": [
+          {
+            "source": "cv_pipeline",
+            "damage_index": 0,
+            "damage_type": "crack",
+            "canonical_type": "crack",
+            "part_name": "front_bumper",
+            "part_groups": [
+              "front_bumper"
+            ],
+            "mapping_status": "probable",
+            "confidence_uncalibrated": 0.9998,
+            "bbox_xyxy": [
+              259.95,
+              324.09,
+              296.17,
+              397.63
+            ]
+          },
+          {
+            "source": "cv_pipeline",
+            "damage_index": 1,
+            "damage_type": "crack",
+            "canonical_type": "crack",
+            "part_name": "front_bumper",
+            "part_groups": [
+              "front_bumper"
+            ],
+            "mapping_status": "probable",
+            "confidence_uncalibrated": 0.8729,
+            "bbox_xyxy": [
+              373.12,
+              500.47,
+              493.81,
+              561.34
+            ]
+          },
+          {
+            "source": "cv_pipeline",
+            "damage_index": 2,
+            "damage_type": "scratch",
+            "canonical_type": "scratch",
+            "part_name": "front_bumper",
+            "part_groups": [
+              "front_bumper"
+            ],
+            "mapping_status": "probable",
+            "confidence_uncalibrated": 0.3247,
+            "bbox_xyxy": [
+              364.12,
+              379.02,
+              478.15,
+              471.79
+            ]
+          }
+        ],
+        "gt_damages_count": 2,
+        "scoring": {
+          "gt_damages": [
+            {
+              "gt_id": "d1",
+              "description": "broken lower front bumper",
+              "acceptable_damage_types": [
+                "breakage",
+                "crack",
+                "dent",
+                "scratch"
+              ],
+              "expected_part_groups": [
+                "front_bumper"
+              ],
+              "matched_prediction_index": 0,
+              "full_match": true,
+              "type_match": true,
+              "part_match": true,
+              "matched_full_match": true,
+              "matched_type_match": true,
+              "matched_part_match": true
+            },
+            {
+              "gt_id": "d2",
+              "description": "scraped fender/light area near front",
+              "acceptable_damage_types": [
+                "scratch",
+                "dent",
+                "breakage"
+              ],
+              "expected_part_groups": [
+                "front_bumper",
+                "front_door",
+                "front_light"
+              ],
+              "matched_prediction_index": 2,
+              "full_match": true,
+              "type_match": true,
+              "part_match": true,
+              "matched_full_match": true,
+              "matched_type_match": true,
+              "matched_part_match": true
+            }
+          ],
+          "matched_pairs": [
+            {
+              "gt_id": "d1",
+              "prediction_index": 0,
+              "full_match": true,
+              "type_match": true,
+              "part_match": true,
+              "predicted_type": "crack",
+              "predicted_part": "front_bumper"
+            },
+            {
+              "gt_id": "d2",
+              "prediction_index": 2,
+              "full_match": true,
+              "type_match": true,
+              "part_match": true,
+              "predicted_type": "scratch",
+              "predicted_part": "front_bumper"
+            }
+          ],
+          "unmatched_predictions": [
+            {
+              "source": "cv_pipeline",
+              "damage_index": 1,
+              "damage_type": "crack",
+              "canonical_type": "crack",
+              "part_name": "front_bumper",
+              "part_groups": [
+                "front_bumper"
+              ],
+              "mapping_status": "probable",
+              "confidence_uncalibrated": 0.8729,
+              "bbox_xyxy": [
+                373.12,
+                500.47,
+                493.81,
+                561.34
+              ]
+            }
+          ],
+          "gt_total": 2,
+          "gt_full_match": 2,
+          "gt_type_match": 2,
+          "gt_part_match": 2,
+          "gt_missed_full": 0
+        },
+        "mapping_status_counts": {
+          "probable": 3
+        },
+        "cv_mapping_needs_review_count": 3,
+        "warnings": [],
+        "latency_ms": 12911.98,
+        "fusion_latency_ms": 11499.32,
+        "parts_latency_ms": 1412.66
+      },
+      {
+        "image_id": "ind_FC_1",
+        "mode": "A",
+        "image_path": "eval_results_independent/images/ind_FC_1.jpg",
+        "gt_damage_present": true,
+        "predicted_damage_present": true,
+        "predicted_damages": [
+          {
+            "source": "cv_pipeline",
+            "damage_index": 0,
+            "damage_type": "dent",
+            "canonical_type": "dent",
+            "part_name": "hood",
+            "part_groups": [
+              "hood"
+            ],
+            "mapping_status": "probable",
+            "confidence_uncalibrated": 0.5346,
+            "bbox_xyxy": [
+              69.74,
+              160.68,
+              132.99,
+              222.02
+            ]
+          },
+          {
+            "source": "cv_pipeline",
+            "damage_index": 1,
+            "damage_type": "scratch",
+            "canonical_type": "scratch",
+            "part_name": "hood",
+            "part_groups": [
+              "hood"
+            ],
+            "mapping_status": "probable",
+            "confidence_uncalibrated": 0.4549,
+            "bbox_xyxy": [
+              199.49,
+              198.64,
+              418.47,
+              223.92
+            ]
+          },
+          {
+            "source": "cv_pipeline",
+            "damage_index": 2,
+            "damage_type": "scratch",
+            "canonical_type": "scratch",
+            "part_name": "hood",
+            "part_groups": [
+              "hood"
+            ],
+            "mapping_status": "probable",
+            "confidence_uncalibrated": 0.3508,
+            "bbox_xyxy": [
+              186.45,
+              239.9,
+              297.92,
+              283.6
+            ]
+          }
+        ],
+        "gt_damages_count": 2,
+        "scoring": {
+          "gt_damages": [
+            {
+              "gt_id": "d1",
+              "description": "crushed hood/upper front",
+              "acceptable_damage_types": [
+                "crushed",
+                "breakage",
+                "dent"
+              ],
+              "expected_part_groups": [
+                "hood"
+              ],
+              "matched_prediction_index": 0,
+              "full_match": true,
+              "type_match": true,
+              "part_match": true,
+              "matched_full_match": true,
+              "matched_type_match": true,
+              "matched_part_match": true
+            },
+            {
+              "gt_id": "d2",
+              "description": "damaged front bumper",
+              "acceptable_damage_types": [
+                "breakage",
+                "dent",
+                "scratch",
+                "crushed"
+              ],
+              "expected_part_groups": [
+                "front_bumper"
+              ],
+              "matched_prediction_index": 1,
+              "full_match": false,
+              "type_match": true,
+              "part_match": false,
+              "matched_full_match": false,
+              "matched_type_match": true,
+              "matched_part_match": false
+            }
+          ],
+          "matched_pairs": [
+            {
+              "gt_id": "d1",
+              "prediction_index": 0,
+              "full_match": true,
+              "type_match": true,
+              "part_match": true,
+              "predicted_type": "dent",
+              "predicted_part": "hood"
+            },
+            {
+              "gt_id": "d2",
+              "prediction_index": 1,
+              "full_match": false,
+              "type_match": true,
+              "part_match": false,
+              "predicted_type": "scratch",
+              "predicted_part": "hood"
+            }
+          ],
+          "unmatched_predictions": [
+            {
+              "source": "cv_pipeline",
+              "damage_index": 2,
+              "damage_type": "scratch",
+              "canonical_type": "scratch",
+              "part_name": "hood",
+              "part_groups": [
+                "hood"
+              ],
+              "mapping_status": "probable",
+              "confidence_uncalibrated": 0.3508,
+              "bbox_xyxy": [
+                186.45,
+                239.9,
+                297.92,
+                283.6
+              ]
+            }
+          ],
+          "gt_total": 2,
+          "gt_full_match": 1,
+          "gt_type_match": 2,
+          "gt_part_match": 1,
+          "gt_missed_full": 1
+        },
+        "mapping_status_counts": {
+          "probable": 3
+        },
+        "cv_mapping_needs_review_count": 3,
+        "warnings": [],
+        "latency_ms": 18903.6,
+        "fusion_latency_ms": 17598.17,
+        "parts_latency_ms": 1305.43
+      },
+      {
+        "image_id": "ind_RB_1",
+        "mode": "A",
+        "image_path": "eval_results_independent/images/ind_RB_1.jpg",
+        "gt_damage_present": true,
+        "predicted_damage_present": true,
+        "predicted_damages": [
+          {
+            "source": "cv_pipeline",
+            "damage_index": 0,
+            "damage_type": "dent",
+            "canonical_type": "dent",
+            "part_name": "back_bumper",
+            "part_groups": [
+              "back_bumper"
+            ],
+            "mapping_status": "probable",
+            "confidence_uncalibrated": 0.2782,
+            "bbox_xyxy": [
+              239.08,
+              378.05,
+              304.89,
+              464.45
+            ]
+          },
+          {
+            "source": "cv_pipeline",
+            "damage_index": 1,
+            "damage_type": "scratch",
+            "canonical_type": "scratch",
+            "part_name": "tailgate",
+            "part_groups": [
+              "trunk_or_tailgate"
+            ],
+            "mapping_status": "ambiguous",
+            "confidence_uncalibrated": 0.1522,
+            "bbox_xyxy": [
+              337.92,
+              333.06,
+              402.44,
+              353.23
+            ]
+          }
+        ],
+        "gt_damages_count": 1,
+        "scoring": {
+          "gt_damages": [
+            {
+              "gt_id": "d1",
+              "description": "rear bumper lower-left crack/scrape",
+              "acceptable_damage_types": [
+                "crack",
+                "scratch"
+              ],
+              "expected_part_groups": [
+                "back_bumper"
+              ],
+              "matched_prediction_index": 1,
+              "full_match": false,
+              "type_match": true,
+              "part_match": true,
+              "matched_full_match": false,
+              "matched_type_match": true,
+              "matched_part_match": false
+            }
+          ],
+          "matched_pairs": [
+            {
+              "gt_id": "d1",
+              "prediction_index": 1,
+              "full_match": false,
+              "type_match": true,
+              "part_match": false,
+              "predicted_type": "scratch",
+              "predicted_part": "tailgate"
+            }
+          ],
+          "unmatched_predictions": [
+            {
+              "source": "cv_pipeline",
+              "damage_index": 0,
+              "damage_type": "dent",
+              "canonical_type": "dent",
+              "part_name": "back_bumper",
+              "part_groups": [
+                "back_bumper"
+              ],
+              "mapping_status": "probable",
+              "confidence_uncalibrated": 0.2782,
+              "bbox_xyxy": [
+                239.08,
+                378.05,
+                304.89,
+                464.45
+              ]
+            }
+          ],
+          "gt_total": 1,
+          "gt_full_match": 0,
+          "gt_type_match": 1,
+          "gt_part_match": 1,
+          "gt_missed_full": 1
+        },
+        "mapping_status_counts": {
+          "probable": 1,
+          "ambiguous": 1
+        },
+        "cv_mapping_needs_review_count": 2,
+        "warnings": [
+          "ambiguous_damage_part_mappings:1"
+        ],
+        "latency_ms": 11251.32,
+        "fusion_latency_ms": 10175.26,
+        "parts_latency_ms": 1076.06
+      },
+      {
+        "image_id": "ind_RC_1",
+        "mode": "A",
+        "image_path": "eval_results_independent/images/ind_RC_1.jpg",
+        "gt_damage_present": true,
+        "predicted_damage_present": true,
+        "predicted_damages": [
+          {
+            "source": "cv_pipeline",
+            "damage_index": 0,
+            "damage_type": "dent",
+            "canonical_type": "dent",
+            "part_name": "back_bumper",
+            "part_groups": [
+              "back_bumper"
+            ],
+            "mapping_status": "probable",
+            "confidence_uncalibrated": 0.9318,
+            "bbox_xyxy": [
+              323.35,
+              321.82,
+              430.93,
+              399.33
+            ]
+          },
+          {
+            "source": "cv_pipeline",
+            "damage_index": 1,
+            "damage_type": "dent",
+            "canonical_type": "dent",
+            "part_name": "back_glass",
+            "part_groups": [
+              "back_glass"
+            ],
+            "mapping_status": "probable",
+            "confidence_uncalibrated": 0.4238,
+            "bbox_xyxy": [
+              298.53,
+              91.99,
+              319.27,
+              107.03
+            ]
+          },
+          {
+            "source": "cv_pipeline",
+            "damage_index": 2,
+            "damage_type": "crack",
+            "canonical_type": "crack",
+            "part_name": null,
+            "part_groups": [
+              "unknown"
+            ],
+            "mapping_status": "unassigned",
+            "confidence_uncalibrated": 0.1549,
+            "bbox_xyxy": [
+              0.03,
+              189.29,
+              32.49,
+              227.1
+            ]
+          }
+        ],
+        "gt_damages_count": 1,
+        "scoring": {
+          "gt_damages": [
+            {
+              "gt_id": "d1",
+              "description": "rear bumper/trunk corner scrape and dent",
+              "acceptable_damage_types": [
+                "scratch",
+                "dent"
+              ],
+              "expected_part_groups": [
+                "back_bumper",
+                "trunk_or_tailgate"
+              ],
+              "matched_prediction_index": 0,
+              "full_match": true,
+              "type_match": true,
+              "part_match": true,
+              "matched_full_match": true,
+              "matched_type_match": true,
+              "matched_part_match": true
+            }
+          ],
+          "matched_pairs": [
+            {
+              "gt_id": "d1",
+              "prediction_index": 0,
+              "full_match": true,
+              "type_match": true,
+              "part_match": true,
+              "predicted_type": "dent",
+              "predicted_part": "back_bumper"
+            }
+          ],
+          "unmatched_predictions": [
+            {
+              "source": "cv_pipeline",
+              "damage_index": 1,
+              "damage_type": "dent",
+              "canonical_type": "dent",
+              "part_name": "back_glass",
+              "part_groups": [
+                "back_glass"
+              ],
+              "mapping_status": "probable",
+              "confidence_uncalibrated": 0.4238,
+              "bbox_xyxy": [
+                298.53,
+                91.99,
+                319.27,
+                107.03
+              ]
+            },
+            {
+              "source": "cv_pipeline",
+              "damage_index": 2,
+              "damage_type": "crack",
+              "canonical_type": "crack",
+              "part_name": null,
+              "part_groups": [
+                "unknown"
+              ],
+              "mapping_status": "unassigned",
+              "confidence_uncalibrated": 0.1549,
+              "bbox_xyxy": [
+                0.03,
+                189.29,
+                32.49,
+                227.1
+              ]
+            }
+          ],
+          "gt_total": 1,
+          "gt_full_match": 1,
+          "gt_type_match": 1,
+          "gt_part_match": 1,
+          "gt_missed_full": 0
+        },
+        "mapping_status_counts": {
+          "probable": 2,
+          "unassigned": 1
+        },
+        "cv_mapping_needs_review_count": 3,
+        "warnings": [
+          "unassigned_damage_part_mappings:1"
+        ],
+        "latency_ms": 14162.58,
+        "fusion_latency_ms": 12605.36,
+        "parts_latency_ms": 1557.22
+      },
+      {
+        "image_id": "vehide_02012020_135519image932094",
+        "mode": "A",
+        "image_path": "eval_results/images/vehide_02012020_135519image932094.jpg",
+        "gt_damage_present": true,
+        "predicted_damage_present": true,
+        "predicted_damages": [
+          {
+            "source": "cv_pipeline",
+            "damage_index": 0,
+            "damage_type": "dent",
+            "canonical_type": "dent",
+            "part_name": "hood",
+            "part_groups": [
+              "hood"
+            ],
+            "mapping_status": "probable",
+            "confidence_uncalibrated": 0.7862,
+            "bbox_xyxy": [
+              301.39,
+              152.5,
+              561.89,
+              479.0
+            ]
+          },
+          {
+            "source": "cv_pipeline",
+            "damage_index": 1,
+            "damage_type": "dent",
+            "canonical_type": "dent",
+            "part_name": "hood",
+            "part_groups": [
+              "hood"
+            ],
+            "mapping_status": "ambiguous",
+            "confidence_uncalibrated": 0.4315,
+            "bbox_xyxy": [
+              62.87,
+              45.27,
+              475.11,
+              479.54
+            ]
+          },
+          {
+            "source": "cv_pipeline",
+            "damage_index": 2,
+            "damage_type": "dent",
+            "canonical_type": "dent",
+            "part_name": "hood",
+            "part_groups": [
+              "hood"
+            ],
+            "mapping_status": "probable",
+            "confidence_uncalibrated": 0.1957,
+            "bbox_xyxy": [
+              103.42,
+              58.62,
+              201.7,
+              171.99
+            ]
+          }
+        ],
+        "gt_damages_count": 1,
+        "scoring": {
+          "gt_damages": [
+            {
+              "gt_id": "d1",
+              "description": "dent/glass damage near hood/windshield seam",
+              "acceptable_damage_types": [
+                "dent",
+                "glass_shatter",
+                "breakage"
+              ],
+              "expected_part_groups": [
+                "front_glass",
+                "hood"
+              ],
+              "matched_prediction_index": 0,
+              "full_match": true,
+              "type_match": true,
+              "part_match": true,
+              "matched_full_match": true,
+              "matched_type_match": true,
+              "matched_part_match": true
+            }
+          ],
+          "matched_pairs": [
+            {
+              "gt_id": "d1",
+              "prediction_index": 0,
+              "full_match": true,
+              "type_match": true,
+              "part_match": true,
+              "predicted_type": "dent",
+              "predicted_part": "hood"
+            }
+          ],
+          "unmatched_predictions": [
+            {
+              "source": "cv_pipeline",
+              "damage_index": 1,
+              "damage_type": "dent",
+              "canonical_type": "dent",
+              "part_name": "hood",
+              "part_groups": [
+                "hood"
+              ],
+              "mapping_status": "ambiguous",
+              "confidence_uncalibrated": 0.4315,
+              "bbox_xyxy": [
+                62.87,
+                45.27,
+                475.11,
+                479.54
+              ]
+            },
+            {
+              "source": "cv_pipeline",
+              "damage_index": 2,
+              "damage_type": "dent",
+              "canonical_type": "dent",
+              "part_name": "hood",
+              "part_groups": [
+                "hood"
+              ],
+              "mapping_status": "probable",
+              "confidence_uncalibrated": 0.1957,
+              "bbox_xyxy": [
+                103.42,
+                58.62,
+                201.7,
+                171.99
+              ]
+            }
+          ],
+          "gt_total": 1,
+          "gt_full_match": 1,
+          "gt_type_match": 1,
+          "gt_part_match": 1,
+          "gt_missed_full": 0
+        },
+        "mapping_status_counts": {
+          "probable": 2,
+          "ambiguous": 1
+        },
+        "cv_mapping_needs_review_count": 3,
+        "warnings": [
+          "ambiguous_damage_part_mappings:1"
+        ],
+        "latency_ms": 14968.91,
+        "fusion_latency_ms": 14043.75,
+        "parts_latency_ms": 925.16
+      },
+      {
+        "image_id": "vehide_27102020_150009image94508",
+        "mode": "A",
+        "image_path": "eval_results/images/vehide_27102020_150009image94508.jpg",
+        "gt_damage_present": true,
+        "predicted_damage_present": true,
+        "predicted_damages": [
+          {
+            "source": "cv_pipeline",
+            "damage_index": 0,
+            "damage_type": "glass_shatter",
+            "canonical_type": "glass_shatter",
+            "part_name": "back_bumper",
+            "part_groups": [
+              "back_bumper"
+            ],
+            "mapping_status": "ambiguous",
+            "confidence_uncalibrated": 1.0,
+            "bbox_xyxy": [
+              94.73,
+              0.34,
+              634.89,
+              479.85
+            ]
+          }
+        ],
+        "gt_damages_count": 1,
+        "scoring": {
+          "gt_damages": [
+            {
+              "gt_id": "d1",
+              "description": "shattered rear glass / tailgate area",
+              "acceptable_damage_types": [
+                "glass_shatter",
+                "breakage"
+              ],
+              "expected_part_groups": [
+                "back_glass",
+                "trunk_or_tailgate"
+              ],
+              "matched_prediction_index": 0,
+              "full_match": false,
+              "type_match": true,
+              "part_match": false,
+              "matched_full_match": false,
+              "matched_type_match": true,
+              "matched_part_match": false
+            }
+          ],
+          "matched_pairs": [
+            {
+              "gt_id": "d1",
+              "prediction_index": 0,
+              "full_match": false,
+              "type_match": true,
+              "part_match": false,
+              "predicted_type": "glass_shatter",
+              "predicted_part": "back_bumper"
+            }
+          ],
+          "unmatched_predictions": [],
+          "gt_total": 1,
+          "gt_full_match": 0,
+          "gt_type_match": 1,
+          "gt_part_match": 0,
+          "gt_missed_full": 1
+        },
+        "mapping_status_counts": {
+          "ambiguous": 1
+        },
+        "cv_mapping_needs_review_count": 1,
+        "warnings": [
+          "ambiguous_damage_part_mappings:1"
+        ],
+        "latency_ms": 11430.91,
+        "fusion_latency_ms": 10546.39,
+        "parts_latency_ms": 884.52
+      }
+    ],
+    "totals": {
+      "predicted_findings": 33,
+      "api_requests": 0,
+      "api_calls": 0
+    }
+  },
+  "accounting": {
+    "provider": "cv_pipeline",
+    "attempts": 0,
+    "successful_calls": 0,
+    "failed_calls": 0,
+    "api_requests": 0,
+    "tokens": null
+  },
+  "results": [
+    {
+      "image_id": "adqval_vehide_02012020_103156image673083",
+      "mode": "A",
+      "image_path": "eval_results_new/images/adqval_vehide_02012020_103156image673083.jpg",
+      "gt_damage_present": true,
+      "predicted_damage_present": true,
+      "predicted_damages": [
+        {
+          "source": "cv_pipeline",
+          "damage_index": 0,
+          "damage_type": "lamp_broken",
+          "canonical_type": "lamp_broken",
+          "part_name": "tailgate",
+          "part_groups": [
+            "trunk_or_tailgate"
+          ],
+          "mapping_status": "probable",
+          "confidence_uncalibrated": 0.9803,
+          "bbox_xyxy": [
+            290.15,
+            91.1,
+            631.19,
+            402.42
+          ]
+        },
+        {
+          "source": "cv_pipeline",
+          "damage_index": 1,
+          "damage_type": "lamp_broken",
+          "canonical_type": "lamp_broken",
+          "part_name": "tailgate",
+          "part_groups": [
+            "trunk_or_tailgate"
+          ],
+          "mapping_status": "probable",
+          "confidence_uncalibrated": 0.9218,
+          "bbox_xyxy": [
+            0.06,
+            109.09,
+            311.56,
+            388.7
+          ]
+        },
+        {
+          "source": "cv_pipeline",
+          "damage_index": 2,
+          "damage_type": "scratch",
+          "canonical_type": "scratch",
+          "part_name": "back_bumper",
+          "part_groups": [
+            "back_bumper"
+          ],
+          "mapping_status": "probable",
+          "confidence_uncalibrated": 0.2484,
+          "bbox_xyxy": [
+            601.18,
+            403.29,
+            639.94,
+            477.68
+          ]
+        }
+      ],
+      "gt_damages_count": 1,
+      "scoring": {
+        "gt_damages": [
+          {
+            "gt_id": "d1",
+            "description": "marked/scratched rear lamp housing",
+            "acceptable_damage_types": [
+              "scratch",
+              "breakage",
+              "lamp_broken"
+            ],
+            "expected_part_groups": [
+              "back_light"
+            ],
+            "matched_prediction_index": 0,
+            "full_match": false,
+            "type_match": true,
+            "part_match": false,
+            "matched_full_match": false,
+            "matched_type_match": true,
+            "matched_part_match": false
+          }
+        ],
+        "matched_pairs": [
+          {
+            "gt_id": "d1",
+            "prediction_index": 0,
+            "full_match": false,
+            "type_match": true,
+            "part_match": false,
+            "predicted_type": "lamp_broken",
+            "predicted_part": "tailgate"
+          }
+        ],
+        "unmatched_predictions": [
+          {
+            "source": "cv_pipeline",
+            "damage_index": 1,
+            "damage_type": "lamp_broken",
+            "canonical_type": "lamp_broken",
+            "part_name": "tailgate",
+            "part_groups": [
+              "trunk_or_tailgate"
+            ],
+            "mapping_status": "probable",
+            "confidence_uncalibrated": 0.9218,
+            "bbox_xyxy": [
+              0.06,
+              109.09,
+              311.56,
+              388.7
+            ]
+          },
+          {
+            "source": "cv_pipeline",
+            "damage_index": 2,
+            "damage_type": "scratch",
+            "canonical_type": "scratch",
+            "part_name": "back_bumper",
+            "part_groups": [
+              "back_bumper"
+            ],
+            "mapping_status": "probable",
+            "confidence_uncalibrated": 0.2484,
+            "bbox_xyxy": [
+              601.18,
+              403.29,
+              639.94,
+              477.68
+            ]
+          }
+        ],
+        "gt_total": 1,
+        "gt_full_match": 0,
+        "gt_type_match": 1,
+        "gt_part_match": 0,
+        "gt_missed_full": 1
+      },
+      "mapping_status_counts": {
+        "probable": 3
+      },
+      "cv_mapping_needs_review_count": 3,
+      "warnings": [],
+      "latency_ms": 10999.97,
+      "fusion_latency_ms": 9890.76,
+      "parts_latency_ms": 1109.21
+    },
+    {
+      "image_id": "adqval_vehide_06012020_092915image418111",
+      "mode": "A",
+      "image_path": "eval_results_new/images/adqval_vehide_06012020_092915image418111.jpg",
+      "gt_damage_present": true,
+      "predicted_damage_present": true,
+      "predicted_damages": [
+        {
+          "source": "cv_pipeline",
+          "damage_index": 0,
+          "damage_type": "scratch",
+          "canonical_type": "scratch",
+          "part_name": "back_bumper",
+          "part_groups": [
+            "back_bumper"
+          ],
+          "mapping_status": "probable",
+          "confidence_uncalibrated": 0.5144,
+          "bbox_xyxy": [
+            0.49,
+            299.14,
+            107.32,
+            361.5
+          ]
+        }
+      ],
+      "gt_damages_count": 1,
+      "scoring": {
+        "gt_damages": [
+          {
+            "gt_id": "d1",
+            "description": "scratch on front fender/door area",
+            "acceptable_damage_types": [
+              "scratch"
+            ],
+            "expected_part_groups": [
+              "front_bumper",
+              "front_door"
+            ],
+            "matched_prediction_index": 0,
+            "full_match": false,
+            "type_match": true,
+            "part_match": false,
+            "matched_full_match": false,
+            "matched_type_match": true,
+            "matched_part_match": false
+          }
+        ],
+        "matched_pairs": [
+          {
+            "gt_id": "d1",
+            "prediction_index": 0,
+            "full_match": false,
+            "type_match": true,
+            "part_match": false,
+            "predicted_type": "scratch",
+            "predicted_part": "back_bumper"
+          }
+        ],
+        "unmatched_predictions": [],
+        "gt_total": 1,
+        "gt_full_match": 0,
+        "gt_type_match": 1,
+        "gt_part_match": 0,
+        "gt_missed_full": 1
+      },
+      "mapping_status_counts": {
+        "probable": 1
+      },
+      "cv_mapping_needs_review_count": 1,
+      "warnings": [],
+      "latency_ms": 11250.1,
+      "fusion_latency_ms": 10218.63,
+      "parts_latency_ms": 1031.47
+    },
+    {
+      "image_id": "adqval_vehide_14012020_161902image417059",
+      "mode": "A",
+      "image_path": "eval_results_new/images/adqval_vehide_14012020_161902image417059.jpg",
+      "gt_damage_present": true,
+      "predicted_damage_present": true,
+      "predicted_damages": [
+        {
+          "source": "cv_pipeline",
+          "damage_index": 0,
+          "damage_type": "scratch",
+          "canonical_type": "scratch",
+          "part_name": "trunk",
+          "part_groups": [
+            "trunk_or_tailgate"
+          ],
+          "mapping_status": "probable",
+          "confidence_uncalibrated": 0.4596,
+          "bbox_xyxy": [
+            123.97,
+            86.83,
+            454.32,
+            421.98
+          ]
+        },
+        {
+          "source": "cv_pipeline",
+          "damage_index": 1,
+          "damage_type": "dent",
+          "canonical_type": "dent",
+          "part_name": "trunk",
+          "part_groups": [
+            "trunk_or_tailgate"
+          ],
+          "mapping_status": "probable",
+          "confidence_uncalibrated": 0.3327,
+          "bbox_xyxy": [
+            125.74,
+            265.42,
+            267.46,
+            417.92
+          ]
+        },
+        {
+          "source": "cv_pipeline",
+          "damage_index": 2,
+          "damage_type": "scratch",
+          "canonical_type": "scratch",
+          "part_name": "trunk",
+          "part_groups": [
+            "trunk_or_tailgate"
+          ],
+          "mapping_status": "ambiguous",
+          "confidence_uncalibrated": 0.2115,
+          "bbox_xyxy": [
+            152.89,
+            85.37,
+            454.18,
+            190.29
+          ]
+        }
+      ],
+      "gt_damages_count": 1,
+      "scoring": {
+        "gt_damages": [
+          {
+            "gt_id": "d1",
+            "description": "dent/scratch on door",
+            "acceptable_damage_types": [
+              "dent",
+              "scratch"
+            ],
+            "expected_part_groups": [
+              "front_door"
+            ],
+            "matched_prediction_index": 0,
+            "full_match": false,
+            "type_match": true,
+            "part_match": false,
+            "matched_full_match": false,
+            "matched_type_match": true,
+            "matched_part_match": false
+          }
+        ],
+        "matched_pairs": [
+          {
+            "gt_id": "d1",
+            "prediction_index": 0,
+            "full_match": false,
+            "type_match": true,
+            "part_match": false,
+            "predicted_type": "scratch",
+            "predicted_part": "trunk"
+          }
+        ],
+        "unmatched_predictions": [
+          {
+            "source": "cv_pipeline",
+            "damage_index": 1,
+            "damage_type": "dent",
+            "canonical_type": "dent",
+            "part_name": "trunk",
+            "part_groups": [
+              "trunk_or_tailgate"
+            ],
+            "mapping_status": "probable",
+            "confidence_uncalibrated": 0.3327,
+            "bbox_xyxy": [
+              125.74,
+              265.42,
+              267.46,
+              417.92
+            ]
+          },
+          {
+            "source": "cv_pipeline",
+            "damage_index": 2,
+            "damage_type": "scratch",
+            "canonical_type": "scratch",
+            "part_name": "trunk",
+            "part_groups": [
+              "trunk_or_tailgate"
+            ],
+            "mapping_status": "ambiguous",
+            "confidence_uncalibrated": 0.2115,
+            "bbox_xyxy": [
+              152.89,
+              85.37,
+              454.18,
+              190.29
+            ]
+          }
+        ],
+        "gt_total": 1,
+        "gt_full_match": 0,
+        "gt_type_match": 1,
+        "gt_part_match": 0,
+        "gt_missed_full": 1
+      },
+      "mapping_status_counts": {
+        "probable": 2,
+        "ambiguous": 1
+      },
+      "cv_mapping_needs_review_count": 3,
+      "warnings": [
+        "ambiguous_damage_part_mappings:1"
+      ],
+      "latency_ms": 10736.74,
+      "fusion_latency_ms": 9740.14,
+      "parts_latency_ms": 996.6
+    },
+    {
+      "image_id": "adqval_vehide_17012020_110057image668422",
+      "mode": "A",
+      "image_path": "eval_results_new/images/adqval_vehide_17012020_110057image668422.jpg",
+      "gt_damage_present": true,
+      "predicted_damage_present": true,
+      "predicted_damages": [
+        {
+          "source": "cv_pipeline",
+          "damage_index": 0,
+          "damage_type": "scratch",
+          "canonical_type": "scratch",
+          "part_name": "back_bumper",
+          "part_groups": [
+            "back_bumper"
+          ],
+          "mapping_status": "ambiguous",
+          "confidence_uncalibrated": 0.5046,
+          "bbox_xyxy": [
+            0.0,
+            79.03,
+            638.68,
+            475.73
+          ]
+        }
+      ],
+      "gt_damages_count": 1,
+      "scoring": {
+        "gt_damages": [
+          {
+            "gt_id": "d1",
+            "description": "scratched/cracked front lamp",
+            "acceptable_damage_types": [
+              "scratch",
+              "crack",
+              "lamp_broken"
+            ],
+            "expected_part_groups": [
+              "front_light"
+            ],
+            "matched_prediction_index": 0,
+            "full_match": false,
+            "type_match": true,
+            "part_match": false,
+            "matched_full_match": false,
+            "matched_type_match": true,
+            "matched_part_match": false
+          }
+        ],
+        "matched_pairs": [
+          {
+            "gt_id": "d1",
+            "prediction_index": 0,
+            "full_match": false,
+            "type_match": true,
+            "part_match": false,
+            "predicted_type": "scratch",
+            "predicted_part": "back_bumper"
+          }
+        ],
+        "unmatched_predictions": [],
+        "gt_total": 1,
+        "gt_full_match": 0,
+        "gt_type_match": 1,
+        "gt_part_match": 0,
+        "gt_missed_full": 1
+      },
+      "mapping_status_counts": {
+        "ambiguous": 1
+      },
+      "cv_mapping_needs_review_count": 1,
+      "warnings": [
+        "ambiguous_damage_part_mappings:1"
+      ],
+      "latency_ms": 11554.59,
+      "fusion_latency_ms": 10629.52,
+      "parts_latency_ms": 925.07
+    },
+    {
+      "image_id": "adqval_vehide_31012020_083907image520779",
+      "mode": "A",
+      "image_path": "eval_results_new/images/adqval_vehide_31012020_083907image520779.jpg",
+      "gt_damage_present": true,
+      "predicted_damage_present": true,
+      "predicted_damages": [
+        {
+          "source": "cv_pipeline",
+          "damage_index": 0,
+          "damage_type": "dent",
+          "canonical_type": "dent",
+          "part_name": null,
+          "part_groups": [
+            "unknown"
+          ],
+          "mapping_status": "unassigned",
+          "confidence_uncalibrated": 0.757,
+          "bbox_xyxy": [
+            159.79,
+            60.04,
+            325.28,
+            398.61
+          ]
+        },
+        {
+          "source": "cv_pipeline",
+          "damage_index": 1,
+          "damage_type": "scratch",
+          "canonical_type": "scratch",
+          "part_name": null,
+          "part_groups": [
+            "unknown"
+          ],
+          "mapping_status": "unassigned",
+          "confidence_uncalibrated": 0.28,
+          "bbox_xyxy": [
+            157.84,
+            4.28,
+            638.89,
+            410.56
+          ]
+        },
+        {
+          "source": "cv_pipeline",
+          "damage_index": 2,
+          "damage_type": "scratch",
+          "canonical_type": "scratch",
+          "part_name": null,
+          "part_groups": [
+            "unknown"
+          ],
+          "mapping_status": "unassigned",
+          "confidence_uncalibrated": 0.1645,
+          "bbox_xyxy": [
+            282.38,
+            353.65,
+            348.84,
+            409.07
+          ]
+        }
+      ],
+      "gt_damages_count": 1,
+      "scoring": {
+        "gt_damages": [
+          {
+            "gt_id": "d1",
+            "description": "dent/scratch on front door",
+            "acceptable_damage_types": [
+              "dent",
+              "scratch"
+            ],
+            "expected_part_groups": [
+              "front_door"
+            ],
+            "matched_prediction_index": 0,
+            "full_match": false,
+            "type_match": true,
+            "part_match": false,
+            "matched_full_match": false,
+            "matched_type_match": true,
+            "matched_part_match": false
+          }
+        ],
+        "matched_pairs": [
+          {
+            "gt_id": "d1",
+            "prediction_index": 0,
+            "full_match": false,
+            "type_match": true,
+            "part_match": false,
+            "predicted_type": "dent",
+            "predicted_part": null
+          }
+        ],
+        "unmatched_predictions": [
+          {
+            "source": "cv_pipeline",
+            "damage_index": 1,
+            "damage_type": "scratch",
+            "canonical_type": "scratch",
+            "part_name": null,
+            "part_groups": [
+              "unknown"
+            ],
+            "mapping_status": "unassigned",
+            "confidence_uncalibrated": 0.28,
+            "bbox_xyxy": [
+              157.84,
+              4.28,
+              638.89,
+              410.56
+            ]
+          },
+          {
+            "source": "cv_pipeline",
+            "damage_index": 2,
+            "damage_type": "scratch",
+            "canonical_type": "scratch",
+            "part_name": null,
+            "part_groups": [
+              "unknown"
+            ],
+            "mapping_status": "unassigned",
+            "confidence_uncalibrated": 0.1645,
+            "bbox_xyxy": [
+              282.38,
+              353.65,
+              348.84,
+              409.07
+            ]
+          }
+        ],
+        "gt_total": 1,
+        "gt_full_match": 0,
+        "gt_type_match": 1,
+        "gt_part_match": 0,
+        "gt_missed_full": 1
+      },
+      "mapping_status_counts": {
+        "unassigned": 3
+      },
+      "cv_mapping_needs_review_count": 3,
+      "warnings": [
+        "unassigned_damage_part_mappings:3"
+      ],
+      "latency_ms": 10399.77,
+      "fusion_latency_ms": 9468.85,
+      "parts_latency_ms": 930.92
+    },
+    {
+      "image_id": "drbimmer_F_Normal_FN_101",
+      "mode": "A",
+      "image_path": "eval_results_new/images/drbimmer_F_Normal_FN_101.jpg",
+      "gt_damage_present": false,
+      "predicted_damage_present": true,
+      "predicted_damages": [
+        {
+          "source": "cv_pipeline",
+          "damage_index": 0,
+          "damage_type": "scratch",
+          "canonical_type": "scratch",
+          "part_name": "hood",
+          "part_groups": [
+            "hood"
+          ],
+          "mapping_status": "probable",
+          "confidence_uncalibrated": 0.7738,
+          "bbox_xyxy": [
+            188.42,
+            160.74,
+            438.19,
+            286.36
+          ]
+        }
+      ],
+      "gt_damages_count": 0,
+      "scoring": {
+        "gt_damages": [],
+        "matched_pairs": [],
+        "unmatched_predictions": [
+          {
+            "source": "cv_pipeline",
+            "damage_index": 0,
+            "damage_type": "scratch",
+            "canonical_type": "scratch",
+            "part_name": "hood",
+            "part_groups": [
+              "hood"
+            ],
+            "mapping_status": "probable",
+            "confidence_uncalibrated": 0.7738,
+            "bbox_xyxy": [
+              188.42,
+              160.74,
+              438.19,
+              286.36
+            ]
+          }
+        ],
+        "gt_total": 0,
+        "gt_full_match": 0,
+        "gt_type_match": 0,
+        "gt_part_match": 0,
+        "gt_missed_full": 0
+      },
+      "mapping_status_counts": {
+        "probable": 1
+      },
+      "cv_mapping_needs_review_count": 1,
+      "warnings": [],
+      "latency_ms": 14051.8,
+      "fusion_latency_ms": 12841.58,
+      "parts_latency_ms": 1210.22
+    },
+    {
+      "image_id": "drbimmer_R_Normal_RN_101",
+      "mode": "A",
+      "image_path": "eval_results_new/images/drbimmer_R_Normal_RN_101.jpg",
+      "gt_damage_present": false,
+      "predicted_damage_present": false,
+      "predicted_damages": [],
+      "gt_damages_count": 0,
+      "scoring": {
+        "gt_damages": [],
+        "matched_pairs": [],
+        "unmatched_predictions": [],
+        "gt_total": 0,
+        "gt_full_match": 0,
+        "gt_type_match": 0,
+        "gt_part_match": 0,
+        "gt_missed_full": 0
+      },
+      "mapping_status_counts": {},
+      "cv_mapping_needs_review_count": 0,
+      "warnings": [],
+      "latency_ms": 14131.92,
+      "fusion_latency_ms": 12846.25,
+      "parts_latency_ms": 1285.67
+    },
+    {
+      "image_id": "hard_existing_damage_01009",
+      "mode": "A",
+      "image_path": "eval_results_new/images/hard_existing_damage_01009.jpg",
+      "gt_damage_present": true,
+      "predicted_damage_present": true,
+      "predicted_damages": [
+        {
+          "source": "cv_pipeline",
+          "damage_index": 0,
+          "damage_type": "lamp_broken",
+          "canonical_type": "lamp_broken",
+          "part_name": null,
+          "part_groups": [
+            "unknown"
+          ],
+          "mapping_status": "unassigned",
+          "confidence_uncalibrated": 1.0,
+          "bbox_xyxy": [
+            186.23,
+            153.9,
+            444.86,
+            276.65
+          ]
+        },
+        {
+          "source": "cv_pipeline",
+          "damage_index": 1,
+          "damage_type": "dent",
+          "canonical_type": "dent",
+          "part_name": "back_glass",
+          "part_groups": [
+            "back_glass"
+          ],
+          "mapping_status": "ambiguous",
+          "confidence_uncalibrated": 0.8994,
+          "bbox_xyxy": [
+            0.22,
+            0.0,
+            496.43,
+            226.78
+          ]
+        },
+        {
+          "source": "cv_pipeline",
+          "damage_index": 2,
+          "damage_type": "crack",
+          "canonical_type": "crack",
+          "part_name": null,
+          "part_groups": [
+            "unknown"
+          ],
+          "mapping_status": "unassigned",
+          "confidence_uncalibrated": 0.8983,
+          "bbox_xyxy": [
+            221.1,
+            258.26,
+            244.65,
+            321.92
+          ]
+        },
+        {
+          "source": "cv_pipeline",
+          "damage_index": 3,
+          "damage_type": "scratch",
+          "canonical_type": "scratch",
+          "part_name": null,
+          "part_groups": [
+            "unknown"
+          ],
+          "mapping_status": "unassigned",
+          "confidence_uncalibrated": 0.6864,
+          "bbox_xyxy": [
+            47.17,
+            291.82,
+            399.24,
+            431.61
+          ]
+        },
+        {
+          "source": "cv_pipeline",
+          "damage_index": 4,
+          "damage_type": "scratch",
+          "canonical_type": "scratch",
+          "part_name": null,
+          "part_groups": [
+            "unknown"
+          ],
+          "mapping_status": "unassigned",
+          "confidence_uncalibrated": 0.2867,
+          "bbox_xyxy": [
+            611.04,
+            259.45,
+            640.0,
+            397.49
+          ]
+        },
+        {
+          "source": "cv_pipeline",
+          "damage_index": 5,
+          "damage_type": "dent",
+          "canonical_type": "dent",
+          "part_name": "back_right_door",
+          "part_groups": [
+            "back_door"
+          ],
+          "mapping_status": "ambiguous",
+          "confidence_uncalibrated": 0.1706,
+          "bbox_xyxy": [
+            447.52,
+            6.56,
+            635.99,
+            231.63
+          ]
+        }
+      ],
+      "gt_damages_count": 2,
+      "scoring": {
+        "gt_damages": [
+          {
+            "gt_id": "d1",
+            "description": "shattered front light and bent hood edge",
+            "acceptable_damage_types": [
+              "glass_shatter",
+              "lamp_broken",
+              "breakage",
+              "dent"
+            ],
+            "expected_part_groups": [
+              "front_light",
+              "hood"
+            ],
+            "matched_prediction_index": 0,
+            "full_match": false,
+            "type_match": true,
+            "part_match": false,
+            "matched_full_match": false,
+            "matched_type_match": true,
+            "matched_part_match": false
+          },
+          {
+            "gt_id": "d2",
+            "description": "damaged front bumper corner",
+            "acceptable_damage_types": [
+              "breakage",
+              "dent",
+              "scratch"
+            ],
+            "expected_part_groups": [
+              "front_bumper"
+            ],
+            "matched_prediction_index": 1,
+            "full_match": false,
+            "type_match": true,
+            "part_match": false,
+            "matched_full_match": false,
+            "matched_type_match": true,
+            "matched_part_match": false
+          }
+        ],
+        "matched_pairs": [
+          {
+            "gt_id": "d1",
+            "prediction_index": 0,
+            "full_match": false,
+            "type_match": true,
+            "part_match": false,
+            "predicted_type": "lamp_broken",
+            "predicted_part": null
+          },
+          {
+            "gt_id": "d2",
+            "prediction_index": 1,
+            "full_match": false,
+            "type_match": true,
+            "part_match": false,
+            "predicted_type": "dent",
+            "predicted_part": "back_glass"
+          }
+        ],
+        "unmatched_predictions": [
+          {
+            "source": "cv_pipeline",
+            "damage_index": 2,
+            "damage_type": "crack",
+            "canonical_type": "crack",
+            "part_name": null,
+            "part_groups": [
+              "unknown"
+            ],
+            "mapping_status": "unassigned",
+            "confidence_uncalibrated": 0.8983,
+            "bbox_xyxy": [
+              221.1,
+              258.26,
+              244.65,
+              321.92
+            ]
+          },
+          {
+            "source": "cv_pipeline",
+            "damage_index": 3,
+            "damage_type": "scratch",
+            "canonical_type": "scratch",
+            "part_name": null,
+            "part_groups": [
+              "unknown"
+            ],
+            "mapping_status": "unassigned",
+            "confidence_uncalibrated": 0.6864,
+            "bbox_xyxy": [
+              47.17,
+              291.82,
+              399.24,
+              431.61
+            ]
+          },
+          {
+            "source": "cv_pipeline",
+            "damage_index": 4,
+            "damage_type": "scratch",
+            "canonical_type": "scratch",
+            "part_name": null,
+            "part_groups": [
+              "unknown"
+            ],
+            "mapping_status": "unassigned",
+            "confidence_uncalibrated": 0.2867,
+            "bbox_xyxy": [
+              611.04,
+              259.45,
+              640.0,
+              397.49
+            ]
+          },
+          {
+            "source": "cv_pipeline",
+            "damage_index": 5,
+            "damage_type": "dent",
+            "canonical_type": "dent",
+            "part_name": "back_right_door",
+            "part_groups": [
+              "back_door"
+            ],
+            "mapping_status": "ambiguous",
+            "confidence_uncalibrated": 0.1706,
+            "bbox_xyxy": [
+              447.52,
+              6.56,
+              635.99,
+              231.63
+            ]
+          }
+        ],
+        "gt_total": 2,
+        "gt_full_match": 0,
+        "gt_type_match": 2,
+        "gt_part_match": 0,
+        "gt_missed_full": 2
+      },
+      "mapping_status_counts": {
+        "unassigned": 4,
+        "ambiguous": 2
+      },
+      "cv_mapping_needs_review_count": 6,
+      "warnings": [
+        "ambiguous_damage_part_mappings:2",
+        "unassigned_damage_part_mappings:4"
+      ],
+      "latency_ms": 11636.97,
+      "fusion_latency_ms": 10716.86,
+      "parts_latency_ms": 920.11
+    },
+    {
+      "image_id": "ind_FB_1",
+      "mode": "A",
+      "image_path": "eval_results_independent/images/ind_FB_1.jpg",
+      "gt_damage_present": true,
+      "predicted_damage_present": true,
+      "predicted_damages": [
+        {
+          "source": "cv_pipeline",
+          "damage_index": 0,
+          "damage_type": "crack",
+          "canonical_type": "crack",
+          "part_name": "front_bumper",
+          "part_groups": [
+            "front_bumper"
+          ],
+          "mapping_status": "probable",
+          "confidence_uncalibrated": 0.9998,
+          "bbox_xyxy": [
+            259.95,
+            324.09,
+            296.17,
+            397.63
+          ]
+        },
+        {
+          "source": "cv_pipeline",
+          "damage_index": 1,
+          "damage_type": "crack",
+          "canonical_type": "crack",
+          "part_name": "front_bumper",
+          "part_groups": [
+            "front_bumper"
+          ],
+          "mapping_status": "probable",
+          "confidence_uncalibrated": 0.8729,
+          "bbox_xyxy": [
+            373.12,
+            500.47,
+            493.81,
+            561.34
+          ]
+        },
+        {
+          "source": "cv_pipeline",
+          "damage_index": 2,
+          "damage_type": "scratch",
+          "canonical_type": "scratch",
+          "part_name": "front_bumper",
+          "part_groups": [
+            "front_bumper"
+          ],
+          "mapping_status": "probable",
+          "confidence_uncalibrated": 0.3247,
+          "bbox_xyxy": [
+            364.12,
+            379.02,
+            478.15,
+            471.79
+          ]
+        }
+      ],
+      "gt_damages_count": 2,
+      "scoring": {
+        "gt_damages": [
+          {
+            "gt_id": "d1",
+            "description": "broken lower front bumper",
+            "acceptable_damage_types": [
+              "breakage",
+              "crack",
+              "dent",
+              "scratch"
+            ],
+            "expected_part_groups": [
+              "front_bumper"
+            ],
+            "matched_prediction_index": 0,
+            "full_match": true,
+            "type_match": true,
+            "part_match": true,
+            "matched_full_match": true,
+            "matched_type_match": true,
+            "matched_part_match": true
+          },
+          {
+            "gt_id": "d2",
+            "description": "scraped fender/light area near front",
+            "acceptable_damage_types": [
+              "scratch",
+              "dent",
+              "breakage"
+            ],
+            "expected_part_groups": [
+              "front_bumper",
+              "front_door",
+              "front_light"
+            ],
+            "matched_prediction_index": 2,
+            "full_match": true,
+            "type_match": true,
+            "part_match": true,
+            "matched_full_match": true,
+            "matched_type_match": true,
+            "matched_part_match": true
+          }
+        ],
+        "matched_pairs": [
+          {
+            "gt_id": "d1",
+            "prediction_index": 0,
+            "full_match": true,
+            "type_match": true,
+            "part_match": true,
+            "predicted_type": "crack",
+            "predicted_part": "front_bumper"
+          },
+          {
+            "gt_id": "d2",
+            "prediction_index": 2,
+            "full_match": true,
+            "type_match": true,
+            "part_match": true,
+            "predicted_type": "scratch",
+            "predicted_part": "front_bumper"
+          }
+        ],
+        "unmatched_predictions": [
+          {
+            "source": "cv_pipeline",
+            "damage_index": 1,
+            "damage_type": "crack",
+            "canonical_type": "crack",
+            "part_name": "front_bumper",
+            "part_groups": [
+              "front_bumper"
+            ],
+            "mapping_status": "probable",
+            "confidence_uncalibrated": 0.8729,
+            "bbox_xyxy": [
+              373.12,
+              500.47,
+              493.81,
+              561.34
+            ]
+          }
+        ],
+        "gt_total": 2,
+        "gt_full_match": 2,
+        "gt_type_match": 2,
+        "gt_part_match": 2,
+        "gt_missed_full": 0
+      },
+      "mapping_status_counts": {
+        "probable": 3
+      },
+      "cv_mapping_needs_review_count": 3,
+      "warnings": [],
+      "latency_ms": 12911.98,
+      "fusion_latency_ms": 11499.32,
+      "parts_latency_ms": 1412.66
+    },
+    {
+      "image_id": "ind_FC_1",
+      "mode": "A",
+      "image_path": "eval_results_independent/images/ind_FC_1.jpg",
+      "gt_damage_present": true,
+      "predicted_damage_present": true,
+      "predicted_damages": [
+        {
+          "source": "cv_pipeline",
+          "damage_index": 0,
+          "damage_type": "dent",
+          "canonical_type": "dent",
+          "part_name": "hood",
+          "part_groups": [
+            "hood"
+          ],
+          "mapping_status": "probable",
+          "confidence_uncalibrated": 0.5346,
+          "bbox_xyxy": [
+            69.74,
+            160.68,
+            132.99,
+            222.02
+          ]
+        },
+        {
+          "source": "cv_pipeline",
+          "damage_index": 1,
+          "damage_type": "scratch",
+          "canonical_type": "scratch",
+          "part_name": "hood",
+          "part_groups": [
+            "hood"
+          ],
+          "mapping_status": "probable",
+          "confidence_uncalibrated": 0.4549,
+          "bbox_xyxy": [
+            199.49,
+            198.64,
+            418.47,
+            223.92
+          ]
+        },
+        {
+          "source": "cv_pipeline",
+          "damage_index": 2,
+          "damage_type": "scratch",
+          "canonical_type": "scratch",
+          "part_name": "hood",
+          "part_groups": [
+            "hood"
+          ],
+          "mapping_status": "probable",
+          "confidence_uncalibrated": 0.3508,
+          "bbox_xyxy": [
+            186.45,
+            239.9,
+            297.92,
+            283.6
+          ]
+        }
+      ],
+      "gt_damages_count": 2,
+      "scoring": {
+        "gt_damages": [
+          {
+            "gt_id": "d1",
+            "description": "crushed hood/upper front",
+            "acceptable_damage_types": [
+              "crushed",
+              "breakage",
+              "dent"
+            ],
+            "expected_part_groups": [
+              "hood"
+            ],
+            "matched_prediction_index": 0,
+            "full_match": true,
+            "type_match": true,
+            "part_match": true,
+            "matched_full_match": true,
+            "matched_type_match": true,
+            "matched_part_match": true
+          },
+          {
+            "gt_id": "d2",
+            "description": "damaged front bumper",
+            "acceptable_damage_types": [
+              "breakage",
+              "dent",
+              "scratch",
+              "crushed"
+            ],
+            "expected_part_groups": [
+              "front_bumper"
+            ],
+            "matched_prediction_index": 1,
+            "full_match": false,
+            "type_match": true,
+            "part_match": false,
+            "matched_full_match": false,
+            "matched_type_match": true,
+            "matched_part_match": false
+          }
+        ],
+        "matched_pairs": [
+          {
+            "gt_id": "d1",
+            "prediction_index": 0,
+            "full_match": true,
+            "type_match": true,
+            "part_match": true,
+            "predicted_type": "dent",
+            "predicted_part": "hood"
+          },
+          {
+            "gt_id": "d2",
+            "prediction_index": 1,
+            "full_match": false,
+            "type_match": true,
+            "part_match": false,
+            "predicted_type": "scratch",
+            "predicted_part": "hood"
+          }
+        ],
+        "unmatched_predictions": [
+          {
+            "source": "cv_pipeline",
+            "damage_index": 2,
+            "damage_type": "scratch",
+            "canonical_type": "scratch",
+            "part_name": "hood",
+            "part_groups": [
+              "hood"
+            ],
+            "mapping_status": "probable",
+            "confidence_uncalibrated": 0.3508,
+            "bbox_xyxy": [
+              186.45,
+              239.9,
+              297.92,
+              283.6
+            ]
+          }
+        ],
+        "gt_total": 2,
+        "gt_full_match": 1,
+        "gt_type_match": 2,
+        "gt_part_match": 1,
+        "gt_missed_full": 1
+      },
+      "mapping_status_counts": {
+        "probable": 3
+      },
+      "cv_mapping_needs_review_count": 3,
+      "warnings": [],
+      "latency_ms": 18903.6,
+      "fusion_latency_ms": 17598.17,
+      "parts_latency_ms": 1305.43
+    },
+    {
+      "image_id": "ind_RB_1",
+      "mode": "A",
+      "image_path": "eval_results_independent/images/ind_RB_1.jpg",
+      "gt_damage_present": true,
+      "predicted_damage_present": true,
+      "predicted_damages": [
+        {
+          "source": "cv_pipeline",
+          "damage_index": 0,
+          "damage_type": "dent",
+          "canonical_type": "dent",
+          "part_name": "back_bumper",
+          "part_groups": [
+            "back_bumper"
+          ],
+          "mapping_status": "probable",
+          "confidence_uncalibrated": 0.2782,
+          "bbox_xyxy": [
+            239.08,
+            378.05,
+            304.89,
+            464.45
+          ]
+        },
+        {
+          "source": "cv_pipeline",
+          "damage_index": 1,
+          "damage_type": "scratch",
+          "canonical_type": "scratch",
+          "part_name": "tailgate",
+          "part_groups": [
+            "trunk_or_tailgate"
+          ],
+          "mapping_status": "ambiguous",
+          "confidence_uncalibrated": 0.1522,
+          "bbox_xyxy": [
+            337.92,
+            333.06,
+            402.44,
+            353.23
+          ]
+        }
+      ],
+      "gt_damages_count": 1,
+      "scoring": {
+        "gt_damages": [
+          {
+            "gt_id": "d1",
+            "description": "rear bumper lower-left crack/scrape",
+            "acceptable_damage_types": [
+              "crack",
+              "scratch"
+            ],
+            "expected_part_groups": [
+              "back_bumper"
+            ],
+            "matched_prediction_index": 1,
+            "full_match": false,
+            "type_match": true,
+            "part_match": true,
+            "matched_full_match": false,
+            "matched_type_match": true,
+            "matched_part_match": false
+          }
+        ],
+        "matched_pairs": [
+          {
+            "gt_id": "d1",
+            "prediction_index": 1,
+            "full_match": false,
+            "type_match": true,
+            "part_match": false,
+            "predicted_type": "scratch",
+            "predicted_part": "tailgate"
+          }
+        ],
+        "unmatched_predictions": [
+          {
+            "source": "cv_pipeline",
+            "damage_index": 0,
+            "damage_type": "dent",
+            "canonical_type": "dent",
+            "part_name": "back_bumper",
+            "part_groups": [
+              "back_bumper"
+            ],
+            "mapping_status": "probable",
+            "confidence_uncalibrated": 0.2782,
+            "bbox_xyxy": [
+              239.08,
+              378.05,
+              304.89,
+              464.45
+            ]
+          }
+        ],
+        "gt_total": 1,
+        "gt_full_match": 0,
+        "gt_type_match": 1,
+        "gt_part_match": 1,
+        "gt_missed_full": 1
+      },
+      "mapping_status_counts": {
+        "probable": 1,
+        "ambiguous": 1
+      },
+      "cv_mapping_needs_review_count": 2,
+      "warnings": [
+        "ambiguous_damage_part_mappings:1"
+      ],
+      "latency_ms": 11251.32,
+      "fusion_latency_ms": 10175.26,
+      "parts_latency_ms": 1076.06
+    },
+    {
+      "image_id": "ind_RC_1",
+      "mode": "A",
+      "image_path": "eval_results_independent/images/ind_RC_1.jpg",
+      "gt_damage_present": true,
+      "predicted_damage_present": true,
+      "predicted_damages": [
+        {
+          "source": "cv_pipeline",
+          "damage_index": 0,
+          "damage_type": "dent",
+          "canonical_type": "dent",
+          "part_name": "back_bumper",
+          "part_groups": [
+            "back_bumper"
+          ],
+          "mapping_status": "probable",
+          "confidence_uncalibrated": 0.9318,
+          "bbox_xyxy": [
+            323.35,
+            321.82,
+            430.93,
+            399.33
+          ]
+        },
+        {
+          "source": "cv_pipeline",
+          "damage_index": 1,
+          "damage_type": "dent",
+          "canonical_type": "dent",
+          "part_name": "back_glass",
+          "part_groups": [
+            "back_glass"
+          ],
+          "mapping_status": "probable",
+          "confidence_uncalibrated": 0.4238,
+          "bbox_xyxy": [
+            298.53,
+            91.99,
+            319.27,
+            107.03
+          ]
+        },
+        {
+          "source": "cv_pipeline",
+          "damage_index": 2,
+          "damage_type": "crack",
+          "canonical_type": "crack",
+          "part_name": null,
+          "part_groups": [
+            "unknown"
+          ],
+          "mapping_status": "unassigned",
+          "confidence_uncalibrated": 0.1549,
+          "bbox_xyxy": [
+            0.03,
+            189.29,
+            32.49,
+            227.1
+          ]
+        }
+      ],
+      "gt_damages_count": 1,
+      "scoring": {
+        "gt_damages": [
+          {
+            "gt_id": "d1",
+            "description": "rear bumper/trunk corner scrape and dent",
+            "acceptable_damage_types": [
+              "scratch",
+              "dent"
+            ],
+            "expected_part_groups": [
+              "back_bumper",
+              "trunk_or_tailgate"
+            ],
+            "matched_prediction_index": 0,
+            "full_match": true,
+            "type_match": true,
+            "part_match": true,
+            "matched_full_match": true,
+            "matched_type_match": true,
+            "matched_part_match": true
+          }
+        ],
+        "matched_pairs": [
+          {
+            "gt_id": "d1",
+            "prediction_index": 0,
+            "full_match": true,
+            "type_match": true,
+            "part_match": true,
+            "predicted_type": "dent",
+            "predicted_part": "back_bumper"
+          }
+        ],
+        "unmatched_predictions": [
+          {
+            "source": "cv_pipeline",
+            "damage_index": 1,
+            "damage_type": "dent",
+            "canonical_type": "dent",
+            "part_name": "back_glass",
+            "part_groups": [
+              "back_glass"
+            ],
+            "mapping_status": "probable",
+            "confidence_uncalibrated": 0.4238,
+            "bbox_xyxy": [
+              298.53,
+              91.99,
+              319.27,
+              107.03
+            ]
+          },
+          {
+            "source": "cv_pipeline",
+            "damage_index": 2,
+            "damage_type": "crack",
+            "canonical_type": "crack",
+            "part_name": null,
+            "part_groups": [
+              "unknown"
+            ],
+            "mapping_status": "unassigned",
+            "confidence_uncalibrated": 0.1549,
+            "bbox_xyxy": [
+              0.03,
+              189.29,
+              32.49,
+              227.1
+            ]
+          }
+        ],
+        "gt_total": 1,
+        "gt_full_match": 1,
+        "gt_type_match": 1,
+        "gt_part_match": 1,
+        "gt_missed_full": 0
+      },
+      "mapping_status_counts": {
+        "probable": 2,
+        "unassigned": 1
+      },
+      "cv_mapping_needs_review_count": 3,
+      "warnings": [
+        "unassigned_damage_part_mappings:1"
+      ],
+      "latency_ms": 14162.58,
+      "fusion_latency_ms": 12605.36,
+      "parts_latency_ms": 1557.22
+    },
+    {
+      "image_id": "vehide_02012020_135519image932094",
+      "mode": "A",
+      "image_path": "eval_results/images/vehide_02012020_135519image932094.jpg",
+      "gt_damage_present": true,
+      "predicted_damage_present": true,
+      "predicted_damages": [
+        {
+          "source": "cv_pipeline",
+          "damage_index": 0,
+          "damage_type": "dent",
+          "canonical_type": "dent",
+          "part_name": "hood",
+          "part_groups": [
+            "hood"
+          ],
+          "mapping_status": "probable",
+          "confidence_uncalibrated": 0.7862,
+          "bbox_xyxy": [
+            301.39,
+            152.5,
+            561.89,
+            479.0
+          ]
+        },
+        {
+          "source": "cv_pipeline",
+          "damage_index": 1,
+          "damage_type": "dent",
+          "canonical_type": "dent",
+          "part_name": "hood",
+          "part_groups": [
+            "hood"
+          ],
+          "mapping_status": "ambiguous",
+          "confidence_uncalibrated": 0.4315,
+          "bbox_xyxy": [
+            62.87,
+            45.27,
+            475.11,
+            479.54
+          ]
+        },
+        {
+          "source": "cv_pipeline",
+          "damage_index": 2,
+          "damage_type": "dent",
+          "canonical_type": "dent",
+          "part_name": "hood",
+          "part_groups": [
+            "hood"
+          ],
+          "mapping_status": "probable",
+          "confidence_uncalibrated": 0.1957,
+          "bbox_xyxy": [
+            103.42,
+            58.62,
+            201.7,
+            171.99
+          ]
+        }
+      ],
+      "gt_damages_count": 1,
+      "scoring": {
+        "gt_damages": [
+          {
+            "gt_id": "d1",
+            "description": "dent/glass damage near hood/windshield seam",
+            "acceptable_damage_types": [
+              "dent",
+              "glass_shatter",
+              "breakage"
+            ],
+            "expected_part_groups": [
+              "front_glass",
+              "hood"
+            ],
+            "matched_prediction_index": 0,
+            "full_match": true,
+            "type_match": true,
+            "part_match": true,
+            "matched_full_match": true,
+            "matched_type_match": true,
+            "matched_part_match": true
+          }
+        ],
+        "matched_pairs": [
+          {
+            "gt_id": "d1",
+            "prediction_index": 0,
+            "full_match": true,
+            "type_match": true,
+            "part_match": true,
+            "predicted_type": "dent",
+            "predicted_part": "hood"
+          }
+        ],
+        "unmatched_predictions": [
+          {
+            "source": "cv_pipeline",
+            "damage_index": 1,
+            "damage_type": "dent",
+            "canonical_type": "dent",
+            "part_name": "hood",
+            "part_groups": [
+              "hood"
+            ],
+            "mapping_status": "ambiguous",
+            "confidence_uncalibrated": 0.4315,
+            "bbox_xyxy": [
+              62.87,
+              45.27,
+              475.11,
+              479.54
+            ]
+          },
+          {
+            "source": "cv_pipeline",
+            "damage_index": 2,
+            "damage_type": "dent",
+            "canonical_type": "dent",
+            "part_name": "hood",
+            "part_groups": [
+              "hood"
+            ],
+            "mapping_status": "probable",
+            "confidence_uncalibrated": 0.1957,
+            "bbox_xyxy": [
+              103.42,
+              58.62,
+              201.7,
+              171.99
+            ]
+          }
+        ],
+        "gt_total": 1,
+        "gt_full_match": 1,
+        "gt_type_match": 1,
+        "gt_part_match": 1,
+        "gt_missed_full": 0
+      },
+      "mapping_status_counts": {
+        "probable": 2,
+        "ambiguous": 1
+      },
+      "cv_mapping_needs_review_count": 3,
+      "warnings": [
+        "ambiguous_damage_part_mappings:1"
+      ],
+      "latency_ms": 14968.91,
+      "fusion_latency_ms": 14043.75,
+      "parts_latency_ms": 925.16
+    },
+    {
+      "image_id": "vehide_27102020_150009image94508",
+      "mode": "A",
+      "image_path": "eval_results/images/vehide_27102020_150009image94508.jpg",
+      "gt_damage_present": true,
+      "predicted_damage_present": true,
+      "predicted_damages": [
+        {
+          "source": "cv_pipeline",
+          "damage_index": 0,
+          "damage_type": "glass_shatter",
+          "canonical_type": "glass_shatter",
+          "part_name": "back_bumper",
+          "part_groups": [
+            "back_bumper"
+          ],
+          "mapping_status": "ambiguous",
+          "confidence_uncalibrated": 1.0,
+          "bbox_xyxy": [
+            94.73,
+            0.34,
+            634.89,
+            479.85
+          ]
+        }
+      ],
+      "gt_damages_count": 1,
+      "scoring": {
+        "gt_damages": [
+          {
+            "gt_id": "d1",
+            "description": "shattered rear glass / tailgate area",
+            "acceptable_damage_types": [
+              "glass_shatter",
+              "breakage"
+            ],
+            "expected_part_groups": [
+              "back_glass",
+              "trunk_or_tailgate"
+            ],
+            "matched_prediction_index": 0,
+            "full_match": false,
+            "type_match": true,
+            "part_match": false,
+            "matched_full_match": false,
+            "matched_type_match": true,
+            "matched_part_match": false
+          }
+        ],
+        "matched_pairs": [
+          {
+            "gt_id": "d1",
+            "prediction_index": 0,
+            "full_match": false,
+            "type_match": true,
+            "part_match": false,
+            "predicted_type": "glass_shatter",
+            "predicted_part": "back_bumper"
+          }
+        ],
+        "unmatched_predictions": [],
+        "gt_total": 1,
+        "gt_full_match": 0,
+        "gt_type_match": 1,
+        "gt_part_match": 0,
+        "gt_missed_full": 1
+      },
+      "mapping_status_counts": {
+        "ambiguous": 1
+      },
+      "cv_mapping_needs_review_count": 1,
+      "warnings": [
+        "ambiguous_damage_part_mappings:1"
+      ],
+      "latency_ms": 11430.91,
+      "fusion_latency_ms": 10546.39,
+      "parts_latency_ms": 884.52
+    }
+  ]
+}

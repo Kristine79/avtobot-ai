@@ -1,0 +1,79 @@
+{
+  "model_id": "tommy33355/damagelens-onnx/car_parts_seg.onnx",
+  "revision": "50bcc7ecc01ae2a572a85b8f62c13844e9ff64d1",
+  "size_bytes": 11512470,
+  "sha256": "aea07464e059d820b2a459ef0a4289bdbaf3ef7eb8da6d3af3a5fe3fda6fb1ad",
+  "inputs": [
+    {
+      "name": "images",
+      "shape": [
+        "batch",
+        3,
+        "height",
+        "width"
+      ],
+      "type": "tensor(float)"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "output0",
+      "shape": [
+        "batch",
+        "Concatoutput0_dim_1",
+        "anchors"
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "output1",
+      "shape": [
+        "batch",
+        32,
+        "mask_height",
+        "mask_width"
+      ],
+      "type": "tensor(float)"
+    }
+  ],
+  "metadata": {
+    "description": "Ultralytics YOLO11n-seg model trained on /usr/local/lib/python3.12/dist-packages/ultralytics/cfg/datasets/carparts-seg.yaml",
+    "date": "2026-10-08T19:41:41.237958",
+    "author": "Ultralytics",
+    "version": "8.3.114",
+    "license": "AGPL-3.0 License (https://ultralytics.com/license)",
+    "task": "segment",
+    "docs": "https://docs.ultralytics.com",
+    "stride": "32",
+    "batch": "1",
+    "imgsz": "[640, 640]",
+    "names": "{0: 'back_bumper', 1: 'back_door', 2: 'back_glass', 3: 'back_left_door', 4: 'back_left_light', 5: 'back_light', 6: 'back_right_door', 7: 'back_right_light', 8: 'front_bumper', 9: 'front_door', 10: 'front_glass', 11: 'front_left_door', 12: 'front_left_light', 13: 'front_light', 14: 'front_right_door', 15: 'front_right_light', 16: 'hood', 17: 'left_mirror', 18: 'object', 19: 'right_mirror', 20: 'tailgate', 21: 'trunk', 22: 'wheel'}",
+    "args": "{'batch': 1, 'half': False, 'dynamic': True, 'simplify': True, 'opset': 17, 'nms': False}",
+    "channels": "3"
+  },
+  "labels": [
+    "back_bumper",
+    "back_door",
+    "back_glass",
+    "back_left_door",
+    "back_left_light",
+    "back_light",
+    "back_right_door",
+    "back_right_light",
+    "front_bumper",
+    "front_door",
+    "front_glass",
+    "front_left_door",
+    "front_left_light",
+    "front_light",
+    "front_right_door",
+    "front_right_light",
+    "hood",
+    "left_mirror",
+    "object",
+    "right_mirror",
+    "tailgate",
+    "trunk",
+    "wheel"
+  ]
+}

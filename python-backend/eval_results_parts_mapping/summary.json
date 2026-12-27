@@ -1,0 +1,1814 @@
+{
+  "dataset": {
+    "images": 113,
+    "parts": {
+      "avg_detected_car_parts": 6.51,
+      "images_with_zero_parts": 9,
+      "total_part_detections": 736,
+      "label_counts": {
+        "wheel": 117,
+        "hood": 52,
+        "front_right_door": 50,
+        "right_mirror": 49,
+        "front_bumper": 47,
+        "front_left_door": 45,
+        "back_left_light": 45,
+        "back_bumper": 43,
+        "front_glass": 43,
+        "front_left_light": 39,
+        "back_glass": 37,
+        "back_left_door": 36,
+        "back_right_door": 30,
+        "tailgate": 24,
+        "trunk": 22,
+        "back_right_light": 21,
+        "front_right_light": 18,
+        "left_mirror": 13,
+        "front_door": 2,
+        "front_light": 2,
+        "back_door": 1
+      }
+    },
+    "mapping": {
+      "total_damage_mappings": 165,
+      "status_counts": {
+        "probable": 70,
+        "unassigned": 65,
+        "ambiguous": 30
+      },
+      "needs_review_count": 165,
+      "ambiguous_count": 30,
+      "probable_count": 70,
+      "confirmed_count": 0,
+      "unassigned_count": 65,
+      "unavailable_count": 0,
+      "damaged_images": 83,
+      "damaged_images_with_any_mapping": 62,
+      "damaged_images_with_probable_or_confirmed": 32,
+      "damaged_images_with_ambiguous": 23,
+      "damaged_images_with_unassigned": 29,
+      "clean_images": 30,
+      "clean_images_with_fusion_finding": 6
+    },
+    "latency": {
+      "parts": {
+        "n": 113,
+        "avg_ms": 1249.0,
+        "median_ms": 1164.3,
+        "p95_ms": 2161.3,
+        "min_ms": 692.0,
+        "max_ms": 3045.0
+      },
+      "parts_preprocess_ms": {
+        "n": 113,
+        "avg_ms": 68.9,
+        "median_ms": 57.5,
+        "p95_ms": 126.7,
+        "min_ms": 22.6,
+        "max_ms": 213.8
+      },
+      "parts_inference_ms": {
+        "n": 113,
+        "avg_ms": 842.1,
+        "median_ms": 828.4,
+        "p95_ms": 1047.4,
+        "min_ms": 538.9,
+        "max_ms": 1461.3
+      },
+      "parts_postprocess_ms": {
+        "n": 113,
+        "avg_ms": 336.4,
+        "median_ms": 256.4,
+        "p95_ms": 1053.4,
+        "min_ms": 3.0,
+        "max_ms": 1698.6
+      },
+      "fusion_C_plus_parts": {
+        "n": 113,
+        "avg_ms": 12803.1,
+        "median_ms": 12225.7,
+        "p95_ms": 16571.3,
+        "min_ms": 9831.7,
+        "max_ms": 19038.4
+      }
+    }
+  },
+  "splits": {
+    "existing_65": {
+      "images": 65,
+      "parts": {
+        "avg_detected_car_parts": 4.54,
+        "images_with_zero_parts": 9,
+        "total_part_detections": 295,
+        "label_counts": {
+          "wheel": 49,
+          "hood": 24,
+          "back_bumper": 21,
+          "front_bumper": 20,
+          "front_right_door": 19,
+          "front_glass": 18,
+          "right_mirror": 18,
+          "front_left_door": 17,
+          "back_left_light": 16,
+          "back_glass": 15,
+          "back_left_door": 12,
+          "front_left_light": 12,
+          "tailgate": 11,
+          "back_right_door": 11,
+          "trunk": 9,
+          "front_right_light": 8,
+          "back_right_light": 6,
+          "left_mirror": 4,
+          "front_door": 2,
+          "front_light": 2,
+          "back_door": 1
+        }
+      },
+      "mapping": {
+        "total_damage_mappings": 106,
+        "status_counts": {
+          "probable": 29,
+          "unassigned": 59,
+          "ambiguous": 18
+        },
+        "needs_review_count": 106,
+        "ambiguous_count": 18,
+        "probable_count": 29,
+        "confirmed_count": 0,
+        "unassigned_count": 59,
+        "unavailable_count": 0,
+        "damaged_images": 51,
+        "damaged_images_with_any_mapping": 39,
+        "damaged_images_with_probable_or_confirmed": 14,
+        "damaged_images_with_ambiguous": 15,
+        "damaged_images_with_unassigned": 24,
+        "clean_images": 14,
+        "clean_images_with_fusion_finding": 3
+      },
+      "latency": {
+        "parts": {
+          "n": 65,
+          "avg_ms": 1106.5,
+          "median_ms": 1015.6,
+          "p95_ms": 1600.3,
+          "min_ms": 692.0,
+          "max_ms": 2289.2
+        },
+        "parts_preprocess_ms": {
+          "n": 65,
+          "avg_ms": 59.5,
+          "median_ms": 50.0,
+          "p95_ms": 125.7,
+          "min_ms": 22.6,
+          "max_ms": 213.8
+        },
+        "parts_inference_ms": {
+          "n": 65,
+          "avg_ms": 847.1,
+          "median_ms": 833.1,
+          "p95_ms": 1030.4,
+          "min_ms": 538.9,
+          "max_ms": 1461.3
+        },
+        "parts_postprocess_ms": {
+          "n": 65,
+          "avg_ms": 198.5,
+          "median_ms": 92.1,
+          "p95_ms": 808.5,
+          "min_ms": 3.0,
+          "max_ms": 1174.5
+        },
+        "fusion_C_plus_parts": {
+          "n": 65,
+          "avg_ms": 12093.2,
+          "median_ms": 11688.2,
+          "p95_ms": 14968.9,
+          "min_ms": 9831.7,
+          "max_ms": 15151.5
+        }
+      }
+    },
+    "independent_48": {
+      "images": 48,
+      "parts": {
+        "avg_detected_car_parts": 9.19,
+        "images_with_zero_parts": 0,
+        "total_part_detections": 441,
+        "label_counts": {
+          "wheel": 68,
+          "front_right_door": 31,
+          "right_mirror": 31,
+          "back_left_light": 29,
+          "hood": 28,
+          "front_left_door": 28,
+          "front_bumper": 27,
+          "front_left_light": 27,
+          "front_glass": 25,
+          "back_left_door": 24,
+          "back_bumper": 22,
+          "back_glass": 22,
+          "back_right_door": 19,
+          "back_right_light": 15,
+          "tailgate": 13,
+          "trunk": 13,
+          "front_right_light": 10,
+          "left_mirror": 9
+        }
+      },
+      "mapping": {
+        "total_damage_mappings": 59,
+        "status_counts": {
+          "probable": 41,
+          "ambiguous": 12,
+          "unassigned": 6
+        },
+        "needs_review_count": 59,
+        "ambiguous_count": 12,
+        "probable_count": 41,
+        "confirmed_count": 0,
+        "unassigned_count": 6,
+        "unavailable_count": 0,
+        "damaged_images": 32,
+        "damaged_images_with_any_mapping": 23,
+        "damaged_images_with_probable_or_confirmed": 18,
+        "damaged_images_with_ambiguous": 8,
+        "damaged_images_with_unassigned": 5,
+        "clean_images": 16,
+        "clean_images_with_fusion_finding": 3
+      },
+      "latency": {
+        "parts": {
+          "n": 48,
+          "avg_ms": 1441.9,
+          "median_ms": 1326.0,
+          "p95_ms": 2577.4,
+          "min_ms": 848.8,
+          "max_ms": 3045.0
+        },
+        "parts_preprocess_ms": {
+          "n": 48,
+          "avg_ms": 81.6,
+          "median_ms": 78.0,
+          "p95_ms": 126.7,
+          "min_ms": 27.9,
+          "max_ms": 184.7
+        },
+        "parts_inference_ms": {
+          "n": 48,
+          "avg_ms": 835.3,
+          "median_ms": 825.6,
+          "p95_ms": 1081.8,
+          "min_ms": 635.2,
+          "max_ms": 1219.0
+        },
+        "parts_postprocess_ms": {
+          "n": 48,
+          "avg_ms": 523.3,
+          "median_ms": 408.5,
+          "p95_ms": 1364.0,
+          "min_ms": 35.4,
+          "max_ms": 1698.6
+        },
+        "fusion_C_plus_parts": {
+          "n": 48,
+          "avg_ms": 13764.6,
+          "median_ms": 13367.3,
+          "p95_ms": 17538.6,
+          "min_ms": 10190.2,
+          "max_ms": 19038.4
+        }
+      }
+    }
+  },
+  "manual_annotations_fusion_C": {
+    "label": "Fusion C (bbox-only damage)",
+    "annotated_images": 14,
+    "visible_part_groups_total": 56,
+    "visible_part_groups_detected": 35,
+    "visible_part_group_recall": 0.625,
+    "missed_part_groups": [
+      "drbimmer_F_Normal_FN_101:mirror",
+      "ind_RB_1:wheel",
+      "hard_existing_damage_01009:hood",
+      "hard_existing_damage_01009:front_bumper",
+      "hard_existing_damage_01009:front_light",
+      "adqval_vehide_02012020_103156image673083:back_light",
+      "adqval_vehide_06012020_092915image418111:front_light",
+      "adqval_vehide_06012020_092915image418111:wheel",
+      "adqval_vehide_06012020_092915image418111:front_door",
+      "adqval_vehide_06012020_092915image418111:front_bumper",
+      "adqval_vehide_31012020_083907image520779:front_door",
+      "adqval_vehide_31012020_083907image520779:mirror",
+      "adqval_vehide_14012020_161902image417059:front_door",
+      "adqval_vehide_17012020_110057image668422:front_light",
+      "adqval_vehide_17012020_110057image668422:hood",
+      "adqval_vehide_17012020_110057image668422:front_bumper",
+      "vehide_27102020_150009image94508:back_glass",
+      "vehide_27102020_150009image94508:trunk_or_tailgate",
+      "vehide_27102020_150009image94508:back_light",
+      "vehide_02012020_135519image932094:front_glass",
+      "vehide_02012020_135519image932094:front_bumper"
+    ],
+    "extra_detections_not_in_annotation": 19,
+    "manual_damages_total": 15,
+    "manual_damages_primary_part_hit": 6,
+    "manual_damage_primary_part_accuracy": 0.4,
+    "manual_damages_probable_or_confirmed_hit": 6,
+    "manual_damage_probable_or_confirmed_accuracy": 0.4,
+    "missed_damages": [
+      "ind_FC_1:d2:damaged front bumper",
+      "hard_existing_damage_01009:d1:shattered front light and bent hood edge",
+      "hard_existing_damage_01009:d2:damaged front bumper corner",
+      "adqval_vehide_02012020_103156image673083:d1:marked/scratched rear lamp housing",
+      "adqval_vehide_06012020_092915image418111:d1:scratch on front fender/door area",
+      "adqval_vehide_31012020_083907image520779:d1:dent/scratch on front door",
+      "adqval_vehide_14012020_161902image417059:d1:dent/scratch on door",
+      "adqval_vehide_17012020_110057image668422:d1:scratched/cracked front lamp",
+      "vehide_27102020_150009image94508:d1:shattered rear glass / tailgate area"
+    ],
+    "mapping_status_counts": {
+      "probable": 18,
+      "unassigned": 8,
+      "ambiguous": 7
+    },
+    "images": [
+      {
+        "image_id": "drbimmer_F_Normal_FN_101",
+        "view": "front 3/4 view, white sedan",
+        "detected_parts": [
+          "hood",
+          "front_glass",
+          "front_bumper",
+          "wheel",
+          "front_left_door",
+          "back_left_door",
+          "wheel",
+          "front_left_light",
+          "front_right_light"
+        ],
+        "part_hits": [
+          "hood",
+          "front_glass",
+          "front_bumper",
+          "front_light",
+          "wheel",
+          "front_door"
+        ],
+        "part_misses": [
+          "mirror"
+        ],
+        "extra_detections_not_in_annotation": [
+          "back_left_door"
+        ],
+        "mapping_statuses": {
+          "probable": 1
+        },
+        "damage_hits": [],
+        "damage_misses": [],
+        "mapping_count": 1,
+        "mappings": [
+          {
+            "damage_label": "scratch",
+            "status": "probable",
+            "primary_part": "hood",
+            "overlap_ratio": 0.938,
+            "mapping_confidence": 0.7884
+          }
+        ]
+      },
+      {
+        "image_id": "drbimmer_R_Normal_RN_101",
+        "view": "rear view, white SUV",
+        "detected_parts": [
+          "trunk",
+          "back_glass",
+          "back_bumper",
+          "back_left_light",
+          "back_left_light"
+        ],
+        "part_hits": [
+          "back_glass",
+          "trunk_or_tailgate",
+          "back_bumper",
+          "back_light"
+        ],
+        "part_misses": [],
+        "extra_detections_not_in_annotation": [],
+        "mapping_statuses": {},
+        "damage_hits": [],
+        "damage_misses": [],
+        "mapping_count": 0,
+        "mappings": []
+      },
+      {
+        "image_id": "ind_FC_1",
+        "view": "front view, white car crushed",
+        "detected_parts": [
+          "front_glass",
+          "hood",
+          "front_bumper",
+          "hood",
+          "right_mirror",
+          "front_left_light",
+          "front_right_light",
+          "front_right_light",
+          "front_left_light",
+          "left_mirror",
+          "right_mirror"
+        ],
+        "part_hits": [
+          "hood",
+          "front_glass",
+          "front_bumper",
+          "front_light"
+        ],
+        "part_misses": [],
+        "extra_detections_not_in_annotation": [
+          "right_mirror",
+          "left_mirror",
+          "right_mirror"
+        ],
+        "mapping_statuses": {
+          "probable": 3
+        },
+        "damage_hits": [
+          "d1"
+        ],
+        "damage_misses": [
+          "d2"
+        ],
+        "mapping_count": 3,
+        "mappings": [
+          {
+            "damage_label": "dent",
+            "status": "probable",
+            "primary_part": "hood",
+            "overlap_ratio": 0.6982,
+            "mapping_confidence": 0.5687
+          },
+          {
+            "damage_label": "scratch",
+            "status": "probable",
+            "primary_part": "hood",
+            "overlap_ratio": 1.0,
+            "mapping_confidence": 0.8145
+          },
+          {
+            "damage_label": "scratch",
+            "status": "probable",
+            "primary_part": "hood",
+            "overlap_ratio": 0.9429,
+            "mapping_confidence": 0.7157
+          }
+        ]
+      },
+      {
+        "image_id": "ind_FB_1",
+        "view": "front 3/4 view, white car",
+        "detected_parts": [
+          "front_glass",
+          "hood",
+          "front_bumper",
+          "wheel",
+          "front_left_light",
+          "hood",
+          "front_right_door",
+          "front_left_light",
+          "wheel",
+          "front_bumper",
+          "right_mirror",
+          "front_left_door",
+          "back_right_door"
+        ],
+        "part_hits": [
+          "hood",
+          "front_glass",
+          "front_bumper",
+          "front_light",
+          "front_door",
+          "mirror",
+          "wheel"
+        ],
+        "part_misses": [],
+        "extra_detections_not_in_annotation": [
+          "back_right_door"
+        ],
+        "mapping_statuses": {
+          "probable": 3
+        },
+        "damage_hits": [
+          "d1",
+          "d2"
+        ],
+        "damage_misses": [],
+        "mapping_count": 3,
+        "mappings": [
+          {
+            "damage_label": "crack",
+            "status": "probable",
+            "primary_part": "front_bumper",
+            "overlap_ratio": 1.0,
+            "mapping_confidence": 0.8068
+          },
+          {
+            "damage_label": "crack",
+            "status": "probable",
+            "primary_part": "front_bumper",
+            "overlap_ratio": 0.782,
+            "mapping_confidence": 0.6309
+          },
+          {
+            "damage_label": "scratch",
+            "status": "probable",
+            "primary_part": "front_bumper",
+            "overlap_ratio": 1.0,
+            "mapping_confidence": 0.8068
+          }
+        ]
+      },
+      {
+        "image_id": "ind_RC_1",
+        "view": "rear 3/4 view, white car",
+        "detected_parts": [
+          "back_glass",
+          "back_bumper",
+          "tailgate",
+          "wheel",
+          "right_mirror",
+          "back_left_door",
+          "back_right_door",
+          "front_left_door",
+          "wheel",
+          "front_right_door",
+          "back_left_light",
+          "trunk",
+          "back_left_light",
+          "back_glass",
+          "back_right_light"
+        ],
+        "part_hits": [
+          "back_glass",
+          "trunk_or_tailgate",
+          "back_bumper",
+          "back_light",
+          "back_door",
+          "wheel"
+        ],
+        "part_misses": [],
+        "extra_detections_not_in_annotation": [
+          "right_mirror",
+          "front_left_door",
+          "front_right_door"
+        ],
+        "mapping_statuses": {
+          "probable": 2,
+          "unassigned": 1
+        },
+        "damage_hits": [
+          "d1"
+        ],
+        "damage_misses": [],
+        "mapping_count": 3,
+        "mappings": [
+          {
+            "damage_label": "dent",
+            "status": "probable",
+            "primary_part": "back_bumper",
+            "overlap_ratio": 1.0,
+            "mapping_confidence": 0.823
+          },
+          {
+            "damage_label": "dent",
+            "status": "probable",
+            "primary_part": "back_glass",
+            "overlap_ratio": 1.0,
+            "mapping_confidence": 0.8386
+          },
+          {
+            "damage_label": "crack",
+            "status": "unassigned",
+            "primary_part": null,
+            "overlap_ratio": null,
+            "mapping_confidence": null
+          }
+        ]
+      },
+      {
+        "image_id": "ind_RB_1",
+        "view": "rear 3/4 view, white car",
+        "detected_parts": [
+          "back_bumper",
+          "back_glass",
+          "tailgate",
+          "back_left_light",
+          "trunk",
+          "back_right_light",
+          "back_left_light",
+          "back_right_door"
+        ],
+        "part_hits": [
+          "back_glass",
+          "trunk_or_tailgate",
+          "back_bumper",
+          "back_light",
+          "back_door"
+        ],
+        "part_misses": [
+          "wheel"
+        ],
+        "extra_detections_not_in_annotation": [],
+        "mapping_statuses": {
+          "probable": 1,
+          "ambiguous": 1
+        },
+        "damage_hits": [
+          "d1"
+        ],
+        "damage_misses": [],
+        "mapping_count": 2,
+        "mappings": [
+          {
+            "damage_label": "dent",
+            "status": "probable",
+            "primary_part": "back_bumper",
+            "overlap_ratio": 1.0,
+            "mapping_confidence": 0.8326
+          },
+          {
+            "damage_label": "scratch",
+            "status": "ambiguous",
+            "primary_part": "tailgate",
+            "overlap_ratio": 1.0,
+            "mapping_confidence": 0.7897
+          }
+        ]
+      },
+      {
+        "image_id": "hard_existing_damage_01009",
+        "view": "close-up front left, blue car",
+        "detected_parts": [
+          "back_glass",
+          "back_right_door"
+        ],
+        "part_hits": [],
+        "part_misses": [
+          "hood",
+          "front_bumper",
+          "front_light"
+        ],
+        "extra_detections_not_in_annotation": [
+          "back_glass",
+          "back_right_door"
+        ],
+        "mapping_statuses": {
+          "unassigned": 4,
+          "ambiguous": 2
+        },
+        "damage_hits": [],
+        "damage_misses": [
+          "d1",
+          "d2"
+        ],
+        "mapping_count": 6,
+        "mappings": [
+          {
+            "damage_label": "lamp_broken",
+            "status": "unassigned",
+            "primary_part": null,
+            "overlap_ratio": null,
+            "mapping_confidence": null
+          },
+          {
+            "damage_label": "dent",
+            "status": "ambiguous",
+            "primary_part": "back_glass",
+            "overlap_ratio": 0.1071,
+            "mapping_confidence": 0.0835
+          },
+          {
+            "damage_label": "crack",
+            "status": "unassigned",
+            "primary_part": null,
+            "overlap_ratio": null,
+            "mapping_confidence": null
+          },
+          {
+            "damage_label": "scratch",
+            "status": "unassigned",
+            "primary_part": null,
+            "overlap_ratio": null,
+            "mapping_confidence": null
+          },
+          {
+            "damage_label": "scratch",
+            "status": "unassigned",
+            "primary_part": null,
+            "overlap_ratio": null,
+            "mapping_confidence": null
+          },
+          {
+            "damage_label": "dent",
+            "status": "ambiguous",
+            "primary_part": "back_right_door",
+            "overlap_ratio": 0.1027,
+            "mapping_confidence": 0.0556
+          }
+        ]
+      },
+      {
+        "image_id": "adqval_vehide_02012020_103156image673083",
+        "view": "close-up rear lamps, silver car",
+        "detected_parts": [
+          "back_bumper",
+          "tailgate",
+          "back_bumper",
+          "tailgate"
+        ],
+        "part_hits": [
+          "trunk_or_tailgate",
+          "back_bumper"
+        ],
+        "part_misses": [
+          "back_light"
+        ],
+        "extra_detections_not_in_annotation": [],
+        "mapping_statuses": {
+          "probable": 3
+        },
+        "damage_hits": [],
+        "damage_misses": [
+          "d1"
+        ],
+        "mapping_count": 3,
+        "mappings": [
+          {
+            "damage_label": "lamp_broken",
+            "status": "probable",
+            "primary_part": "tailgate",
+            "overlap_ratio": 0.74,
+            "mapping_confidence": 0.4839
+          },
+          {
+            "damage_label": "lamp_broken",
+            "status": "probable",
+            "primary_part": "tailgate",
+            "overlap_ratio": 0.9021,
+            "mapping_confidence": 0.5034
+          },
+          {
+            "damage_label": "scratch",
+            "status": "probable",
+            "primary_part": "back_bumper",
+            "overlap_ratio": 1.0,
+            "mapping_confidence": 0.6137
+          }
+        ]
+      },
+      {
+        "image_id": "adqval_vehide_06012020_092915image418111",
+        "view": "front left arch close-up, red car",
+        "detected_parts": [
+          "front_glass",
+          "hood",
+          "back_bumper"
+        ],
+        "part_hits": [],
+        "part_misses": [
+          "front_light",
+          "wheel",
+          "front_door",
+          "front_bumper"
+        ],
+        "extra_detections_not_in_annotation": [
+          "front_glass",
+          "hood",
+          "back_bumper"
+        ],
+        "mapping_statuses": {
+          "probable": 1
+        },
+        "damage_hits": [],
+        "damage_misses": [
+          "d1"
+        ],
+        "mapping_count": 1,
+        "mappings": [
+          {
+            "damage_label": "scratch",
+            "status": "probable",
+            "primary_part": "back_bumper",
+            "overlap_ratio": 1.0,
+            "mapping_confidence": 0.5352
+          }
+        ]
+      },
+      {
+        "image_id": "adqval_vehide_31012020_083907image520779",
+        "view": "side close-up, orange-brown car",
+        "detected_parts": [],
+        "part_hits": [],
+        "part_misses": [
+          "front_door",
+          "mirror"
+        ],
+        "extra_detections_not_in_annotation": [],
+        "mapping_statuses": {
+          "unassigned": 3
+        },
+        "damage_hits": [],
+        "damage_misses": [
+          "d1"
+        ],
+        "mapping_count": 3,
+        "mappings": [
+          {
+            "damage_label": "dent",
+            "status": "unassigned",
+            "primary_part": null,
+            "overlap_ratio": null,
+            "mapping_confidence": null
+          },
+          {
+            "damage_label": "scratch",
+            "status": "unassigned",
+            "primary_part": null,
+            "overlap_ratio": null,
+            "mapping_confidence": null
+          },
+          {
+            "damage_label": "scratch",
+            "status": "unassigned",
+            "primary_part": null,
+            "overlap_ratio": null,
+            "mapping_confidence": null
+          }
+        ]
+      },
+      {
+        "image_id": "adqval_vehide_14012020_161902image417059",
+        "view": "side close-up, white/silver car door",
+        "detected_parts": [
+          "trunk",
+          "back_bumper",
+          "tailgate"
+        ],
+        "part_hits": [],
+        "part_misses": [
+          "front_door"
+        ],
+        "extra_detections_not_in_annotation": [
+          "trunk",
+          "back_bumper",
+          "tailgate"
+        ],
+        "mapping_statuses": {
+          "probable": 2,
+          "ambiguous": 1
+        },
+        "damage_hits": [],
+        "damage_misses": [
+          "d1"
+        ],
+        "mapping_count": 3,
+        "mappings": [
+          {
+            "damage_label": "scratch",
+            "status": "probable",
+            "primary_part": "trunk",
+            "overlap_ratio": 0.9067,
+            "mapping_confidence": 0.6166
+          },
+          {
+            "damage_label": "dent",
+            "status": "probable",
+            "primary_part": "trunk",
+            "overlap_ratio": 0.6973,
+            "mapping_confidence": 0.4742
+          },
+          {
+            "damage_label": "scratch",
+            "status": "ambiguous",
+            "primary_part": "trunk",
+            "overlap_ratio": 1.0,
+            "mapping_confidence": 0.6801
+          }
+        ]
+      },
+      {
+        "image_id": "adqval_vehide_17012020_110057image668422",
+        "view": "front lamp close-up, dark red car",
+        "detected_parts": [
+          "back_bumper",
+          "front_glass"
+        ],
+        "part_hits": [],
+        "part_misses": [
+          "front_light",
+          "hood",
+          "front_bumper"
+        ],
+        "extra_detections_not_in_annotation": [
+          "back_bumper",
+          "front_glass"
+        ],
+        "mapping_statuses": {
+          "ambiguous": 1
+        },
+        "damage_hits": [],
+        "damage_misses": [
+          "d1"
+        ],
+        "mapping_count": 1,
+        "mappings": [
+          {
+            "damage_label": "scratch",
+            "status": "ambiguous",
+            "primary_part": "back_bumper",
+            "overlap_ratio": 0.2539,
+            "mapping_confidence": 0.161
+          }
+        ]
+      },
+      {
+        "image_id": "vehide_27102020_150009image94508",
+        "view": "rear glass close-up, dark red car",
+        "detected_parts": [
+          "back_bumper"
+        ],
+        "part_hits": [],
+        "part_misses": [
+          "back_glass",
+          "trunk_or_tailgate",
+          "back_light"
+        ],
+        "extra_detections_not_in_annotation": [
+          "back_bumper"
+        ],
+        "mapping_statuses": {
+          "ambiguous": 1
+        },
+        "damage_hits": [],
+        "damage_misses": [
+          "d1"
+        ],
+        "mapping_count": 1,
+        "mappings": [
+          {
+            "damage_label": "glass_shatter",
+            "status": "ambiguous",
+            "primary_part": "back_bumper",
+            "overlap_ratio": 0.2167,
+            "mapping_confidence": 0.1418
+          }
+        ]
+      },
+      {
+        "image_id": "vehide_02012020_135519image932094",
+        "view": "close-up damaged seam/glass, silver car",
+        "detected_parts": [
+          "hood",
+          "hood",
+          "hood"
+        ],
+        "part_hits": [
+          "hood"
+        ],
+        "part_misses": [
+          "front_glass",
+          "front_bumper"
+        ],
+        "extra_detections_not_in_annotation": [],
+        "mapping_statuses": {
+          "probable": 2,
+          "ambiguous": 1
+        },
+        "damage_hits": [
+          "d1"
+        ],
+        "damage_misses": [],
+        "mapping_count": 3,
+        "mappings": [
+          {
+            "damage_label": "dent",
+            "status": "probable",
+            "primary_part": "hood",
+            "overlap_ratio": 0.6896,
+            "mapping_confidence": 0.3937
+          },
+          {
+            "damage_label": "dent",
+            "status": "ambiguous",
+            "primary_part": "hood",
+            "overlap_ratio": 0.2382,
+            "mapping_confidence": 0.1748
+          },
+          {
+            "damage_label": "dent",
+            "status": "probable",
+            "primary_part": "hood",
+            "overlap_ratio": 0.7635,
+            "mapping_confidence": 0.5604
+          }
+        ]
+      }
+    ]
+  },
+  "manual_annotations_fusion_D_mask_enabled": {
+    "label": "Fusion D (CarDD masks available)",
+    "annotated_images": 14,
+    "visible_part_groups_total": 56,
+    "visible_part_groups_detected": 35,
+    "visible_part_group_recall": 0.625,
+    "missed_part_groups": [
+      "drbimmer_F_Normal_FN_101:mirror",
+      "ind_RB_1:wheel",
+      "hard_existing_damage_01009:hood",
+      "hard_existing_damage_01009:front_bumper",
+      "hard_existing_damage_01009:front_light",
+      "adqval_vehide_02012020_103156image673083:back_light",
+      "adqval_vehide_06012020_092915image418111:front_light",
+      "adqval_vehide_06012020_092915image418111:wheel",
+      "adqval_vehide_06012020_092915image418111:front_door",
+      "adqval_vehide_06012020_092915image418111:front_bumper",
+      "adqval_vehide_31012020_083907image520779:front_door",
+      "adqval_vehide_31012020_083907image520779:mirror",
+      "adqval_vehide_14012020_161902image417059:front_door",
+      "adqval_vehide_17012020_110057image668422:front_light",
+      "adqval_vehide_17012020_110057image668422:hood",
+      "adqval_vehide_17012020_110057image668422:front_bumper",
+      "vehide_27102020_150009image94508:back_glass",
+      "vehide_27102020_150009image94508:trunk_or_tailgate",
+      "vehide_27102020_150009image94508:back_light",
+      "vehide_02012020_135519image932094:front_glass",
+      "vehide_02012020_135519image932094:front_bumper"
+    ],
+    "extra_detections_not_in_annotation": 19,
+    "manual_damages_total": 15,
+    "manual_damages_primary_part_hit": 6,
+    "manual_damage_primary_part_accuracy": 0.4,
+    "manual_damages_probable_or_confirmed_hit": 6,
+    "manual_damage_probable_or_confirmed_accuracy": 0.4,
+    "missed_damages": [
+      "ind_FC_1:d2:damaged front bumper",
+      "hard_existing_damage_01009:d1:shattered front light and bent hood edge",
+      "hard_existing_damage_01009:d2:damaged front bumper corner",
+      "adqval_vehide_02012020_103156image673083:d1:marked/scratched rear lamp housing",
+      "adqval_vehide_06012020_092915image418111:d1:scratch on front fender/door area",
+      "adqval_vehide_31012020_083907image520779:d1:dent/scratch on front door",
+      "adqval_vehide_14012020_161902image417059:d1:dent/scratch on door",
+      "adqval_vehide_17012020_110057image668422:d1:scratched/cracked front lamp",
+      "vehide_27102020_150009image94508:d1:shattered rear glass / tailgate area"
+    ],
+    "mapping_status_counts": {
+      "confirmed": 8,
+      "ambiguous": 5,
+      "probable": 14,
+      "unassigned": 12
+    },
+    "images": [
+      {
+        "image_id": "drbimmer_F_Normal_FN_101",
+        "view": "front 3/4 view, white sedan",
+        "detected_parts": [
+          "hood",
+          "front_glass",
+          "front_bumper",
+          "wheel",
+          "front_left_door",
+          "back_left_door",
+          "wheel",
+          "front_left_light",
+          "front_right_light"
+        ],
+        "part_hits": [
+          "hood",
+          "front_glass",
+          "front_bumper",
+          "front_light",
+          "wheel",
+          "front_door"
+        ],
+        "part_misses": [
+          "mirror"
+        ],
+        "extra_detections_not_in_annotation": [
+          "back_left_door"
+        ],
+        "mapping_statuses": {
+          "confirmed": 2,
+          "ambiguous": 1
+        },
+        "damage_hits": [],
+        "damage_misses": [],
+        "mapping_count": 3,
+        "mappings": [
+          {
+            "damage_label": "scratch",
+            "status": "confirmed",
+            "primary_part": "hood",
+            "overlap_ratio": 1.0,
+            "mapping_confidence": 0.9889
+          },
+          {
+            "damage_label": "lamp_broken",
+            "status": "ambiguous",
+            "primary_part": "front_left_light",
+            "overlap_ratio": 0.9964,
+            "mapping_confidence": 0.6562
+          },
+          {
+            "damage_label": "scratch",
+            "status": "confirmed",
+            "primary_part": "front_bumper",
+            "overlap_ratio": 1.0,
+            "mapping_confidence": 0.9688
+          }
+        ]
+      },
+      {
+        "image_id": "drbimmer_R_Normal_RN_101",
+        "view": "rear view, white SUV",
+        "detected_parts": [
+          "trunk",
+          "back_glass",
+          "back_bumper",
+          "back_left_light",
+          "back_left_light"
+        ],
+        "part_hits": [
+          "back_glass",
+          "trunk_or_tailgate",
+          "back_bumper",
+          "back_light"
+        ],
+        "part_misses": [],
+        "extra_detections_not_in_annotation": [],
+        "mapping_statuses": {},
+        "damage_hits": [],
+        "damage_misses": [],
+        "mapping_count": 0,
+        "mappings": []
+      },
+      {
+        "image_id": "ind_FC_1",
+        "view": "front view, white car crushed",
+        "detected_parts": [
+          "front_glass",
+          "hood",
+          "front_bumper",
+          "hood",
+          "right_mirror",
+          "front_left_light",
+          "front_right_light",
+          "front_right_light",
+          "front_left_light",
+          "left_mirror",
+          "right_mirror"
+        ],
+        "part_hits": [
+          "hood",
+          "front_glass",
+          "front_bumper",
+          "front_light"
+        ],
+        "part_misses": [],
+        "extra_detections_not_in_annotation": [
+          "right_mirror",
+          "left_mirror",
+          "right_mirror"
+        ],
+        "mapping_statuses": {
+          "probable": 3
+        },
+        "damage_hits": [
+          "d1"
+        ],
+        "damage_misses": [
+          "d2"
+        ],
+        "mapping_count": 3,
+        "mappings": [
+          {
+            "damage_label": "dent",
+            "status": "probable",
+            "primary_part": "hood",
+            "overlap_ratio": 0.6982,
+            "mapping_confidence": 0.5687
+          },
+          {
+            "damage_label": "scratch",
+            "status": "probable",
+            "primary_part": "hood",
+            "overlap_ratio": 1.0,
+            "mapping_confidence": 0.8145
+          },
+          {
+            "damage_label": "scratch",
+            "status": "probable",
+            "primary_part": "hood",
+            "overlap_ratio": 0.9406,
+            "mapping_confidence": 0.7139
+          }
+        ]
+      },
+      {
+        "image_id": "ind_FB_1",
+        "view": "front 3/4 view, white car",
+        "detected_parts": [
+          "front_glass",
+          "hood",
+          "front_bumper",
+          "wheel",
+          "front_left_light",
+          "hood",
+          "front_right_door",
+          "front_left_light",
+          "wheel",
+          "front_bumper",
+          "right_mirror",
+          "front_left_door",
+          "back_right_door"
+        ],
+        "part_hits": [
+          "hood",
+          "front_glass",
+          "front_bumper",
+          "front_light",
+          "front_door",
+          "mirror",
+          "wheel"
+        ],
+        "part_misses": [],
+        "extra_detections_not_in_annotation": [
+          "back_right_door"
+        ],
+        "mapping_statuses": {
+          "confirmed": 3,
+          "probable": 1
+        },
+        "damage_hits": [
+          "d1",
+          "d2"
+        ],
+        "damage_misses": [],
+        "mapping_count": 4,
+        "mappings": [
+          {
+            "damage_label": "crack",
+            "status": "confirmed",
+            "primary_part": "front_bumper",
+            "overlap_ratio": 1.0,
+            "mapping_confidence": 0.9492
+          },
+          {
+            "damage_label": "crack",
+            "status": "confirmed",
+            "primary_part": "front_bumper",
+            "overlap_ratio": 1.0,
+            "mapping_confidence": 0.9492
+          },
+          {
+            "damage_label": "lamp_broken",
+            "status": "confirmed",
+            "primary_part": "front_left_light",
+            "overlap_ratio": 0.9994,
+            "mapping_confidence": 0.7956
+          },
+          {
+            "damage_label": "scratch",
+            "status": "probable",
+            "primary_part": "front_bumper",
+            "overlap_ratio": 1.0,
+            "mapping_confidence": 0.8068
+          }
+        ]
+      },
+      {
+        "image_id": "ind_RC_1",
+        "view": "rear 3/4 view, white car",
+        "detected_parts": [
+          "back_glass",
+          "back_bumper",
+          "tailgate",
+          "wheel",
+          "right_mirror",
+          "back_left_door",
+          "back_right_door",
+          "front_left_door",
+          "wheel",
+          "front_right_door",
+          "back_left_light",
+          "trunk",
+          "back_left_light",
+          "back_glass",
+          "back_right_light"
+        ],
+        "part_hits": [
+          "back_glass",
+          "trunk_or_tailgate",
+          "back_bumper",
+          "back_light",
+          "back_door",
+          "wheel"
+        ],
+        "part_misses": [],
+        "extra_detections_not_in_annotation": [
+          "right_mirror",
+          "front_left_door",
+          "front_right_door"
+        ],
+        "mapping_statuses": {
+          "probable": 3,
+          "unassigned": 2
+        },
+        "damage_hits": [
+          "d1"
+        ],
+        "damage_misses": [],
+        "mapping_count": 5,
+        "mappings": [
+          {
+            "damage_label": "dent",
+            "status": "probable",
+            "primary_part": "back_bumper",
+            "overlap_ratio": 1.0,
+            "mapping_confidence": 0.823
+          },
+          {
+            "damage_label": "dent",
+            "status": "probable",
+            "primary_part": "back_glass",
+            "overlap_ratio": 1.0,
+            "mapping_confidence": 0.8386
+          },
+          {
+            "damage_label": "scratch",
+            "status": "probable",
+            "primary_part": "back_bumper",
+            "overlap_ratio": 0.5744,
+            "mapping_confidence": 0.5561
+          },
+          {
+            "damage_label": "scratch",
+            "status": "unassigned",
+            "primary_part": null,
+            "overlap_ratio": null,
+            "mapping_confidence": null
+          },
+          {
+            "damage_label": "crack",
+            "status": "unassigned",
+            "primary_part": null,
+            "overlap_ratio": null,
+            "mapping_confidence": null
+          }
+        ]
+      },
+      {
+        "image_id": "ind_RB_1",
+        "view": "rear 3/4 view, white car",
+        "detected_parts": [
+          "back_bumper",
+          "back_glass",
+          "tailgate",
+          "back_left_light",
+          "trunk",
+          "back_right_light",
+          "back_left_light",
+          "back_right_door"
+        ],
+        "part_hits": [
+          "back_glass",
+          "trunk_or_tailgate",
+          "back_bumper",
+          "back_light",
+          "back_door"
+        ],
+        "part_misses": [
+          "wheel"
+        ],
+        "extra_detections_not_in_annotation": [],
+        "mapping_statuses": {
+          "confirmed": 1,
+          "ambiguous": 1
+        },
+        "damage_hits": [
+          "d1"
+        ],
+        "damage_misses": [],
+        "mapping_count": 2,
+        "mappings": [
+          {
+            "damage_label": "dent",
+            "status": "confirmed",
+            "primary_part": "back_bumper",
+            "overlap_ratio": 1.0,
+            "mapping_confidence": 0.9796
+          },
+          {
+            "damage_label": "scratch",
+            "status": "ambiguous",
+            "primary_part": "tailgate",
+            "overlap_ratio": 1.0,
+            "mapping_confidence": 0.7897
+          }
+        ]
+      },
+      {
+        "image_id": "hard_existing_damage_01009",
+        "view": "close-up front left, blue car",
+        "detected_parts": [
+          "back_glass",
+          "back_right_door"
+        ],
+        "part_hits": [],
+        "part_misses": [
+          "hood",
+          "front_bumper",
+          "front_light"
+        ],
+        "extra_detections_not_in_annotation": [
+          "back_glass",
+          "back_right_door"
+        ],
+        "mapping_statuses": {
+          "unassigned": 4,
+          "ambiguous": 2
+        },
+        "damage_hits": [],
+        "damage_misses": [
+          "d1",
+          "d2"
+        ],
+        "mapping_count": 6,
+        "mappings": [
+          {
+            "damage_label": "lamp_broken",
+            "status": "unassigned",
+            "primary_part": null,
+            "overlap_ratio": null,
+            "mapping_confidence": null
+          },
+          {
+            "damage_label": "crack",
+            "status": "unassigned",
+            "primary_part": null,
+            "overlap_ratio": null,
+            "mapping_confidence": null
+          },
+          {
+            "damage_label": "dent",
+            "status": "ambiguous",
+            "primary_part": "back_glass",
+            "overlap_ratio": 0.1652,
+            "mapping_confidence": 0.1515
+          },
+          {
+            "damage_label": "scratch",
+            "status": "unassigned",
+            "primary_part": null,
+            "overlap_ratio": null,
+            "mapping_confidence": null
+          },
+          {
+            "damage_label": "scratch",
+            "status": "unassigned",
+            "primary_part": null,
+            "overlap_ratio": null,
+            "mapping_confidence": null
+          },
+          {
+            "damage_label": "dent",
+            "status": "ambiguous",
+            "primary_part": "back_right_door",
+            "overlap_ratio": 0.1027,
+            "mapping_confidence": 0.0556
+          }
+        ]
+      },
+      {
+        "image_id": "adqval_vehide_02012020_103156image673083",
+        "view": "close-up rear lamps, silver car",
+        "detected_parts": [
+          "back_bumper",
+          "tailgate",
+          "back_bumper",
+          "tailgate"
+        ],
+        "part_hits": [
+          "trunk_or_tailgate",
+          "back_bumper"
+        ],
+        "part_misses": [
+          "back_light"
+        ],
+        "extra_detections_not_in_annotation": [],
+        "mapping_statuses": {
+          "confirmed": 1,
+          "probable": 2
+        },
+        "damage_hits": [],
+        "damage_misses": [
+          "d1"
+        ],
+        "mapping_count": 3,
+        "mappings": [
+          {
+            "damage_label": "lamp_broken",
+            "status": "confirmed",
+            "primary_part": "tailgate",
+            "overlap_ratio": 0.8757,
+            "mapping_confidence": 0.6737
+          },
+          {
+            "damage_label": "lamp_broken",
+            "status": "probable",
+            "primary_part": "tailgate",
+            "overlap_ratio": 0.9022,
+            "mapping_confidence": 0.5035
+          },
+          {
+            "damage_label": "scratch",
+            "status": "probable",
+            "primary_part": "back_bumper",
+            "overlap_ratio": 1.0,
+            "mapping_confidence": 0.6137
+          }
+        ]
+      },
+      {
+        "image_id": "adqval_vehide_06012020_092915image418111",
+        "view": "front left arch close-up, red car",
+        "detected_parts": [
+          "front_glass",
+          "hood",
+          "back_bumper"
+        ],
+        "part_hits": [],
+        "part_misses": [
+          "front_light",
+          "wheel",
+          "front_door",
+          "front_bumper"
+        ],
+        "extra_detections_not_in_annotation": [
+          "front_glass",
+          "hood",
+          "back_bumper"
+        ],
+        "mapping_statuses": {
+          "confirmed": 1,
+          "probable": 1,
+          "unassigned": 1
+        },
+        "damage_hits": [],
+        "damage_misses": [
+          "d1"
+        ],
+        "mapping_count": 3,
+        "mappings": [
+          {
+            "damage_label": "scratch",
+            "status": "confirmed",
+            "primary_part": "back_bumper",
+            "overlap_ratio": 0.7378,
+            "mapping_confidence": 0.4646
+          },
+          {
+            "damage_label": "scratch",
+            "status": "probable",
+            "primary_part": "back_bumper",
+            "overlap_ratio": 1.0,
+            "mapping_confidence": 0.5352
+          },
+          {
+            "damage_label": "scratch",
+            "status": "unassigned",
+            "primary_part": null,
+            "overlap_ratio": null,
+            "mapping_confidence": null
+          }
+        ]
+      },
+      {
+        "image_id": "adqval_vehide_31012020_083907image520779",
+        "view": "side close-up, orange-brown car",
+        "detected_parts": [],
+        "part_hits": [],
+        "part_misses": [
+          "front_door",
+          "mirror"
+        ],
+        "extra_detections_not_in_annotation": [],
+        "mapping_statuses": {
+          "unassigned": 3
+        },
+        "damage_hits": [],
+        "damage_misses": [
+          "d1"
+        ],
+        "mapping_count": 3,
+        "mappings": [
+          {
+            "damage_label": "dent",
+            "status": "unassigned",
+            "primary_part": null,
+            "overlap_ratio": null,
+            "mapping_confidence": null
+          },
+          {
+            "damage_label": "scratch",
+            "status": "unassigned",
+            "primary_part": null,
+            "overlap_ratio": null,
+            "mapping_confidence": null
+          },
+          {
+            "damage_label": "scratch",
+            "status": "unassigned",
+            "primary_part": null,
+            "overlap_ratio": null,
+            "mapping_confidence": null
+          }
+        ]
+      },
+      {
+        "image_id": "adqval_vehide_14012020_161902image417059",
+        "view": "side close-up, white/silver car door",
+        "detected_parts": [
+          "trunk",
+          "back_bumper",
+          "tailgate"
+        ],
+        "part_hits": [],
+        "part_misses": [
+          "front_door"
+        ],
+        "extra_detections_not_in_annotation": [
+          "trunk",
+          "back_bumper",
+          "tailgate"
+        ],
+        "mapping_statuses": {
+          "probable": 2
+        },
+        "damage_hits": [],
+        "damage_misses": [
+          "d1"
+        ],
+        "mapping_count": 2,
+        "mappings": [
+          {
+            "damage_label": "scratch",
+            "status": "probable",
+            "primary_part": "trunk",
+            "overlap_ratio": 0.9544,
+            "mapping_confidence": 0.7636
+          },
+          {
+            "damage_label": "dent",
+            "status": "probable",
+            "primary_part": "trunk",
+            "overlap_ratio": 0.6973,
+            "mapping_confidence": 0.4742
+          }
+        ]
+      },
+      {
+        "image_id": "adqval_vehide_17012020_110057image668422",
+        "view": "front lamp close-up, dark red car",
+        "detected_parts": [
+          "back_bumper",
+          "front_glass"
+        ],
+        "part_hits": [],
+        "part_misses": [
+          "front_light",
+          "hood",
+          "front_bumper"
+        ],
+        "extra_detections_not_in_annotation": [
+          "back_bumper",
+          "front_glass"
+        ],
+        "mapping_statuses": {
+          "unassigned": 1
+        },
+        "damage_hits": [],
+        "damage_misses": [
+          "d1"
+        ],
+        "mapping_count": 1,
+        "mappings": [
+          {
+            "damage_label": "scratch",
+            "status": "unassigned",
+            "primary_part": null,
+            "overlap_ratio": null,
+            "mapping_confidence": null
+          }
+        ]
+      },
+      {
+        "image_id": "vehide_27102020_150009image94508",
+        "view": "rear glass close-up, dark red car",
+        "detected_parts": [
+          "back_bumper"
+        ],
+        "part_hits": [],
+        "part_misses": [
+          "back_glass",
+          "trunk_or_tailgate",
+          "back_light"
+        ],
+        "extra_detections_not_in_annotation": [
+          "back_bumper"
+        ],
+        "mapping_statuses": {
+          "ambiguous": 1,
+          "unassigned": 1
+        },
+        "damage_hits": [],
+        "damage_misses": [
+          "d1"
+        ],
+        "mapping_count": 2,
+        "mappings": [
+          {
+            "damage_label": "glass_shatter",
+            "status": "ambiguous",
+            "primary_part": "back_bumper",
+            "overlap_ratio": 0.2033,
+            "mapping_confidence": 0.1565
+          },
+          {
+            "damage_label": "scratch",
+            "status": "unassigned",
+            "primary_part": null,
+            "overlap_ratio": null,
+            "mapping_confidence": null
+          }
+        ]
+      },
+      {
+        "image_id": "vehide_02012020_135519image932094",
+        "view": "close-up damaged seam/glass, silver car",
+        "detected_parts": [
+          "hood",
+          "hood",
+          "hood"
+        ],
+        "part_hits": [
+          "hood"
+        ],
+        "part_misses": [
+          "front_glass",
+          "front_bumper"
+        ],
+        "extra_detections_not_in_annotation": [],
+        "mapping_statuses": {
+          "probable": 2
+        },
+        "damage_hits": [
+          "d1"
+        ],
+        "damage_misses": [],
+        "mapping_count": 2,
+        "mappings": [
+          {
+            "damage_label": "dent",
+            "status": "probable",
+            "primary_part": "hood",
+            "overlap_ratio": 0.7883,
+            "mapping_confidence": 0.5295
+          },
+          {
+            "damage_label": "dent",
+            "status": "probable",
+            "primary_part": "hood",
+            "overlap_ratio": 0.7635,
+            "mapping_confidence": 0.5604
+          }
+        ]
+      }
+    ]
+  },
+  "mask_enabled_pipeline": {
+    "images": 14,
+    "latency_ms": {
+      "n": 14,
+      "avg_ms": 19434.9,
+      "median_ms": 18830.9,
+      "p95_ms": 25005.3,
+      "min_ms": 14724.0,
+      "max_ms": 25005.3
+    },
+    "status_counts": {
+      "confirmed": 8,
+      "probable": 14,
+      "unassigned": 12,
+      "ambiguous": 5
+    },
+    "parts_calls": 14
+  }
+}

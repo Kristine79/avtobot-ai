@@ -1,0 +1,132 @@
+{
+  "_meta": {
+    "description": "Small manually annotated visual subset (14 photos) for P0.6 parts/mapping sanity metrics. Labels use model vocabulary; side-specific labels are grouped only for evaluation of generic visible parts; side is NOT inferred from position. Not an exhaustive mask ground truth.",
+    "label_groups": {
+      "front_bumper": ["front_bumper"],
+      "back_bumper": ["back_bumper"],
+      "hood": ["hood"],
+      "front_glass": ["front_glass"],
+      "back_glass": ["back_glass"],
+      "front_light": ["front_light", "front_left_light", "front_right_light"],
+      "back_light": ["back_light", "back_left_light", "back_right_light"],
+      "front_door": ["front_door", "front_left_door", "front_right_door"],
+      "back_door": ["back_door", "back_left_door", "back_right_door"],
+      "wheel": ["wheel"],
+      "mirror": ["left_mirror", "right_mirror"],
+      "trunk_or_tailgate": ["trunk", "tailgate"]
+    }
+  },
+  "images": {
+    "drbimmer_F_Normal_FN_101": {
+      "view": "front 3/4 view, white sedan",
+      "visible_parts": ["hood", "front_glass", "front_bumper", "front_light", "wheel", "front_door", "mirror"],
+      "damages": [],
+      "notes": "undamaged vehicle; gold check of part presence, false-part count reported separately"
+    },
+    "drbimmer_R_Normal_RN_101": {
+      "view": "rear view, white SUV",
+      "visible_parts": ["back_glass", "trunk_or_tailgate", "back_bumper", "back_light"],
+      "damages": [],
+      "notes": "undamaged rear view"
+    },
+    "ind_FC_1": {
+      "view": "front view, white car crushed",
+      "visible_parts": ["hood", "front_glass", "front_bumper", "front_light"],
+      "damages": [
+        {"id": "d1", "description": "crushed hood/upper front", "expected_groups": ["hood"]},
+        {"id": "d2", "description": "damaged front bumper", "expected_groups": ["front_bumper"]}
+      ],
+      "notes": "Independent holdout; multiple damaged parts in one photo"
+    },
+    "ind_FB_1": {
+      "view": "front 3/4 view, white car",
+      "visible_parts": ["hood", "front_glass", "front_bumper", "front_light", "front_door", "mirror", "wheel"],
+      "damages": [
+        {"id": "d1", "description": "broken lower front bumper", "expected_groups": ["front_bumper"]},
+        {"id": "d2", "description": "scraped fender/light area near front left", "expected_groups": ["front_light", "front_bumper", "front_door"]}
+      ],
+      "notes": "Independent holdout; fender is not a model class"
+    },
+    "ind_RC_1": {
+      "view": "rear 3/4 view, white car",
+      "visible_parts": ["back_glass", "trunk_or_tailgate", "back_bumper", "back_light", "back_door", "wheel"],
+      "damages": [
+        {"id": "d1", "description": "rear bumper/trunk corner scrape and dent", "expected_groups": ["back_bumper", "trunk_or_tailgate"]}
+      ],
+      "notes": "Independent holdout"
+    },
+    "ind_RB_1": {
+      "view": "rear 3/4 view, white car",
+      "visible_parts": ["back_glass", "trunk_or_tailgate", "back_bumper", "back_light", "back_door", "wheel"],
+      "damages": [
+        {"id": "d1", "description": "rear bumper lower-left crack/scrape", "expected_groups": ["back_bumper"]}
+      ],
+      "notes": "Independent holdout"
+    },
+    "hard_existing_damage_01009": {
+      "view": "close-up front left, blue car",
+      "visible_parts": ["hood", "front_bumper", "front_light"],
+      "damages": [
+        {"id": "d1", "description": "shattered front light and bent hood edge", "expected_groups": ["front_light", "hood"]},
+        {"id": "d2", "description": "damaged front bumper corner", "expected_groups": ["front_bumper"]}
+      ],
+      "notes": "Broken headlight close-up; multiple parts overlap at junction"
+    },
+    "adqval_vehide_02012020_103156image673083": {
+      "view": "close-up rear lamps, silver car",
+      "visible_parts": ["back_light", "trunk_or_tailgate", "back_bumper"],
+      "damages": [
+        {"id": "d1", "description": "marked/scratched rear lamp housing", "expected_groups": ["back_light"]}
+      ],
+      "notes": "Dataset label is dent but visual evidence is on rear lamp/trunk area"
+    },
+    "adqval_vehide_06012020_092915image418111": {
+      "view": "front left arch close-up, red car",
+      "visible_parts": ["front_light", "wheel", "front_door", "front_bumper"],
+      "damages": [
+        {"id": "d1", "description": "scratch on front fender/door area", "expected_groups": ["front_door", "front_bumper"]}
+      ],
+      "notes": "Fender is absent from model classes; nearby door/bumper may be assigned"
+    },
+    "adqval_vehide_31012020_083907image520779": {
+      "view": "side close-up, orange-brown car",
+      "visible_parts": ["front_door", "mirror"],
+      "damages": [
+        {"id": "d1", "description": "dent/scratch on front door", "expected_groups": ["front_door"]}
+      ],
+      "notes": "Strong reflections/people on door"
+    },
+    "adqval_vehide_14012020_161902image417059": {
+      "view": "side close-up, white/silver car door",
+      "visible_parts": ["front_door"],
+      "damages": [
+        {"id": "d1", "description": "dent/scratch on door", "expected_groups": ["front_door"]}
+      ],
+      "notes": "Door close-up"
+    },
+    "adqval_vehide_17012020_110057image668422": {
+      "view": "front lamp close-up, dark red car",
+      "visible_parts": ["front_light", "hood", "front_bumper"],
+      "damages": [
+        {"id": "d1", "description": "scratched/cracked front lamp", "expected_groups": ["front_light"]}
+      ],
+      "notes": "Lamp glass close-up"
+    },
+    "vehide_27102020_150009image94508": {
+      "view": "rear glass close-up, dark red car",
+      "visible_parts": ["back_glass", "trunk_or_tailgate", "back_light"],
+      "damages": [
+        {"id": "d1", "description": "shattered rear glass / tailgate area", "expected_groups": ["back_glass", "trunk_or_tailgate"]}
+      ],
+      "notes": "Shattered glass close-up; glass is dominant"
+    },
+    "vehide_02012020_135519image932094": {
+      "view": "close-up damaged seam/glass, silver car",
+      "visible_parts": ["hood", "front_glass", "front_bumper"],
+      "damages": [
+        {"id": "d1", "description": "dent/glass damage near hood/windshield seam", "expected_groups": ["hood", "front_glass"]}
+      ],
+      "notes": "Difficult seam close-up"
+    }
+  }
+}

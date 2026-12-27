@@ -1,0 +1,6591 @@
+{
+  "dataset_counts": {
+    "dev65": {
+      "images": 44,
+      "damage": 33,
+      "clean": 11
+    },
+    "test65": {
+      "images": 21,
+      "damage": 18,
+      "clean": 3
+    },
+    "independent48": {
+      "images": 48,
+      "damage": 32,
+      "clean": 16
+    },
+    "all65": {
+      "images": 65,
+      "damage": 51,
+      "clean": 14
+    },
+    "all113": {
+      "images": 113,
+      "damage": 83,
+      "clean": 30
+    }
+  },
+  "strategies": {
+    "A": {
+      "dev65": {
+        "image_level": {
+          "tp": 27,
+          "fp": 3,
+          "tn": 8,
+          "fn": 6,
+          "damage_n": 33,
+          "clean_n": 11,
+          "precision": 0.9,
+          "recall": 0.818,
+          "f1": 0.857,
+          "false_positive_rate": 0.273,
+          "false_positive_ids": [
+            "drbimmer_F_Normal_FN_101",
+            "drbimmer_F_Normal_FN_324",
+            "wikimedia_intact_toyota_corolla_2019"
+          ],
+          "missed_damage_ids": [
+            "adqval_vehide_13012020_094259image284906",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_18032020_090910image616044",
+            "adqval_vehide_21102020_155937image921723",
+            "drbimmer_R_Breakage_RB_101",
+            "vehide_13012020_104110image38031"
+          ]
+        },
+        "image_level_accepted_only": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 11,
+          "fn": 33,
+          "damage_n": 33,
+          "clean_n": 11,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "false_positive_rate": 0.0,
+          "false_positive_ids": [],
+          "missed_damage_ids": [
+            "adqval_vehide_02012020_103156image673083",
+            "adqval_vehide_02012020_141737image209389",
+            "adqval_vehide_06012020_092915image418111",
+            "adqval_vehide_08012020_104756image826836",
+            "adqval_vehide_13012020_094259image284906",
+            "adqval_vehide_14012020_161902image417059",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_17012020_110057image668422",
+            "adqval_vehide_18032020_090910image616044",
+            "adqval_vehide_21102020_155937image921723",
+            "adqval_vehide_31012020_110355image262008",
+            "adqval_vehide_31012020_134259image461583",
+            "adqval_vehide_31012020_135451image338187",
+            "adqval_vehide_8951_8_36_25_0210AE3A",
+            "drbimmer_F_Breakage_FB_101",
+            "drbimmer_F_Crushed_FC_101",
+            "drbimmer_R_Breakage_RB_101",
+            "drbimmer_R_Breakage_RB_235",
+            "drbimmer_R_Crushed_RC_101",
+            "drbimmer_R_Crushed_RC_234",
+            "hard_existing_damage_01009",
+            "hard_existing_damage_01105",
+            "hard_existing_damage_01203",
+            "vehide_02012020_135519image932094",
+            "vehide_02122020_154441image977510",
+            "vehide_03012020_094441image843937",
+            "vehide_06012020_113108image505739",
+            "vehide_13012020_104110image38031",
+            "vehide_21102020_090349image597887",
+            "vehide_22102020_095637image140253",
+            "vehide_24102020_155258image246334",
+            "vehide_27102020_150009image94508",
+            "vehide_28102020_090154image311950"
+          ]
+        },
+        "box_iou50": {
+          "rows_with_gt_boxes": 14,
+          "gt_boxes": 30,
+          "pred_boxes": 22,
+          "tp_boxes": 5,
+          "precision_at_iou50": 0.227,
+          "recall_at_iou50": 0.167,
+          "f1_at_iou50": 0.192,
+          "localization_class_agnostic": {
+            "precision": 0.273,
+            "recall": 0.2,
+            "f1": 0.231
+          },
+          "mean_matched_iou": 0.787,
+          "per_class": {
+            "dent": {
+              "gt": 7,
+              "pred": 1,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "scratch": {
+              "gt": 16,
+              "pred": 16,
+              "tp": 4,
+              "precision": 0.25,
+              "recall": 0.25,
+              "f1": 0.25
+            },
+            "crack": {
+              "gt": 6,
+              "pred": 2,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "glass_shatter": {
+              "gt": 1,
+              "pred": 1,
+              "tp": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "lamp_broken": {
+              "gt": 0,
+              "pred": 2,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": null
+            },
+            "tire_flat": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          }
+        },
+        "class_recall_image_level": {
+          "dent": {
+            "support": 12,
+            "detected": 3,
+            "recall": 0.25
+          },
+          "scratch": {
+            "support": 10,
+            "detected": 8,
+            "recall": 0.8
+          },
+          "crack": {
+            "support": 8,
+            "detected": 2,
+            "recall": 0.25
+          },
+          "glass_shatter": {
+            "support": 6,
+            "detected": 3,
+            "recall": 0.5
+          },
+          "lamp_broken": {
+            "support": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "tire_flat": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          }
+        },
+        "latency": {
+          "images": 44,
+          "avg_ms": 5745.9,
+          "median_ms": 5531.5,
+          "p95_ms": 7628.7,
+          "min_ms": 4791.8,
+          "max_ms": 8250.2,
+          "avg_cpu_ms": 5164.4,
+          "calls_total": {
+            "yolo11_int8": 44
+          },
+          "calls_avg_per_image": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 0.0,
+            "cardd_seg_int8": 0.0
+          },
+          "call_rate": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 0.0,
+            "cardd_seg_int8": 0.0
+          },
+          "total_calls": 44
+        },
+        "clean_false_positive_labels": {
+          "dent": 2,
+          "scratch": 2
+        },
+        "spatial_and_support": {
+          "fused_total": 71,
+          "multi_model_confirmed": 0,
+          "support_distribution": {
+            "1": 71
+          },
+          "spatial_basis_counts": {
+            "new": 71
+          }
+        }
+      },
+      "test65": {
+        "image_level": {
+          "tp": 13,
+          "fp": 0,
+          "tn": 3,
+          "fn": 5,
+          "damage_n": 18,
+          "clean_n": 3,
+          "precision": 1.0,
+          "recall": 0.722,
+          "f1": 0.839,
+          "false_positive_rate": 0.0,
+          "false_positive_ids": [],
+          "missed_damage_ids": [
+            "adqval_vehide_09012020_092011image675854",
+            "adqval_vehide_09032020_140053image395818",
+            "adqval_vehide_29102020_083226image564897",
+            "vehide_03112020_091350image116821",
+            "vehide_11012020_145230image276137"
+          ]
+        },
+        "image_level_accepted_only": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 3,
+          "fn": 18,
+          "damage_n": 18,
+          "clean_n": 3,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "false_positive_rate": 0.0,
+          "false_positive_ids": [],
+          "missed_damage_ids": [
+            "adqval_vehide_06012020_095206image610450",
+            "adqval_vehide_07012020_084629image782254",
+            "adqval_vehide_09012020_092011image675854",
+            "adqval_vehide_09032020_140053image395818",
+            "adqval_vehide_13012020_145400image956698",
+            "adqval_vehide_15102020_151612image766549",
+            "adqval_vehide_20112020_093129image727159",
+            "adqval_vehide_29102020_083226image564897",
+            "adqval_vehide_31012020_083907image520779",
+            "drbimmer_F_Breakage_FB_324",
+            "drbimmer_F_Crushed_FC_28",
+            "hard_existing_damage_01179",
+            "hard_existing_damage_01533",
+            "vehide_03112020_091350image116821",
+            "vehide_04012020_084316image494684",
+            "vehide_11012020_145230image276137",
+            "vehide_11069_14_55_38_7C18FECF",
+            "vehide_f93765833de3c6bd9ff2"
+          ]
+        },
+        "box_iou50": {
+          "rows_with_gt_boxes": 9,
+          "gt_boxes": 18,
+          "pred_boxes": 8,
+          "tp_boxes": 1,
+          "precision_at_iou50": 0.125,
+          "recall_at_iou50": 0.056,
+          "f1_at_iou50": 0.077,
+          "localization_class_agnostic": {
+            "precision": 0.25,
+            "recall": 0.111,
+            "f1": 0.154
+          },
+          "mean_matched_iou": 0.521,
+          "per_class": {
+            "dent": {
+              "gt": 4,
+              "pred": 1,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "scratch": {
+              "gt": 10,
+              "pred": 5,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "crack": {
+              "gt": 1,
+              "pred": 1,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "glass_shatter": {
+              "gt": 3,
+              "pred": 1,
+              "tp": 1,
+              "precision": 1.0,
+              "recall": 0.333,
+              "f1": 0.5
+            },
+            "lamp_broken": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "tire_flat": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          }
+        },
+        "class_recall_image_level": {
+          "dent": {
+            "support": 7,
+            "detected": 1,
+            "recall": 0.143
+          },
+          "scratch": {
+            "support": 9,
+            "detected": 7,
+            "recall": 0.778
+          },
+          "crack": {
+            "support": 4,
+            "detected": 1,
+            "recall": 0.25
+          },
+          "glass_shatter": {
+            "support": 4,
+            "detected": 1,
+            "recall": 0.25
+          },
+          "lamp_broken": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          },
+          "tire_flat": {
+            "support": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "latency": {
+          "images": 21,
+          "avg_ms": 5503.8,
+          "median_ms": 5498.1,
+          "p95_ms": 6599.1,
+          "min_ms": 4470.0,
+          "max_ms": 7834.6,
+          "avg_cpu_ms": 5058.0,
+          "calls_total": {
+            "yolo11_int8": 21
+          },
+          "calls_avg_per_image": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 0.0,
+            "cardd_seg_int8": 0.0
+          },
+          "call_rate": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 0.0,
+            "cardd_seg_int8": 0.0
+          },
+          "total_calls": 21
+        },
+        "clean_false_positive_labels": {},
+        "spatial_and_support": {
+          "fused_total": 30,
+          "multi_model_confirmed": 0,
+          "support_distribution": {
+            "1": 30
+          },
+          "spatial_basis_counts": {
+            "new": 30
+          }
+        }
+      },
+      "independent48": {
+        "image_level": {
+          "tp": 22,
+          "fp": 6,
+          "tn": 10,
+          "fn": 10,
+          "damage_n": 32,
+          "clean_n": 16,
+          "precision": 0.786,
+          "recall": 0.688,
+          "f1": 0.733,
+          "false_positive_rate": 0.375,
+          "false_positive_ids": [
+            "ind_FN_2",
+            "ind_FN_6",
+            "ind_RN_1",
+            "ind_RN_14",
+            "ind_RN_4",
+            "ind_RN_5"
+          ],
+          "missed_damage_ids": [
+            "ind_FB_4",
+            "ind_FB_7",
+            "ind_FC_3",
+            "ind_FC_6",
+            "ind_FC_8",
+            "ind_RB_2",
+            "ind_RB_3",
+            "ind_RB_4",
+            "ind_RB_5",
+            "ind_RC_7"
+          ]
+        },
+        "image_level_accepted_only": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 16,
+          "fn": 32,
+          "damage_n": 32,
+          "clean_n": 16,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "false_positive_rate": 0.0,
+          "false_positive_ids": [],
+          "missed_damage_ids": [
+            "ind_FB_1",
+            "ind_FB_2",
+            "ind_FB_3",
+            "ind_FB_4",
+            "ind_FB_5",
+            "ind_FB_6",
+            "ind_FB_7",
+            "ind_FB_8",
+            "ind_FC_1",
+            "ind_FC_2",
+            "ind_FC_3",
+            "ind_FC_4",
+            "ind_FC_5",
+            "ind_FC_6",
+            "ind_FC_7",
+            "ind_FC_8",
+            "ind_RB_1",
+            "ind_RB_2",
+            "ind_RB_3",
+            "ind_RB_4",
+            "ind_RB_5",
+            "ind_RB_6",
+            "ind_RB_7",
+            "ind_RB_8",
+            "ind_RC_1",
+            "ind_RC_2",
+            "ind_RC_3",
+            "ind_RC_4",
+            "ind_RC_5",
+            "ind_RC_6",
+            "ind_RC_7",
+            "ind_RC_8"
+          ]
+        },
+        "box_iou50": {
+          "rows_with_gt_boxes": 0,
+          "gt_boxes": 0,
+          "pred_boxes": 0,
+          "tp_boxes": 0,
+          "precision_at_iou50": null,
+          "recall_at_iou50": null,
+          "f1_at_iou50": null,
+          "localization_class_agnostic": {
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "mean_matched_iou": null,
+          "per_class": {
+            "dent": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "scratch": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "crack": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "glass_shatter": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "lamp_broken": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "tire_flat": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          }
+        },
+        "class_recall_image_level": {
+          "dent": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          },
+          "scratch": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          },
+          "crack": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          },
+          "glass_shatter": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          },
+          "lamp_broken": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          },
+          "tire_flat": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          }
+        },
+        "latency": {
+          "images": 48,
+          "avg_ms": 6285.7,
+          "median_ms": 6034.8,
+          "p95_ms": 8890.1,
+          "min_ms": 4663.8,
+          "max_ms": 9232.0,
+          "avg_cpu_ms": 5152.0,
+          "calls_total": {
+            "yolo11_int8": 48
+          },
+          "calls_avg_per_image": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 0.0,
+            "cardd_seg_int8": 0.0
+          },
+          "call_rate": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 0.0,
+            "cardd_seg_int8": 0.0
+          },
+          "total_calls": 48
+        },
+        "clean_false_positive_labels": {
+          "scratch": 6
+        },
+        "spatial_and_support": {
+          "fused_total": 55,
+          "multi_model_confirmed": 0,
+          "support_distribution": {
+            "1": 55
+          },
+          "spatial_basis_counts": {
+            "new": 55
+          }
+        }
+      },
+      "all65": {
+        "image_level": {
+          "tp": 40,
+          "fp": 3,
+          "tn": 11,
+          "fn": 11,
+          "damage_n": 51,
+          "clean_n": 14,
+          "precision": 0.93,
+          "recall": 0.784,
+          "f1": 0.851,
+          "false_positive_rate": 0.214,
+          "false_positive_ids": [
+            "drbimmer_F_Normal_FN_101",
+            "drbimmer_F_Normal_FN_324",
+            "wikimedia_intact_toyota_corolla_2019"
+          ],
+          "missed_damage_ids": [
+            "adqval_vehide_09012020_092011image675854",
+            "adqval_vehide_09032020_140053image395818",
+            "adqval_vehide_13012020_094259image284906",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_18032020_090910image616044",
+            "adqval_vehide_21102020_155937image921723",
+            "adqval_vehide_29102020_083226image564897",
+            "drbimmer_R_Breakage_RB_101",
+            "vehide_03112020_091350image116821",
+            "vehide_11012020_145230image276137",
+            "vehide_13012020_104110image38031"
+          ]
+        },
+        "image_level_accepted_only": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 14,
+          "fn": 51,
+          "damage_n": 51,
+          "clean_n": 14,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "false_positive_rate": 0.0,
+          "false_positive_ids": [],
+          "missed_damage_ids": [
+            "adqval_vehide_02012020_103156image673083",
+            "adqval_vehide_02012020_141737image209389",
+            "adqval_vehide_06012020_092915image418111",
+            "adqval_vehide_06012020_095206image610450",
+            "adqval_vehide_07012020_084629image782254",
+            "adqval_vehide_08012020_104756image826836",
+            "adqval_vehide_09012020_092011image675854",
+            "adqval_vehide_09032020_140053image395818",
+            "adqval_vehide_13012020_094259image284906",
+            "adqval_vehide_13012020_145400image956698",
+            "adqval_vehide_14012020_161902image417059",
+            "adqval_vehide_15102020_151612image766549",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_17012020_110057image668422",
+            "adqval_vehide_18032020_090910image616044",
+            "adqval_vehide_20112020_093129image727159",
+            "adqval_vehide_21102020_155937image921723",
+            "adqval_vehide_29102020_083226image564897",
+            "adqval_vehide_31012020_083907image520779",
+            "adqval_vehide_31012020_110355image262008",
+            "adqval_vehide_31012020_134259image461583",
+            "adqval_vehide_31012020_135451image338187",
+            "adqval_vehide_8951_8_36_25_0210AE3A",
+            "drbimmer_F_Breakage_FB_101",
+            "drbimmer_F_Breakage_FB_324",
+            "drbimmer_F_Crushed_FC_101",
+            "drbimmer_F_Crushed_FC_28",
+            "drbimmer_R_Breakage_RB_101",
+            "drbimmer_R_Breakage_RB_235",
+            "drbimmer_R_Crushed_RC_101",
+            "drbimmer_R_Crushed_RC_234",
+            "hard_existing_damage_01009",
+            "hard_existing_damage_01105",
+            "hard_existing_damage_01179",
+            "hard_existing_damage_01203",
+            "hard_existing_damage_01533",
+            "vehide_02012020_135519image932094",
+            "vehide_02122020_154441image977510",
+            "vehide_03012020_094441image843937",
+            "vehide_03112020_091350image116821",
+            "vehide_04012020_084316image494684",
+            "vehide_06012020_113108image505739",
+            "vehide_11012020_145230image276137",
+            "vehide_11069_14_55_38_7C18FECF",
+            "vehide_13012020_104110image38031",
+            "vehide_21102020_090349image597887",
+            "vehide_22102020_095637image140253",
+            "vehide_24102020_155258image246334",
+            "vehide_27102020_150009image94508",
+            "vehide_28102020_090154image311950",
+            "vehide_f93765833de3c6bd9ff2"
+          ]
+        },
+        "box_iou50": {
+          "rows_with_gt_boxes": 23,
+          "gt_boxes": 48,
+          "pred_boxes": 30,
+          "tp_boxes": 6,
+          "precision_at_iou50": 0.2,
+          "recall_at_iou50": 0.125,
+          "f1_at_iou50": 0.154,
+          "localization_class_agnostic": {
+            "precision": 0.267,
+            "recall": 0.167,
+            "f1": 0.205
+          },
+          "mean_matched_iou": 0.742,
+          "per_class": {
+            "dent": {
+              "gt": 11,
+              "pred": 2,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "scratch": {
+              "gt": 26,
+              "pred": 21,
+              "tp": 4,
+              "precision": 0.19,
+              "recall": 0.154,
+              "f1": 0.17
+            },
+            "crack": {
+              "gt": 7,
+              "pred": 3,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "glass_shatter": {
+              "gt": 4,
+              "pred": 2,
+              "tp": 2,
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.667
+            },
+            "lamp_broken": {
+              "gt": 0,
+              "pred": 2,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": null
+            },
+            "tire_flat": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          }
+        },
+        "class_recall_image_level": {
+          "dent": {
+            "support": 19,
+            "detected": 4,
+            "recall": 0.211
+          },
+          "scratch": {
+            "support": 19,
+            "detected": 15,
+            "recall": 0.789
+          },
+          "crack": {
+            "support": 12,
+            "detected": 3,
+            "recall": 0.25
+          },
+          "glass_shatter": {
+            "support": 10,
+            "detected": 4,
+            "recall": 0.4
+          },
+          "lamp_broken": {
+            "support": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "tire_flat": {
+            "support": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "latency": {
+          "images": 65,
+          "avg_ms": 5667.7,
+          "median_ms": 5519.6,
+          "p95_ms": 7628.7,
+          "min_ms": 4470.0,
+          "max_ms": 8250.2,
+          "avg_cpu_ms": 5130.0,
+          "calls_total": {
+            "yolo11_int8": 65
+          },
+          "calls_avg_per_image": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 0.0,
+            "cardd_seg_int8": 0.0
+          },
+          "call_rate": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 0.0,
+            "cardd_seg_int8": 0.0
+          },
+          "total_calls": 65
+        },
+        "clean_false_positive_labels": {
+          "dent": 2,
+          "scratch": 2
+        },
+        "spatial_and_support": {
+          "fused_total": 101,
+          "multi_model_confirmed": 0,
+          "support_distribution": {
+            "1": 101
+          },
+          "spatial_basis_counts": {
+            "new": 101
+          }
+        }
+      },
+      "all113": {
+        "image_level": {
+          "tp": 62,
+          "fp": 9,
+          "tn": 21,
+          "fn": 21,
+          "damage_n": 83,
+          "clean_n": 30,
+          "precision": 0.873,
+          "recall": 0.747,
+          "f1": 0.805,
+          "false_positive_rate": 0.3,
+          "false_positive_ids": [
+            "drbimmer_F_Normal_FN_101",
+            "drbimmer_F_Normal_FN_324",
+            "ind_FN_2",
+            "ind_FN_6",
+            "ind_RN_1",
+            "ind_RN_14",
+            "ind_RN_4",
+            "ind_RN_5",
+            "wikimedia_intact_toyota_corolla_2019"
+          ],
+          "missed_damage_ids": [
+            "adqval_vehide_09012020_092011image675854",
+            "adqval_vehide_09032020_140053image395818",
+            "adqval_vehide_13012020_094259image284906",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_18032020_090910image616044",
+            "adqval_vehide_21102020_155937image921723",
+            "adqval_vehide_29102020_083226image564897",
+            "drbimmer_R_Breakage_RB_101",
+            "ind_FB_4",
+            "ind_FB_7",
+            "ind_FC_3",
+            "ind_FC_6",
+            "ind_FC_8",
+            "ind_RB_2",
+            "ind_RB_3",
+            "ind_RB_4",
+            "ind_RB_5",
+            "ind_RC_7",
+            "vehide_03112020_091350image116821",
+            "vehide_11012020_145230image276137",
+            "vehide_13012020_104110image38031"
+          ]
+        },
+        "image_level_accepted_only": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 30,
+          "fn": 83,
+          "damage_n": 83,
+          "clean_n": 30,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "false_positive_rate": 0.0,
+          "false_positive_ids": [],
+          "missed_damage_ids": [
+            "adqval_vehide_02012020_103156image673083",
+            "adqval_vehide_02012020_141737image209389",
+            "adqval_vehide_06012020_092915image418111",
+            "adqval_vehide_06012020_095206image610450",
+            "adqval_vehide_07012020_084629image782254",
+            "adqval_vehide_08012020_104756image826836",
+            "adqval_vehide_09012020_092011image675854",
+            "adqval_vehide_09032020_140053image395818",
+            "adqval_vehide_13012020_094259image284906",
+            "adqval_vehide_13012020_145400image956698",
+            "adqval_vehide_14012020_161902image417059",
+            "adqval_vehide_15102020_151612image766549",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_17012020_110057image668422",
+            "adqval_vehide_18032020_090910image616044",
+            "adqval_vehide_20112020_093129image727159",
+            "adqval_vehide_21102020_155937image921723",
+            "adqval_vehide_29102020_083226image564897",
+            "adqval_vehide_31012020_083907image520779",
+            "adqval_vehide_31012020_110355image262008",
+            "adqval_vehide_31012020_134259image461583",
+            "adqval_vehide_31012020_135451image338187",
+            "adqval_vehide_8951_8_36_25_0210AE3A",
+            "drbimmer_F_Breakage_FB_101",
+            "drbimmer_F_Breakage_FB_324",
+            "drbimmer_F_Crushed_FC_101",
+            "drbimmer_F_Crushed_FC_28",
+            "drbimmer_R_Breakage_RB_101",
+            "drbimmer_R_Breakage_RB_235",
+            "drbimmer_R_Crushed_RC_101",
+            "drbimmer_R_Crushed_RC_234",
+            "hard_existing_damage_01009",
+            "hard_existing_damage_01105",
+            "hard_existing_damage_01179",
+            "hard_existing_damage_01203",
+            "hard_existing_damage_01533",
+            "ind_FB_1",
+            "ind_FB_2",
+            "ind_FB_3",
+            "ind_FB_4",
+            "ind_FB_5",
+            "ind_FB_6",
+            "ind_FB_7",
+            "ind_FB_8",
+            "ind_FC_1",
+            "ind_FC_2",
+            "ind_FC_3",
+            "ind_FC_4",
+            "ind_FC_5",
+            "ind_FC_6",
+            "ind_FC_7",
+            "ind_FC_8",
+            "ind_RB_1",
+            "ind_RB_2",
+            "ind_RB_3",
+            "ind_RB_4",
+            "ind_RB_5",
+            "ind_RB_6",
+            "ind_RB_7",
+            "ind_RB_8",
+            "ind_RC_1",
+            "ind_RC_2",
+            "ind_RC_3",
+            "ind_RC_4",
+            "ind_RC_5",
+            "ind_RC_6",
+            "ind_RC_7",
+            "ind_RC_8",
+            "vehide_02012020_135519image932094",
+            "vehide_02122020_154441image977510",
+            "vehide_03012020_094441image843937",
+            "vehide_03112020_091350image116821",
+            "vehide_04012020_084316image494684",
+            "vehide_06012020_113108image505739",
+            "vehide_11012020_145230image276137",
+            "vehide_11069_14_55_38_7C18FECF",
+            "vehide_13012020_104110image38031",
+            "vehide_21102020_090349image597887",
+            "vehide_22102020_095637image140253",
+            "vehide_24102020_155258image246334",
+            "vehide_27102020_150009image94508",
+            "vehide_28102020_090154image311950",
+            "vehide_f93765833de3c6bd9ff2"
+          ]
+        },
+        "box_iou50": {
+          "rows_with_gt_boxes": 23,
+          "gt_boxes": 48,
+          "pred_boxes": 30,
+          "tp_boxes": 6,
+          "precision_at_iou50": 0.2,
+          "recall_at_iou50": 0.125,
+          "f1_at_iou50": 0.154,
+          "localization_class_agnostic": {
+            "precision": 0.267,
+            "recall": 0.167,
+            "f1": 0.205
+          },
+          "mean_matched_iou": 0.742,
+          "per_class": {
+            "dent": {
+              "gt": 11,
+              "pred": 2,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "scratch": {
+              "gt": 26,
+              "pred": 21,
+              "tp": 4,
+              "precision": 0.19,
+              "recall": 0.154,
+              "f1": 0.17
+            },
+            "crack": {
+              "gt": 7,
+              "pred": 3,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "glass_shatter": {
+              "gt": 4,
+              "pred": 2,
+              "tp": 2,
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.667
+            },
+            "lamp_broken": {
+              "gt": 0,
+              "pred": 2,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": null
+            },
+            "tire_flat": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          }
+        },
+        "class_recall_image_level": {
+          "dent": {
+            "support": 19,
+            "detected": 4,
+            "recall": 0.211
+          },
+          "scratch": {
+            "support": 19,
+            "detected": 15,
+            "recall": 0.789
+          },
+          "crack": {
+            "support": 12,
+            "detected": 3,
+            "recall": 0.25
+          },
+          "glass_shatter": {
+            "support": 10,
+            "detected": 4,
+            "recall": 0.4
+          },
+          "lamp_broken": {
+            "support": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "tire_flat": {
+            "support": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "latency": {
+          "images": 113,
+          "avg_ms": 5930.2,
+          "median_ms": 5641.1,
+          "p95_ms": 7834.6,
+          "min_ms": 4470.0,
+          "max_ms": 9232.0,
+          "avg_cpu_ms": 5139.4,
+          "calls_total": {
+            "yolo11_int8": 113
+          },
+          "calls_avg_per_image": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 0.0,
+            "cardd_seg_int8": 0.0
+          },
+          "call_rate": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 0.0,
+            "cardd_seg_int8": 0.0
+          },
+          "total_calls": 113
+        },
+        "clean_false_positive_labels": {
+          "dent": 2,
+          "scratch": 8
+        },
+        "spatial_and_support": {
+          "fused_total": 156,
+          "multi_model_confirmed": 0,
+          "support_distribution": {
+            "1": 156
+          },
+          "spatial_basis_counts": {
+            "new": 156
+          }
+        }
+      }
+    },
+    "B": {
+      "dev65": {
+        "image_level": {
+          "tp": 18,
+          "fp": 2,
+          "tn": 9,
+          "fn": 15,
+          "damage_n": 33,
+          "clean_n": 11,
+          "precision": 0.9,
+          "recall": 0.545,
+          "f1": 0.679,
+          "false_positive_rate": 0.182,
+          "false_positive_ids": [
+            "drbimmer_F_Normal_FN_101",
+            "drbimmer_F_Normal_FN_324"
+          ],
+          "missed_damage_ids": [
+            "adqval_vehide_06012020_092915image418111",
+            "adqval_vehide_08012020_104756image826836",
+            "adqval_vehide_13012020_094259image284906",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_18032020_090910image616044",
+            "adqval_vehide_21102020_155937image921723",
+            "adqval_vehide_31012020_134259image461583",
+            "adqval_vehide_8951_8_36_25_0210AE3A",
+            "drbimmer_F_Breakage_FB_101",
+            "drbimmer_R_Breakage_RB_101",
+            "drbimmer_R_Breakage_RB_235",
+            "vehide_03012020_094441image843937",
+            "vehide_06012020_113108image505739",
+            "vehide_13012020_104110image38031",
+            "vehide_22102020_095637image140253"
+          ]
+        },
+        "image_level_accepted_only": {
+          "tp": 16,
+          "fp": 2,
+          "tn": 9,
+          "fn": 17,
+          "damage_n": 33,
+          "clean_n": 11,
+          "precision": 0.889,
+          "recall": 0.485,
+          "f1": 0.627,
+          "false_positive_rate": 0.182,
+          "false_positive_ids": [
+            "drbimmer_F_Normal_FN_101",
+            "drbimmer_F_Normal_FN_324"
+          ],
+          "missed_damage_ids": [
+            "adqval_vehide_06012020_092915image418111",
+            "adqval_vehide_08012020_104756image826836",
+            "adqval_vehide_13012020_094259image284906",
+            "adqval_vehide_14012020_161902image417059",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_18032020_090910image616044",
+            "adqval_vehide_21102020_155937image921723",
+            "adqval_vehide_31012020_134259image461583",
+            "adqval_vehide_8951_8_36_25_0210AE3A",
+            "drbimmer_F_Breakage_FB_101",
+            "drbimmer_R_Breakage_RB_101",
+            "drbimmer_R_Breakage_RB_235",
+            "vehide_03012020_094441image843937",
+            "vehide_06012020_113108image505739",
+            "vehide_13012020_104110image38031",
+            "vehide_22102020_095637image140253",
+            "vehide_28102020_090154image311950"
+          ]
+        },
+        "box_iou50": {
+          "rows_with_gt_boxes": 14,
+          "gt_boxes": 30,
+          "pred_boxes": 7,
+          "tp_boxes": 2,
+          "precision_at_iou50": 0.286,
+          "recall_at_iou50": 0.067,
+          "f1_at_iou50": 0.108,
+          "localization_class_agnostic": {
+            "precision": 0.286,
+            "recall": 0.067,
+            "f1": 0.108
+          },
+          "mean_matched_iou": 0.95,
+          "per_class": {
+            "dent": {
+              "gt": 7,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": 0.0,
+              "f1": null
+            },
+            "scratch": {
+              "gt": 16,
+              "pred": 5,
+              "tp": 1,
+              "precision": 0.2,
+              "recall": 0.062,
+              "f1": 0.095
+            },
+            "crack": {
+              "gt": 6,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": 0.0,
+              "f1": null
+            },
+            "glass_shatter": {
+              "gt": 1,
+              "pred": 1,
+              "tp": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "lamp_broken": {
+              "gt": 0,
+              "pred": 1,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": null
+            },
+            "tire_flat": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          }
+        },
+        "class_recall_image_level": {
+          "dent": {
+            "support": 12,
+            "detected": 2,
+            "recall": 0.167
+          },
+          "scratch": {
+            "support": 10,
+            "detected": 3,
+            "recall": 0.3
+          },
+          "crack": {
+            "support": 8,
+            "detected": 0,
+            "recall": 0.0
+          },
+          "glass_shatter": {
+            "support": 6,
+            "detected": 3,
+            "recall": 0.5
+          },
+          "lamp_broken": {
+            "support": 3,
+            "detected": 1,
+            "recall": 0.333
+          },
+          "tire_flat": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          }
+        },
+        "latency": {
+          "images": 44,
+          "avg_ms": 9030.2,
+          "median_ms": 8598.9,
+          "p95_ms": 11288.2,
+          "min_ms": 7699.3,
+          "max_ms": 11701.3,
+          "avg_cpu_ms": 8132.8,
+          "calls_total": {
+            "yolo11_int8": 44,
+            "cardd_seg_int8": 44
+          },
+          "calls_avg_per_image": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 0.0,
+            "cardd_seg_int8": 1.0
+          },
+          "call_rate": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 0.0,
+            "cardd_seg_int8": 1.0
+          },
+          "total_calls": 88
+        },
+        "clean_false_positive_labels": {
+          "dent": 1,
+          "scratch": 2
+        },
+        "spatial_and_support": {
+          "fused_total": 27,
+          "multi_model_confirmed": 27,
+          "support_distribution": {
+            "2": 27
+          },
+          "spatial_basis_counts": {
+            "mask_in_box": 27
+          }
+        }
+      },
+      "test65": {
+        "image_level": {
+          "tp": 7,
+          "fp": 0,
+          "tn": 3,
+          "fn": 11,
+          "damage_n": 18,
+          "clean_n": 3,
+          "precision": 1.0,
+          "recall": 0.389,
+          "f1": 0.56,
+          "false_positive_rate": 0.0,
+          "false_positive_ids": [],
+          "missed_damage_ids": [
+            "adqval_vehide_07012020_084629image782254",
+            "adqval_vehide_09012020_092011image675854",
+            "adqval_vehide_09032020_140053image395818",
+            "adqval_vehide_15102020_151612image766549",
+            "adqval_vehide_29102020_083226image564897",
+            "drbimmer_F_Breakage_FB_324",
+            "drbimmer_F_Crushed_FC_28",
+            "vehide_03112020_091350image116821",
+            "vehide_11012020_145230image276137",
+            "vehide_11069_14_55_38_7C18FECF",
+            "vehide_f93765833de3c6bd9ff2"
+          ]
+        },
+        "image_level_accepted_only": {
+          "tp": 7,
+          "fp": 0,
+          "tn": 3,
+          "fn": 11,
+          "damage_n": 18,
+          "clean_n": 3,
+          "precision": 1.0,
+          "recall": 0.389,
+          "f1": 0.56,
+          "false_positive_rate": 0.0,
+          "false_positive_ids": [],
+          "missed_damage_ids": [
+            "adqval_vehide_07012020_084629image782254",
+            "adqval_vehide_09012020_092011image675854",
+            "adqval_vehide_09032020_140053image395818",
+            "adqval_vehide_15102020_151612image766549",
+            "adqval_vehide_29102020_083226image564897",
+            "drbimmer_F_Breakage_FB_324",
+            "drbimmer_F_Crushed_FC_28",
+            "vehide_03112020_091350image116821",
+            "vehide_11012020_145230image276137",
+            "vehide_11069_14_55_38_7C18FECF",
+            "vehide_f93765833de3c6bd9ff2"
+          ]
+        },
+        "box_iou50": {
+          "rows_with_gt_boxes": 9,
+          "gt_boxes": 18,
+          "pred_boxes": 6,
+          "tp_boxes": 2,
+          "precision_at_iou50": 0.333,
+          "recall_at_iou50": 0.111,
+          "f1_at_iou50": 0.167,
+          "localization_class_agnostic": {
+            "precision": 0.5,
+            "recall": 0.167,
+            "f1": 0.25
+          },
+          "mean_matched_iou": 0.689,
+          "per_class": {
+            "dent": {
+              "gt": 4,
+              "pred": 1,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "scratch": {
+              "gt": 10,
+              "pred": 3,
+              "tp": 1,
+              "precision": 0.333,
+              "recall": 0.1,
+              "f1": 0.154
+            },
+            "crack": {
+              "gt": 1,
+              "pred": 1,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "glass_shatter": {
+              "gt": 3,
+              "pred": 1,
+              "tp": 1,
+              "precision": 1.0,
+              "recall": 0.333,
+              "f1": 0.5
+            },
+            "lamp_broken": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "tire_flat": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          }
+        },
+        "class_recall_image_level": {
+          "dent": {
+            "support": 7,
+            "detected": 1,
+            "recall": 0.143
+          },
+          "scratch": {
+            "support": 9,
+            "detected": 3,
+            "recall": 0.333
+          },
+          "crack": {
+            "support": 4,
+            "detected": 0,
+            "recall": 0.0
+          },
+          "glass_shatter": {
+            "support": 4,
+            "detected": 1,
+            "recall": 0.25
+          },
+          "lamp_broken": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          },
+          "tire_flat": {
+            "support": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "latency": {
+          "images": 21,
+          "avg_ms": 8696.3,
+          "median_ms": 8650.9,
+          "p95_ms": 9484.2,
+          "min_ms": 7257.3,
+          "max_ms": 11649.8,
+          "avg_cpu_ms": 7993.3,
+          "calls_total": {
+            "yolo11_int8": 21,
+            "cardd_seg_int8": 21
+          },
+          "calls_avg_per_image": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 0.0,
+            "cardd_seg_int8": 1.0
+          },
+          "call_rate": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 0.0,
+            "cardd_seg_int8": 1.0
+          },
+          "total_calls": 42
+        },
+        "clean_false_positive_labels": {},
+        "spatial_and_support": {
+          "fused_total": 13,
+          "multi_model_confirmed": 13,
+          "support_distribution": {
+            "2": 13
+          },
+          "spatial_basis_counts": {
+            "mask_in_box": 13
+          }
+        }
+      },
+      "independent48": {
+        "image_level": {
+          "tp": 15,
+          "fp": 2,
+          "tn": 14,
+          "fn": 17,
+          "damage_n": 32,
+          "clean_n": 16,
+          "precision": 0.882,
+          "recall": 0.469,
+          "f1": 0.612,
+          "false_positive_rate": 0.125,
+          "false_positive_ids": [
+            "ind_RN_14",
+            "ind_RN_4"
+          ],
+          "missed_damage_ids": [
+            "ind_FB_4",
+            "ind_FB_7",
+            "ind_FC_1",
+            "ind_FC_3",
+            "ind_FC_4",
+            "ind_FC_5",
+            "ind_FC_6",
+            "ind_FC_7",
+            "ind_FC_8",
+            "ind_RB_1",
+            "ind_RB_2",
+            "ind_RB_3",
+            "ind_RB_4",
+            "ind_RB_5",
+            "ind_RC_1",
+            "ind_RC_2",
+            "ind_RC_7"
+          ]
+        },
+        "image_level_accepted_only": {
+          "tp": 14,
+          "fp": 1,
+          "tn": 15,
+          "fn": 18,
+          "damage_n": 32,
+          "clean_n": 16,
+          "precision": 0.933,
+          "recall": 0.438,
+          "f1": 0.596,
+          "false_positive_rate": 0.062,
+          "false_positive_ids": [
+            "ind_RN_4"
+          ],
+          "missed_damage_ids": [
+            "ind_FB_4",
+            "ind_FB_7",
+            "ind_FC_1",
+            "ind_FC_3",
+            "ind_FC_4",
+            "ind_FC_5",
+            "ind_FC_6",
+            "ind_FC_7",
+            "ind_FC_8",
+            "ind_RB_1",
+            "ind_RB_2",
+            "ind_RB_3",
+            "ind_RB_4",
+            "ind_RB_5",
+            "ind_RB_7",
+            "ind_RC_1",
+            "ind_RC_2",
+            "ind_RC_7"
+          ]
+        },
+        "box_iou50": {
+          "rows_with_gt_boxes": 0,
+          "gt_boxes": 0,
+          "pred_boxes": 0,
+          "tp_boxes": 0,
+          "precision_at_iou50": null,
+          "recall_at_iou50": null,
+          "f1_at_iou50": null,
+          "localization_class_agnostic": {
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "mean_matched_iou": null,
+          "per_class": {
+            "dent": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "scratch": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "crack": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "glass_shatter": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "lamp_broken": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "tire_flat": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          }
+        },
+        "class_recall_image_level": {
+          "dent": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          },
+          "scratch": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          },
+          "crack": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          },
+          "glass_shatter": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          },
+          "lamp_broken": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          },
+          "tire_flat": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          }
+        },
+        "latency": {
+          "images": 48,
+          "avg_ms": 9998.8,
+          "median_ms": 9606.2,
+          "p95_ms": 12907.7,
+          "min_ms": 7308.3,
+          "max_ms": 13238.1,
+          "avg_cpu_ms": 8216.1,
+          "calls_total": {
+            "yolo11_int8": 48,
+            "cardd_seg_int8": 48
+          },
+          "calls_avg_per_image": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 0.0,
+            "cardd_seg_int8": 1.0
+          },
+          "call_rate": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 0.0,
+            "cardd_seg_int8": 1.0
+          },
+          "total_calls": 96
+        },
+        "clean_false_positive_labels": {
+          "scratch": 2
+        },
+        "spatial_and_support": {
+          "fused_total": 22,
+          "multi_model_confirmed": 22,
+          "support_distribution": {
+            "2": 22
+          },
+          "spatial_basis_counts": {
+            "mask_in_box": 21,
+            "mask_iou": 1
+          }
+        }
+      },
+      "all65": {
+        "image_level": {
+          "tp": 25,
+          "fp": 2,
+          "tn": 12,
+          "fn": 26,
+          "damage_n": 51,
+          "clean_n": 14,
+          "precision": 0.926,
+          "recall": 0.49,
+          "f1": 0.641,
+          "false_positive_rate": 0.143,
+          "false_positive_ids": [
+            "drbimmer_F_Normal_FN_101",
+            "drbimmer_F_Normal_FN_324"
+          ],
+          "missed_damage_ids": [
+            "adqval_vehide_06012020_092915image418111",
+            "adqval_vehide_07012020_084629image782254",
+            "adqval_vehide_08012020_104756image826836",
+            "adqval_vehide_09012020_092011image675854",
+            "adqval_vehide_09032020_140053image395818",
+            "adqval_vehide_13012020_094259image284906",
+            "adqval_vehide_15102020_151612image766549",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_18032020_090910image616044",
+            "adqval_vehide_21102020_155937image921723",
+            "adqval_vehide_29102020_083226image564897",
+            "adqval_vehide_31012020_134259image461583",
+            "adqval_vehide_8951_8_36_25_0210AE3A",
+            "drbimmer_F_Breakage_FB_101",
+            "drbimmer_F_Breakage_FB_324",
+            "drbimmer_F_Crushed_FC_28",
+            "drbimmer_R_Breakage_RB_101",
+            "drbimmer_R_Breakage_RB_235",
+            "vehide_03012020_094441image843937",
+            "vehide_03112020_091350image116821",
+            "vehide_06012020_113108image505739",
+            "vehide_11012020_145230image276137",
+            "vehide_11069_14_55_38_7C18FECF",
+            "vehide_13012020_104110image38031",
+            "vehide_22102020_095637image140253",
+            "vehide_f93765833de3c6bd9ff2"
+          ]
+        },
+        "image_level_accepted_only": {
+          "tp": 23,
+          "fp": 2,
+          "tn": 12,
+          "fn": 28,
+          "damage_n": 51,
+          "clean_n": 14,
+          "precision": 0.92,
+          "recall": 0.451,
+          "f1": 0.605,
+          "false_positive_rate": 0.143,
+          "false_positive_ids": [
+            "drbimmer_F_Normal_FN_101",
+            "drbimmer_F_Normal_FN_324"
+          ],
+          "missed_damage_ids": [
+            "adqval_vehide_06012020_092915image418111",
+            "adqval_vehide_07012020_084629image782254",
+            "adqval_vehide_08012020_104756image826836",
+            "adqval_vehide_09012020_092011image675854",
+            "adqval_vehide_09032020_140053image395818",
+            "adqval_vehide_13012020_094259image284906",
+            "adqval_vehide_14012020_161902image417059",
+            "adqval_vehide_15102020_151612image766549",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_18032020_090910image616044",
+            "adqval_vehide_21102020_155937image921723",
+            "adqval_vehide_29102020_083226image564897",
+            "adqval_vehide_31012020_134259image461583",
+            "adqval_vehide_8951_8_36_25_0210AE3A",
+            "drbimmer_F_Breakage_FB_101",
+            "drbimmer_F_Breakage_FB_324",
+            "drbimmer_F_Crushed_FC_28",
+            "drbimmer_R_Breakage_RB_101",
+            "drbimmer_R_Breakage_RB_235",
+            "vehide_03012020_094441image843937",
+            "vehide_03112020_091350image116821",
+            "vehide_06012020_113108image505739",
+            "vehide_11012020_145230image276137",
+            "vehide_11069_14_55_38_7C18FECF",
+            "vehide_13012020_104110image38031",
+            "vehide_22102020_095637image140253",
+            "vehide_28102020_090154image311950",
+            "vehide_f93765833de3c6bd9ff2"
+          ]
+        },
+        "box_iou50": {
+          "rows_with_gt_boxes": 23,
+          "gt_boxes": 48,
+          "pred_boxes": 13,
+          "tp_boxes": 4,
+          "precision_at_iou50": 0.308,
+          "recall_at_iou50": 0.083,
+          "f1_at_iou50": 0.131,
+          "localization_class_agnostic": {
+            "precision": 0.385,
+            "recall": 0.104,
+            "f1": 0.164
+          },
+          "mean_matched_iou": 0.82,
+          "per_class": {
+            "dent": {
+              "gt": 11,
+              "pred": 1,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "scratch": {
+              "gt": 26,
+              "pred": 8,
+              "tp": 2,
+              "precision": 0.25,
+              "recall": 0.077,
+              "f1": 0.118
+            },
+            "crack": {
+              "gt": 7,
+              "pred": 1,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "glass_shatter": {
+              "gt": 4,
+              "pred": 2,
+              "tp": 2,
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.667
+            },
+            "lamp_broken": {
+              "gt": 0,
+              "pred": 1,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": null
+            },
+            "tire_flat": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          }
+        },
+        "class_recall_image_level": {
+          "dent": {
+            "support": 19,
+            "detected": 3,
+            "recall": 0.158
+          },
+          "scratch": {
+            "support": 19,
+            "detected": 6,
+            "recall": 0.316
+          },
+          "crack": {
+            "support": 12,
+            "detected": 0,
+            "recall": 0.0
+          },
+          "glass_shatter": {
+            "support": 10,
+            "detected": 4,
+            "recall": 0.4
+          },
+          "lamp_broken": {
+            "support": 3,
+            "detected": 1,
+            "recall": 0.333
+          },
+          "tire_flat": {
+            "support": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "latency": {
+          "images": 65,
+          "avg_ms": 8922.4,
+          "median_ms": 8609.3,
+          "p95_ms": 11288.2,
+          "min_ms": 7257.3,
+          "max_ms": 11701.3,
+          "avg_cpu_ms": 8087.7,
+          "calls_total": {
+            "yolo11_int8": 65,
+            "cardd_seg_int8": 65
+          },
+          "calls_avg_per_image": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 0.0,
+            "cardd_seg_int8": 1.0
+          },
+          "call_rate": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 0.0,
+            "cardd_seg_int8": 1.0
+          },
+          "total_calls": 130
+        },
+        "clean_false_positive_labels": {
+          "dent": 1,
+          "scratch": 2
+        },
+        "spatial_and_support": {
+          "fused_total": 40,
+          "multi_model_confirmed": 40,
+          "support_distribution": {
+            "2": 40
+          },
+          "spatial_basis_counts": {
+            "mask_in_box": 40
+          }
+        }
+      },
+      "all113": {
+        "image_level": {
+          "tp": 40,
+          "fp": 4,
+          "tn": 26,
+          "fn": 43,
+          "damage_n": 83,
+          "clean_n": 30,
+          "precision": 0.909,
+          "recall": 0.482,
+          "f1": 0.63,
+          "false_positive_rate": 0.133,
+          "false_positive_ids": [
+            "drbimmer_F_Normal_FN_101",
+            "drbimmer_F_Normal_FN_324",
+            "ind_RN_14",
+            "ind_RN_4"
+          ],
+          "missed_damage_ids": [
+            "adqval_vehide_06012020_092915image418111",
+            "adqval_vehide_07012020_084629image782254",
+            "adqval_vehide_08012020_104756image826836",
+            "adqval_vehide_09012020_092011image675854",
+            "adqval_vehide_09032020_140053image395818",
+            "adqval_vehide_13012020_094259image284906",
+            "adqval_vehide_15102020_151612image766549",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_18032020_090910image616044",
+            "adqval_vehide_21102020_155937image921723",
+            "adqval_vehide_29102020_083226image564897",
+            "adqval_vehide_31012020_134259image461583",
+            "adqval_vehide_8951_8_36_25_0210AE3A",
+            "drbimmer_F_Breakage_FB_101",
+            "drbimmer_F_Breakage_FB_324",
+            "drbimmer_F_Crushed_FC_28",
+            "drbimmer_R_Breakage_RB_101",
+            "drbimmer_R_Breakage_RB_235",
+            "ind_FB_4",
+            "ind_FB_7",
+            "ind_FC_1",
+            "ind_FC_3",
+            "ind_FC_4",
+            "ind_FC_5",
+            "ind_FC_6",
+            "ind_FC_7",
+            "ind_FC_8",
+            "ind_RB_1",
+            "ind_RB_2",
+            "ind_RB_3",
+            "ind_RB_4",
+            "ind_RB_5",
+            "ind_RC_1",
+            "ind_RC_2",
+            "ind_RC_7",
+            "vehide_03012020_094441image843937",
+            "vehide_03112020_091350image116821",
+            "vehide_06012020_113108image505739",
+            "vehide_11012020_145230image276137",
+            "vehide_11069_14_55_38_7C18FECF",
+            "vehide_13012020_104110image38031",
+            "vehide_22102020_095637image140253",
+            "vehide_f93765833de3c6bd9ff2"
+          ]
+        },
+        "image_level_accepted_only": {
+          "tp": 37,
+          "fp": 3,
+          "tn": 27,
+          "fn": 46,
+          "damage_n": 83,
+          "clean_n": 30,
+          "precision": 0.925,
+          "recall": 0.446,
+          "f1": 0.602,
+          "false_positive_rate": 0.1,
+          "false_positive_ids": [
+            "drbimmer_F_Normal_FN_101",
+            "drbimmer_F_Normal_FN_324",
+            "ind_RN_4"
+          ],
+          "missed_damage_ids": [
+            "adqval_vehide_06012020_092915image418111",
+            "adqval_vehide_07012020_084629image782254",
+            "adqval_vehide_08012020_104756image826836",
+            "adqval_vehide_09012020_092011image675854",
+            "adqval_vehide_09032020_140053image395818",
+            "adqval_vehide_13012020_094259image284906",
+            "adqval_vehide_14012020_161902image417059",
+            "adqval_vehide_15102020_151612image766549",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_18032020_090910image616044",
+            "adqval_vehide_21102020_155937image921723",
+            "adqval_vehide_29102020_083226image564897",
+            "adqval_vehide_31012020_134259image461583",
+            "adqval_vehide_8951_8_36_25_0210AE3A",
+            "drbimmer_F_Breakage_FB_101",
+            "drbimmer_F_Breakage_FB_324",
+            "drbimmer_F_Crushed_FC_28",
+            "drbimmer_R_Breakage_RB_101",
+            "drbimmer_R_Breakage_RB_235",
+            "ind_FB_4",
+            "ind_FB_7",
+            "ind_FC_1",
+            "ind_FC_3",
+            "ind_FC_4",
+            "ind_FC_5",
+            "ind_FC_6",
+            "ind_FC_7",
+            "ind_FC_8",
+            "ind_RB_1",
+            "ind_RB_2",
+            "ind_RB_3",
+            "ind_RB_4",
+            "ind_RB_5",
+            "ind_RB_7",
+            "ind_RC_1",
+            "ind_RC_2",
+            "ind_RC_7",
+            "vehide_03012020_094441image843937",
+            "vehide_03112020_091350image116821",
+            "vehide_06012020_113108image505739",
+            "vehide_11012020_145230image276137",
+            "vehide_11069_14_55_38_7C18FECF",
+            "vehide_13012020_104110image38031",
+            "vehide_22102020_095637image140253",
+            "vehide_28102020_090154image311950",
+            "vehide_f93765833de3c6bd9ff2"
+          ]
+        },
+        "box_iou50": {
+          "rows_with_gt_boxes": 23,
+          "gt_boxes": 48,
+          "pred_boxes": 13,
+          "tp_boxes": 4,
+          "precision_at_iou50": 0.308,
+          "recall_at_iou50": 0.083,
+          "f1_at_iou50": 0.131,
+          "localization_class_agnostic": {
+            "precision": 0.385,
+            "recall": 0.104,
+            "f1": 0.164
+          },
+          "mean_matched_iou": 0.82,
+          "per_class": {
+            "dent": {
+              "gt": 11,
+              "pred": 1,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "scratch": {
+              "gt": 26,
+              "pred": 8,
+              "tp": 2,
+              "precision": 0.25,
+              "recall": 0.077,
+              "f1": 0.118
+            },
+            "crack": {
+              "gt": 7,
+              "pred": 1,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "glass_shatter": {
+              "gt": 4,
+              "pred": 2,
+              "tp": 2,
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.667
+            },
+            "lamp_broken": {
+              "gt": 0,
+              "pred": 1,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": null
+            },
+            "tire_flat": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          }
+        },
+        "class_recall_image_level": {
+          "dent": {
+            "support": 19,
+            "detected": 3,
+            "recall": 0.158
+          },
+          "scratch": {
+            "support": 19,
+            "detected": 6,
+            "recall": 0.316
+          },
+          "crack": {
+            "support": 12,
+            "detected": 0,
+            "recall": 0.0
+          },
+          "glass_shatter": {
+            "support": 10,
+            "detected": 4,
+            "recall": 0.4
+          },
+          "lamp_broken": {
+            "support": 3,
+            "detected": 1,
+            "recall": 0.333
+          },
+          "tire_flat": {
+            "support": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "latency": {
+          "images": 113,
+          "avg_ms": 9379.6,
+          "median_ms": 8977.8,
+          "p95_ms": 12419.4,
+          "min_ms": 7257.3,
+          "max_ms": 13238.1,
+          "avg_cpu_ms": 8142.3,
+          "calls_total": {
+            "yolo11_int8": 113,
+            "cardd_seg_int8": 113
+          },
+          "calls_avg_per_image": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 0.0,
+            "cardd_seg_int8": 1.0
+          },
+          "call_rate": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 0.0,
+            "cardd_seg_int8": 1.0
+          },
+          "total_calls": 226
+        },
+        "clean_false_positive_labels": {
+          "dent": 1,
+          "scratch": 4
+        },
+        "spatial_and_support": {
+          "fused_total": 62,
+          "multi_model_confirmed": 62,
+          "support_distribution": {
+            "2": 62
+          },
+          "spatial_basis_counts": {
+            "mask_in_box": 61,
+            "mask_iou": 1
+          }
+        }
+      }
+    },
+    "C": {
+      "dev65": {
+        "image_level": {
+          "tp": 27,
+          "fp": 3,
+          "tn": 8,
+          "fn": 6,
+          "damage_n": 33,
+          "clean_n": 11,
+          "precision": 0.9,
+          "recall": 0.818,
+          "f1": 0.857,
+          "false_positive_rate": 0.273,
+          "false_positive_ids": [
+            "drbimmer_F_Normal_FN_101",
+            "drbimmer_F_Normal_FN_324",
+            "wikimedia_intact_toyota_corolla_2019"
+          ],
+          "missed_damage_ids": [
+            "adqval_vehide_13012020_094259image284906",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_21102020_155937image921723",
+            "drbimmer_R_Breakage_RB_101",
+            "drbimmer_R_Breakage_RB_235",
+            "vehide_13012020_104110image38031"
+          ]
+        },
+        "image_level_accepted_only": {
+          "tp": 23,
+          "fp": 1,
+          "tn": 10,
+          "fn": 10,
+          "damage_n": 33,
+          "clean_n": 11,
+          "precision": 0.958,
+          "recall": 0.697,
+          "f1": 0.807,
+          "false_positive_rate": 0.091,
+          "false_positive_ids": [
+            "drbimmer_F_Normal_FN_324"
+          ],
+          "missed_damage_ids": [
+            "adqval_vehide_13012020_094259image284906",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_18032020_090910image616044",
+            "adqval_vehide_21102020_155937image921723",
+            "drbimmer_R_Breakage_RB_101",
+            "drbimmer_R_Breakage_RB_235",
+            "vehide_03012020_094441image843937",
+            "vehide_06012020_113108image505739",
+            "vehide_13012020_104110image38031",
+            "vehide_22102020_095637image140253"
+          ]
+        },
+        "box_iou50": {
+          "rows_with_gt_boxes": 14,
+          "gt_boxes": 30,
+          "pred_boxes": 25,
+          "tp_boxes": 6,
+          "precision_at_iou50": 0.24,
+          "recall_at_iou50": 0.2,
+          "f1_at_iou50": 0.218,
+          "localization_class_agnostic": {
+            "precision": 0.28,
+            "recall": 0.233,
+            "f1": 0.255
+          },
+          "mean_matched_iou": 0.804,
+          "per_class": {
+            "dent": {
+              "gt": 7,
+              "pred": 3,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "scratch": {
+              "gt": 16,
+              "pred": 15,
+              "tp": 5,
+              "precision": 0.333,
+              "recall": 0.312,
+              "f1": 0.323
+            },
+            "crack": {
+              "gt": 6,
+              "pred": 3,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "glass_shatter": {
+              "gt": 1,
+              "pred": 1,
+              "tp": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "lamp_broken": {
+              "gt": 0,
+              "pred": 3,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": null
+            },
+            "tire_flat": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          }
+        },
+        "class_recall_image_level": {
+          "dent": {
+            "support": 12,
+            "detected": 5,
+            "recall": 0.417
+          },
+          "scratch": {
+            "support": 10,
+            "detected": 8,
+            "recall": 0.8
+          },
+          "crack": {
+            "support": 8,
+            "detected": 3,
+            "recall": 0.375
+          },
+          "glass_shatter": {
+            "support": 6,
+            "detected": 4,
+            "recall": 0.667
+          },
+          "lamp_broken": {
+            "support": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "tire_flat": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          }
+        },
+        "latency": {
+          "images": 44,
+          "avg_ms": 11102.9,
+          "median_ms": 10680.7,
+          "p95_ms": 14021.5,
+          "min_ms": 9077.5,
+          "max_ms": 14174.1,
+          "avg_cpu_ms": 10007.5,
+          "calls_total": {
+            "yolo11_int8": 44,
+            "yolo11_fp16": 44
+          },
+          "calls_avg_per_image": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 1.0,
+            "cardd_seg_int8": 0.0
+          },
+          "call_rate": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 1.0,
+            "cardd_seg_int8": 0.0
+          },
+          "total_calls": 88
+        },
+        "clean_false_positive_labels": {
+          "dent": 1,
+          "scratch": 2
+        },
+        "spatial_and_support": {
+          "fused_total": 72,
+          "multi_model_confirmed": 44,
+          "support_distribution": {
+            "1": 28,
+            "2": 44
+          },
+          "spatial_basis_counts": {
+            "box_iou": 44,
+            "new": 28
+          }
+        }
+      },
+      "test65": {
+        "image_level": {
+          "tp": 12,
+          "fp": 0,
+          "tn": 3,
+          "fn": 6,
+          "damage_n": 18,
+          "clean_n": 3,
+          "precision": 1.0,
+          "recall": 0.667,
+          "f1": 0.8,
+          "false_positive_rate": 0.0,
+          "false_positive_ids": [],
+          "missed_damage_ids": [
+            "adqval_vehide_07012020_084629image782254",
+            "adqval_vehide_09032020_140053image395818",
+            "adqval_vehide_29102020_083226image564897",
+            "drbimmer_F_Breakage_FB_324",
+            "vehide_03112020_091350image116821",
+            "vehide_11012020_145230image276137"
+          ]
+        },
+        "image_level_accepted_only": {
+          "tp": 6,
+          "fp": 0,
+          "tn": 3,
+          "fn": 12,
+          "damage_n": 18,
+          "clean_n": 3,
+          "precision": 1.0,
+          "recall": 0.333,
+          "f1": 0.5,
+          "false_positive_rate": 0.0,
+          "false_positive_ids": [],
+          "missed_damage_ids": [
+            "adqval_vehide_06012020_095206image610450",
+            "adqval_vehide_07012020_084629image782254",
+            "adqval_vehide_09012020_092011image675854",
+            "adqval_vehide_09032020_140053image395818",
+            "adqval_vehide_13012020_145400image956698",
+            "adqval_vehide_15102020_151612image766549",
+            "adqval_vehide_29102020_083226image564897",
+            "drbimmer_F_Breakage_FB_324",
+            "drbimmer_F_Crushed_FC_28",
+            "vehide_03112020_091350image116821",
+            "vehide_11012020_145230image276137",
+            "vehide_f93765833de3c6bd9ff2"
+          ]
+        },
+        "box_iou50": {
+          "rows_with_gt_boxes": 9,
+          "gt_boxes": 18,
+          "pred_boxes": 9,
+          "tp_boxes": 1,
+          "precision_at_iou50": 0.111,
+          "recall_at_iou50": 0.056,
+          "f1_at_iou50": 0.074,
+          "localization_class_agnostic": {
+            "precision": 0.333,
+            "recall": 0.167,
+            "f1": 0.222
+          },
+          "mean_matched_iou": 0.519,
+          "per_class": {
+            "dent": {
+              "gt": 4,
+              "pred": 2,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "scratch": {
+              "gt": 10,
+              "pred": 4,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "crack": {
+              "gt": 1,
+              "pred": 1,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "glass_shatter": {
+              "gt": 3,
+              "pred": 1,
+              "tp": 1,
+              "precision": 1.0,
+              "recall": 0.333,
+              "f1": 0.5
+            },
+            "lamp_broken": {
+              "gt": 0,
+              "pred": 1,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": null
+            },
+            "tire_flat": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          }
+        },
+        "class_recall_image_level": {
+          "dent": {
+            "support": 7,
+            "detected": 3,
+            "recall": 0.429
+          },
+          "scratch": {
+            "support": 9,
+            "detected": 5,
+            "recall": 0.556
+          },
+          "crack": {
+            "support": 4,
+            "detected": 2,
+            "recall": 0.5
+          },
+          "glass_shatter": {
+            "support": 4,
+            "detected": 1,
+            "recall": 0.25
+          },
+          "lamp_broken": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          },
+          "tire_flat": {
+            "support": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "latency": {
+          "images": 21,
+          "avg_ms": 10743.1,
+          "median_ms": 10819.3,
+          "p95_ms": 13212.6,
+          "min_ms": 9019.1,
+          "max_ms": 14113.7,
+          "avg_cpu_ms": 9921.1,
+          "calls_total": {
+            "yolo11_int8": 21,
+            "yolo11_fp16": 21
+          },
+          "calls_avg_per_image": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 1.0,
+            "cardd_seg_int8": 0.0
+          },
+          "call_rate": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 1.0,
+            "cardd_seg_int8": 0.0
+          },
+          "total_calls": 42
+        },
+        "clean_false_positive_labels": {},
+        "spatial_and_support": {
+          "fused_total": 34,
+          "multi_model_confirmed": 17,
+          "support_distribution": {
+            "1": 17,
+            "2": 17
+          },
+          "spatial_basis_counts": {
+            "box_iou": 17,
+            "new": 17
+          }
+        }
+      },
+      "independent48": {
+        "image_level": {
+          "tp": 23,
+          "fp": 3,
+          "tn": 13,
+          "fn": 9,
+          "damage_n": 32,
+          "clean_n": 16,
+          "precision": 0.885,
+          "recall": 0.719,
+          "f1": 0.793,
+          "false_positive_rate": 0.188,
+          "false_positive_ids": [
+            "ind_FN_6",
+            "ind_RN_4",
+            "ind_RN_5"
+          ],
+          "missed_damage_ids": [
+            "ind_FB_4",
+            "ind_FB_7",
+            "ind_FC_3",
+            "ind_FC_6",
+            "ind_RB_2",
+            "ind_RB_3",
+            "ind_RB_4",
+            "ind_RB_5",
+            "ind_RC_7"
+          ]
+        },
+        "image_level_accepted_only": {
+          "tp": 13,
+          "fp": 0,
+          "tn": 16,
+          "fn": 19,
+          "damage_n": 32,
+          "clean_n": 16,
+          "precision": 1.0,
+          "recall": 0.406,
+          "f1": 0.578,
+          "false_positive_rate": 0.0,
+          "false_positive_ids": [],
+          "missed_damage_ids": [
+            "ind_FB_4",
+            "ind_FB_5",
+            "ind_FB_7",
+            "ind_FC_3",
+            "ind_FC_4",
+            "ind_FC_5",
+            "ind_FC_6",
+            "ind_FC_7",
+            "ind_FC_8",
+            "ind_RB_1",
+            "ind_RB_2",
+            "ind_RB_3",
+            "ind_RB_4",
+            "ind_RB_5",
+            "ind_RB_6",
+            "ind_RC_2",
+            "ind_RC_4",
+            "ind_RC_5",
+            "ind_RC_7"
+          ]
+        },
+        "box_iou50": {
+          "rows_with_gt_boxes": 0,
+          "gt_boxes": 0,
+          "pred_boxes": 0,
+          "tp_boxes": 0,
+          "precision_at_iou50": null,
+          "recall_at_iou50": null,
+          "f1_at_iou50": null,
+          "localization_class_agnostic": {
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "mean_matched_iou": null,
+          "per_class": {
+            "dent": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "scratch": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "crack": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "glass_shatter": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "lamp_broken": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "tire_flat": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          }
+        },
+        "class_recall_image_level": {
+          "dent": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          },
+          "scratch": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          },
+          "crack": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          },
+          "glass_shatter": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          },
+          "lamp_broken": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          },
+          "tire_flat": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          }
+        },
+        "latency": {
+          "images": 48,
+          "avg_ms": 12322.6,
+          "median_ms": 12031.8,
+          "p95_ms": 16205.5,
+          "min_ms": 8922.1,
+          "max_ms": 17598.2,
+          "avg_cpu_ms": 10091.8,
+          "calls_total": {
+            "yolo11_int8": 48,
+            "yolo11_fp16": 48
+          },
+          "calls_avg_per_image": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 1.0,
+            "cardd_seg_int8": 0.0
+          },
+          "call_rate": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 1.0,
+            "cardd_seg_int8": 0.0
+          },
+          "total_calls": 96
+        },
+        "clean_false_positive_labels": {
+          "dent": 1,
+          "scratch": 2
+        },
+        "spatial_and_support": {
+          "fused_total": 59,
+          "multi_model_confirmed": 34,
+          "support_distribution": {
+            "1": 25,
+            "2": 34
+          },
+          "spatial_basis_counts": {
+            "box_iou": 34,
+            "new": 25
+          }
+        }
+      },
+      "all65": {
+        "image_level": {
+          "tp": 39,
+          "fp": 3,
+          "tn": 11,
+          "fn": 12,
+          "damage_n": 51,
+          "clean_n": 14,
+          "precision": 0.929,
+          "recall": 0.765,
+          "f1": 0.839,
+          "false_positive_rate": 0.214,
+          "false_positive_ids": [
+            "drbimmer_F_Normal_FN_101",
+            "drbimmer_F_Normal_FN_324",
+            "wikimedia_intact_toyota_corolla_2019"
+          ],
+          "missed_damage_ids": [
+            "adqval_vehide_07012020_084629image782254",
+            "adqval_vehide_09032020_140053image395818",
+            "adqval_vehide_13012020_094259image284906",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_21102020_155937image921723",
+            "adqval_vehide_29102020_083226image564897",
+            "drbimmer_F_Breakage_FB_324",
+            "drbimmer_R_Breakage_RB_101",
+            "drbimmer_R_Breakage_RB_235",
+            "vehide_03112020_091350image116821",
+            "vehide_11012020_145230image276137",
+            "vehide_13012020_104110image38031"
+          ]
+        },
+        "image_level_accepted_only": {
+          "tp": 29,
+          "fp": 1,
+          "tn": 13,
+          "fn": 22,
+          "damage_n": 51,
+          "clean_n": 14,
+          "precision": 0.967,
+          "recall": 0.569,
+          "f1": 0.716,
+          "false_positive_rate": 0.071,
+          "false_positive_ids": [
+            "drbimmer_F_Normal_FN_324"
+          ],
+          "missed_damage_ids": [
+            "adqval_vehide_06012020_095206image610450",
+            "adqval_vehide_07012020_084629image782254",
+            "adqval_vehide_09012020_092011image675854",
+            "adqval_vehide_09032020_140053image395818",
+            "adqval_vehide_13012020_094259image284906",
+            "adqval_vehide_13012020_145400image956698",
+            "adqval_vehide_15102020_151612image766549",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_18032020_090910image616044",
+            "adqval_vehide_21102020_155937image921723",
+            "adqval_vehide_29102020_083226image564897",
+            "drbimmer_F_Breakage_FB_324",
+            "drbimmer_F_Crushed_FC_28",
+            "drbimmer_R_Breakage_RB_101",
+            "drbimmer_R_Breakage_RB_235",
+            "vehide_03012020_094441image843937",
+            "vehide_03112020_091350image116821",
+            "vehide_06012020_113108image505739",
+            "vehide_11012020_145230image276137",
+            "vehide_13012020_104110image38031",
+            "vehide_22102020_095637image140253",
+            "vehide_f93765833de3c6bd9ff2"
+          ]
+        },
+        "box_iou50": {
+          "rows_with_gt_boxes": 23,
+          "gt_boxes": 48,
+          "pred_boxes": 34,
+          "tp_boxes": 7,
+          "precision_at_iou50": 0.206,
+          "recall_at_iou50": 0.146,
+          "f1_at_iou50": 0.171,
+          "localization_class_agnostic": {
+            "precision": 0.294,
+            "recall": 0.208,
+            "f1": 0.244
+          },
+          "mean_matched_iou": 0.764,
+          "per_class": {
+            "dent": {
+              "gt": 11,
+              "pred": 5,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "scratch": {
+              "gt": 26,
+              "pred": 19,
+              "tp": 5,
+              "precision": 0.263,
+              "recall": 0.192,
+              "f1": 0.222
+            },
+            "crack": {
+              "gt": 7,
+              "pred": 4,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "glass_shatter": {
+              "gt": 4,
+              "pred": 2,
+              "tp": 2,
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.667
+            },
+            "lamp_broken": {
+              "gt": 0,
+              "pred": 4,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": null
+            },
+            "tire_flat": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          }
+        },
+        "class_recall_image_level": {
+          "dent": {
+            "support": 19,
+            "detected": 8,
+            "recall": 0.421
+          },
+          "scratch": {
+            "support": 19,
+            "detected": 13,
+            "recall": 0.684
+          },
+          "crack": {
+            "support": 12,
+            "detected": 5,
+            "recall": 0.417
+          },
+          "glass_shatter": {
+            "support": 10,
+            "detected": 5,
+            "recall": 0.5
+          },
+          "lamp_broken": {
+            "support": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "tire_flat": {
+            "support": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "latency": {
+          "images": 65,
+          "avg_ms": 10986.6,
+          "median_ms": 10758.4,
+          "p95_ms": 14021.5,
+          "min_ms": 9019.1,
+          "max_ms": 14174.1,
+          "avg_cpu_ms": 9979.6,
+          "calls_total": {
+            "yolo11_int8": 65,
+            "yolo11_fp16": 65
+          },
+          "calls_avg_per_image": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 1.0,
+            "cardd_seg_int8": 0.0
+          },
+          "call_rate": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 1.0,
+            "cardd_seg_int8": 0.0
+          },
+          "total_calls": 130
+        },
+        "clean_false_positive_labels": {
+          "dent": 1,
+          "scratch": 2
+        },
+        "spatial_and_support": {
+          "fused_total": 106,
+          "multi_model_confirmed": 61,
+          "support_distribution": {
+            "1": 45,
+            "2": 61
+          },
+          "spatial_basis_counts": {
+            "box_iou": 61,
+            "new": 45
+          }
+        }
+      },
+      "all113": {
+        "image_level": {
+          "tp": 62,
+          "fp": 6,
+          "tn": 24,
+          "fn": 21,
+          "damage_n": 83,
+          "clean_n": 30,
+          "precision": 0.912,
+          "recall": 0.747,
+          "f1": 0.821,
+          "false_positive_rate": 0.2,
+          "false_positive_ids": [
+            "drbimmer_F_Normal_FN_101",
+            "drbimmer_F_Normal_FN_324",
+            "ind_FN_6",
+            "ind_RN_4",
+            "ind_RN_5",
+            "wikimedia_intact_toyota_corolla_2019"
+          ],
+          "missed_damage_ids": [
+            "adqval_vehide_07012020_084629image782254",
+            "adqval_vehide_09032020_140053image395818",
+            "adqval_vehide_13012020_094259image284906",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_21102020_155937image921723",
+            "adqval_vehide_29102020_083226image564897",
+            "drbimmer_F_Breakage_FB_324",
+            "drbimmer_R_Breakage_RB_101",
+            "drbimmer_R_Breakage_RB_235",
+            "ind_FB_4",
+            "ind_FB_7",
+            "ind_FC_3",
+            "ind_FC_6",
+            "ind_RB_2",
+            "ind_RB_3",
+            "ind_RB_4",
+            "ind_RB_5",
+            "ind_RC_7",
+            "vehide_03112020_091350image116821",
+            "vehide_11012020_145230image276137",
+            "vehide_13012020_104110image38031"
+          ]
+        },
+        "image_level_accepted_only": {
+          "tp": 42,
+          "fp": 1,
+          "tn": 29,
+          "fn": 41,
+          "damage_n": 83,
+          "clean_n": 30,
+          "precision": 0.977,
+          "recall": 0.506,
+          "f1": 0.667,
+          "false_positive_rate": 0.033,
+          "false_positive_ids": [
+            "drbimmer_F_Normal_FN_324"
+          ],
+          "missed_damage_ids": [
+            "adqval_vehide_06012020_095206image610450",
+            "adqval_vehide_07012020_084629image782254",
+            "adqval_vehide_09012020_092011image675854",
+            "adqval_vehide_09032020_140053image395818",
+            "adqval_vehide_13012020_094259image284906",
+            "adqval_vehide_13012020_145400image956698",
+            "adqval_vehide_15102020_151612image766549",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_18032020_090910image616044",
+            "adqval_vehide_21102020_155937image921723",
+            "adqval_vehide_29102020_083226image564897",
+            "drbimmer_F_Breakage_FB_324",
+            "drbimmer_F_Crushed_FC_28",
+            "drbimmer_R_Breakage_RB_101",
+            "drbimmer_R_Breakage_RB_235",
+            "ind_FB_4",
+            "ind_FB_5",
+            "ind_FB_7",
+            "ind_FC_3",
+            "ind_FC_4",
+            "ind_FC_5",
+            "ind_FC_6",
+            "ind_FC_7",
+            "ind_FC_8",
+            "ind_RB_1",
+            "ind_RB_2",
+            "ind_RB_3",
+            "ind_RB_4",
+            "ind_RB_5",
+            "ind_RB_6",
+            "ind_RC_2",
+            "ind_RC_4",
+            "ind_RC_5",
+            "ind_RC_7",
+            "vehide_03012020_094441image843937",
+            "vehide_03112020_091350image116821",
+            "vehide_06012020_113108image505739",
+            "vehide_11012020_145230image276137",
+            "vehide_13012020_104110image38031",
+            "vehide_22102020_095637image140253",
+            "vehide_f93765833de3c6bd9ff2"
+          ]
+        },
+        "box_iou50": {
+          "rows_with_gt_boxes": 23,
+          "gt_boxes": 48,
+          "pred_boxes": 34,
+          "tp_boxes": 7,
+          "precision_at_iou50": 0.206,
+          "recall_at_iou50": 0.146,
+          "f1_at_iou50": 0.171,
+          "localization_class_agnostic": {
+            "precision": 0.294,
+            "recall": 0.208,
+            "f1": 0.244
+          },
+          "mean_matched_iou": 0.764,
+          "per_class": {
+            "dent": {
+              "gt": 11,
+              "pred": 5,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "scratch": {
+              "gt": 26,
+              "pred": 19,
+              "tp": 5,
+              "precision": 0.263,
+              "recall": 0.192,
+              "f1": 0.222
+            },
+            "crack": {
+              "gt": 7,
+              "pred": 4,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "glass_shatter": {
+              "gt": 4,
+              "pred": 2,
+              "tp": 2,
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.667
+            },
+            "lamp_broken": {
+              "gt": 0,
+              "pred": 4,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": null
+            },
+            "tire_flat": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          }
+        },
+        "class_recall_image_level": {
+          "dent": {
+            "support": 19,
+            "detected": 8,
+            "recall": 0.421
+          },
+          "scratch": {
+            "support": 19,
+            "detected": 13,
+            "recall": 0.684
+          },
+          "crack": {
+            "support": 12,
+            "detected": 5,
+            "recall": 0.417
+          },
+          "glass_shatter": {
+            "support": 10,
+            "detected": 5,
+            "recall": 0.5
+          },
+          "lamp_broken": {
+            "support": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "tire_flat": {
+            "support": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "latency": {
+          "images": 113,
+          "avg_ms": 11554.1,
+          "median_ms": 10990.2,
+          "p95_ms": 15094.5,
+          "min_ms": 8922.1,
+          "max_ms": 17598.2,
+          "avg_cpu_ms": 10027.2,
+          "calls_total": {
+            "yolo11_int8": 113,
+            "yolo11_fp16": 113
+          },
+          "calls_avg_per_image": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 1.0,
+            "cardd_seg_int8": 0.0
+          },
+          "call_rate": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 1.0,
+            "cardd_seg_int8": 0.0
+          },
+          "total_calls": 226
+        },
+        "clean_false_positive_labels": {
+          "dent": 2,
+          "scratch": 4
+        },
+        "spatial_and_support": {
+          "fused_total": 165,
+          "multi_model_confirmed": 95,
+          "support_distribution": {
+            "1": 70,
+            "2": 95
+          },
+          "spatial_basis_counts": {
+            "box_iou": 95,
+            "new": 70
+          }
+        }
+      }
+    },
+    "D": {
+      "dev65": {
+        "image_level": {
+          "tp": 30,
+          "fp": 5,
+          "tn": 6,
+          "fn": 3,
+          "damage_n": 33,
+          "clean_n": 11,
+          "precision": 0.857,
+          "recall": 0.909,
+          "f1": 0.882,
+          "false_positive_rate": 0.455,
+          "false_positive_ids": [
+            "drbimmer_F_Normal_FN_101",
+            "drbimmer_F_Normal_FN_324",
+            "stanfordcars_test_60",
+            "stanfordcars_train_120",
+            "wikimedia_intact_toyota_corolla_2019"
+          ],
+          "missed_damage_ids": [
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_21102020_155937image921723",
+            "vehide_13012020_104110image38031"
+          ]
+        },
+        "image_level_accepted_only": {
+          "tp": 22,
+          "fp": 2,
+          "tn": 9,
+          "fn": 11,
+          "damage_n": 33,
+          "clean_n": 11,
+          "precision": 0.917,
+          "recall": 0.667,
+          "f1": 0.772,
+          "false_positive_rate": 0.182,
+          "false_positive_ids": [
+            "drbimmer_F_Normal_FN_101",
+            "drbimmer_F_Normal_FN_324"
+          ],
+          "missed_damage_ids": [
+            "adqval_vehide_13012020_094259image284906",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_18032020_090910image616044",
+            "adqval_vehide_21102020_155937image921723",
+            "drbimmer_R_Breakage_RB_101",
+            "drbimmer_R_Breakage_RB_235",
+            "vehide_03012020_094441image843937",
+            "vehide_06012020_113108image505739",
+            "vehide_13012020_104110image38031",
+            "vehide_22102020_095637image140253",
+            "vehide_28102020_090154image311950"
+          ]
+        },
+        "box_iou50": {
+          "rows_with_gt_boxes": 14,
+          "gt_boxes": 30,
+          "pred_boxes": 32,
+          "tp_boxes": 6,
+          "precision_at_iou50": 0.188,
+          "recall_at_iou50": 0.2,
+          "f1_at_iou50": 0.194,
+          "localization_class_agnostic": {
+            "precision": 0.219,
+            "recall": 0.233,
+            "f1": 0.226
+          },
+          "mean_matched_iou": 0.806,
+          "per_class": {
+            "dent": {
+              "gt": 7,
+              "pred": 4,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "scratch": {
+              "gt": 16,
+              "pred": 18,
+              "tp": 5,
+              "precision": 0.278,
+              "recall": 0.312,
+              "f1": 0.294
+            },
+            "crack": {
+              "gt": 6,
+              "pred": 5,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "glass_shatter": {
+              "gt": 1,
+              "pred": 1,
+              "tp": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "lamp_broken": {
+              "gt": 0,
+              "pred": 4,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": null
+            },
+            "tire_flat": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          }
+        },
+        "class_recall_image_level": {
+          "dent": {
+            "support": 12,
+            "detected": 6,
+            "recall": 0.5
+          },
+          "scratch": {
+            "support": 10,
+            "detected": 8,
+            "recall": 0.8
+          },
+          "crack": {
+            "support": 8,
+            "detected": 2,
+            "recall": 0.25
+          },
+          "glass_shatter": {
+            "support": 6,
+            "detected": 4,
+            "recall": 0.667
+          },
+          "lamp_broken": {
+            "support": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "tire_flat": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          }
+        },
+        "latency": {
+          "images": 44,
+          "avg_ms": 14387.1,
+          "median_ms": 13901.4,
+          "p95_ms": 17059.6,
+          "min_ms": 12076.1,
+          "max_ms": 18116.4,
+          "avg_cpu_ms": 12975.9,
+          "calls_total": {
+            "yolo11_int8": 44,
+            "yolo11_fp16": 44,
+            "cardd_seg_int8": 44
+          },
+          "calls_avg_per_image": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 1.0,
+            "cardd_seg_int8": 1.0
+          },
+          "call_rate": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 1.0,
+            "cardd_seg_int8": 1.0
+          },
+          "total_calls": 132
+        },
+        "clean_false_positive_labels": {
+          "dent": 4,
+          "glass_shatter": 1,
+          "lamp_broken": 3,
+          "scratch": 3
+        },
+        "spatial_and_support": {
+          "fused_total": 93,
+          "multi_model_confirmed": 47,
+          "support_distribution": {
+            "1": 46,
+            "2": 25,
+            "3": 22
+          },
+          "spatial_basis_counts": {
+            "box_iou": 20,
+            "mask_in_box": 27,
+            "new": 46
+          }
+        }
+      },
+      "test65": {
+        "image_level": {
+          "tp": 16,
+          "fp": 2,
+          "tn": 1,
+          "fn": 2,
+          "damage_n": 18,
+          "clean_n": 3,
+          "precision": 0.889,
+          "recall": 0.889,
+          "f1": 0.889,
+          "false_positive_rate": 0.667,
+          "false_positive_ids": [
+            "stanfordcars_train_0",
+            "stanfordcars_train_200"
+          ],
+          "missed_damage_ids": [
+            "adqval_vehide_07012020_084629image782254",
+            "drbimmer_F_Breakage_FB_324"
+          ]
+        },
+        "image_level_accepted_only": {
+          "tp": 9,
+          "fp": 0,
+          "tn": 3,
+          "fn": 9,
+          "damage_n": 18,
+          "clean_n": 3,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.667,
+          "false_positive_rate": 0.0,
+          "false_positive_ids": [],
+          "missed_damage_ids": [
+            "adqval_vehide_07012020_084629image782254",
+            "adqval_vehide_09012020_092011image675854",
+            "adqval_vehide_09032020_140053image395818",
+            "adqval_vehide_13012020_145400image956698",
+            "adqval_vehide_29102020_083226image564897",
+            "drbimmer_F_Breakage_FB_324",
+            "drbimmer_F_Crushed_FC_28",
+            "vehide_03112020_091350image116821",
+            "vehide_11012020_145230image276137"
+          ]
+        },
+        "box_iou50": {
+          "rows_with_gt_boxes": 9,
+          "gt_boxes": 18,
+          "pred_boxes": 12,
+          "tp_boxes": 3,
+          "precision_at_iou50": 0.25,
+          "recall_at_iou50": 0.167,
+          "f1_at_iou50": 0.2,
+          "localization_class_agnostic": {
+            "precision": 0.417,
+            "recall": 0.278,
+            "f1": 0.333
+          },
+          "mean_matched_iou": 0.785,
+          "per_class": {
+            "dent": {
+              "gt": 4,
+              "pred": 2,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "scratch": {
+              "gt": 10,
+              "pred": 4,
+              "tp": 1,
+              "precision": 0.25,
+              "recall": 0.1,
+              "f1": 0.143
+            },
+            "crack": {
+              "gt": 1,
+              "pred": 2,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "glass_shatter": {
+              "gt": 3,
+              "pred": 2,
+              "tp": 2,
+              "precision": 1.0,
+              "recall": 0.667,
+              "f1": 0.8
+            },
+            "lamp_broken": {
+              "gt": 0,
+              "pred": 2,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": null
+            },
+            "tire_flat": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          }
+        },
+        "class_recall_image_level": {
+          "dent": {
+            "support": 7,
+            "detected": 4,
+            "recall": 0.571
+          },
+          "scratch": {
+            "support": 9,
+            "detected": 7,
+            "recall": 0.778
+          },
+          "crack": {
+            "support": 4,
+            "detected": 3,
+            "recall": 0.75
+          },
+          "glass_shatter": {
+            "support": 4,
+            "detected": 2,
+            "recall": 0.5
+          },
+          "lamp_broken": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          },
+          "tire_flat": {
+            "support": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "latency": {
+          "images": 21,
+          "avg_ms": 13935.6,
+          "median_ms": 14043.5,
+          "p95_ms": 16074.1,
+          "min_ms": 11879.9,
+          "max_ms": 17928.8,
+          "avg_cpu_ms": 12856.4,
+          "calls_total": {
+            "yolo11_int8": 21,
+            "yolo11_fp16": 21,
+            "cardd_seg_int8": 21
+          },
+          "calls_avg_per_image": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 1.0,
+            "cardd_seg_int8": 1.0
+          },
+          "call_rate": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 1.0,
+            "cardd_seg_int8": 1.0
+          },
+          "total_calls": 63
+        },
+        "clean_false_positive_labels": {
+          "scratch": 1,
+          "tire_flat": 1
+        },
+        "spatial_and_support": {
+          "fused_total": 43,
+          "multi_model_confirmed": 22,
+          "support_distribution": {
+            "1": 21,
+            "2": 11,
+            "3": 11
+          },
+          "spatial_basis_counts": {
+            "box_iou": 6,
+            "mask_in_box": 16,
+            "new": 21
+          }
+        }
+      },
+      "independent48": {
+        "image_level": {
+          "tp": 26,
+          "fp": 11,
+          "tn": 5,
+          "fn": 6,
+          "damage_n": 32,
+          "clean_n": 16,
+          "precision": 0.703,
+          "recall": 0.812,
+          "f1": 0.754,
+          "false_positive_rate": 0.688,
+          "false_positive_ids": [
+            "ind_FN_2",
+            "ind_FN_3",
+            "ind_FN_4",
+            "ind_FN_6",
+            "ind_FN_8",
+            "ind_RN_1",
+            "ind_RN_14",
+            "ind_RN_3",
+            "ind_RN_4",
+            "ind_RN_5",
+            "ind_RN_6"
+          ],
+          "missed_damage_ids": [
+            "ind_FB_4",
+            "ind_FC_3",
+            "ind_RB_2",
+            "ind_RB_3",
+            "ind_RB_4",
+            "ind_RB_5"
+          ]
+        },
+        "image_level_accepted_only": {
+          "tp": 14,
+          "fp": 1,
+          "tn": 15,
+          "fn": 18,
+          "damage_n": 32,
+          "clean_n": 16,
+          "precision": 0.933,
+          "recall": 0.438,
+          "f1": 0.596,
+          "false_positive_rate": 0.062,
+          "false_positive_ids": [
+            "ind_RN_4"
+          ],
+          "missed_damage_ids": [
+            "ind_FB_4",
+            "ind_FB_5",
+            "ind_FB_7",
+            "ind_FC_1",
+            "ind_FC_3",
+            "ind_FC_4",
+            "ind_FC_5",
+            "ind_FC_6",
+            "ind_FC_7",
+            "ind_FC_8",
+            "ind_RB_2",
+            "ind_RB_3",
+            "ind_RB_4",
+            "ind_RB_5",
+            "ind_RB_6",
+            "ind_RC_2",
+            "ind_RC_5",
+            "ind_RC_7"
+          ]
+        },
+        "box_iou50": {
+          "rows_with_gt_boxes": 0,
+          "gt_boxes": 0,
+          "pred_boxes": 0,
+          "tp_boxes": 0,
+          "precision_at_iou50": null,
+          "recall_at_iou50": null,
+          "f1_at_iou50": null,
+          "localization_class_agnostic": {
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "mean_matched_iou": null,
+          "per_class": {
+            "dent": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "scratch": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "crack": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "glass_shatter": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "lamp_broken": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "tire_flat": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          }
+        },
+        "class_recall_image_level": {
+          "dent": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          },
+          "scratch": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          },
+          "crack": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          },
+          "glass_shatter": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          },
+          "lamp_broken": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          },
+          "tire_flat": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          }
+        },
+        "latency": {
+          "images": 48,
+          "avg_ms": 16035.8,
+          "median_ms": 15482.7,
+          "p95_ms": 20886.0,
+          "min_ms": 11289.9,
+          "max_ms": 21588.4,
+          "avg_cpu_ms": 13155.9,
+          "calls_total": {
+            "yolo11_int8": 48,
+            "yolo11_fp16": 48,
+            "cardd_seg_int8": 48
+          },
+          "calls_avg_per_image": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 1.0,
+            "cardd_seg_int8": 1.0
+          },
+          "call_rate": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 1.0,
+            "cardd_seg_int8": 1.0
+          },
+          "total_calls": 144
+        },
+        "clean_false_positive_labels": {
+          "crack": 4,
+          "dent": 3,
+          "scratch": 8
+        },
+        "spatial_and_support": {
+          "fused_total": 94,
+          "multi_model_confirmed": 39,
+          "support_distribution": {
+            "1": 55,
+            "2": 22,
+            "3": 17
+          },
+          "spatial_basis_counts": {
+            "box_iou": 18,
+            "mask_in_box": 21,
+            "new": 55
+          }
+        }
+      },
+      "all65": {
+        "image_level": {
+          "tp": 46,
+          "fp": 7,
+          "tn": 7,
+          "fn": 5,
+          "damage_n": 51,
+          "clean_n": 14,
+          "precision": 0.868,
+          "recall": 0.902,
+          "f1": 0.885,
+          "false_positive_rate": 0.5,
+          "false_positive_ids": [
+            "drbimmer_F_Normal_FN_101",
+            "drbimmer_F_Normal_FN_324",
+            "stanfordcars_test_60",
+            "stanfordcars_train_0",
+            "stanfordcars_train_120",
+            "stanfordcars_train_200",
+            "wikimedia_intact_toyota_corolla_2019"
+          ],
+          "missed_damage_ids": [
+            "adqval_vehide_07012020_084629image782254",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_21102020_155937image921723",
+            "drbimmer_F_Breakage_FB_324",
+            "vehide_13012020_104110image38031"
+          ]
+        },
+        "image_level_accepted_only": {
+          "tp": 31,
+          "fp": 2,
+          "tn": 12,
+          "fn": 20,
+          "damage_n": 51,
+          "clean_n": 14,
+          "precision": 0.939,
+          "recall": 0.608,
+          "f1": 0.738,
+          "false_positive_rate": 0.143,
+          "false_positive_ids": [
+            "drbimmer_F_Normal_FN_101",
+            "drbimmer_F_Normal_FN_324"
+          ],
+          "missed_damage_ids": [
+            "adqval_vehide_07012020_084629image782254",
+            "adqval_vehide_09012020_092011image675854",
+            "adqval_vehide_09032020_140053image395818",
+            "adqval_vehide_13012020_094259image284906",
+            "adqval_vehide_13012020_145400image956698",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_18032020_090910image616044",
+            "adqval_vehide_21102020_155937image921723",
+            "adqval_vehide_29102020_083226image564897",
+            "drbimmer_F_Breakage_FB_324",
+            "drbimmer_F_Crushed_FC_28",
+            "drbimmer_R_Breakage_RB_101",
+            "drbimmer_R_Breakage_RB_235",
+            "vehide_03012020_094441image843937",
+            "vehide_03112020_091350image116821",
+            "vehide_06012020_113108image505739",
+            "vehide_11012020_145230image276137",
+            "vehide_13012020_104110image38031",
+            "vehide_22102020_095637image140253",
+            "vehide_28102020_090154image311950"
+          ]
+        },
+        "box_iou50": {
+          "rows_with_gt_boxes": 23,
+          "gt_boxes": 48,
+          "pred_boxes": 44,
+          "tp_boxes": 9,
+          "precision_at_iou50": 0.205,
+          "recall_at_iou50": 0.188,
+          "f1_at_iou50": 0.196,
+          "localization_class_agnostic": {
+            "precision": 0.273,
+            "recall": 0.25,
+            "f1": 0.261
+          },
+          "mean_matched_iou": 0.799,
+          "per_class": {
+            "dent": {
+              "gt": 11,
+              "pred": 6,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "scratch": {
+              "gt": 26,
+              "pred": 22,
+              "tp": 6,
+              "precision": 0.273,
+              "recall": 0.231,
+              "f1": 0.25
+            },
+            "crack": {
+              "gt": 7,
+              "pred": 7,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "glass_shatter": {
+              "gt": 4,
+              "pred": 3,
+              "tp": 3,
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.857
+            },
+            "lamp_broken": {
+              "gt": 0,
+              "pred": 6,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": null
+            },
+            "tire_flat": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          }
+        },
+        "class_recall_image_level": {
+          "dent": {
+            "support": 19,
+            "detected": 10,
+            "recall": 0.526
+          },
+          "scratch": {
+            "support": 19,
+            "detected": 15,
+            "recall": 0.789
+          },
+          "crack": {
+            "support": 12,
+            "detected": 5,
+            "recall": 0.417
+          },
+          "glass_shatter": {
+            "support": 10,
+            "detected": 6,
+            "recall": 0.6
+          },
+          "lamp_broken": {
+            "support": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "tire_flat": {
+            "support": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "latency": {
+          "images": 65,
+          "avg_ms": 14241.3,
+          "median_ms": 13922.7,
+          "p95_ms": 17059.6,
+          "min_ms": 11879.9,
+          "max_ms": 18116.4,
+          "avg_cpu_ms": 12937.3,
+          "calls_total": {
+            "yolo11_int8": 65,
+            "yolo11_fp16": 65,
+            "cardd_seg_int8": 65
+          },
+          "calls_avg_per_image": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 1.0,
+            "cardd_seg_int8": 1.0
+          },
+          "call_rate": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 1.0,
+            "cardd_seg_int8": 1.0
+          },
+          "total_calls": 195
+        },
+        "clean_false_positive_labels": {
+          "dent": 4,
+          "glass_shatter": 1,
+          "lamp_broken": 3,
+          "scratch": 4,
+          "tire_flat": 1
+        },
+        "spatial_and_support": {
+          "fused_total": 136,
+          "multi_model_confirmed": 69,
+          "support_distribution": {
+            "1": 67,
+            "2": 36,
+            "3": 33
+          },
+          "spatial_basis_counts": {
+            "box_iou": 26,
+            "mask_in_box": 43,
+            "new": 67
+          }
+        }
+      },
+      "all113": {
+        "image_level": {
+          "tp": 72,
+          "fp": 18,
+          "tn": 12,
+          "fn": 11,
+          "damage_n": 83,
+          "clean_n": 30,
+          "precision": 0.8,
+          "recall": 0.867,
+          "f1": 0.832,
+          "false_positive_rate": 0.6,
+          "false_positive_ids": [
+            "drbimmer_F_Normal_FN_101",
+            "drbimmer_F_Normal_FN_324",
+            "ind_FN_2",
+            "ind_FN_3",
+            "ind_FN_4",
+            "ind_FN_6",
+            "ind_FN_8",
+            "ind_RN_1",
+            "ind_RN_14",
+            "ind_RN_3",
+            "ind_RN_4",
+            "ind_RN_5",
+            "ind_RN_6",
+            "stanfordcars_test_60",
+            "stanfordcars_train_0",
+            "stanfordcars_train_120",
+            "stanfordcars_train_200",
+            "wikimedia_intact_toyota_corolla_2019"
+          ],
+          "missed_damage_ids": [
+            "adqval_vehide_07012020_084629image782254",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_21102020_155937image921723",
+            "drbimmer_F_Breakage_FB_324",
+            "ind_FB_4",
+            "ind_FC_3",
+            "ind_RB_2",
+            "ind_RB_3",
+            "ind_RB_4",
+            "ind_RB_5",
+            "vehide_13012020_104110image38031"
+          ]
+        },
+        "image_level_accepted_only": {
+          "tp": 45,
+          "fp": 3,
+          "tn": 27,
+          "fn": 38,
+          "damage_n": 83,
+          "clean_n": 30,
+          "precision": 0.938,
+          "recall": 0.542,
+          "f1": 0.687,
+          "false_positive_rate": 0.1,
+          "false_positive_ids": [
+            "drbimmer_F_Normal_FN_101",
+            "drbimmer_F_Normal_FN_324",
+            "ind_RN_4"
+          ],
+          "missed_damage_ids": [
+            "adqval_vehide_07012020_084629image782254",
+            "adqval_vehide_09012020_092011image675854",
+            "adqval_vehide_09032020_140053image395818",
+            "adqval_vehide_13012020_094259image284906",
+            "adqval_vehide_13012020_145400image956698",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_18032020_090910image616044",
+            "adqval_vehide_21102020_155937image921723",
+            "adqval_vehide_29102020_083226image564897",
+            "drbimmer_F_Breakage_FB_324",
+            "drbimmer_F_Crushed_FC_28",
+            "drbimmer_R_Breakage_RB_101",
+            "drbimmer_R_Breakage_RB_235",
+            "ind_FB_4",
+            "ind_FB_5",
+            "ind_FB_7",
+            "ind_FC_1",
+            "ind_FC_3",
+            "ind_FC_4",
+            "ind_FC_5",
+            "ind_FC_6",
+            "ind_FC_7",
+            "ind_FC_8",
+            "ind_RB_2",
+            "ind_RB_3",
+            "ind_RB_4",
+            "ind_RB_5",
+            "ind_RB_6",
+            "ind_RC_2",
+            "ind_RC_5",
+            "ind_RC_7",
+            "vehide_03012020_094441image843937",
+            "vehide_03112020_091350image116821",
+            "vehide_06012020_113108image505739",
+            "vehide_11012020_145230image276137",
+            "vehide_13012020_104110image38031",
+            "vehide_22102020_095637image140253",
+            "vehide_28102020_090154image311950"
+          ]
+        },
+        "box_iou50": {
+          "rows_with_gt_boxes": 23,
+          "gt_boxes": 48,
+          "pred_boxes": 44,
+          "tp_boxes": 9,
+          "precision_at_iou50": 0.205,
+          "recall_at_iou50": 0.188,
+          "f1_at_iou50": 0.196,
+          "localization_class_agnostic": {
+            "precision": 0.273,
+            "recall": 0.25,
+            "f1": 0.261
+          },
+          "mean_matched_iou": 0.799,
+          "per_class": {
+            "dent": {
+              "gt": 11,
+              "pred": 6,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "scratch": {
+              "gt": 26,
+              "pred": 22,
+              "tp": 6,
+              "precision": 0.273,
+              "recall": 0.231,
+              "f1": 0.25
+            },
+            "crack": {
+              "gt": 7,
+              "pred": 7,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "glass_shatter": {
+              "gt": 4,
+              "pred": 3,
+              "tp": 3,
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.857
+            },
+            "lamp_broken": {
+              "gt": 0,
+              "pred": 6,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": null
+            },
+            "tire_flat": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          }
+        },
+        "class_recall_image_level": {
+          "dent": {
+            "support": 19,
+            "detected": 10,
+            "recall": 0.526
+          },
+          "scratch": {
+            "support": 19,
+            "detected": 15,
+            "recall": 0.789
+          },
+          "crack": {
+            "support": 12,
+            "detected": 5,
+            "recall": 0.417
+          },
+          "glass_shatter": {
+            "support": 10,
+            "detected": 6,
+            "recall": 0.6
+          },
+          "lamp_broken": {
+            "support": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "tire_flat": {
+            "support": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "latency": {
+          "images": 113,
+          "avg_ms": 15003.5,
+          "median_ms": 14377.4,
+          "p95_ms": 19951.4,
+          "min_ms": 11289.9,
+          "max_ms": 21588.4,
+          "avg_cpu_ms": 13030.1,
+          "calls_total": {
+            "yolo11_int8": 113,
+            "yolo11_fp16": 113,
+            "cardd_seg_int8": 113
+          },
+          "calls_avg_per_image": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 1.0,
+            "cardd_seg_int8": 1.0
+          },
+          "call_rate": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 1.0,
+            "cardd_seg_int8": 1.0
+          },
+          "total_calls": 339
+        },
+        "clean_false_positive_labels": {
+          "crack": 4,
+          "dent": 7,
+          "glass_shatter": 1,
+          "lamp_broken": 3,
+          "scratch": 12,
+          "tire_flat": 1
+        },
+        "spatial_and_support": {
+          "fused_total": 230,
+          "multi_model_confirmed": 108,
+          "support_distribution": {
+            "1": 122,
+            "2": 58,
+            "3": 50
+          },
+          "spatial_basis_counts": {
+            "box_iou": 44,
+            "mask_in_box": 64,
+            "new": 122
+          }
+        }
+      }
+    },
+    "E": {
+      "dev65": {
+        "image_level": {
+          "tp": 30,
+          "fp": 5,
+          "tn": 6,
+          "fn": 3,
+          "damage_n": 33,
+          "clean_n": 11,
+          "precision": 0.857,
+          "recall": 0.909,
+          "f1": 0.882,
+          "false_positive_rate": 0.455,
+          "false_positive_ids": [
+            "drbimmer_F_Normal_FN_101",
+            "drbimmer_F_Normal_FN_324",
+            "stanfordcars_test_60",
+            "stanfordcars_train_120",
+            "wikimedia_intact_toyota_corolla_2019"
+          ],
+          "missed_damage_ids": [
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_21102020_155937image921723",
+            "vehide_13012020_104110image38031"
+          ]
+        },
+        "image_level_accepted_only": {
+          "tp": 18,
+          "fp": 1,
+          "tn": 10,
+          "fn": 15,
+          "damage_n": 33,
+          "clean_n": 11,
+          "precision": 0.947,
+          "recall": 0.545,
+          "f1": 0.692,
+          "false_positive_rate": 0.091,
+          "false_positive_ids": [
+            "drbimmer_F_Normal_FN_324"
+          ],
+          "missed_damage_ids": [
+            "adqval_vehide_13012020_094259image284906",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_17012020_110057image668422",
+            "adqval_vehide_18032020_090910image616044",
+            "adqval_vehide_21102020_155937image921723",
+            "drbimmer_F_Crushed_FC_101",
+            "drbimmer_R_Breakage_RB_101",
+            "drbimmer_R_Breakage_RB_235",
+            "vehide_02122020_154441image977510",
+            "vehide_03012020_094441image843937",
+            "vehide_06012020_113108image505739",
+            "vehide_13012020_104110image38031",
+            "vehide_22102020_095637image140253",
+            "vehide_24102020_155258image246334",
+            "vehide_28102020_090154image311950"
+          ]
+        },
+        "box_iou50": {
+          "rows_with_gt_boxes": 14,
+          "gt_boxes": 30,
+          "pred_boxes": 32,
+          "tp_boxes": 6,
+          "precision_at_iou50": 0.188,
+          "recall_at_iou50": 0.2,
+          "f1_at_iou50": 0.194,
+          "localization_class_agnostic": {
+            "precision": 0.219,
+            "recall": 0.233,
+            "f1": 0.226
+          },
+          "mean_matched_iou": 0.806,
+          "per_class": {
+            "dent": {
+              "gt": 7,
+              "pred": 4,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "scratch": {
+              "gt": 16,
+              "pred": 18,
+              "tp": 5,
+              "precision": 0.278,
+              "recall": 0.312,
+              "f1": 0.294
+            },
+            "crack": {
+              "gt": 6,
+              "pred": 5,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "glass_shatter": {
+              "gt": 1,
+              "pred": 1,
+              "tp": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "lamp_broken": {
+              "gt": 0,
+              "pred": 4,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": null
+            },
+            "tire_flat": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          }
+        },
+        "class_recall_image_level": {
+          "dent": {
+            "support": 12,
+            "detected": 6,
+            "recall": 0.5
+          },
+          "scratch": {
+            "support": 10,
+            "detected": 8,
+            "recall": 0.8
+          },
+          "crack": {
+            "support": 8,
+            "detected": 2,
+            "recall": 0.25
+          },
+          "glass_shatter": {
+            "support": 6,
+            "detected": 3,
+            "recall": 0.5
+          },
+          "lamp_broken": {
+            "support": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "tire_flat": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          }
+        },
+        "latency": {
+          "images": 44,
+          "avg_ms": 13325.8,
+          "median_ms": 13447.8,
+          "p95_ms": 17059.6,
+          "min_ms": 5519.6,
+          "max_ms": 18116.4,
+          "avg_cpu_ms": 12058.6,
+          "calls_total": {
+            "yolo11_int8": 44,
+            "yolo11_fp16": 39,
+            "cardd_seg_int8": 39
+          },
+          "calls_avg_per_image": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 0.886,
+            "cardd_seg_int8": 0.886
+          },
+          "call_rate": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 0.886,
+            "cardd_seg_int8": 0.886
+          },
+          "total_calls": 122
+        },
+        "clean_false_positive_labels": {
+          "dent": 4,
+          "glass_shatter": 1,
+          "lamp_broken": 2,
+          "scratch": 2
+        },
+        "spatial_and_support": {
+          "fused_total": 89,
+          "multi_model_confirmed": 42,
+          "support_distribution": {
+            "1": 47,
+            "2": 24,
+            "3": 18
+          },
+          "spatial_basis_counts": {
+            "box_iou": 20,
+            "mask_in_box": 22,
+            "new": 47
+          }
+        }
+      },
+      "test65": {
+        "image_level": {
+          "tp": 16,
+          "fp": 2,
+          "tn": 1,
+          "fn": 2,
+          "damage_n": 18,
+          "clean_n": 3,
+          "precision": 0.889,
+          "recall": 0.889,
+          "f1": 0.889,
+          "false_positive_rate": 0.667,
+          "false_positive_ids": [
+            "stanfordcars_train_0",
+            "stanfordcars_train_200"
+          ],
+          "missed_damage_ids": [
+            "adqval_vehide_07012020_084629image782254",
+            "drbimmer_F_Breakage_FB_324"
+          ]
+        },
+        "image_level_accepted_only": {
+          "tp": 9,
+          "fp": 0,
+          "tn": 3,
+          "fn": 9,
+          "damage_n": 18,
+          "clean_n": 3,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.667,
+          "false_positive_rate": 0.0,
+          "false_positive_ids": [],
+          "missed_damage_ids": [
+            "adqval_vehide_07012020_084629image782254",
+            "adqval_vehide_09012020_092011image675854",
+            "adqval_vehide_09032020_140053image395818",
+            "adqval_vehide_13012020_145400image956698",
+            "adqval_vehide_29102020_083226image564897",
+            "drbimmer_F_Breakage_FB_324",
+            "drbimmer_F_Crushed_FC_28",
+            "vehide_03112020_091350image116821",
+            "vehide_11012020_145230image276137"
+          ]
+        },
+        "box_iou50": {
+          "rows_with_gt_boxes": 9,
+          "gt_boxes": 18,
+          "pred_boxes": 12,
+          "tp_boxes": 3,
+          "precision_at_iou50": 0.25,
+          "recall_at_iou50": 0.167,
+          "f1_at_iou50": 0.2,
+          "localization_class_agnostic": {
+            "precision": 0.417,
+            "recall": 0.278,
+            "f1": 0.333
+          },
+          "mean_matched_iou": 0.785,
+          "per_class": {
+            "dent": {
+              "gt": 4,
+              "pred": 2,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "scratch": {
+              "gt": 10,
+              "pred": 4,
+              "tp": 1,
+              "precision": 0.25,
+              "recall": 0.1,
+              "f1": 0.143
+            },
+            "crack": {
+              "gt": 1,
+              "pred": 2,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "glass_shatter": {
+              "gt": 3,
+              "pred": 2,
+              "tp": 2,
+              "precision": 1.0,
+              "recall": 0.667,
+              "f1": 0.8
+            },
+            "lamp_broken": {
+              "gt": 0,
+              "pred": 2,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": null
+            },
+            "tire_flat": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          }
+        },
+        "class_recall_image_level": {
+          "dent": {
+            "support": 7,
+            "detected": 4,
+            "recall": 0.571
+          },
+          "scratch": {
+            "support": 9,
+            "detected": 7,
+            "recall": 0.778
+          },
+          "crack": {
+            "support": 4,
+            "detected": 3,
+            "recall": 0.75
+          },
+          "glass_shatter": {
+            "support": 4,
+            "detected": 2,
+            "recall": 0.5
+          },
+          "lamp_broken": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          },
+          "tire_flat": {
+            "support": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "latency": {
+          "images": 21,
+          "avg_ms": 13935.6,
+          "median_ms": 14043.5,
+          "p95_ms": 16074.1,
+          "min_ms": 11879.9,
+          "max_ms": 17928.8,
+          "avg_cpu_ms": 12856.4,
+          "calls_total": {
+            "yolo11_int8": 21,
+            "yolo11_fp16": 21,
+            "cardd_seg_int8": 21
+          },
+          "calls_avg_per_image": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 1.0,
+            "cardd_seg_int8": 1.0
+          },
+          "call_rate": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 1.0,
+            "cardd_seg_int8": 1.0
+          },
+          "total_calls": 63
+        },
+        "clean_false_positive_labels": {
+          "scratch": 1,
+          "tire_flat": 1
+        },
+        "spatial_and_support": {
+          "fused_total": 43,
+          "multi_model_confirmed": 22,
+          "support_distribution": {
+            "1": 21,
+            "2": 11,
+            "3": 11
+          },
+          "spatial_basis_counts": {
+            "box_iou": 6,
+            "mask_in_box": 16,
+            "new": 21
+          }
+        }
+      },
+      "independent48": {
+        "image_level": {
+          "tp": 26,
+          "fp": 11,
+          "tn": 5,
+          "fn": 6,
+          "damage_n": 32,
+          "clean_n": 16,
+          "precision": 0.703,
+          "recall": 0.812,
+          "f1": 0.754,
+          "false_positive_rate": 0.688,
+          "false_positive_ids": [
+            "ind_FN_2",
+            "ind_FN_3",
+            "ind_FN_4",
+            "ind_FN_6",
+            "ind_FN_8",
+            "ind_RN_1",
+            "ind_RN_14",
+            "ind_RN_3",
+            "ind_RN_4",
+            "ind_RN_5",
+            "ind_RN_6"
+          ],
+          "missed_damage_ids": [
+            "ind_FB_4",
+            "ind_FC_3",
+            "ind_RB_2",
+            "ind_RB_3",
+            "ind_RB_4",
+            "ind_RB_5"
+          ]
+        },
+        "image_level_accepted_only": {
+          "tp": 13,
+          "fp": 1,
+          "tn": 15,
+          "fn": 19,
+          "damage_n": 32,
+          "clean_n": 16,
+          "precision": 0.929,
+          "recall": 0.406,
+          "f1": 0.565,
+          "false_positive_rate": 0.062,
+          "false_positive_ids": [
+            "ind_RN_4"
+          ],
+          "missed_damage_ids": [
+            "ind_FB_4",
+            "ind_FB_5",
+            "ind_FB_7",
+            "ind_FB_8",
+            "ind_FC_1",
+            "ind_FC_3",
+            "ind_FC_4",
+            "ind_FC_5",
+            "ind_FC_6",
+            "ind_FC_7",
+            "ind_FC_8",
+            "ind_RB_2",
+            "ind_RB_3",
+            "ind_RB_4",
+            "ind_RB_5",
+            "ind_RB_6",
+            "ind_RC_2",
+            "ind_RC_5",
+            "ind_RC_7"
+          ]
+        },
+        "box_iou50": {
+          "rows_with_gt_boxes": 0,
+          "gt_boxes": 0,
+          "pred_boxes": 0,
+          "tp_boxes": 0,
+          "precision_at_iou50": null,
+          "recall_at_iou50": null,
+          "f1_at_iou50": null,
+          "localization_class_agnostic": {
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "mean_matched_iou": null,
+          "per_class": {
+            "dent": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "scratch": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "crack": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "glass_shatter": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "lamp_broken": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "tire_flat": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          }
+        },
+        "class_recall_image_level": {
+          "dent": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          },
+          "scratch": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          },
+          "crack": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          },
+          "glass_shatter": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          },
+          "lamp_broken": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          },
+          "tire_flat": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          }
+        },
+        "latency": {
+          "images": 48,
+          "avg_ms": 15222.1,
+          "median_ms": 15226.9,
+          "p95_ms": 20886.0,
+          "min_ms": 5029.2,
+          "max_ms": 21588.4,
+          "avg_cpu_ms": 12484.4,
+          "calls_total": {
+            "yolo11_int8": 48,
+            "yolo11_fp16": 44,
+            "cardd_seg_int8": 44
+          },
+          "calls_avg_per_image": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 0.917,
+            "cardd_seg_int8": 0.917
+          },
+          "call_rate": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 0.917,
+            "cardd_seg_int8": 0.917
+          },
+          "total_calls": 136
+        },
+        "clean_false_positive_labels": {
+          "crack": 4,
+          "dent": 3,
+          "scratch": 8
+        },
+        "spatial_and_support": {
+          "fused_total": 92,
+          "multi_model_confirmed": 37,
+          "support_distribution": {
+            "1": 55,
+            "2": 21,
+            "3": 16
+          },
+          "spatial_basis_counts": {
+            "box_iou": 18,
+            "mask_in_box": 19,
+            "new": 55
+          }
+        }
+      },
+      "all65": {
+        "image_level": {
+          "tp": 46,
+          "fp": 7,
+          "tn": 7,
+          "fn": 5,
+          "damage_n": 51,
+          "clean_n": 14,
+          "precision": 0.868,
+          "recall": 0.902,
+          "f1": 0.885,
+          "false_positive_rate": 0.5,
+          "false_positive_ids": [
+            "drbimmer_F_Normal_FN_101",
+            "drbimmer_F_Normal_FN_324",
+            "stanfordcars_test_60",
+            "stanfordcars_train_0",
+            "stanfordcars_train_120",
+            "stanfordcars_train_200",
+            "wikimedia_intact_toyota_corolla_2019"
+          ],
+          "missed_damage_ids": [
+            "adqval_vehide_07012020_084629image782254",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_21102020_155937image921723",
+            "drbimmer_F_Breakage_FB_324",
+            "vehide_13012020_104110image38031"
+          ]
+        },
+        "image_level_accepted_only": {
+          "tp": 27,
+          "fp": 1,
+          "tn": 13,
+          "fn": 24,
+          "damage_n": 51,
+          "clean_n": 14,
+          "precision": 0.964,
+          "recall": 0.529,
+          "f1": 0.684,
+          "false_positive_rate": 0.071,
+          "false_positive_ids": [
+            "drbimmer_F_Normal_FN_324"
+          ],
+          "missed_damage_ids": [
+            "adqval_vehide_07012020_084629image782254",
+            "adqval_vehide_09012020_092011image675854",
+            "adqval_vehide_09032020_140053image395818",
+            "adqval_vehide_13012020_094259image284906",
+            "adqval_vehide_13012020_145400image956698",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_17012020_110057image668422",
+            "adqval_vehide_18032020_090910image616044",
+            "adqval_vehide_21102020_155937image921723",
+            "adqval_vehide_29102020_083226image564897",
+            "drbimmer_F_Breakage_FB_324",
+            "drbimmer_F_Crushed_FC_101",
+            "drbimmer_F_Crushed_FC_28",
+            "drbimmer_R_Breakage_RB_101",
+            "drbimmer_R_Breakage_RB_235",
+            "vehide_02122020_154441image977510",
+            "vehide_03012020_094441image843937",
+            "vehide_03112020_091350image116821",
+            "vehide_06012020_113108image505739",
+            "vehide_11012020_145230image276137",
+            "vehide_13012020_104110image38031",
+            "vehide_22102020_095637image140253",
+            "vehide_24102020_155258image246334",
+            "vehide_28102020_090154image311950"
+          ]
+        },
+        "box_iou50": {
+          "rows_with_gt_boxes": 23,
+          "gt_boxes": 48,
+          "pred_boxes": 44,
+          "tp_boxes": 9,
+          "precision_at_iou50": 0.205,
+          "recall_at_iou50": 0.188,
+          "f1_at_iou50": 0.196,
+          "localization_class_agnostic": {
+            "precision": 0.273,
+            "recall": 0.25,
+            "f1": 0.261
+          },
+          "mean_matched_iou": 0.799,
+          "per_class": {
+            "dent": {
+              "gt": 11,
+              "pred": 6,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "scratch": {
+              "gt": 26,
+              "pred": 22,
+              "tp": 6,
+              "precision": 0.273,
+              "recall": 0.231,
+              "f1": 0.25
+            },
+            "crack": {
+              "gt": 7,
+              "pred": 7,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "glass_shatter": {
+              "gt": 4,
+              "pred": 3,
+              "tp": 3,
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.857
+            },
+            "lamp_broken": {
+              "gt": 0,
+              "pred": 6,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": null
+            },
+            "tire_flat": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          }
+        },
+        "class_recall_image_level": {
+          "dent": {
+            "support": 19,
+            "detected": 10,
+            "recall": 0.526
+          },
+          "scratch": {
+            "support": 19,
+            "detected": 15,
+            "recall": 0.789
+          },
+          "crack": {
+            "support": 12,
+            "detected": 5,
+            "recall": 0.417
+          },
+          "glass_shatter": {
+            "support": 10,
+            "detected": 5,
+            "recall": 0.5
+          },
+          "lamp_broken": {
+            "support": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "tire_flat": {
+            "support": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "latency": {
+          "images": 65,
+          "avg_ms": 13522.8,
+          "median_ms": 13736.1,
+          "p95_ms": 17059.6,
+          "min_ms": 5519.6,
+          "max_ms": 18116.4,
+          "avg_cpu_ms": 12316.3,
+          "calls_total": {
+            "yolo11_int8": 65,
+            "yolo11_fp16": 60,
+            "cardd_seg_int8": 60
+          },
+          "calls_avg_per_image": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 0.923,
+            "cardd_seg_int8": 0.923
+          },
+          "call_rate": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 0.923,
+            "cardd_seg_int8": 0.923
+          },
+          "total_calls": 185
+        },
+        "clean_false_positive_labels": {
+          "dent": 4,
+          "glass_shatter": 1,
+          "lamp_broken": 2,
+          "scratch": 3,
+          "tire_flat": 1
+        },
+        "spatial_and_support": {
+          "fused_total": 132,
+          "multi_model_confirmed": 64,
+          "support_distribution": {
+            "1": 68,
+            "2": 35,
+            "3": 29
+          },
+          "spatial_basis_counts": {
+            "box_iou": 26,
+            "mask_in_box": 38,
+            "new": 68
+          }
+        }
+      },
+      "all113": {
+        "image_level": {
+          "tp": 72,
+          "fp": 18,
+          "tn": 12,
+          "fn": 11,
+          "damage_n": 83,
+          "clean_n": 30,
+          "precision": 0.8,
+          "recall": 0.867,
+          "f1": 0.832,
+          "false_positive_rate": 0.6,
+          "false_positive_ids": [
+            "drbimmer_F_Normal_FN_101",
+            "drbimmer_F_Normal_FN_324",
+            "ind_FN_2",
+            "ind_FN_3",
+            "ind_FN_4",
+            "ind_FN_6",
+            "ind_FN_8",
+            "ind_RN_1",
+            "ind_RN_14",
+            "ind_RN_3",
+            "ind_RN_4",
+            "ind_RN_5",
+            "ind_RN_6",
+            "stanfordcars_test_60",
+            "stanfordcars_train_0",
+            "stanfordcars_train_120",
+            "stanfordcars_train_200",
+            "wikimedia_intact_toyota_corolla_2019"
+          ],
+          "missed_damage_ids": [
+            "adqval_vehide_07012020_084629image782254",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_21102020_155937image921723",
+            "drbimmer_F_Breakage_FB_324",
+            "ind_FB_4",
+            "ind_FC_3",
+            "ind_RB_2",
+            "ind_RB_3",
+            "ind_RB_4",
+            "ind_RB_5",
+            "vehide_13012020_104110image38031"
+          ]
+        },
+        "image_level_accepted_only": {
+          "tp": 40,
+          "fp": 2,
+          "tn": 28,
+          "fn": 43,
+          "damage_n": 83,
+          "clean_n": 30,
+          "precision": 0.952,
+          "recall": 0.482,
+          "f1": 0.64,
+          "false_positive_rate": 0.067,
+          "false_positive_ids": [
+            "drbimmer_F_Normal_FN_324",
+            "ind_RN_4"
+          ],
+          "missed_damage_ids": [
+            "adqval_vehide_07012020_084629image782254",
+            "adqval_vehide_09012020_092011image675854",
+            "adqval_vehide_09032020_140053image395818",
+            "adqval_vehide_13012020_094259image284906",
+            "adqval_vehide_13012020_145400image956698",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_17012020_110057image668422",
+            "adqval_vehide_18032020_090910image616044",
+            "adqval_vehide_21102020_155937image921723",
+            "adqval_vehide_29102020_083226image564897",
+            "drbimmer_F_Breakage_FB_324",
+            "drbimmer_F_Crushed_FC_101",
+            "drbimmer_F_Crushed_FC_28",
+            "drbimmer_R_Breakage_RB_101",
+            "drbimmer_R_Breakage_RB_235",
+            "ind_FB_4",
+            "ind_FB_5",
+            "ind_FB_7",
+            "ind_FB_8",
+            "ind_FC_1",
+            "ind_FC_3",
+            "ind_FC_4",
+            "ind_FC_5",
+            "ind_FC_6",
+            "ind_FC_7",
+            "ind_FC_8",
+            "ind_RB_2",
+            "ind_RB_3",
+            "ind_RB_4",
+            "ind_RB_5",
+            "ind_RB_6",
+            "ind_RC_2",
+            "ind_RC_5",
+            "ind_RC_7",
+            "vehide_02122020_154441image977510",
+            "vehide_03012020_094441image843937",
+            "vehide_03112020_091350image116821",
+            "vehide_06012020_113108image505739",
+            "vehide_11012020_145230image276137",
+            "vehide_13012020_104110image38031",
+            "vehide_22102020_095637image140253",
+            "vehide_24102020_155258image246334",
+            "vehide_28102020_090154image311950"
+          ]
+        },
+        "box_iou50": {
+          "rows_with_gt_boxes": 23,
+          "gt_boxes": 48,
+          "pred_boxes": 44,
+          "tp_boxes": 9,
+          "precision_at_iou50": 0.205,
+          "recall_at_iou50": 0.188,
+          "f1_at_iou50": 0.196,
+          "localization_class_agnostic": {
+            "precision": 0.273,
+            "recall": 0.25,
+            "f1": 0.261
+          },
+          "mean_matched_iou": 0.799,
+          "per_class": {
+            "dent": {
+              "gt": 11,
+              "pred": 6,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "scratch": {
+              "gt": 26,
+              "pred": 22,
+              "tp": 6,
+              "precision": 0.273,
+              "recall": 0.231,
+              "f1": 0.25
+            },
+            "crack": {
+              "gt": 7,
+              "pred": 7,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "glass_shatter": {
+              "gt": 4,
+              "pred": 3,
+              "tp": 3,
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.857
+            },
+            "lamp_broken": {
+              "gt": 0,
+              "pred": 6,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": null
+            },
+            "tire_flat": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          }
+        },
+        "class_recall_image_level": {
+          "dent": {
+            "support": 19,
+            "detected": 10,
+            "recall": 0.526
+          },
+          "scratch": {
+            "support": 19,
+            "detected": 15,
+            "recall": 0.789
+          },
+          "crack": {
+            "support": 12,
+            "detected": 5,
+            "recall": 0.417
+          },
+          "glass_shatter": {
+            "support": 10,
+            "detected": 5,
+            "recall": 0.5
+          },
+          "lamp_broken": {
+            "support": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "tire_flat": {
+            "support": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "latency": {
+          "images": 113,
+          "avg_ms": 14244.6,
+          "median_ms": 14130.7,
+          "p95_ms": 19951.4,
+          "min_ms": 5029.2,
+          "max_ms": 21588.4,
+          "avg_cpu_ms": 12387.7,
+          "calls_total": {
+            "yolo11_int8": 113,
+            "yolo11_fp16": 104,
+            "cardd_seg_int8": 104
+          },
+          "calls_avg_per_image": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 0.92,
+            "cardd_seg_int8": 0.92
+          },
+          "call_rate": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 0.92,
+            "cardd_seg_int8": 0.92
+          },
+          "total_calls": 321
+        },
+        "clean_false_positive_labels": {
+          "crack": 4,
+          "dent": 7,
+          "glass_shatter": 1,
+          "lamp_broken": 2,
+          "scratch": 11,
+          "tire_flat": 1
+        },
+        "spatial_and_support": {
+          "fused_total": 224,
+          "multi_model_confirmed": 101,
+          "support_distribution": {
+            "1": 123,
+            "2": 56,
+            "3": 45
+          },
+          "spatial_basis_counts": {
+            "box_iou": 44,
+            "mask_in_box": 57,
+            "new": 123
+          }
+        }
+      }
+    },
+    "F": {
+      "dev65": {
+        "image_level": {
+          "tp": 29,
+          "fp": 5,
+          "tn": 6,
+          "fn": 4,
+          "damage_n": 33,
+          "clean_n": 11,
+          "precision": 0.853,
+          "recall": 0.879,
+          "f1": 0.866,
+          "false_positive_rate": 0.455,
+          "false_positive_ids": [
+            "drbimmer_F_Normal_FN_101",
+            "drbimmer_F_Normal_FN_324",
+            "stanfordcars_test_60",
+            "stanfordcars_train_120",
+            "wikimedia_intact_toyota_corolla_2019"
+          ],
+          "missed_damage_ids": [
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_21102020_155937image921723",
+            "vehide_03012020_094441image843937",
+            "vehide_13012020_104110image38031"
+          ]
+        },
+        "image_level_accepted_only": {
+          "tp": 22,
+          "fp": 2,
+          "tn": 9,
+          "fn": 11,
+          "damage_n": 33,
+          "clean_n": 11,
+          "precision": 0.917,
+          "recall": 0.667,
+          "f1": 0.772,
+          "false_positive_rate": 0.182,
+          "false_positive_ids": [
+            "drbimmer_F_Normal_FN_101",
+            "drbimmer_F_Normal_FN_324"
+          ],
+          "missed_damage_ids": [
+            "adqval_vehide_02012020_141737image209389",
+            "adqval_vehide_13012020_094259image284906",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_18032020_090910image616044",
+            "adqval_vehide_21102020_155937image921723",
+            "adqval_vehide_8951_8_36_25_0210AE3A",
+            "drbimmer_R_Breakage_RB_101",
+            "drbimmer_R_Breakage_RB_235",
+            "vehide_03012020_094441image843937",
+            "vehide_06012020_113108image505739",
+            "vehide_13012020_104110image38031"
+          ]
+        },
+        "box_iou50": {
+          "rows_with_gt_boxes": 14,
+          "gt_boxes": 30,
+          "pred_boxes": 28,
+          "tp_boxes": 6,
+          "precision_at_iou50": 0.214,
+          "recall_at_iou50": 0.2,
+          "f1_at_iou50": 0.207,
+          "localization_class_agnostic": {
+            "precision": 0.214,
+            "recall": 0.2,
+            "f1": 0.207
+          },
+          "mean_matched_iou": 0.806,
+          "per_class": {
+            "dent": {
+              "gt": 7,
+              "pred": 1,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "scratch": {
+              "gt": 16,
+              "pred": 18,
+              "tp": 5,
+              "precision": 0.278,
+              "recall": 0.312,
+              "f1": 0.294
+            },
+            "crack": {
+              "gt": 6,
+              "pred": 4,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "glass_shatter": {
+              "gt": 1,
+              "pred": 1,
+              "tp": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "lamp_broken": {
+              "gt": 0,
+              "pred": 4,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": null
+            },
+            "tire_flat": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          }
+        },
+        "class_recall_image_level": {
+          "dent": {
+            "support": 12,
+            "detected": 3,
+            "recall": 0.25
+          },
+          "scratch": {
+            "support": 10,
+            "detected": 7,
+            "recall": 0.7
+          },
+          "crack": {
+            "support": 8,
+            "detected": 1,
+            "recall": 0.125
+          },
+          "glass_shatter": {
+            "support": 6,
+            "detected": 3,
+            "recall": 0.5
+          },
+          "lamp_broken": {
+            "support": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "tire_flat": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          }
+        },
+        "latency": {
+          "images": 44,
+          "avg_ms": 14387.1,
+          "median_ms": 13901.4,
+          "p95_ms": 17059.6,
+          "min_ms": 12076.1,
+          "max_ms": 18116.4,
+          "avg_cpu_ms": 12975.9,
+          "calls_total": {
+            "yolo11_int8": 44,
+            "yolo11_fp16": 44,
+            "cardd_seg_int8": 44
+          },
+          "calls_avg_per_image": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 1.0,
+            "cardd_seg_int8": 1.0
+          },
+          "call_rate": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 1.0,
+            "cardd_seg_int8": 1.0
+          },
+          "total_calls": 132
+        },
+        "clean_false_positive_labels": {
+          "dent": 4,
+          "glass_shatter": 1,
+          "lamp_broken": 3,
+          "scratch": 3
+        },
+        "spatial_and_support": {
+          "fused_total": 82,
+          "multi_model_confirmed": 50,
+          "support_distribution": {
+            "1": 32,
+            "2": 28,
+            "3": 22
+          },
+          "spatial_basis_counts": {
+            "wbf_iou>=0.55": 82
+          }
+        }
+      },
+      "test65": {
+        "image_level": {
+          "tp": 16,
+          "fp": 2,
+          "tn": 1,
+          "fn": 2,
+          "damage_n": 18,
+          "clean_n": 3,
+          "precision": 0.889,
+          "recall": 0.889,
+          "f1": 0.889,
+          "false_positive_rate": 0.667,
+          "false_positive_ids": [
+            "stanfordcars_train_0",
+            "stanfordcars_train_200"
+          ],
+          "missed_damage_ids": [
+            "adqval_vehide_07012020_084629image782254",
+            "drbimmer_F_Breakage_FB_324"
+          ]
+        },
+        "image_level_accepted_only": {
+          "tp": 10,
+          "fp": 0,
+          "tn": 3,
+          "fn": 8,
+          "damage_n": 18,
+          "clean_n": 3,
+          "precision": 1.0,
+          "recall": 0.556,
+          "f1": 0.714,
+          "false_positive_rate": 0.0,
+          "false_positive_ids": [],
+          "missed_damage_ids": [
+            "adqval_vehide_07012020_084629image782254",
+            "adqval_vehide_09012020_092011image675854",
+            "adqval_vehide_09032020_140053image395818",
+            "adqval_vehide_29102020_083226image564897",
+            "drbimmer_F_Breakage_FB_324",
+            "drbimmer_F_Crushed_FC_28",
+            "vehide_03112020_091350image116821",
+            "vehide_11012020_145230image276137"
+          ]
+        },
+        "box_iou50": {
+          "rows_with_gt_boxes": 9,
+          "gt_boxes": 18,
+          "pred_boxes": 11,
+          "tp_boxes": 3,
+          "precision_at_iou50": 0.273,
+          "recall_at_iou50": 0.167,
+          "f1_at_iou50": 0.207,
+          "localization_class_agnostic": {
+            "precision": 0.455,
+            "recall": 0.278,
+            "f1": 0.345
+          },
+          "mean_matched_iou": 0.785,
+          "per_class": {
+            "dent": {
+              "gt": 4,
+              "pred": 2,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "scratch": {
+              "gt": 10,
+              "pred": 4,
+              "tp": 1,
+              "precision": 0.25,
+              "recall": 0.1,
+              "f1": 0.143
+            },
+            "crack": {
+              "gt": 1,
+              "pred": 1,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "glass_shatter": {
+              "gt": 3,
+              "pred": 2,
+              "tp": 2,
+              "precision": 1.0,
+              "recall": 0.667,
+              "f1": 0.8
+            },
+            "lamp_broken": {
+              "gt": 0,
+              "pred": 2,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": null
+            },
+            "tire_flat": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          }
+        },
+        "class_recall_image_level": {
+          "dent": {
+            "support": 7,
+            "detected": 4,
+            "recall": 0.571
+          },
+          "scratch": {
+            "support": 9,
+            "detected": 7,
+            "recall": 0.778
+          },
+          "crack": {
+            "support": 4,
+            "detected": 2,
+            "recall": 0.5
+          },
+          "glass_shatter": {
+            "support": 4,
+            "detected": 2,
+            "recall": 0.5
+          },
+          "lamp_broken": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          },
+          "tire_flat": {
+            "support": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "latency": {
+          "images": 21,
+          "avg_ms": 13935.6,
+          "median_ms": 14043.5,
+          "p95_ms": 16074.1,
+          "min_ms": 11879.9,
+          "max_ms": 17928.8,
+          "avg_cpu_ms": 12856.4,
+          "calls_total": {
+            "yolo11_int8": 21,
+            "yolo11_fp16": 21,
+            "cardd_seg_int8": 21
+          },
+          "calls_avg_per_image": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 1.0,
+            "cardd_seg_int8": 1.0
+          },
+          "call_rate": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 1.0,
+            "cardd_seg_int8": 1.0
+          },
+          "total_calls": 63
+        },
+        "clean_false_positive_labels": {
+          "scratch": 1,
+          "tire_flat": 1
+        },
+        "spatial_and_support": {
+          "fused_total": 39,
+          "multi_model_confirmed": 23,
+          "support_distribution": {
+            "1": 16,
+            "2": 12,
+            "3": 11
+          },
+          "spatial_basis_counts": {
+            "wbf_iou>=0.55": 39
+          }
+        }
+      },
+      "independent48": {
+        "image_level": {
+          "tp": 25,
+          "fp": 9,
+          "tn": 7,
+          "fn": 7,
+          "damage_n": 32,
+          "clean_n": 16,
+          "precision": 0.735,
+          "recall": 0.781,
+          "f1": 0.758,
+          "false_positive_rate": 0.562,
+          "false_positive_ids": [
+            "ind_FN_2",
+            "ind_FN_4",
+            "ind_FN_8",
+            "ind_RN_1",
+            "ind_RN_14",
+            "ind_RN_3",
+            "ind_RN_4",
+            "ind_RN_5",
+            "ind_RN_6"
+          ],
+          "missed_damage_ids": [
+            "ind_FB_4",
+            "ind_FC_3",
+            "ind_FC_8",
+            "ind_RB_2",
+            "ind_RB_3",
+            "ind_RB_4",
+            "ind_RB_5"
+          ]
+        },
+        "image_level_accepted_only": {
+          "tp": 15,
+          "fp": 0,
+          "tn": 16,
+          "fn": 17,
+          "damage_n": 32,
+          "clean_n": 16,
+          "precision": 1.0,
+          "recall": 0.469,
+          "f1": 0.638,
+          "false_positive_rate": 0.0,
+          "false_positive_ids": [],
+          "missed_damage_ids": [
+            "ind_FB_4",
+            "ind_FB_5",
+            "ind_FB_7",
+            "ind_FC_1",
+            "ind_FC_3",
+            "ind_FC_4",
+            "ind_FC_5",
+            "ind_FC_6",
+            "ind_FC_7",
+            "ind_FC_8",
+            "ind_RB_2",
+            "ind_RB_3",
+            "ind_RB_4",
+            "ind_RB_5",
+            "ind_RC_2",
+            "ind_RC_5",
+            "ind_RC_7"
+          ]
+        },
+        "box_iou50": {
+          "rows_with_gt_boxes": 0,
+          "gt_boxes": 0,
+          "pred_boxes": 0,
+          "tp_boxes": 0,
+          "precision_at_iou50": null,
+          "recall_at_iou50": null,
+          "f1_at_iou50": null,
+          "localization_class_agnostic": {
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "mean_matched_iou": null,
+          "per_class": {
+            "dent": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "scratch": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "crack": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "glass_shatter": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "lamp_broken": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "tire_flat": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          }
+        },
+        "class_recall_image_level": {
+          "dent": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          },
+          "scratch": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          },
+          "crack": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          },
+          "glass_shatter": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          },
+          "lamp_broken": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          },
+          "tire_flat": {
+            "support": 0,
+            "detected": 0,
+            "recall": null
+          }
+        },
+        "latency": {
+          "images": 48,
+          "avg_ms": 16035.8,
+          "median_ms": 15482.7,
+          "p95_ms": 20886.0,
+          "min_ms": 11289.9,
+          "max_ms": 21588.4,
+          "avg_cpu_ms": 13155.9,
+          "calls_total": {
+            "yolo11_int8": 48,
+            "yolo11_fp16": 48,
+            "cardd_seg_int8": 48
+          },
+          "calls_avg_per_image": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 1.0,
+            "cardd_seg_int8": 1.0
+          },
+          "call_rate": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 1.0,
+            "cardd_seg_int8": 1.0
+          },
+          "total_calls": 144
+        },
+        "clean_false_positive_labels": {
+          "crack": 4,
+          "dent": 1,
+          "scratch": 7
+        },
+        "spatial_and_support": {
+          "fused_total": 79,
+          "multi_model_confirmed": 38,
+          "support_distribution": {
+            "1": 41,
+            "2": 21,
+            "3": 17
+          },
+          "spatial_basis_counts": {
+            "wbf_iou>=0.55": 79
+          }
+        }
+      },
+      "all65": {
+        "image_level": {
+          "tp": 45,
+          "fp": 7,
+          "tn": 7,
+          "fn": 6,
+          "damage_n": 51,
+          "clean_n": 14,
+          "precision": 0.865,
+          "recall": 0.882,
+          "f1": 0.874,
+          "false_positive_rate": 0.5,
+          "false_positive_ids": [
+            "drbimmer_F_Normal_FN_101",
+            "drbimmer_F_Normal_FN_324",
+            "stanfordcars_test_60",
+            "stanfordcars_train_0",
+            "stanfordcars_train_120",
+            "stanfordcars_train_200",
+            "wikimedia_intact_toyota_corolla_2019"
+          ],
+          "missed_damage_ids": [
+            "adqval_vehide_07012020_084629image782254",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_21102020_155937image921723",
+            "drbimmer_F_Breakage_FB_324",
+            "vehide_03012020_094441image843937",
+            "vehide_13012020_104110image38031"
+          ]
+        },
+        "image_level_accepted_only": {
+          "tp": 32,
+          "fp": 2,
+          "tn": 12,
+          "fn": 19,
+          "damage_n": 51,
+          "clean_n": 14,
+          "precision": 0.941,
+          "recall": 0.627,
+          "f1": 0.753,
+          "false_positive_rate": 0.143,
+          "false_positive_ids": [
+            "drbimmer_F_Normal_FN_101",
+            "drbimmer_F_Normal_FN_324"
+          ],
+          "missed_damage_ids": [
+            "adqval_vehide_02012020_141737image209389",
+            "adqval_vehide_07012020_084629image782254",
+            "adqval_vehide_09012020_092011image675854",
+            "adqval_vehide_09032020_140053image395818",
+            "adqval_vehide_13012020_094259image284906",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_18032020_090910image616044",
+            "adqval_vehide_21102020_155937image921723",
+            "adqval_vehide_29102020_083226image564897",
+            "adqval_vehide_8951_8_36_25_0210AE3A",
+            "drbimmer_F_Breakage_FB_324",
+            "drbimmer_F_Crushed_FC_28",
+            "drbimmer_R_Breakage_RB_101",
+            "drbimmer_R_Breakage_RB_235",
+            "vehide_03012020_094441image843937",
+            "vehide_03112020_091350image116821",
+            "vehide_06012020_113108image505739",
+            "vehide_11012020_145230image276137",
+            "vehide_13012020_104110image38031"
+          ]
+        },
+        "box_iou50": {
+          "rows_with_gt_boxes": 23,
+          "gt_boxes": 48,
+          "pred_boxes": 39,
+          "tp_boxes": 9,
+          "precision_at_iou50": 0.231,
+          "recall_at_iou50": 0.188,
+          "f1_at_iou50": 0.207,
+          "localization_class_agnostic": {
+            "precision": 0.282,
+            "recall": 0.229,
+            "f1": 0.253
+          },
+          "mean_matched_iou": 0.799,
+          "per_class": {
+            "dent": {
+              "gt": 11,
+              "pred": 3,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "scratch": {
+              "gt": 26,
+              "pred": 22,
+              "tp": 6,
+              "precision": 0.273,
+              "recall": 0.231,
+              "f1": 0.25
+            },
+            "crack": {
+              "gt": 7,
+              "pred": 5,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "glass_shatter": {
+              "gt": 4,
+              "pred": 3,
+              "tp": 3,
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.857
+            },
+            "lamp_broken": {
+              "gt": 0,
+              "pred": 6,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": null
+            },
+            "tire_flat": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          }
+        },
+        "class_recall_image_level": {
+          "dent": {
+            "support": 19,
+            "detected": 7,
+            "recall": 0.368
+          },
+          "scratch": {
+            "support": 19,
+            "detected": 14,
+            "recall": 0.737
+          },
+          "crack": {
+            "support": 12,
+            "detected": 3,
+            "recall": 0.25
+          },
+          "glass_shatter": {
+            "support": 10,
+            "detected": 5,
+            "recall": 0.5
+          },
+          "lamp_broken": {
+            "support": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "tire_flat": {
+            "support": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "latency": {
+          "images": 65,
+          "avg_ms": 14241.3,
+          "median_ms": 13922.7,
+          "p95_ms": 17059.6,
+          "min_ms": 11879.9,
+          "max_ms": 18116.4,
+          "avg_cpu_ms": 12937.3,
+          "calls_total": {
+            "yolo11_int8": 65,
+            "yolo11_fp16": 65,
+            "cardd_seg_int8": 65
+          },
+          "calls_avg_per_image": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 1.0,
+            "cardd_seg_int8": 1.0
+          },
+          "call_rate": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 1.0,
+            "cardd_seg_int8": 1.0
+          },
+          "total_calls": 195
+        },
+        "clean_false_positive_labels": {
+          "dent": 4,
+          "glass_shatter": 1,
+          "lamp_broken": 3,
+          "scratch": 4,
+          "tire_flat": 1
+        },
+        "spatial_and_support": {
+          "fused_total": 121,
+          "multi_model_confirmed": 73,
+          "support_distribution": {
+            "1": 48,
+            "2": 40,
+            "3": 33
+          },
+          "spatial_basis_counts": {
+            "wbf_iou>=0.55": 121
+          }
+        }
+      },
+      "all113": {
+        "image_level": {
+          "tp": 70,
+          "fp": 16,
+          "tn": 14,
+          "fn": 13,
+          "damage_n": 83,
+          "clean_n": 30,
+          "precision": 0.814,
+          "recall": 0.843,
+          "f1": 0.828,
+          "false_positive_rate": 0.533,
+          "false_positive_ids": [
+            "drbimmer_F_Normal_FN_101",
+            "drbimmer_F_Normal_FN_324",
+            "ind_FN_2",
+            "ind_FN_4",
+            "ind_FN_8",
+            "ind_RN_1",
+            "ind_RN_14",
+            "ind_RN_3",
+            "ind_RN_4",
+            "ind_RN_5",
+            "ind_RN_6",
+            "stanfordcars_test_60",
+            "stanfordcars_train_0",
+            "stanfordcars_train_120",
+            "stanfordcars_train_200",
+            "wikimedia_intact_toyota_corolla_2019"
+          ],
+          "missed_damage_ids": [
+            "adqval_vehide_07012020_084629image782254",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_21102020_155937image921723",
+            "drbimmer_F_Breakage_FB_324",
+            "ind_FB_4",
+            "ind_FC_3",
+            "ind_FC_8",
+            "ind_RB_2",
+            "ind_RB_3",
+            "ind_RB_4",
+            "ind_RB_5",
+            "vehide_03012020_094441image843937",
+            "vehide_13012020_104110image38031"
+          ]
+        },
+        "image_level_accepted_only": {
+          "tp": 47,
+          "fp": 2,
+          "tn": 28,
+          "fn": 36,
+          "damage_n": 83,
+          "clean_n": 30,
+          "precision": 0.959,
+          "recall": 0.566,
+          "f1": 0.712,
+          "false_positive_rate": 0.067,
+          "false_positive_ids": [
+            "drbimmer_F_Normal_FN_101",
+            "drbimmer_F_Normal_FN_324"
+          ],
+          "missed_damage_ids": [
+            "adqval_vehide_02012020_141737image209389",
+            "adqval_vehide_07012020_084629image782254",
+            "adqval_vehide_09012020_092011image675854",
+            "adqval_vehide_09032020_140053image395818",
+            "adqval_vehide_13012020_094259image284906",
+            "adqval_vehide_16112020_100414image218819",
+            "adqval_vehide_18032020_090910image616044",
+            "adqval_vehide_21102020_155937image921723",
+            "adqval_vehide_29102020_083226image564897",
+            "adqval_vehide_8951_8_36_25_0210AE3A",
+            "drbimmer_F_Breakage_FB_324",
+            "drbimmer_F_Crushed_FC_28",
+            "drbimmer_R_Breakage_RB_101",
+            "drbimmer_R_Breakage_RB_235",
+            "ind_FB_4",
+            "ind_FB_5",
+            "ind_FB_7",
+            "ind_FC_1",
+            "ind_FC_3",
+            "ind_FC_4",
+            "ind_FC_5",
+            "ind_FC_6",
+            "ind_FC_7",
+            "ind_FC_8",
+            "ind_RB_2",
+            "ind_RB_3",
+            "ind_RB_4",
+            "ind_RB_5",
+            "ind_RC_2",
+            "ind_RC_5",
+            "ind_RC_7",
+            "vehide_03012020_094441image843937",
+            "vehide_03112020_091350image116821",
+            "vehide_06012020_113108image505739",
+            "vehide_11012020_145230image276137",
+            "vehide_13012020_104110image38031"
+          ]
+        },
+        "box_iou50": {
+          "rows_with_gt_boxes": 23,
+          "gt_boxes": 48,
+          "pred_boxes": 39,
+          "tp_boxes": 9,
+          "precision_at_iou50": 0.231,
+          "recall_at_iou50": 0.188,
+          "f1_at_iou50": 0.207,
+          "localization_class_agnostic": {
+            "precision": 0.282,
+            "recall": 0.229,
+            "f1": 0.253
+          },
+          "mean_matched_iou": 0.799,
+          "per_class": {
+            "dent": {
+              "gt": 11,
+              "pred": 3,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "scratch": {
+              "gt": 26,
+              "pred": 22,
+              "tp": 6,
+              "precision": 0.273,
+              "recall": 0.231,
+              "f1": 0.25
+            },
+            "crack": {
+              "gt": 7,
+              "pred": 5,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": null
+            },
+            "glass_shatter": {
+              "gt": 4,
+              "pred": 3,
+              "tp": 3,
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.857
+            },
+            "lamp_broken": {
+              "gt": 0,
+              "pred": 6,
+              "tp": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": null
+            },
+            "tire_flat": {
+              "gt": 0,
+              "pred": 0,
+              "tp": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          }
+        },
+        "class_recall_image_level": {
+          "dent": {
+            "support": 19,
+            "detected": 7,
+            "recall": 0.368
+          },
+          "scratch": {
+            "support": 19,
+            "detected": 14,
+            "recall": 0.737
+          },
+          "crack": {
+            "support": 12,
+            "detected": 3,
+            "recall": 0.25
+          },
+          "glass_shatter": {
+            "support": 10,
+            "detected": 5,
+            "recall": 0.5
+          },
+          "lamp_broken": {
+            "support": 3,
+            "detected": 3,
+            "recall": 1.0
+          },
+          "tire_flat": {
+            "support": 2,
+            "detected": 2,
+            "recall": 1.0
+          }
+        },
+        "latency": {
+          "images": 113,
+          "avg_ms": 15003.5,
+          "median_ms": 14377.4,
+          "p95_ms": 19951.4,
+          "min_ms": 11289.9,
+          "max_ms": 21588.4,
+          "avg_cpu_ms": 13030.1,
+          "calls_total": {
+            "yolo11_int8": 113,
+            "yolo11_fp16": 113,
+            "cardd_seg_int8": 113
+          },
+          "calls_avg_per_image": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 1.0,
+            "cardd_seg_int8": 1.0
+          },
+          "call_rate": {
+            "yolo11_int8": 1.0,
+            "yolo11_fp16": 1.0,
+            "cardd_seg_int8": 1.0
+          },
+          "total_calls": 339
+        },
+        "clean_false_positive_labels": {
+          "crack": 4,
+          "dent": 5,
+          "glass_shatter": 1,
+          "lamp_broken": 3,
+          "scratch": 11,
+          "tire_flat": 1
+        },
+        "spatial_and_support": {
+          "fused_total": 200,
+          "multi_model_confirmed": 111,
+          "support_distribution": {
+            "1": 89,
+            "2": 61,
+            "3": 50
+          },
+          "spatial_basis_counts": {
+            "wbf_iou>=0.55": 200
+          }
+        }
+      }
+    }
+  },
+  "complementarity_65": {
+    "dent": {
+      "support_images": 19,
+      "model_detected": {
+        "yolo11_int8": 4,
+        "yolo11_fp16": 8,
+        "cardd_seg_int8": 7
+      },
+      "model_recall": {
+        "yolo11_int8": 0.211,
+        "yolo11_fp16": 0.421,
+        "cardd_seg_int8": 0.368
+      },
+      "union_detected": 12,
+      "union_recall": 0.632,
+      "unique_only": {
+        "yolo11_int8": 0,
+        "yolo11_fp16": 5,
+        "cardd_seg_int8": 3
+      },
+      "hit_patterns": {
+        "cardd_seg_int8": 3,
+        "none": 7,
+        "yolo11_fp16": 5,
+        "yolo11_int8+cardd_seg_int8": 1,
+        "yolo11_int8+yolo11_fp16+cardd_seg_int8": 3
+      }
+    },
+    "scratch": {
+      "support_images": 19,
+      "model_detected": {
+        "yolo11_int8": 16,
+        "yolo11_fp16": 12,
+        "cardd_seg_int8": 11
+      },
+      "model_recall": {
+        "yolo11_int8": 0.842,
+        "yolo11_fp16": 0.632,
+        "cardd_seg_int8": 0.579
+      },
+      "union_detected": 18,
+      "union_recall": 0.947,
+      "unique_only": {
+        "yolo11_int8": 3,
+        "yolo11_fp16": 0,
+        "cardd_seg_int8": 2
+      },
+      "hit_patterns": {
+        "cardd_seg_int8": 2,
+        "none": 1,
+        "yolo11_int8": 3,
+        "yolo11_int8+cardd_seg_int8": 1,
+        "yolo11_int8+yolo11_fp16": 4,
+        "yolo11_int8+yolo11_fp16+cardd_seg_int8": 8
+      }
+    },
+    "crack": {
+      "support_images": 12,
+      "model_detected": {
+        "yolo11_int8": 3,
+        "yolo11_fp16": 5,
+        "cardd_seg_int8": 4
+      },
+      "model_recall": {
+        "yolo11_int8": 0.25,
+        "yolo11_fp16": 0.417,
+        "cardd_seg_int8": 0.333
+      },
+      "union_detected": 8,
+      "union_recall": 0.667,
+      "unique_only": {
+        "yolo11_int8": 1,
+        "yolo11_fp16": 1,
+        "cardd_seg_int8": 2
+      },
+      "hit_patterns": {
+        "cardd_seg_int8": 2,
+        "none": 4,
+        "yolo11_fp16": 1,
+        "yolo11_fp16+cardd_seg_int8": 2,
+        "yolo11_int8": 1,
+        "yolo11_int8+yolo11_fp16": 2
+      }
+    },
+    "glass_shatter": {
+      "support_images": 10,
+      "model_detected": {
+        "yolo11_int8": 4,
+        "yolo11_fp16": 5,
+        "cardd_seg_int8": 5
+      },
+      "model_recall": {
+        "yolo11_int8": 0.4,
+        "yolo11_fp16": 0.5,
+        "cardd_seg_int8": 0.5
+      },
+      "union_detected": 6,
+      "union_recall": 0.6,
+      "unique_only": {
+        "yolo11_int8": 0,
+        "yolo11_fp16": 1,
+        "cardd_seg_int8": 1
+      },
+      "hit_patterns": {
+        "cardd_seg_int8": 1,
+        "none": 4,
+        "yolo11_fp16": 1,
+        "yolo11_int8+yolo11_fp16+cardd_seg_int8": 4
+      }
+    },
+    "lamp_broken": {
+      "support_images": 3,
+      "model_detected": {
+        "yolo11_int8": 3,
+        "yolo11_fp16": 3,
+        "cardd_seg_int8": 1
+      },
+      "model_recall": {
+        "yolo11_int8": 1.0,
+        "yolo11_fp16": 1.0,
+        "cardd_seg_int8": 0.333
+      },
+      "union_detected": 3,
+      "union_recall": 1.0,
+      "unique_only": {
+        "yolo11_int8": 0,
+        "yolo11_fp16": 0,
+        "cardd_seg_int8": 0
+      },
+      "hit_patterns": {
+        "yolo11_int8+yolo11_fp16": 2,
+        "yolo11_int8+yolo11_fp16+cardd_seg_int8": 1
+      }
+    },
+    "tire_flat": {
+      "support_images": 2,
+      "model_detected": {
+        "yolo11_int8": 2,
+        "yolo11_fp16": 2,
+        "cardd_seg_int8": 2
+      },
+      "model_recall": {
+        "yolo11_int8": 1.0,
+        "yolo11_fp16": 1.0,
+        "cardd_seg_int8": 1.0
+      },
+      "union_detected": 2,
+      "union_recall": 1.0,
+      "unique_only": {
+        "yolo11_int8": 0,
+        "yolo11_fp16": 0,
+        "cardd_seg_int8": 0
+      },
+      "hit_patterns": {
+        "yolo11_int8+yolo11_fp16+cardd_seg_int8": 2
+      }
+    }
+  }
+}

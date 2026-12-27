@@ -1,0 +1,108 @@
+{
+  "ok": true,
+  "provider": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "model_returned": "gemini-3.5-flash-lite",
+  "mode": "C",
+  "latency_ms": 1969.0,
+  "attempts": 1,
+  "error_kind": null,
+  "error": null,
+  "valid_json": true,
+  "valid_schema": true,
+  "usage": {
+    "prompt_tokens": 2435,
+    "completion_tokens": 422,
+    "total_tokens": 2857
+  },
+  "warnings": [],
+  "is_mock": false,
+  "images_count": 1,
+  "parsed": {
+    "schema_version": "p07.vision.v1",
+    "image_quality": "good",
+    "photo_sufficient": true,
+    "insufficiency_reasons": [],
+    "additional_views_recommended": true,
+    "recommended_views": [
+      "wider view of the rear of the vehicle"
+    ],
+    "vehicle_view": "rear",
+    "visible_parts": [
+      {
+        "part_name": "rear light",
+        "visibility": "clear",
+        "evidence": "Clearly visible red and white taillight assemblies on the rear of the vehicle."
+      },
+      {
+        "part_name": "rear bumper",
+        "visibility": "partial",
+        "evidence": "Lower section of the rear bumper is visible below the lights and tailgate."
+      },
+      {
+        "part_name": "tailgate",
+        "visibility": "partial",
+        "evidence": "Portions of the tailgate surrounding the taillights are visible."
+      }
+    ],
+    "damage_present": "no",
+    "damages": [],
+    "artifacts": [
+      {
+        "kind": "other",
+        "location": "written text directly on the taillight lenses",
+        "affects_interpretation": true
+      },
+      {
+        "kind": "glare",
+        "location": "reflections on the upper portion of the right taillight and body panel",
+        "affects_interpretation": false
+      }
+    ],
+    "uncertainty_level": "low",
+    "uncertainty_reasons": [],
+    "limitations": [
+      "Cannot see the entire rear end of the vehicle due to close-up framing."
+    ],
+    "notes": [
+      "White markings written on the taillights appear to be annotations or markers, not structural damage."
+    ]
+  },
+  "raw_text": "{\n  \"schema_version\": \"1.0\",\n  \"image_quality\": \"good\",\n  \"photo_sufficient\": true,\n  \"insufficiency_reasons\": [],\n  \"additional_views_recommended\": true,\n  \"recommended_views\": [\n    \"wider view of the rear of the vehicle\"\n  ],\n  \"vehicle_view\": \"rear\",\n  \"visible_parts\": [\n    {\n      \"part_name\": \"rear light\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Clearly visible red and white taillight assemblies on the rear of the vehicle.\"\n    },\n    {\n      \"part_name\": \"rear bumper\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Lower section of the rear bumper is visible below the lights and tailgate.\"\n    },\n    {\n      \"part_name\": \"tailgate\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Portions of the tailgate surrounding the taillights are visible.\"\n    }\n  ],\n  \"damage_present\": \"no\",\n  \"damages\": [],\n  \"artifacts\": [\n    {\n      \"kind\": \"other\",\n      \"location\": \"written text directly on the taillight lenses\",\n      \"affects_interpretation\": true\n    },\n    {\n      \"kind\": \"glare\",\n      \"location\": \"reflections on the upper portion of the right taillight and body panel\",\n      \"affects_interpretation\": false\n    }\n  ],\n  \"uncertainty_level\": \"low\",\n  \"uncertainty_reasons\": [],\n  \"limitations\": [\n    \"Cannot see the entire rear end of the vehicle due to close-up framing.\"\n  ],\n  \"notes\": [\n    \"White markings written on the taillights appear to be annotations or markers, not structural damage.\"\n  ]\n}",
+  "cache_meta": {
+    "version": "p071.cache.v1",
+    "key_hash": "13bb671a4d3c0943ce32",
+    "material": "{\"image_id\": \"adqval_vehide_02012020_103156image673083\", \"images_sha256\": \"e530497cbe7e5492d98136b6cb74a39feba246cf67f7ba80d5dc4d3238782227\", \"mode\": \"C\", \"model_id\": \"gemini-3.5-flash-lite\", \"prompt_sha256\": \"167eaa8d9297d4efc8681fc5e0ab8cef2176e48d4b94b771cf5c51777a7c83ac\", \"provider\": \"gemini\", \"response_model\": \"VisionAnalysis\", \"schema_sha256\": \"1602607f75dc99a1f5089b1e28c8406bd15ada605dae69bce0358ed0e0f83ba6\", \"version\": \"p071.cache.v1\"}",
+    "cached_utc": "2026-12-26T20:53:02.259031+00:00",
+    "image_id": "adqval_vehide_02012020_103156image673083",
+    "mode": "C",
+    "model_id": "gemini-3.5-flash-lite",
+    "response_model": "VisionAnalysis"
+  },
+  "accounting_delta": {
+    "attempts": 1.0,
+    "successful_calls": 1.0,
+    "failed_calls": 0.0,
+    "failed_attempts": 0.0,
+    "retries": 0.0,
+    "rate_limit_waits": 0.0,
+    "rate_limit_wait_seconds": 0.0,
+    "backoff_waits": 0.0,
+    "backoff_seconds": 0.0,
+    "json_parsed_responses": 1.0,
+    "invalid_json_responses": 0.0,
+    "schema_valid_responses": 1.0,
+    "schema_validation_failures": 0.0,
+    "usage_reported_responses": 1.0,
+    "prompt_tokens": 2435.0,
+    "completion_tokens": 422.0,
+    "total_tokens": 2857.0,
+    "images_sent": 1.0,
+    "image_bytes_sent": 49065.0,
+    "total_call_latency_ms": 1969.0,
+    "errors": {},
+    "returned_models": {
+      "gemini-3.5-flash-lite": 1
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "ok": true,
+  "provider": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "model_returned": "gemini-3.5-flash-lite",
+  "mode": "C",
+  "latency_ms": 14843.0,
+  "attempts": 1,
+  "error_kind": null,
+  "error": null,
+  "valid_json": true,
+  "valid_schema": true,
+  "usage": {
+    "prompt_tokens": 3122,
+    "completion_tokens": 641,
+    "total_tokens": 3763
+  },
+  "warnings": [],
+  "is_mock": false,
+  "images_count": 1,
+  "parsed": {
+    "schema_version": "p07.vision.v1",
+    "image_quality": "good",
+    "photo_sufficient": true,
+    "insufficiency_reasons": [],
+    "additional_views_recommended": true,
+    "recommended_views": [
+      "close-up of rear bumper damage",
+      "side profile view"
+    ],
+    "vehicle_view": "rear_three_quarter",
+    "visible_parts": [
+      {
+        "part_name": "rear bumper",
+        "visibility": "clear",
+        "evidence": "Clearly visible across the lower rear section of the white car."
+      },
+      {
+        "part_name": "trunk",
+        "visibility": "clear",
+        "evidence": "Rear trunk lid with visible Kia badge and license plate area."
+      },
+      {
+        "part_name": "rear glass",
+        "visibility": "clear",
+        "evidence": "Back window glass above the trunk lid."
+      },
+      {
+        "part_name": "right rear light",
+        "visibility": "clear",
+        "evidence": "Tail light assembly on the right side of the rear."
+      },
+      {
+        "part_name": "rear left door",
+        "visibility": "clear",
+        "evidence": "Side door visible along the right side of the vehicle in the image."
+      },
+      {
+        "part_name": "front left door",
+        "visibility": "clear",
+        "evidence": "Front side door visible further up the right side of the vehicle."
+      },
+      {
+        "part_name": "wheel",
+        "visibility": "clear",
+        "evidence": "Rear wheel with alloy rim visible on the right side."
+      }
+    ],
+    "damage_present": "yes",
+    "damages": [
+      {
+        "damage_type": "dent",
+        "part_name": "rear bumper",
+        "approximate_location": "lower right section of the rear bumper",
+        "visible_severity": "moderate",
+        "certainty": "certain",
+        "evidence": "Visible indentation, creasing, and paint scuffing on the rear bumper.",
+        "artifact_likelihood": "none"
+      }
+    ],
+    "artifacts": [
+      {
+        "kind": "glare",
+        "location": "upper rear window and roof line reflections from ceiling lights",
+        "affects_interpretation": false
+      }
+    ],
+    "uncertainty_level": "low",
+    "uncertainty_reasons": [],
+    "limitations": [
+      "Internal structure behind the rear bumper cannot be assessed from exterior photo."
+    ],
+    "notes": [
+      "Damage is concentrated on the rear bumper panel."
+    ]
+  },
+  "raw_text": "{\n  \"schema_version\": \"1.0\",\n  \"image_quality\": \"good\",\n  \"photo_sufficient\": true,\n  \"insufficiency_reasons\": [],\n  \"additional_views_recommended\": true,\n  \"recommended_views\": [\n    \"close-up of rear bumper damage\",\n    \"side profile view\"\n  ],\n  \"vehicle_view\": \"rear_three_quarter\",\n  \"visible_parts\": [\n    {\n      \"part_name\": \"rear bumper\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Clearly visible across the lower rear section of the white car.\"\n    },\n    {\n      \"part_name\": \"trunk\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Rear trunk lid with visible Kia badge and license plate area.\"\n    },\n    {\n      \"part_name\": \"rear glass\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Back window glass above the trunk lid.\"\n    },\n    {\n      \"part_name\": \"right rear light\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Tail light assembly on the right side of the rear.\"\n    },\n    {\n      \"part_name\": \"rear left door\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Side door visible along the right side of the vehicle in the image.\"\n    },\n    {\n      \"part_name\": \"front left door\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Front side door visible further up the right side of the vehicle.\"\n    },\n    {\n      \"part_name\": \"wheel\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Rear wheel with alloy rim visible on the right side.\"\n    }\n  ],\n  \"damage_present\": \"yes\",\n  \"damages\": [\n    {\n      \"damage_type\": \"dent\",\n      \"part_name\": \"rear bumper\",\n      \"approximate_location\": \"lower right section of the rear bumper\",\n      \"visible_severity\": \"moderate\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Visible indentation, creasing, and paint scuffing on the rear bumper.\",\n      \"artifact_likelihood\": \"none\"\n    }\n  ],\n  \"artifacts\": [\n    {\n      \"kind\": \"glare\",\n      \"location\": \"upper rear window and roof line reflections from ceiling lights\",\n      \"affects_interpretation\": false\n    }\n  ],\n  \"uncertainty_level\": \"low\",\n  \"uncertainty_reasons\": [],\n  \"limitations\": [\n    \"Internal structure behind the rear bumper cannot be assessed from exterior photo.\"\n  ],\n  \"notes\": [\n    \"Damage is concentrated on the rear bumper panel.\"\n  ]\n}",
+  "cache_meta": {
+    "version": "p071.cache.v1",
+    "key_hash": "72e7621fdcd47d28bd17",
+    "material": "{\"image_id\": \"ind_RC_1\", \"images_sha256\": \"70a6cb06b638981596fc8d403125a20f231a03ffc04931709653ccfd93158c42\", \"mode\": \"C\", \"model_id\": \"gemini-3.5-flash-lite\", \"prompt_sha256\": \"de5a7656b19d0d8101a469fb2361cc5fac2a09e8dd9520a86d95132b4b24ac25\", \"provider\": \"gemini\", \"response_model\": \"VisionAnalysis\", \"schema_sha256\": \"1602607f75dc99a1f5089b1e28c8406bd15ada605dae69bce0358ed0e0f83ba6\", \"version\": \"p071.cache.v1\"}",
+    "cached_utc": "2026-12-26T20:54:30.338881+00:00",
+    "image_id": "ind_RC_1",
+    "mode": "C",
+    "model_id": "gemini-3.5-flash-lite",
+    "response_model": "VisionAnalysis"
+  },
+  "accounting_delta": {
+    "attempts": 1.0,
+    "successful_calls": 1.0,
+    "failed_calls": 0.0,
+    "failed_attempts": 0.0,
+    "retries": 0.0,
+    "rate_limit_waits": 1.0,
+    "rate_limit_wait_seconds": 4.843,
+    "backoff_waits": 0.0,
+    "backoff_seconds": 0.0,
+    "json_parsed_responses": 1.0,
+    "invalid_json_responses": 0.0,
+    "schema_valid_responses": 1.0,
+    "schema_validation_failures": 0.0,
+    "usage_reported_responses": 1.0,
+    "prompt_tokens": 3122.0,
+    "completion_tokens": 641.0,
+    "total_tokens": 3763.0,
+    "images_sent": 1.0,
+    "image_bytes_sent": 98766.0,
+    "total_call_latency_ms": 14843.0,
+    "errors": {},
+    "returned_models": {
+      "gemini-3.5-flash-lite": 1
+    }
+  }
+}

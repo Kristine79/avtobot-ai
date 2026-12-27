@@ -1,0 +1,1763 @@
+{
+  "run_meta": {
+    "version": "p071.run.v1",
+    "split": "dev",
+    "mode": "C",
+    "provider": "gemini",
+    "model_id": "gemini-3.8-flash",
+    "is_mock": false,
+    "quality_claim": "live_partial_due_free_quota_429",
+    "partial": true,
+    "partial_reason": "Free-tier HTTP 429 rate/quota limit encountered; requests stopped per task rule. This file was assembled offline from saved cache responses only (0 new API calls).",
+    "valid_cached_images": [
+      "adqval_vehide_31012020_083907image520779",
+      "drbimmer_F_Normal_FN_101",
+      "ind_FC_1"
+    ],
+    "valid_cached_count": 3,
+    "total_split_images": 14
+  },
+  "accounting": {
+    "provider": "gemini",
+    "model_id": "gemini-3.8-flash",
+    "attempts": 3,
+    "successful_calls": 3,
+    "failed_calls": 0,
+    "failed_attempts": 0,
+    "retries": 0,
+    "rate_limit_waits": 0,
+    "rate_limit_wait_seconds": 0.0,
+    "backoff_waits": 0,
+    "backoff_seconds": 0.0,
+    "json_parsed_responses": 3,
+    "invalid_json_responses": 0,
+    "schema_valid_responses": 3,
+    "schema_validation_failures": 0,
+    "usage_reported_responses": 3,
+    "prompt_tokens": 7454,
+    "completion_tokens": 5106,
+    "total_tokens": 12560,
+    "images_sent": 3,
+    "image_bytes_sent": 217792,
+    "total_call_latency_ms": 181030.0,
+    "avg_call_latency_ms": 60343.33,
+    "errors": {},
+    "returned_models": {
+      "gemini-3.8-flash": 3
+    }
+  },
+  "results": [
+    {
+      "image_id": "adqval_vehide_02012020_103156image673083",
+      "mode": "C",
+      "image_path": "eval_results_new/images/adqval_vehide_02012020_103156image673083.jpg",
+      "api_calls": 0,
+      "api_requests": 0,
+      "latency_ms": null,
+      "error_kind": "not_run_or_failed_before_free_quota_stop",
+      "error": "no cached valid response (HTTP 429 quota stop or transient failure)",
+      "analysis": null,
+      "predicted_damage_present": null,
+      "predicted_damages": [],
+      "uncertainty": {},
+      "guard": null,
+      "skipped": false,
+      "missing_due_to_quota_stop": true
+    },
+    {
+      "image_id": "adqval_vehide_06012020_092915image418111",
+      "mode": "C",
+      "image_path": "eval_results_new/images/adqval_vehide_06012020_092915image418111.jpg",
+      "api_calls": 0,
+      "api_requests": 0,
+      "latency_ms": null,
+      "error_kind": "not_run_or_failed_before_free_quota_stop",
+      "error": "no cached valid response (HTTP 429 quota stop or transient failure)",
+      "analysis": null,
+      "predicted_damage_present": null,
+      "predicted_damages": [],
+      "uncertainty": {},
+      "guard": null,
+      "skipped": false,
+      "missing_due_to_quota_stop": true
+    },
+    {
+      "image_id": "adqval_vehide_14012020_161902image417059",
+      "mode": "C",
+      "image_path": "eval_results_new/images/adqval_vehide_14012020_161902image417059.jpg",
+      "api_calls": 0,
+      "api_requests": 0,
+      "latency_ms": null,
+      "error_kind": "not_run_or_failed_before_free_quota_stop",
+      "error": "no cached valid response (HTTP 429 quota stop or transient failure)",
+      "analysis": null,
+      "predicted_damage_present": null,
+      "predicted_damages": [],
+      "uncertainty": {},
+      "guard": null,
+      "skipped": false,
+      "missing_due_to_quota_stop": true
+    },
+    {
+      "image_id": "adqval_vehide_17012020_110057image668422",
+      "mode": "C",
+      "image_path": "eval_results_new/images/adqval_vehide_17012020_110057image668422.jpg",
+      "api_calls": 0,
+      "api_requests": 0,
+      "latency_ms": null,
+      "error_kind": "not_run_or_failed_before_free_quota_stop",
+      "error": "no cached valid response (HTTP 429 quota stop or transient failure)",
+      "analysis": null,
+      "predicted_damage_present": null,
+      "predicted_damages": [],
+      "uncertainty": {},
+      "guard": null,
+      "skipped": false,
+      "missing_due_to_quota_stop": true
+    },
+    {
+      "image_id": "adqval_vehide_31012020_083907image520779",
+      "mode": "C",
+      "image_path": "eval_results_new/images/adqval_vehide_31012020_083907image520779.jpg",
+      "api_calls": 1,
+      "api_requests": 1,
+      "latency_ms": 49890.0,
+      "error_kind": null,
+      "error": null,
+      "analysis": {
+        "schema_version": "p07.vision.v1",
+        "image_quality": "good",
+        "photo_sufficient": false,
+        "insufficiency_reasons": [
+          "The camera angle is steep and close-up, cutting off the full profile of the vehicle, the rear of the vehicle, and the full extent of the front door."
+        ],
+        "additional_views_recommended": true,
+        "recommended_views": [
+          "Full side profile of the vehicle showing both doors and adjacent panels straight-on",
+          "Close-up inspection of the door gap and lower rocker panel/running board mounting points"
+        ],
+        "vehicle_view": "side",
+        "visible_parts": [
+          {
+            "part_name": "rear door",
+            "visibility": "partial",
+            "evidence": "Orange side door panel extending from the vertical door seam across the center and right side of the frame."
+          },
+          {
+            "part_name": "front door",
+            "visibility": "partial",
+            "evidence": "Orange door panel on the left with door handle visible near the upper seam."
+          },
+          {
+            "part_name": "running board",
+            "visibility": "partial",
+            "evidence": "Black side step visible along the lower left edge below the doors."
+          },
+          {
+            "part_name": "side mirror",
+            "visibility": "partial",
+            "evidence": "Base and housing of the side mirror visible at the upper left edge."
+          },
+          {
+            "part_name": "tire",
+            "visibility": "partial",
+            "evidence": "Section of tire visible at the extreme lower left edge."
+          }
+        ],
+        "damage_present": "yes",
+        "damages": [
+          {
+            "damage_type": "dent",
+            "part_name": "rear door",
+            "approximate_location": "center-left of the image along the door seam",
+            "visible_severity": "severe",
+            "certainty": "certain",
+            "evidence": "Deep inward deformation, creasing, and metal buckling along the leading vertical edge and middle section of the door panel.",
+            "artifact_likelihood": "none"
+          },
+          {
+            "damage_type": "paint_damage",
+            "part_name": "rear door",
+            "approximate_location": "center-left across the creased dent",
+            "visible_severity": "moderate",
+            "certainty": "certain",
+            "evidence": "Paint abrasion and gouging exposing the lighter undercoat along the upper crease of the dent.",
+            "artifact_likelihood": "none"
+          },
+          {
+            "damage_type": "scratch",
+            "part_name": "rear door",
+            "approximate_location": "lower center to bottom of the door panel",
+            "visible_severity": "minor",
+            "certainty": "certain",
+            "evidence": "Thin, light-colored diagonal scratch mark running downward through the paint finish.",
+            "artifact_likelihood": "reflection"
+          }
+        ],
+        "artifacts": [
+          {
+            "kind": "reflection",
+            "location": "across the center and right glossy surfaces of the door panel",
+            "affects_interpretation": true
+          }
+        ],
+        "uncertainty_level": "low",
+        "uncertainty_reasons": [],
+        "limitations": [
+          "Internal door mechanisms, intrusion beams, and structural hinge pillars cannot be assessed from this external photograph."
+        ],
+        "notes": [
+          "Prominent reflections of people standing nearby appear on the glossy orange finish; care was taken to distinguish these reflections from surface damage."
+        ]
+      },
+      "predicted_damage_present": true,
+      "predicted_damages": [
+        {
+          "source": "vision_llm",
+          "damage_index": 0,
+          "damage_type": "dent",
+          "canonical_type": "dent",
+          "part_name": "rear door",
+          "part_groups": [
+            "back_door"
+          ],
+          "certainty": "certain",
+          "visible_severity": "severe",
+          "artifact_likelihood": "none",
+          "approximate_location": "center-left of the image along the door seam"
+        },
+        {
+          "source": "vision_llm",
+          "damage_index": 1,
+          "damage_type": "paint_damage",
+          "canonical_type": "paint_damage",
+          "part_name": "rear door",
+          "part_groups": [
+            "back_door"
+          ],
+          "certainty": "certain",
+          "visible_severity": "moderate",
+          "artifact_likelihood": "none",
+          "approximate_location": "center-left across the creased dent"
+        },
+        {
+          "source": "vision_llm",
+          "damage_index": 2,
+          "damage_type": "scratch",
+          "canonical_type": "scratch",
+          "part_name": "rear door",
+          "part_groups": [
+            "back_door"
+          ],
+          "certainty": "certain",
+          "visible_severity": "minor",
+          "artifact_likelihood": "reflection",
+          "approximate_location": "lower center to bottom of the door panel"
+        }
+      ],
+      "scoring": {
+        "gt_damages": [
+          {
+            "gt_id": "d1",
+            "description": "dent/scratch on front door",
+            "acceptable_damage_types": [
+              "dent",
+              "scratch"
+            ],
+            "expected_part_groups": [
+              "front_door"
+            ],
+            "matched_prediction_index": 0,
+            "full_match": false,
+            "type_match": true,
+            "part_match": false,
+            "matched_full_match": false,
+            "matched_type_match": true,
+            "matched_part_match": false
+          }
+        ],
+        "matched_pairs": [
+          {
+            "gt_id": "d1",
+            "prediction_index": 0,
+            "full_match": false,
+            "type_match": true,
+            "part_match": false,
+            "predicted_type": "dent",
+            "predicted_part": "rear door"
+          }
+        ],
+        "unmatched_predictions": [
+          {
+            "source": "vision_llm",
+            "damage_index": 1,
+            "damage_type": "paint_damage",
+            "canonical_type": "paint_damage",
+            "part_name": "rear door",
+            "part_groups": [
+              "back_door"
+            ],
+            "certainty": "certain",
+            "visible_severity": "moderate",
+            "artifact_likelihood": "none",
+            "approximate_location": "center-left across the creased dent"
+          },
+          {
+            "source": "vision_llm",
+            "damage_index": 2,
+            "damage_type": "scratch",
+            "canonical_type": "scratch",
+            "part_name": "rear door",
+            "part_groups": [
+              "back_door"
+            ],
+            "certainty": "certain",
+            "visible_severity": "minor",
+            "artifact_likelihood": "reflection",
+            "approximate_location": "lower center to bottom of the door panel"
+          }
+        ],
+        "gt_total": 1,
+        "gt_full_match": 0,
+        "gt_type_match": 1,
+        "gt_part_match": 0,
+        "gt_missed_full": 1
+      },
+      "uncertainty": {
+        "image_quality": "good",
+        "photo_sufficient": false,
+        "damage_present": "yes",
+        "additional_views_recommended": true,
+        "uncertainty_level": "low",
+        "uncertainty_reasons": [],
+        "insufficiency_reasons": [
+          "The camera angle is steep and close-up, cutting off the full profile of the vehicle, the rear of the vehicle, and the full extent of the front door."
+        ]
+      },
+      "guard": {
+        "mode": "C",
+        "provider": "gemini",
+        "model_id": "gemini-3.8-flash",
+        "image_id": "adqval_vehide_31012020_083907image520779",
+        "provenance": {
+          "cv": {
+            "source": "cv_pipeline",
+            "pipeline": "C",
+            "image_id": "adqval_vehide_31012020_083907image520779"
+          },
+          "vlm": {
+            "source": "vision_llm",
+            "provider": "gemini",
+            "model_id": "gemini-3.8-flash",
+            "mode": "C"
+          }
+        },
+        "summary": {
+          "image_relation": "uncertain_or_insufficient_photo",
+          "cv_findings_count": 3,
+          "llm_damages_count": 3,
+          "agreement_count": 3,
+          "conflict_count": 0,
+          "cv_only_count": 0,
+          "llm_only_count": 0,
+          "uncertain_llm_count": 0,
+          "needs_additional_photo": true,
+          "cv_findings_removed": 0,
+          "cv_findings_retained": 3
+        },
+        "warnings": [
+          "agreement_between_models_is_not_proof_of_correctness",
+          "cv_findings_are_never_auto_removed",
+          "model_certainty_and_scores_are_not_calibrated_probabilities",
+          "additional_photo_recommended"
+        ],
+        "relationships": [
+          {
+            "relationship": "agreed_type_only_part_unknown",
+            "cv": {
+              "index": 0,
+              "label": "dent",
+              "canonical_type": "dent",
+              "confidence_uncalibrated": 0.757,
+              "bbox_xyxy": [
+                159.79,
+                60.04,
+                325.28,
+                398.61
+              ],
+              "mapping_status": "unassigned",
+              "mapping_confidence_uncalibrated": null,
+              "primary_part": null,
+              "primary_part_group": "unknown",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "no_parts_detected_by_model"
+              ]
+            },
+            "vlm": {
+              "index": 0,
+              "damage_type": "dent",
+              "canonical_type": "dent",
+              "part_name": "rear door",
+              "part_groups": [
+                "back_door"
+              ],
+              "approximate_location": "center-left of the image along the door seam",
+              "visible_severity": "severe",
+              "certainty": "certain",
+              "evidence": "Deep inward deformation, creasing, and metal buckling along the leading vertical edge and middle section of the door panel.",
+              "artifact_likelihood": "none"
+            },
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "adqval_vehide_31012020_083907image520779"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "gemini",
+                "model_id": "gemini-3.8-flash",
+                "mode": "C"
+              }
+            },
+            "reasons": [
+              "exact_type",
+              "unknown_part"
+            ],
+            "is_calibrated_probability": false
+          },
+          {
+            "relationship": "agreed_type_only_part_unknown",
+            "cv": {
+              "index": 1,
+              "label": "scratch",
+              "canonical_type": "scratch",
+              "confidence_uncalibrated": 0.28,
+              "bbox_xyxy": [
+                157.84,
+                4.28,
+                638.89,
+                410.56
+              ],
+              "mapping_status": "unassigned",
+              "mapping_confidence_uncalibrated": null,
+              "primary_part": null,
+              "primary_part_group": "unknown",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "no_parts_detected_by_model"
+              ]
+            },
+            "vlm": {
+              "index": 2,
+              "damage_type": "scratch",
+              "canonical_type": "scratch",
+              "part_name": "rear door",
+              "part_groups": [
+                "back_door"
+              ],
+              "approximate_location": "lower center to bottom of the door panel",
+              "visible_severity": "minor",
+              "certainty": "certain",
+              "evidence": "Thin, light-colored diagonal scratch mark running downward through the paint finish.",
+              "artifact_likelihood": "reflection"
+            },
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "adqval_vehide_31012020_083907image520779"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "gemini",
+                "model_id": "gemini-3.8-flash",
+                "mode": "C"
+              }
+            },
+            "reasons": [
+              "exact_type",
+              "unknown_part"
+            ],
+            "is_calibrated_probability": false
+          },
+          {
+            "relationship": "agreed_type_only_part_unknown",
+            "cv": {
+              "index": 2,
+              "label": "scratch",
+              "canonical_type": "scratch",
+              "confidence_uncalibrated": 0.1645,
+              "bbox_xyxy": [
+                282.38,
+                353.65,
+                348.84,
+                409.07
+              ],
+              "mapping_status": "unassigned",
+              "mapping_confidence_uncalibrated": null,
+              "primary_part": null,
+              "primary_part_group": "unknown",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "no_parts_detected_by_model"
+              ]
+            },
+            "vlm": {
+              "index": 1,
+              "damage_type": "paint_damage",
+              "canonical_type": "paint_damage",
+              "part_name": "rear door",
+              "part_groups": [
+                "back_door"
+              ],
+              "approximate_location": "center-left across the creased dent",
+              "visible_severity": "moderate",
+              "certainty": "certain",
+              "evidence": "Paint abrasion and gouging exposing the lighter undercoat along the upper crease of the dent.",
+              "artifact_likelihood": "none"
+            },
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "adqval_vehide_31012020_083907image520779"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "gemini",
+                "model_id": "gemini-3.8-flash",
+                "mode": "C"
+              }
+            },
+            "reasons": [
+              "compatible_type",
+              "unknown_part"
+            ],
+            "is_calibrated_probability": false
+          }
+        ],
+        "cv_findings_original": [
+          {
+            "index": 0,
+            "label": "dent",
+            "canonical_type": "dent",
+            "confidence_uncalibrated": 0.757,
+            "bbox_xyxy": [
+              159.79,
+              60.04,
+              325.28,
+              398.61
+            ],
+            "mapping_status": "unassigned",
+            "mapping_confidence_uncalibrated": null,
+            "primary_part": null,
+            "primary_part_group": "unknown",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "no_parts_detected_by_model"
+            ]
+          },
+          {
+            "index": 1,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.28,
+            "bbox_xyxy": [
+              157.84,
+              4.28,
+              638.89,
+              410.56
+            ],
+            "mapping_status": "unassigned",
+            "mapping_confidence_uncalibrated": null,
+            "primary_part": null,
+            "primary_part_group": "unknown",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "no_parts_detected_by_model"
+            ]
+          },
+          {
+            "index": 2,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.1645,
+            "bbox_xyxy": [
+              282.38,
+              353.65,
+              348.84,
+              409.07
+            ],
+            "mapping_status": "unassigned",
+            "mapping_confidence_uncalibrated": null,
+            "primary_part": null,
+            "primary_part_group": "unknown",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "no_parts_detected_by_model"
+            ]
+          }
+        ],
+        "cv_findings_retained": [
+          {
+            "index": 0,
+            "label": "dent",
+            "canonical_type": "dent",
+            "confidence_uncalibrated": 0.757,
+            "bbox_xyxy": [
+              159.79,
+              60.04,
+              325.28,
+              398.61
+            ],
+            "mapping_status": "unassigned",
+            "mapping_confidence_uncalibrated": null,
+            "primary_part": null,
+            "primary_part_group": "unknown",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "no_parts_detected_by_model"
+            ]
+          },
+          {
+            "index": 1,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.28,
+            "bbox_xyxy": [
+              157.84,
+              4.28,
+              638.89,
+              410.56
+            ],
+            "mapping_status": "unassigned",
+            "mapping_confidence_uncalibrated": null,
+            "primary_part": null,
+            "primary_part_group": "unknown",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "no_parts_detected_by_model"
+            ]
+          },
+          {
+            "index": 2,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.1645,
+            "bbox_xyxy": [
+              282.38,
+              353.65,
+              348.84,
+              409.07
+            ],
+            "mapping_status": "unassigned",
+            "mapping_confidence_uncalibrated": null,
+            "primary_part": null,
+            "primary_part_group": "unknown",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "no_parts_detected_by_model"
+            ]
+          }
+        ],
+        "cv_findings_removed": [],
+        "llm_damages_original": [
+          {
+            "index": 0,
+            "damage_type": "dent",
+            "canonical_type": "dent",
+            "part_name": "rear door",
+            "part_groups": [
+              "back_door"
+            ],
+            "approximate_location": "center-left of the image along the door seam",
+            "visible_severity": "severe",
+            "certainty": "certain",
+            "evidence": "Deep inward deformation, creasing, and metal buckling along the leading vertical edge and middle section of the door panel.",
+            "artifact_likelihood": "none"
+          },
+          {
+            "index": 1,
+            "damage_type": "paint_damage",
+            "canonical_type": "paint_damage",
+            "part_name": "rear door",
+            "part_groups": [
+              "back_door"
+            ],
+            "approximate_location": "center-left across the creased dent",
+            "visible_severity": "moderate",
+            "certainty": "certain",
+            "evidence": "Paint abrasion and gouging exposing the lighter undercoat along the upper crease of the dent.",
+            "artifact_likelihood": "none"
+          },
+          {
+            "index": 2,
+            "damage_type": "scratch",
+            "canonical_type": "scratch",
+            "part_name": "rear door",
+            "part_groups": [
+              "back_door"
+            ],
+            "approximate_location": "lower center to bottom of the door panel",
+            "visible_severity": "minor",
+            "certainty": "certain",
+            "evidence": "Thin, light-colored diagonal scratch mark running downward through the paint finish.",
+            "artifact_likelihood": "reflection"
+          }
+        ],
+        "is_calibrated_probability": false
+      },
+      "call": {
+        "ok": true,
+        "provider": "gemini",
+        "model_id": "gemini-3.8-flash",
+        "model_returned": "gemini-3.8-flash",
+        "mode": "C",
+        "latency_ms": 49890.0,
+        "attempts": 1,
+        "error_kind": null,
+        "error": null,
+        "valid_json": true,
+        "valid_schema": true,
+        "usage": {
+          "prompt_tokens": 2140,
+          "completion_tokens": 1922,
+          "total_tokens": 4062
+        },
+        "warnings": [
+          "revalidated_offline_after_version_normalization",
+          "assembled_offline_from_saved_cache"
+        ],
+        "is_mock": false,
+        "images_count": 1,
+        "raw_text": "{\n  \"schema_version\": \"1.0\",\n  \"image_quality\": \"good\",\n  \"photo_sufficient\": false,\n  \"insufficiency_reasons\": [\n    \"The camera angle is steep and close-up, cutting off the full profile of the vehicle, the rear of the vehicle, and the full extent of the front door.\"\n  ],\n  \"additional_views_recommended\": true,\n  \"recommended_views\": [\n    \"Full side profile of the vehicle showing both doors and adjacent panels straight-on\",\n    \"Close-up inspection of the door gap and lower rocker panel/running board mounting points\"\n  ],\n  \"vehicle_view\": \"side\",\n  \"visible_parts\": [\n    {\n      \"part_name\": \"rear door\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Orange side door panel extending from the vertical door seam across the center and right side of the frame.\"\n    },\n    {\n      \"part_name\": \"front door\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Orange door panel on the left with door handle visible near the upper seam.\"\n    },\n    {\n      \"part_name\": \"running board\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Black side step visible along the lower left edge below the doors.\"\n    },\n    {\n      \"part_name\": \"side mirror\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Base and housing of the side mirror visible at the upper left edge.\"\n    },\n    {\n      \"part_name\": \"tire\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Section of tire visible at the extreme lower left edge.\"\n    }\n  ],\n  \"damage_present\": \"yes\",\n  \"damages\": [\n    {\n      \"damage_type\": \"dent\",\n      \"part_name\": \"rear door\",\n      \"approximate_location\": \"center-left of the image along the door seam\",\n      \"visible_severity\": \"severe\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Deep inward deformation, creasing, and metal buckling along the leading vertical edge and middle section of the door panel.\",\n      \"artifact_likelihood\": \"none\"\n    },\n    {\n      \"damage_type\": \"paint_damage\",\n      \"part_name\": \"rear door\",\n      \"approximate_location\": \"center-left across the creased dent\",\n      \"visible_severity\": \"moderate\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Paint abrasion and gouging exposing the lighter undercoat along the upper crease of the dent.\",\n      \"artifact_likelihood\": \"none\"\n    },\n    {\n      \"damage_type\": \"scratch\",\n      \"part_name\": \"rear door\",\n      \"approximate_location\": \"lower center to bottom of the door panel\",\n      \"visible_severity\": \"minor\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Thin, light-colored diagonal scratch mark running downward through the paint finish.\",\n      \"artifact_likelihood\": \"reflection\"\n    }\n  ],\n  \"artifacts\": [\n    {\n      \"kind\": \"reflection\",\n      \"location\": \"across the center and right glossy surfaces of the door panel\",\n      \"affects_interpretation\": true\n    }\n  ],\n  \"uncertainty_level\": \"low\",\n  \"uncertainty_reasons\": [],\n  \"limitations\": [\n    \"Internal door mechanisms, intrusion beams, and structural hinge pillars cannot be assessed from this external photograph.\"\n  ],\n  \"notes\": [\n    \"Prominent reflections of people standing nearby appear on the glossy orange finish; care was taken to distinguish these reflections from surface damage.\"\n  ]\n}"
+      },
+      "skipped": false,
+      "missing_due_to_quota_stop": false
+    },
+    {
+      "image_id": "drbimmer_F_Normal_FN_101",
+      "mode": "C",
+      "image_path": "eval_results_new/images/drbimmer_F_Normal_FN_101.jpg",
+      "api_calls": 1,
+      "api_requests": 1,
+      "latency_ms": 85656.0,
+      "error_kind": null,
+      "error": null,
+      "analysis": {
+        "schema_version": "p07.vision.v1",
+        "image_quality": "good",
+        "photo_sufficient": true,
+        "insufficiency_reasons": [],
+        "additional_views_recommended": false,
+        "recommended_views": [],
+        "vehicle_view": "front_three_quarter",
+        "visible_parts": [
+          {
+            "part_name": "hood",
+            "visibility": "clear",
+            "evidence": "Entire top surface of the hood is clearly visible with prominent reflections."
+          },
+          {
+            "part_name": "front bumper",
+            "visibility": "clear",
+            "evidence": "Front bumper cover and lower grille area fully visible across the front."
+          },
+          {
+            "part_name": "grille",
+            "visibility": "clear",
+            "evidence": "Upper mesh grille and surrounding trim with emblem clearly visible."
+          },
+          {
+            "part_name": "front left headlight",
+            "visibility": "clear",
+            "evidence": "Swept-back headlight housing on the vehicle left side is fully visible with clear lens."
+          },
+          {
+            "part_name": "windshield",
+            "visibility": "clear",
+            "evidence": "Front windshield glass visible with reflections and wipers at base."
+          },
+          {
+            "part_name": "front left wheel",
+            "visibility": "clear",
+            "evidence": "Alloy wheel and inflated tire on the front left clearly visible."
+          },
+          {
+            "part_name": "front left door",
+            "visibility": "partial",
+            "evidence": "Visible along the side profile."
+          },
+          {
+            "part_name": "side mirror",
+            "visibility": "clear",
+            "evidence": "Vehicle left side mirror housing clearly visible on the front door."
+          }
+        ],
+        "damage_present": "no",
+        "damages": [],
+        "artifacts": [
+          {
+            "kind": "reflection",
+            "location": "across hood and windshield",
+            "affects_interpretation": true
+          },
+          {
+            "kind": "glare",
+            "location": "pavement and lower side panels",
+            "affects_interpretation": false
+          }
+        ],
+        "uncertainty_level": "low",
+        "uncertainty_reasons": [],
+        "limitations": [
+          "Opposite side (vehicle right), rear, interior, and undercarriage cannot be assessed from this photo."
+        ],
+        "notes": [
+          "CV finding of scratch on the hood corresponds to curved environmental reflections on the glossy paint rather than genuine physical damage."
+        ]
+      },
+      "predicted_damage_present": false,
+      "predicted_damages": [],
+      "scoring": {
+        "gt_damages": [],
+        "matched_pairs": [],
+        "unmatched_predictions": [],
+        "gt_total": 0,
+        "gt_full_match": 0,
+        "gt_type_match": 0,
+        "gt_part_match": 0,
+        "gt_missed_full": 0
+      },
+      "uncertainty": {
+        "image_quality": "good",
+        "photo_sufficient": true,
+        "damage_present": "no",
+        "additional_views_recommended": false,
+        "uncertainty_level": "low",
+        "uncertainty_reasons": [],
+        "insufficiency_reasons": []
+      },
+      "guard": {
+        "mode": "C",
+        "provider": "gemini",
+        "model_id": "gemini-3.8-flash",
+        "image_id": "drbimmer_F_Normal_FN_101",
+        "provenance": {
+          "cv": {
+            "source": "cv_pipeline",
+            "pipeline": "C",
+            "image_id": "drbimmer_F_Normal_FN_101"
+          },
+          "vlm": {
+            "source": "vision_llm",
+            "provider": "gemini",
+            "model_id": "gemini-3.8-flash",
+            "mode": "C"
+          }
+        },
+        "summary": {
+          "image_relation": "conflict_presence_cv_positive_llm_negative",
+          "cv_findings_count": 1,
+          "llm_damages_count": 0,
+          "agreement_count": 0,
+          "conflict_count": 0,
+          "cv_only_count": 1,
+          "llm_only_count": 0,
+          "uncertain_llm_count": 0,
+          "needs_additional_photo": false,
+          "cv_findings_removed": 0,
+          "cv_findings_retained": 1
+        },
+        "warnings": [
+          "agreement_between_models_is_not_proof_of_correctness",
+          "cv_findings_are_never_auto_removed",
+          "model_certainty_and_scores_are_not_calibrated_probabilities"
+        ],
+        "relationships": [
+          {
+            "relationship": "cv_only_unconfirmed_by_llm",
+            "cv": {
+              "index": 0,
+              "label": "scratch",
+              "canonical_type": "scratch",
+              "confidence_uncalibrated": 0.7738,
+              "bbox_xyxy": [
+                188.42,
+                160.74,
+                438.19,
+                286.36
+              ],
+              "mapping_status": "probable",
+              "mapping_confidence_uncalibrated": 0.7884,
+              "primary_part": "hood",
+              "primary_part_group": "hood",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "moderate_overlap_or_bbox_only",
+                "bbox_only_cannot_confirm_part"
+              ]
+            },
+            "vlm": null,
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "drbimmer_F_Normal_FN_101"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "gemini",
+                "model_id": "gemini-3.8-flash",
+                "mode": "C"
+              }
+            },
+            "reasons": [
+              "cv_finding_retained",
+              "not_confirmed_is_not_disproof"
+            ],
+            "is_calibrated_probability": false
+          }
+        ],
+        "cv_findings_original": [
+          {
+            "index": 0,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.7738,
+            "bbox_xyxy": [
+              188.42,
+              160.74,
+              438.19,
+              286.36
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.7884,
+            "primary_part": "hood",
+            "primary_part_group": "hood",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          }
+        ],
+        "cv_findings_retained": [
+          {
+            "index": 0,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.7738,
+            "bbox_xyxy": [
+              188.42,
+              160.74,
+              438.19,
+              286.36
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.7884,
+            "primary_part": "hood",
+            "primary_part_group": "hood",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          }
+        ],
+        "cv_findings_removed": [],
+        "llm_damages_original": [],
+        "is_calibrated_probability": false
+      },
+      "call": {
+        "ok": true,
+        "provider": "gemini",
+        "model_id": "gemini-3.8-flash",
+        "model_returned": "gemini-3.8-flash",
+        "mode": "C",
+        "latency_ms": 85656.0,
+        "attempts": 1,
+        "error_kind": null,
+        "error": null,
+        "valid_json": true,
+        "valid_schema": true,
+        "usage": {
+          "prompt_tokens": 2456,
+          "completion_tokens": 1787,
+          "total_tokens": 4243
+        },
+        "warnings": [
+          "revalidated_offline_after_version_normalization",
+          "assembled_offline_from_saved_cache"
+        ],
+        "is_mock": false,
+        "images_count": 1,
+        "raw_text": "{\n  \"schema_version\": \"1.0.0\",\n  \"image_quality\": \"good\",\n  \"photo_sufficient\": true,\n  \"insufficiency_reasons\": [],\n  \"additional_views_recommended\": false,\n  \"recommended_views\": [],\n  \"vehicle_view\": \"front_three_quarter\",\n  \"visible_parts\": [\n    {\n      \"part_name\": \"hood\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Entire top surface of the hood is clearly visible with prominent reflections.\"\n    },\n    {\n      \"part_name\": \"front bumper\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Front bumper cover and lower grille area fully visible across the front.\"\n    },\n    {\n      \"part_name\": \"grille\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Upper mesh grille and surrounding trim with emblem clearly visible.\"\n    },\n    {\n      \"part_name\": \"front left headlight\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Swept-back headlight housing on the vehicle left side is fully visible with clear lens.\"\n    },\n    {\n      \"part_name\": \"windshield\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Front windshield glass visible with reflections and wipers at base.\"\n    },\n    {\n      \"part_name\": \"front left wheel\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Alloy wheel and inflated tire on the front left clearly visible.\"\n    },\n    {\n      \"part_name\": \"front left door\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Visible along the side profile.\"\n    },\n    {\n      \"part_name\": \"side mirror\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Vehicle left side mirror housing clearly visible on the front door.\"\n    }\n  ],\n  \"damage_present\": \"no\",\n  \"damages\": [],\n  \"artifacts\": [\n    {\n      \"kind\": \"reflection\",\n      \"location\": \"across hood and windshield\",\n      \"affects_interpretation\": true\n    },\n    {\n      \"kind\": \"glare\",\n      \"location\": \"pavement and lower side panels\",\n      \"affects_interpretation\": false\n    }\n  ],\n  \"uncertainty_level\": \"low\",\n  \"uncertainty_reasons\": [],\n  \"limitations\": [\n    \"Opposite side (vehicle right), rear, interior, and undercarriage cannot be assessed from this photo.\"\n  ],\n  \"notes\": [\n    \"CV finding of scratch on the hood corresponds to curved environmental reflections on the glossy paint rather than genuine physical damage.\"\n  ]\n}"
+      },
+      "skipped": false,
+      "missing_due_to_quota_stop": false
+    },
+    {
+      "image_id": "drbimmer_R_Normal_RN_101",
+      "mode": "C",
+      "image_path": "eval_results_new/images/drbimmer_R_Normal_RN_101.jpg",
+      "api_calls": 0,
+      "api_requests": 0,
+      "latency_ms": null,
+      "error_kind": "not_run_or_failed_before_free_quota_stop",
+      "error": "no cached valid response (HTTP 429 quota stop or transient failure)",
+      "analysis": null,
+      "predicted_damage_present": null,
+      "predicted_damages": [],
+      "uncertainty": {},
+      "guard": null,
+      "skipped": false,
+      "missing_due_to_quota_stop": true
+    },
+    {
+      "image_id": "hard_existing_damage_01009",
+      "mode": "C",
+      "image_path": "eval_results_new/images/hard_existing_damage_01009.jpg",
+      "api_calls": 0,
+      "api_requests": 0,
+      "latency_ms": null,
+      "error_kind": "not_run_or_failed_before_free_quota_stop",
+      "error": "no cached valid response (HTTP 429 quota stop or transient failure)",
+      "analysis": null,
+      "predicted_damage_present": null,
+      "predicted_damages": [],
+      "uncertainty": {},
+      "guard": null,
+      "skipped": false,
+      "missing_due_to_quota_stop": true
+    },
+    {
+      "image_id": "ind_FB_1",
+      "mode": "C",
+      "image_path": "eval_results_independent/images/ind_FB_1.jpg",
+      "api_calls": 0,
+      "api_requests": 0,
+      "latency_ms": null,
+      "error_kind": "not_run_or_failed_before_free_quota_stop",
+      "error": "no cached valid response (HTTP 429 quota stop or transient failure)",
+      "analysis": null,
+      "predicted_damage_present": null,
+      "predicted_damages": [],
+      "uncertainty": {},
+      "guard": null,
+      "skipped": false,
+      "missing_due_to_quota_stop": true
+    },
+    {
+      "image_id": "ind_FC_1",
+      "mode": "C",
+      "image_path": "eval_results_independent/images/ind_FC_1.jpg",
+      "api_calls": 1,
+      "api_requests": 1,
+      "latency_ms": 45484.0,
+      "error_kind": null,
+      "error": null,
+      "analysis": {
+        "schema_version": "p07.vision.v1",
+        "image_quality": "good",
+        "photo_sufficient": true,
+        "insufficiency_reasons": [],
+        "additional_views_recommended": true,
+        "recommended_views": [
+          "close-up photo of the deformed hood leading edge",
+          "close-up of the scuffed upper front bumper cover above the grille",
+          "under-hood inspection view to check latch and radiator support alignment"
+        ],
+        "vehicle_view": "front",
+        "visible_parts": [
+          {
+            "part_name": "hood",
+            "visibility": "clear",
+            "evidence": "Entire front surface and leading edge of the white hood are visible across the center and upper image."
+          },
+          {
+            "part_name": "front bumper",
+            "visibility": "clear",
+            "evidence": "Front bumper cover, upper fascia area surrounding the emblem, and lower valance are visible across the center and lower image."
+          },
+          {
+            "part_name": "radiator grille",
+            "visibility": "clear",
+            "evidence": "Central grille with chrome/metallic inserts located between the headlights and below the hood/emblem."
+          },
+          {
+            "part_name": "front left headlight",
+            "visibility": "clear",
+            "evidence": "Headlight assembly mounted on the vehicle's right side (viewer's left)."
+          },
+          {
+            "part_name": "front right headlight",
+            "visibility": "clear",
+            "evidence": "Headlight assembly mounted on the vehicle's left side (viewer's right)."
+          },
+          {
+            "part_name": "windshield",
+            "visibility": "clear",
+            "evidence": "Upper portion of the windshield visible behind the hood."
+          }
+        ],
+        "damage_present": "yes",
+        "damages": [
+          {
+            "damage_type": "dent",
+            "part_name": "hood",
+            "approximate_location": "center-left, along the lower leading edge of the hood",
+            "visible_severity": "moderate",
+            "certainty": "certain",
+            "evidence": "A distinct upward deformation and buckling along the lower lip/edge of the hood directly left of the central emblem.",
+            "artifact_likelihood": "none"
+          },
+          {
+            "damage_type": "scratch",
+            "part_name": "front bumper",
+            "approximate_location": "center-left, on the bumper panel directly below the hood crease and to the left of the emblem",
+            "visible_severity": "moderate",
+            "certainty": "certain",
+            "evidence": "Multiple scuff marks, scratches, and chipped/flaking white paint on the bumper surface above the grille.",
+            "artifact_likelihood": "none"
+          }
+        ],
+        "artifacts": [
+          {
+            "kind": "reflection",
+            "location": "across windshield and hood surface",
+            "affects_interpretation": false
+          },
+          {
+            "kind": "shadow",
+            "location": "under the hood edge and inside the lower bumper air dam",
+            "affects_interpretation": false
+          }
+        ],
+        "uncertainty_level": "low",
+        "uncertainty_reasons": [],
+        "limitations": [
+          "Internal radiator, radiator support, and latch mechanism condition cannot be determined from this exterior angle.",
+          "Bumper mounting clips and internal bracket integrity behind the bumper cover cannot be inspected."
+        ],
+        "notes": [
+          "Impact appears localized to the leading edge of the hood and upper bumper fascia left of center."
+        ]
+      },
+      "predicted_damage_present": true,
+      "predicted_damages": [
+        {
+          "source": "vision_llm",
+          "damage_index": 0,
+          "damage_type": "dent",
+          "canonical_type": "dent",
+          "part_name": "hood",
+          "part_groups": [
+            "hood"
+          ],
+          "certainty": "certain",
+          "visible_severity": "moderate",
+          "artifact_likelihood": "none",
+          "approximate_location": "center-left, along the lower leading edge of the hood"
+        },
+        {
+          "source": "vision_llm",
+          "damage_index": 1,
+          "damage_type": "scratch",
+          "canonical_type": "scratch",
+          "part_name": "front bumper",
+          "part_groups": [
+            "front_bumper"
+          ],
+          "certainty": "certain",
+          "visible_severity": "moderate",
+          "artifact_likelihood": "none",
+          "approximate_location": "center-left, on the bumper panel directly below the hood crease and to the left of the emblem"
+        }
+      ],
+      "scoring": {
+        "gt_damages": [
+          {
+            "gt_id": "d1",
+            "description": "crushed hood/upper front",
+            "acceptable_damage_types": [
+              "crushed",
+              "breakage",
+              "dent"
+            ],
+            "expected_part_groups": [
+              "hood"
+            ],
+            "matched_prediction_index": 0,
+            "full_match": true,
+            "type_match": true,
+            "part_match": true,
+            "matched_full_match": true,
+            "matched_type_match": true,
+            "matched_part_match": true
+          },
+          {
+            "gt_id": "d2",
+            "description": "damaged front bumper",
+            "acceptable_damage_types": [
+              "breakage",
+              "dent",
+              "scratch",
+              "crushed"
+            ],
+            "expected_part_groups": [
+              "front_bumper"
+            ],
+            "matched_prediction_index": 1,
+            "full_match": true,
+            "type_match": true,
+            "part_match": true,
+            "matched_full_match": true,
+            "matched_type_match": true,
+            "matched_part_match": true
+          }
+        ],
+        "matched_pairs": [
+          {
+            "gt_id": "d1",
+            "prediction_index": 0,
+            "full_match": true,
+            "type_match": true,
+            "part_match": true,
+            "predicted_type": "dent",
+            "predicted_part": "hood"
+          },
+          {
+            "gt_id": "d2",
+            "prediction_index": 1,
+            "full_match": true,
+            "type_match": true,
+            "part_match": true,
+            "predicted_type": "scratch",
+            "predicted_part": "front bumper"
+          }
+        ],
+        "unmatched_predictions": [],
+        "gt_total": 2,
+        "gt_full_match": 2,
+        "gt_type_match": 2,
+        "gt_part_match": 2,
+        "gt_missed_full": 0
+      },
+      "uncertainty": {
+        "image_quality": "good",
+        "photo_sufficient": true,
+        "damage_present": "yes",
+        "additional_views_recommended": true,
+        "uncertainty_level": "low",
+        "uncertainty_reasons": [],
+        "insufficiency_reasons": []
+      },
+      "guard": {
+        "mode": "C",
+        "provider": "gemini",
+        "model_id": "gemini-3.8-flash",
+        "image_id": "ind_FC_1",
+        "provenance": {
+          "cv": {
+            "source": "cv_pipeline",
+            "pipeline": "C",
+            "image_id": "ind_FC_1"
+          },
+          "vlm": {
+            "source": "vision_llm",
+            "provider": "gemini",
+            "model_id": "gemini-3.8-flash",
+            "mode": "C"
+          }
+        },
+        "summary": {
+          "image_relation": "both_positive",
+          "cv_findings_count": 3,
+          "llm_damages_count": 2,
+          "agreement_count": 1,
+          "conflict_count": 0,
+          "cv_only_count": 2,
+          "llm_only_count": 1,
+          "uncertain_llm_count": 0,
+          "needs_additional_photo": true,
+          "cv_findings_removed": 0,
+          "cv_findings_retained": 3
+        },
+        "warnings": [
+          "agreement_between_models_is_not_proof_of_correctness",
+          "cv_findings_are_never_auto_removed",
+          "model_certainty_and_scores_are_not_calibrated_probabilities",
+          "additional_photo_recommended",
+          "llm_only_findings_require_review"
+        ],
+        "relationships": [
+          {
+            "relationship": "agreed_exact_type",
+            "cv": {
+              "index": 0,
+              "label": "dent",
+              "canonical_type": "dent",
+              "confidence_uncalibrated": 0.5346,
+              "bbox_xyxy": [
+                69.74,
+                160.68,
+                132.99,
+                222.02
+              ],
+              "mapping_status": "probable",
+              "mapping_confidence_uncalibrated": 0.5687,
+              "primary_part": "hood",
+              "primary_part_group": "hood",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "moderate_overlap_or_bbox_only",
+                "bbox_only_cannot_confirm_part"
+              ]
+            },
+            "vlm": {
+              "index": 0,
+              "damage_type": "dent",
+              "canonical_type": "dent",
+              "part_name": "hood",
+              "part_groups": [
+                "hood"
+              ],
+              "approximate_location": "center-left, along the lower leading edge of the hood",
+              "visible_severity": "moderate",
+              "certainty": "certain",
+              "evidence": "A distinct upward deformation and buckling along the lower lip/edge of the hood directly left of the central emblem.",
+              "artifact_likelihood": "none"
+            },
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "ind_FC_1"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "gemini",
+                "model_id": "gemini-3.8-flash",
+                "mode": "C"
+              }
+            },
+            "reasons": [
+              "exact_type",
+              "exact_part"
+            ],
+            "is_calibrated_probability": false
+          },
+          {
+            "relationship": "cv_only_unconfirmed_by_llm",
+            "cv": {
+              "index": 1,
+              "label": "scratch",
+              "canonical_type": "scratch",
+              "confidence_uncalibrated": 0.4549,
+              "bbox_xyxy": [
+                199.49,
+                198.64,
+                418.47,
+                223.92
+              ],
+              "mapping_status": "probable",
+              "mapping_confidence_uncalibrated": 0.8145,
+              "primary_part": "hood",
+              "primary_part_group": "hood",
+              "alternative_parts": [],
+              "has_damage_mask": false,
+              "reasons": [
+                "moderate_overlap_or_bbox_only",
+                "bbox_only_cannot_confirm_part"
+              ]
+            },
+            "vlm": null,
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "ind_FC_1"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "gemini",
+                "model_id": "gemini-3.8-flash",
+                "mode": "C"
+              }
+            },
+            "reasons": [
+              "cv_finding_retained",
+              "not_confirmed_is_not_disproof"
+            ],
+            "is_calibrated_probability": false
+          },
+          {
+            "relationship": "cv_only_unconfirmed_by_llm",
+            "cv": {
+              "index": 2,
+              "label": "scratch",
+              "canonical_type": "scratch",
+              "confidence_uncalibrated": 0.3508,
+              "bbox_xyxy": [
+                186.45,
+                239.9,
+                297.92,
+                283.6
+              ],
+              "mapping_status": "probable",
+              "mapping_confidence_uncalibrated": 0.7157,
+              "primary_part": "hood",
+              "primary_part_group": "hood",
+              "alternative_parts": [
+                "front_bumper"
+              ],
+              "has_damage_mask": false,
+              "reasons": [
+                "moderate_overlap_or_bbox_only",
+                "bbox_only_cannot_confirm_part"
+              ]
+            },
+            "vlm": null,
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "ind_FC_1"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "gemini",
+                "model_id": "gemini-3.8-flash",
+                "mode": "C"
+              }
+            },
+            "reasons": [
+              "cv_finding_retained",
+              "not_confirmed_is_not_disproof"
+            ],
+            "is_calibrated_probability": false
+          },
+          {
+            "relationship": "llm_only_not_found_by_cv",
+            "cv": null,
+            "vlm": {
+              "index": 1,
+              "damage_type": "scratch",
+              "canonical_type": "scratch",
+              "part_name": "front bumper",
+              "part_groups": [
+                "front_bumper"
+              ],
+              "approximate_location": "center-left, on the bumper panel directly below the hood crease and to the left of the emblem",
+              "visible_severity": "moderate",
+              "certainty": "certain",
+              "evidence": "Multiple scuff marks, scratches, and chipped/flaking white paint on the bumper surface above the grille.",
+              "artifact_likelihood": "none"
+            },
+            "provenance": {
+              "cv": {
+                "source": "cv_pipeline",
+                "pipeline": "C",
+                "image_id": "ind_FC_1"
+              },
+              "vlm": {
+                "source": "vision_llm",
+                "provider": "gemini",
+                "model_id": "gemini-3.8-flash",
+                "mode": "C"
+              }
+            },
+            "reasons": [
+              "not_in_cv_is_not_proof_of_hallucination"
+            ],
+            "is_calibrated_probability": false
+          }
+        ],
+        "cv_findings_original": [
+          {
+            "index": 0,
+            "label": "dent",
+            "canonical_type": "dent",
+            "confidence_uncalibrated": 0.5346,
+            "bbox_xyxy": [
+              69.74,
+              160.68,
+              132.99,
+              222.02
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.5687,
+            "primary_part": "hood",
+            "primary_part_group": "hood",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          },
+          {
+            "index": 1,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.4549,
+            "bbox_xyxy": [
+              199.49,
+              198.64,
+              418.47,
+              223.92
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.8145,
+            "primary_part": "hood",
+            "primary_part_group": "hood",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          },
+          {
+            "index": 2,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.3508,
+            "bbox_xyxy": [
+              186.45,
+              239.9,
+              297.92,
+              283.6
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.7157,
+            "primary_part": "hood",
+            "primary_part_group": "hood",
+            "alternative_parts": [
+              "front_bumper"
+            ],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          }
+        ],
+        "cv_findings_retained": [
+          {
+            "index": 0,
+            "label": "dent",
+            "canonical_type": "dent",
+            "confidence_uncalibrated": 0.5346,
+            "bbox_xyxy": [
+              69.74,
+              160.68,
+              132.99,
+              222.02
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.5687,
+            "primary_part": "hood",
+            "primary_part_group": "hood",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          },
+          {
+            "index": 1,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.4549,
+            "bbox_xyxy": [
+              199.49,
+              198.64,
+              418.47,
+              223.92
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.8145,
+            "primary_part": "hood",
+            "primary_part_group": "hood",
+            "alternative_parts": [],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          },
+          {
+            "index": 2,
+            "label": "scratch",
+            "canonical_type": "scratch",
+            "confidence_uncalibrated": 0.3508,
+            "bbox_xyxy": [
+              186.45,
+              239.9,
+              297.92,
+              283.6
+            ],
+            "mapping_status": "probable",
+            "mapping_confidence_uncalibrated": 0.7157,
+            "primary_part": "hood",
+            "primary_part_group": "hood",
+            "alternative_parts": [
+              "front_bumper"
+            ],
+            "has_damage_mask": false,
+            "reasons": [
+              "moderate_overlap_or_bbox_only",
+              "bbox_only_cannot_confirm_part"
+            ]
+          }
+        ],
+        "cv_findings_removed": [],
+        "llm_damages_original": [
+          {
+            "index": 0,
+            "damage_type": "dent",
+            "canonical_type": "dent",
+            "part_name": "hood",
+            "part_groups": [
+              "hood"
+            ],
+            "approximate_location": "center-left, along the lower leading edge of the hood",
+            "visible_severity": "moderate",
+            "certainty": "certain",
+            "evidence": "A distinct upward deformation and buckling along the lower lip/edge of the hood directly left of the central emblem.",
+            "artifact_likelihood": "none"
+          },
+          {
+            "index": 1,
+            "damage_type": "scratch",
+            "canonical_type": "scratch",
+            "part_name": "front bumper",
+            "part_groups": [
+              "front_bumper"
+            ],
+            "approximate_location": "center-left, on the bumper panel directly below the hood crease and to the left of the emblem",
+            "visible_severity": "moderate",
+            "certainty": "certain",
+            "evidence": "Multiple scuff marks, scratches, and chipped/flaking white paint on the bumper surface above the grille.",
+            "artifact_likelihood": "none"
+          }
+        ],
+        "is_calibrated_probability": false
+      },
+      "call": {
+        "ok": true,
+        "provider": "gemini",
+        "model_id": "gemini-3.8-flash",
+        "model_returned": "gemini-3.8-flash",
+        "mode": "C",
+        "latency_ms": 45484.0,
+        "attempts": 1,
+        "error_kind": null,
+        "error": null,
+        "valid_json": true,
+        "valid_schema": true,
+        "usage": {
+          "prompt_tokens": 2858,
+          "completion_tokens": 1397,
+          "total_tokens": 4255
+        },
+        "warnings": [
+          "revalidated_offline_after_version_normalization",
+          "assembled_offline_from_saved_cache"
+        ],
+        "is_mock": false,
+        "images_count": 1,
+        "raw_text": "{\n  \"schema_version\": \"1.0\",\n  \"image_quality\": \"good\",\n  \"photo_sufficient\": true,\n  \"insufficiency_reasons\": [],\n  \"additional_views_recommended\": true,\n  \"recommended_views\": [\n    \"close-up photo of the deformed hood leading edge\",\n    \"close-up of the scuffed upper front bumper cover above the grille\",\n    \"under-hood inspection view to check latch and radiator support alignment\"\n  ],\n  \"vehicle_view\": \"front\",\n  \"visible_parts\": [\n    {\n      \"part_name\": \"hood\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Entire front surface and leading edge of the white hood are visible across the center and upper image.\"\n    },\n    {\n      \"part_name\": \"front bumper\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Front bumper cover, upper fascia area surrounding the emblem, and lower valance are visible across the center and lower image.\"\n    },\n    {\n      \"part_name\": \"radiator grille\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Central grille with chrome/metallic inserts located between the headlights and below the hood/emblem.\"\n    },\n    {\n      \"part_name\": \"front left headlight\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Headlight assembly mounted on the vehicle's right side (viewer's left).\"\n    },\n    {\n      \"part_name\": \"front right headlight\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Headlight assembly mounted on the vehicle's left side (viewer's right).\"\n    },\n    {\n      \"part_name\": \"windshield\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Upper portion of the windshield visible behind the hood.\"\n    }\n  ],\n  \"damage_present\": \"yes\",\n  \"damages\": [\n    {\n      \"damage_type\": \"dent\",\n      \"part_name\": \"hood\",\n      \"approximate_location\": \"center-left, along the lower leading edge of the hood\",\n      \"visible_severity\": \"moderate\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"A distinct upward deformation and buckling along the lower lip/edge of the hood directly left of the central emblem.\",\n      \"artifact_likelihood\": \"none\"\n    },\n    {\n      \"damage_type\": \"scratch\",\n      \"part_name\": \"front bumper\",\n      \"approximate_location\": \"center-left, on the bumper panel directly below the hood crease and to the left of the emblem\",\n      \"visible_severity\": \"moderate\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Multiple scuff marks, scratches, and chipped/flaking white paint on the bumper surface above the grille.\",\n      \"artifact_likelihood\": \"none\"\n    }\n  ],\n  \"artifacts\": [\n    {\n      \"kind\": \"reflection\",\n      \"location\": \"across windshield and hood surface\",\n      \"affects_interpretation\": false\n    },\n    {\n      \"kind\": \"shadow\",\n      \"location\": \"under the hood edge and inside the lower bumper air dam\",\n      \"affects_interpretation\": false\n    }\n  ],\n  \"uncertainty_level\": \"low\",\n  \"uncertainty_reasons\": [],\n  \"limitations\": [\n    \"Internal radiator, radiator support, and latch mechanism condition cannot be determined from this exterior angle.\",\n    \"Bumper mounting clips and internal bracket integrity behind the bumper cover cannot be inspected.\"\n  ],\n  \"notes\": [\n    \"Impact appears localized to the leading edge of the hood and upper bumper fascia left of center.\"\n  ]\n}"
+      },
+      "skipped": false,
+      "missing_due_to_quota_stop": false
+    },
+    {
+      "image_id": "ind_RB_1",
+      "mode": "C",
+      "image_path": "eval_results_independent/images/ind_RB_1.jpg",
+      "api_calls": 0,
+      "api_requests": 0,
+      "latency_ms": null,
+      "error_kind": "not_run_or_failed_before_free_quota_stop",
+      "error": "no cached valid response (HTTP 429 quota stop or transient failure)",
+      "analysis": null,
+      "predicted_damage_present": null,
+      "predicted_damages": [],
+      "uncertainty": {},
+      "guard": null,
+      "skipped": false,
+      "missing_due_to_quota_stop": true
+    },
+    {
+      "image_id": "ind_RC_1",
+      "mode": "C",
+      "image_path": "eval_results_independent/images/ind_RC_1.jpg",
+      "api_calls": 0,
+      "api_requests": 0,
+      "latency_ms": null,
+      "error_kind": "not_run_or_failed_before_free_quota_stop",
+      "error": "no cached valid response (HTTP 429 quota stop or transient failure)",
+      "analysis": null,
+      "predicted_damage_present": null,
+      "predicted_damages": [],
+      "uncertainty": {},
+      "guard": null,
+      "skipped": false,
+      "missing_due_to_quota_stop": true
+    },
+    {
+      "image_id": "vehide_02012020_135519image932094",
+      "mode": "C",
+      "image_path": "eval_results/images/vehide_02012020_135519image932094.jpg",
+      "api_calls": 0,
+      "api_requests": 0,
+      "latency_ms": null,
+      "error_kind": "not_run_or_failed_before_free_quota_stop",
+      "error": "no cached valid response (HTTP 429 quota stop or transient failure)",
+      "analysis": null,
+      "predicted_damage_present": null,
+      "predicted_damages": [],
+      "uncertainty": {},
+      "guard": null,
+      "skipped": false,
+      "missing_due_to_quota_stop": true
+    },
+    {
+      "image_id": "vehide_27102020_150009image94508",
+      "mode": "C",
+      "image_path": "eval_results/images/vehide_27102020_150009image94508.jpg",
+      "api_calls": 0,
+      "api_requests": 0,
+      "latency_ms": null,
+      "error_kind": "not_run_or_failed_before_free_quota_stop",
+      "error": "no cached valid response (HTTP 429 quota stop or transient failure)",
+      "analysis": null,
+      "predicted_damage_present": null,
+      "predicted_damages": [],
+      "uncertainty": {},
+      "guard": null,
+      "skipped": false,
+      "missing_due_to_quota_stop": true
+    }
+  ],
+  "aborted_reason": "aborted_after_non_retryable_error:rate_limited"
+}

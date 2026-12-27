@@ -1,0 +1,143 @@
+{
+  "ok": true,
+  "provider": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "model_returned": "gemini-3.5-flash-lite",
+  "mode": "C",
+  "latency_ms": 8828.0,
+  "attempts": 1,
+  "error_kind": null,
+  "error": null,
+  "valid_json": true,
+  "valid_schema": true,
+  "usage": {
+    "prompt_tokens": 2688,
+    "completion_tokens": 762,
+    "total_tokens": 3450
+  },
+  "warnings": [
+    "revalidated_offline_after_version_normalization"
+  ],
+  "is_mock": false,
+  "images_count": 1,
+  "parsed": {
+    "schema_version": "p07.vision.v1",
+    "image_quality": "good",
+    "photo_sufficient": true,
+    "insufficiency_reasons": [],
+    "additional_views_recommended": true,
+    "recommended_views": [
+      "wide shot of the entire front of the vehicle",
+      "side profile view"
+    ],
+    "vehicle_view": "front_three_quarter",
+    "visible_parts": [
+      {
+        "part_name": "hood",
+        "visibility": "clear",
+        "evidence": "Clearly visible blue metal hood with heavy deformation at the leading edge."
+      },
+      {
+        "part_name": "front bumper",
+        "visibility": "clear",
+        "evidence": "Blue front bumper spanning the lower portion with visible scuffs, cracks, and deformation."
+      },
+      {
+        "part_name": "front light",
+        "visibility": "clear",
+        "evidence": "Headlight assembly showing broken and shattered lens components."
+      }
+    ],
+    "damage_present": "yes",
+    "damages": [
+      {
+        "damage_type": "dent",
+        "part_name": "hood",
+        "approximate_location": "upper left to center area",
+        "visible_severity": "severe",
+        "certainty": "certain",
+        "evidence": "Severe metal crumpling, bending, and paint cracking along the front edge and top surface of the hood.",
+        "artifact_likelihood": "none"
+      },
+      {
+        "damage_type": "lamp_broken",
+        "part_name": "front light",
+        "approximate_location": "center area of the image",
+        "visible_severity": "severe",
+        "certainty": "certain",
+        "evidence": "Shattered and broken plastic lens elements of the headlight assembly.",
+        "artifact_likelihood": "none"
+      },
+      {
+        "damage_type": "crack",
+        "part_name": "front bumper",
+        "approximate_location": "lower left center",
+        "visible_severity": "moderate",
+        "certainty": "certain",
+        "evidence": "Visible vertical crack splitting the upper plastic portion of the front bumper.",
+        "artifact_likelihood": "none"
+      },
+      {
+        "damage_type": "scratch",
+        "part_name": "front bumper",
+        "approximate_location": "lower horizontal section",
+        "visible_severity": "moderate",
+        "certainty": "certain",
+        "evidence": "Scuffs, paint transfer, and surface abrasions spreading across the front bumper fascia.",
+        "artifact_likelihood": "none"
+      }
+    ],
+    "artifacts": [
+      {
+        "kind": "reflection",
+        "location": "across the blue painted surfaces of the hood and fender",
+        "affects_interpretation": false
+      }
+    ],
+    "uncertainty_level": "low",
+    "uncertainty_reasons": [],
+    "limitations": [
+      "Internal structural damage behind the bumper and hood cannot be assessed visually from this exterior photo."
+    ],
+    "notes": [
+      "Severe impact damage is clearly visible on the hood, front bumper, and headlight assembly."
+    ]
+  },
+  "raw_text": "{\n  \"schema_version\": \"v1.0\",\n  \"image_quality\": \"good\",\n  \"photo_sufficient\": true,\n  \"insufficiency_reasons\": [],\n  \"additional_views_recommended\": true,\n  \"recommended_views\": [\n    \"wide shot of the entire front of the vehicle\",\n    \"side profile view\"\n  ],\n  \"vehicle_view\": \"front_three_quarter\",\n  \"visible_parts\": [\n    {\n      \"part_name\": \"hood\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Clearly visible blue metal hood with heavy deformation at the leading edge.\"\n    },\n    {\n      \"part_name\": \"front bumper\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Blue front bumper spanning the lower portion with visible scuffs, cracks, and deformation.\"\n    },\n    {\n      \"part_name\": \"front light\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Headlight assembly showing broken and shattered lens components.\"\n    }\n  ],\n  \"damage_present\": \"yes\",\n  \"damages\": [\n    {\n      \"damage_type\": \"dent\",\n      \"part_name\": \"hood\",\n      \"approximate_location\": \"upper left to center area\",\n      \"visible_severity\": \"severe\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Severe metal crumpling, bending, and paint cracking along the front edge and top surface of the hood.\",\n      \"artifact_likelihood\": \"none\"\n    },\n    {\n      \"damage_type\": \"lamp_broken\",\n      \"part_name\": \"front light\",\n      \"approximate_location\": \"center area of the image\",\n      \"visible_severity\": \"severe\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Shattered and broken plastic lens elements of the headlight assembly.\",\n      \"artifact_likelihood\": \"none\"\n    },\n    {\n      \"damage_type\": \"crack\",\n      \"part_name\": \"front bumper\",\n      \"approximate_location\": \"lower left center\",\n      \"visible_severity\": \"moderate\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Visible vertical crack splitting the upper plastic portion of the front bumper.\",\n      \"artifact_likelihood\": \"none\"\n    },\n    {\n      \"damage_type\": \"scratch\",\n      \"part_name\": \"front bumper\",\n      \"approximate_location\": \"lower horizontal section\",\n      \"visible_severity\": \"moderate\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Scuffs, paint transfer, and surface abrasions spreading across the front bumper fascia.\",\n      \"artifact_likelihood\": \"none\"\n    }\n  ],\n  \"artifacts\": [\n    {\n      \"kind\": \"reflection\",\n      \"location\": \"across the blue painted surfaces of the hood and fender\",\n      \"affects_interpretation\": false\n    }\n  ],\n  \"uncertainty_level\": \"low\",\n  \"uncertainty_reasons\": [],\n  \"limitations\": [\n    \"Internal structural damage behind the bumper and hood cannot be assessed visually from this exterior photo.\"\n  ],\n  \"notes\": [\n    \"Severe impact damage is clearly visible on the hood, front bumper, and headlight assembly.\"\n  ]\n}",
+  "cache_meta": {
+    "version": "p071.cache.v1",
+    "key_hash": "031a771c37924e0027b5",
+    "material": "{\"image_id\": \"hard_existing_damage_01009\", \"images_sha256\": \"321d22a1b26394f27fcb0dfefb24c3b4f5cac773cfed0720ca725f408938b2d1\", \"mode\": \"C\", \"model_id\": \"gemini-3.5-flash-lite\", \"prompt_sha256\": \"3c70c548ec8d94c45be33627b771d1d9a01df56c4cb07362f1789d9b1f3e5a24\", \"provider\": \"gemini\", \"response_model\": \"VisionAnalysis\", \"schema_sha256\": \"1602607f75dc99a1f5089b1e28c8406bd15ada605dae69bce0358ed0e0f83ba6\", \"version\": \"p071.cache.v1\"}",
+    "cached_utc": "2026-12-26T20:53:50.906863+00:00",
+    "image_id": "hard_existing_damage_01009",
+    "mode": "C",
+    "model_id": "gemini-3.5-flash-lite",
+    "response_model": "VisionAnalysis"
+  },
+  "accounting_delta": {
+    "attempts": 1.0,
+    "successful_calls": 1,
+    "failed_calls": 0,
+    "failed_attempts": 0,
+    "retries": 0.0,
+    "rate_limit_waits": 1.0,
+    "rate_limit_wait_seconds": 6.25,
+    "backoff_waits": 0.0,
+    "backoff_seconds": 0.0,
+    "json_parsed_responses": 1.0,
+    "invalid_json_responses": 0.0,
+    "schema_valid_responses": 1,
+    "schema_validation_failures": 0,
+    "usage_reported_responses": 1.0,
+    "prompt_tokens": 2688.0,
+    "completion_tokens": 762.0,
+    "total_tokens": 3450.0,
+    "images_sent": 1.0,
+    "image_bytes_sent": 66185.0,
+    "total_call_latency_ms": 8828.0,
+    "errors": {},
+    "returned_models": {
+      "gemini-3.5-flash-lite": 1
+    }
+  }
+}

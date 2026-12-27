@@ -1,0 +1,111 @@
+{
+  "ok": true,
+  "provider": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "model_returned": "gemini-3.5-flash-lite",
+  "mode": "C",
+  "latency_ms": 2234.0,
+  "attempts": 1,
+  "error_kind": null,
+  "error": null,
+  "valid_json": true,
+  "valid_schema": true,
+  "usage": {
+    "prompt_tokens": 2392,
+    "completion_tokens": 490,
+    "total_tokens": 2882
+  },
+  "warnings": [],
+  "is_mock": false,
+  "images_count": 1,
+  "parsed": {
+    "schema_version": "p07.vision.v1",
+    "image_quality": "limited",
+    "photo_sufficient": false,
+    "insufficiency_reasons": [
+      "The photo is too close and severely cropped, showing only a very restricted portion of the vehicle body panels.",
+      "Unclear overall vehicle context and orientation."
+    ],
+    "additional_views_recommended": true,
+    "recommended_views": [
+      "wider view of the front section of the car",
+      "full view of the hood and roof area",
+      "orthogonal view of the damaged panels"
+    ],
+    "vehicle_view": "close_up",
+    "visible_parts": [
+      {
+        "part_name": "body panel",
+        "visibility": "partial",
+        "evidence": "Visible metallic panel surfaces showing severe structural deformation and markings."
+      }
+    ],
+    "damage_present": "yes",
+    "damages": [
+      {
+        "damage_type": "crushed",
+        "part_name": "body panel",
+        "approximate_location": "center and upper left of the image",
+        "visible_severity": "severe",
+        "certainty": "certain",
+        "evidence": "Deep folding, creasing, and major structural distortion visible across the metal panel surface.",
+        "artifact_likelihood": "none"
+      }
+    ],
+    "artifacts": [
+      {
+        "kind": "glare",
+        "location": "upper left and center curved metal surfaces",
+        "affects_interpretation": false
+      }
+    ],
+    "uncertainty_level": "medium",
+    "uncertainty_reasons": [
+      "Extreme close-up angle prevents identifying the exact vehicle part beyond generic body panel.",
+      "Lack of surrounding context for the specific body section."
+    ],
+    "limitations": [
+      "Cannot determine exact vehicle model or specific panel identification (e.g., roof vs. hood vs. fender) due to extreme close-up framing."
+    ],
+    "notes": [
+      "Severe deformation and crumpling visible on the metal surface."
+    ]
+  },
+  "raw_text": "{\n  \"schema_version\": \"1.0\",\n  \"image_quality\": \"limited\",\n  \"photo_sufficient\": false,\n  \"insufficiency_reasons\": [\n    \"The photo is too close and severely cropped, showing only a very restricted portion of the vehicle body panels.\",\n    \"Unclear overall vehicle context and orientation.\"\n  ],\n  \"additional_views_recommended\": true,\n  \"recommended_views\": [\n    \"wider view of the front section of the car\",\n    \"full view of the hood and roof area\",\n    \"orthogonal view of the damaged panels\"\n  ],\n  \"vehicle_view\": \"close_up\",\n  \"visible_parts\": [\n    {\n      \"part_name\": \"body panel\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Visible metallic panel surfaces showing severe structural deformation and markings.\"\n    }\n  ],\n  \"damage_present\": \"yes\",\n  \"damages\": [\n    {\n      \"damage_type\": \"crushed\",\n      \"part_name\": \"body panel\",\n      \"approximate_location\": \"center and upper left of the image\",\n      \"visible_severity\": \"severe\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Deep folding, creasing, and major structural distortion visible across the metal panel surface.\",\n      \"artifact_likelihood\": \"none\"\n    }\n  ],\n  \"artifacts\": [\n    {\n      \"kind\": \"glare\",\n      \"location\": \"upper left and center curved metal surfaces\",\n      \"affects_interpretation\": false\n    }\n  ],\n  \"uncertainty_level\": \"medium\",\n  \"uncertainty_reasons\": [\n    \"Extreme close-up angle prevents identifying the exact vehicle part beyond generic body panel.\",\n    \"Lack of surrounding context for the specific body section.\"\n  ],\n  \"limitations\": [\n    \"Cannot determine exact vehicle model or specific panel identification (e.g., roof vs. hood vs. fender) due to extreme close-up framing.\"\n  ],\n  \"notes\": [\n    \"Severe deformation and crumpling visible on the metal surface.\"\n  ]\n}",
+  "cache_meta": {
+    "version": "p071.cache.v1",
+    "key_hash": "83de7b4f71471cae7d36",
+    "material": "{\"image_id\": \"vehide_02012020_135519image932094\", \"images_sha256\": \"4cc2562d4e0dcb652cc8bb0472802aa8769584f183063289e2801d192641f268\", \"mode\": \"C\", \"model_id\": \"gemini-3.5-flash-lite\", \"prompt_sha256\": \"a31cf93a69c5cd37d8704a380c6d891c0f8dd571923c724e571ddd47b6cd36e5\", \"provider\": \"gemini\", \"response_model\": \"VisionAnalysis\", \"schema_sha256\": \"1602607f75dc99a1f5089b1e28c8406bd15ada605dae69bce0358ed0e0f83ba6\", \"version\": \"p071.cache.v1\"}",
+    "cached_utc": "2026-12-26T20:54:32.671798+00:00",
+    "image_id": "vehide_02012020_135519image932094",
+    "mode": "C",
+    "model_id": "gemini-3.5-flash-lite",
+    "response_model": "VisionAnalysis"
+  },
+  "accounting_delta": {
+    "attempts": 1.0,
+    "successful_calls": 1.0,
+    "failed_calls": 0.0,
+    "failed_attempts": 0.0,
+    "retries": 0.0,
+    "rate_limit_waits": 0.0,
+    "rate_limit_wait_seconds": 0.0,
+    "backoff_waits": 0.0,
+    "backoff_seconds": 0.0,
+    "json_parsed_responses": 1.0,
+    "invalid_json_responses": 0.0,
+    "schema_valid_responses": 1.0,
+    "schema_validation_failures": 0.0,
+    "usage_reported_responses": 1.0,
+    "prompt_tokens": 2392.0,
+    "completion_tokens": 490.0,
+    "total_tokens": 2882.0,
+    "images_sent": 1.0,
+    "image_bytes_sent": 40776.0,
+    "total_call_latency_ms": 2234.0,
+    "errors": {},
+    "returned_models": {
+      "gemini-3.5-flash-lite": 1
+    }
+  }
+}

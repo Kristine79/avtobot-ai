@@ -1,0 +1,143 @@
+{
+  "ok": true,
+  "provider": "gemini",
+  "model_id": "gemini-3.8-flash",
+  "model_returned": "gemini-3.8-flash",
+  "mode": "B",
+  "latency_ms": 51156.0,
+  "attempts": 1,
+  "error_kind": null,
+  "error": null,
+  "valid_json": true,
+  "valid_schema": true,
+  "usage": {
+    "prompt_tokens": 1606,
+    "completion_tokens": 1317,
+    "total_tokens": 2923
+  },
+  "warnings": [],
+  "is_mock": false,
+  "images_count": 1,
+  "parsed": {
+    "schema_version": "p07.vision.v1",
+    "image_quality": "limited",
+    "photo_sufficient": false,
+    "insufficiency_reasons": [
+      "Close-up framing prevents full assessment of overall body alignment",
+      "Heavy reflections of the photographer and strong lighting obscure surface contours",
+      "Handwritten inspection markings partially cover the area of interest"
+    ],
+    "additional_views_recommended": true,
+    "recommended_views": [
+      "Wide shot showing the full front corner and side profile of the vehicle",
+      "Angled reflection shot under controlled lighting to verify panel deformation",
+      "Cleaned surface close-up without handwritten chalk or marker markings"
+    ],
+    "vehicle_view": "close_up",
+    "visible_parts": [
+      {
+        "part_name": "front fender",
+        "visibility": "partial",
+        "evidence": "Red body panel situated between the headlight, wheel arch, and bumper."
+      },
+      {
+        "part_name": "front bumper",
+        "visibility": "partial",
+        "evidence": "Lower front body panel adjacent to the headlight and wheel arch."
+      },
+      {
+        "part_name": "headlight",
+        "visibility": "partial",
+        "evidence": "Clear outer lens and internal reflectors visible in the upper-left section."
+      },
+      {
+        "part_name": "wheel",
+        "visibility": "partial",
+        "evidence": "Multi-spoke alloy wheel rim visible in the lower center-right."
+      },
+      {
+        "part_name": "tire",
+        "visibility": "partial",
+        "evidence": "Black rubber tire mounted on the wheel in the lower portion of the image."
+      }
+    ],
+    "damage_present": "uncertain",
+    "damages": [
+      {
+        "damage_type": "dent",
+        "part_name": "front fender",
+        "approximate_location": "center of the image, below the headlight seam",
+        "visible_severity": "minor",
+        "certainty": "uncertain",
+        "evidence": "Chalk inspection markings indicate an impact or deformation area, but strong human shadow and glare prevent definitive confirmation of surface curvature deformation.",
+        "artifact_likelihood": "reflection"
+      }
+    ],
+    "artifacts": [
+      {
+        "kind": "reflection",
+        "location": "center of the fender panel",
+        "affects_interpretation": true
+      },
+      {
+        "kind": "other",
+        "location": "fender and bumper surfaces",
+        "affects_interpretation": true
+      },
+      {
+        "kind": "glare",
+        "location": "along the upper fender crease and headlight lens",
+        "affects_interpretation": false
+      }
+    ],
+    "uncertainty_level": "medium",
+    "uncertainty_reasons": [
+      "Handwritten annotations obscure the paint finish",
+      "Reflected silhouette over the marked region obscures surface flatness"
+    ],
+    "limitations": [
+      "Internal mounting clips behind the bumper and fender cannot be inspected",
+      "Paint thickness or shallow clear coat scratches cannot be reliably determined under current lighting"
+    ],
+    "notes": [
+      "Handwritten Vietnamese inspection notes visible on the bodywork include 'Cản lái' on the bumper and 'Tai lái móp' on the fender."
+    ]
+  },
+  "raw_text": "{\n  \"schema_version\": \"1.0\",\n  \"image_quality\": \"limited\",\n  \"photo_sufficient\": false,\n  \"insufficiency_reasons\": [\n    \"Close-up framing prevents full assessment of overall body alignment\",\n    \"Heavy reflections of the photographer and strong lighting obscure surface contours\",\n    \"Handwritten inspection markings partially cover the area of interest\"\n  ],\n  \"additional_views_recommended\": true,\n  \"recommended_views\": [\n    \"Wide shot showing the full front corner and side profile of the vehicle\",\n    \"Angled reflection shot under controlled lighting to verify panel deformation\",\n    \"Cleaned surface close-up without handwritten chalk or marker markings\"\n  ],\n  \"vehicle_view\": \"close_up\",\n  \"visible_parts\": [\n    {\n      \"part_name\": \"front fender\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Red body panel situated between the headlight, wheel arch, and bumper.\"\n    },\n    {\n      \"part_name\": \"front bumper\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Lower front body panel adjacent to the headlight and wheel arch.\"\n    },\n    {\n      \"part_name\": \"headlight\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Clear outer lens and internal reflectors visible in the upper-left section.\"\n    },\n    {\n      \"part_name\": \"wheel\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Multi-spoke alloy wheel rim visible in the lower center-right.\"\n    },\n    {\n      \"part_name\": \"tire\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Black rubber tire mounted on the wheel in the lower portion of the image.\"\n    }\n  ],\n  \"damage_present\": \"uncertain\",\n  \"damages\": [\n    {\n      \"damage_type\": \"dent\",\n      \"part_name\": \"front fender\",\n      \"approximate_location\": \"center of the image, below the headlight seam\",\n      \"visible_severity\": \"minor\",\n      \"certainty\": \"uncertain\",\n      \"evidence\": \"Chalk inspection markings indicate an impact or deformation area, but strong human shadow and glare prevent definitive confirmation of surface curvature deformation.\",\n      \"artifact_likelihood\": \"reflection\"\n    }\n  ],\n  \"artifacts\": [\n    {\n      \"kind\": \"reflection\",\n      \"location\": \"center of the fender panel\",\n      \"affects_interpretation\": true\n    },\n    {\n      \"kind\": \"other\",\n      \"location\": \"fender and bumper surfaces\",\n      \"affects_interpretation\": true\n    },\n    {\n      \"kind\": \"glare\",\n      \"location\": \"along the upper fender crease and headlight lens\",\n      \"affects_interpretation\": false\n    }\n  ],\n  \"uncertainty_level\": \"medium\",\n  \"uncertainty_reasons\": [\n    \"Handwritten annotations obscure the paint finish\",\n    \"Reflected silhouette over the marked region obscures surface flatness\"\n  ],\n  \"limitations\": [\n    \"Internal mounting clips behind the bumper and fender cannot be inspected\",\n    \"Paint thickness or shallow clear coat scratches cannot be reliably determined under current lighting\"\n  ],\n  \"notes\": [\n    \"Handwritten Vietnamese inspection notes visible on the bodywork include 'Cản lái' on the bumper and 'Tai lái móp' on the fender.\"\n  ]\n}",
+  "cache_meta": {
+    "version": "p071.cache.v1",
+    "key_hash": "806c927f09bed6e30886",
+    "material": "{\"image_id\": \"adqval_vehide_06012020_092915image418111\", \"images_sha256\": \"9904ed6bb6aa61c0e2d576c60d1e9fc03fd4bf7860b781dfb50835539d30f5e1\", \"mode\": \"B\", \"model_id\": \"gemini-3.8-flash\", \"prompt_sha256\": \"ff0a8f6c48cf99f8727e1ea6e656bb355686cc4c6f3da9256c963ee7ba321ff4\", \"provider\": \"gemini\", \"response_model\": \"VisionAnalysis\", \"schema_sha256\": \"1602607f75dc99a1f5089b1e28c8406bd15ada605dae69bce0358ed0e0f83ba6\", \"version\": \"p071.cache.v1\"}",
+    "cached_utc": "2026-12-26T20:56:55.767504+00:00",
+    "image_id": "adqval_vehide_06012020_092915image418111",
+    "mode": "B",
+    "model_id": "gemini-3.8-flash",
+    "response_model": "VisionAnalysis"
+  },
+  "accounting_delta": {
+    "attempts": 1.0,
+    "successful_calls": 1.0,
+    "failed_calls": 0.0,
+    "failed_attempts": 0.0,
+    "retries": 0.0,
+    "rate_limit_waits": 0.0,
+    "rate_limit_wait_seconds": 0.0,
+    "backoff_waits": 0.0,
+    "backoff_seconds": 0.0,
+    "json_parsed_responses": 1.0,
+    "invalid_json_responses": 0.0,
+    "schema_valid_responses": 1.0,
+    "schema_validation_failures": 0.0,
+    "usage_reported_responses": 1.0,
+    "prompt_tokens": 1606.0,
+    "completion_tokens": 1317.0,
+    "total_tokens": 2923.0,
+    "images_sent": 1.0,
+    "image_bytes_sent": 40125.0,
+    "total_call_latency_ms": 51156.0,
+    "errors": {},
+    "returned_models": {
+      "gemini-3.8-flash": 1
+    }
+  }
+}

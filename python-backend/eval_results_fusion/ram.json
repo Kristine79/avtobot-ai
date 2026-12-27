@@ -1,0 +1,88 @@
+[
+  {
+    "strategy": "A",
+    "rss_after_import_mb": 36.6,
+    "rss_after_models_loaded_mb": 224.7,
+    "rss_after_inference_mb": 326.0,
+    "load_s": 5.25,
+    "sample_wall_ms": 3512.7,
+    "sample_cpu_ms": 3484.4,
+    "sample_calls": [
+      "yolo11_int8"
+    ],
+    "sample_findings": 2
+  },
+  {
+    "strategy": "B",
+    "rss_after_import_mb": 36.8,
+    "rss_after_models_loaded_mb": 337.1,
+    "rss_after_inference_mb": 510.0,
+    "load_s": 8.42,
+    "sample_wall_ms": 14560.7,
+    "sample_cpu_ms": 12546.9,
+    "sample_calls": [
+      "yolo11_int8",
+      "cardd_seg_int8"
+    ],
+    "sample_findings": 1
+  },
+  {
+    "strategy": "C",
+    "rss_after_import_mb": 36.7,
+    "rss_after_models_loaded_mb": 447.6,
+    "rss_after_inference_mb": 691.7,
+    "load_s": 7.73,
+    "sample_wall_ms": 6697.5,
+    "sample_cpu_ms": 6390.6,
+    "sample_calls": [
+      "yolo11_int8",
+      "yolo11_fp16"
+    ],
+    "sample_findings": 1
+  },
+  {
+    "strategy": "D",
+    "rss_after_import_mb": 36.7,
+    "rss_after_models_loaded_mb": 561.1,
+    "rss_after_inference_mb": 876.8,
+    "load_s": 14.25,
+    "sample_wall_ms": 12641.9,
+    "sample_cpu_ms": 10453.1,
+    "sample_calls": [
+      "yolo11_int8",
+      "yolo11_fp16",
+      "cardd_seg_int8"
+    ],
+    "sample_findings": 2
+  },
+  {
+    "strategy": "E",
+    "rss_after_import_mb": 36.7,
+    "rss_after_models_loaded_mb": 223.1,
+    "rss_after_inference_mb": 659.6,
+    "load_s": 7.54,
+    "sample_wall_ms": 13650.8,
+    "sample_cpu_ms": 12234.4,
+    "sample_calls": [
+      "yolo11_int8",
+      "yolo11_fp16",
+      "cardd_seg_int8"
+    ],
+    "sample_findings": 2
+  },
+  {
+    "strategy": "F",
+    "rss_after_import_mb": 36.5,
+    "rss_after_models_loaded_mb": 558.9,
+    "rss_after_inference_mb": 875.7,
+    "load_s": 17.8,
+    "sample_wall_ms": 16548.3,
+    "sample_cpu_ms": 13296.9,
+    "sample_calls": [
+      "yolo11_int8",
+      "yolo11_fp16",
+      "cardd_seg_int8"
+    ],
+    "sample_findings": 2
+  }
+]

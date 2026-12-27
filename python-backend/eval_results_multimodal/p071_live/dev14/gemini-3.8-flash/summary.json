@@ -1,0 +1,289 @@
+{
+  "model_id": "gemini-3.8-flash",
+  "provider": "gemini",
+  "stage": "dev14",
+  "is_mock": false,
+  "quality_claim": "live_small_dev_sample",
+  "mode_summaries": {
+    "B": {
+      "mode": "B",
+      "metrics": {
+        "mode": "B",
+        "split": "dev",
+        "provider": "gemini",
+        "model_id": "gemini-3.8-flash",
+        "is_mock": false,
+        "quality_claim": "experimental_small_dev_sample",
+        "images_total": 14,
+        "images_valid_for_metrics": 5,
+        "images_failed_or_invalid": 9,
+        "images_binary_scored": 4,
+        "images_uncertain_presence_abstained": 1,
+        "image_level": {
+          "TP": 3,
+          "FP": 1,
+          "TN": 0,
+          "FN": 0,
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571,
+          "false_positive_rate": 1.0,
+          "uncertain_abstained_excluded_from_binary_metrics": 1
+        },
+        "damage_level": {
+          "gt_damages_total": 4,
+          "gt_full_match": 3,
+          "gt_full_match_recall": 0.75,
+          "gt_type_match": 3,
+          "gt_type_recall": 0.75,
+          "gt_part_match": 3,
+          "gt_part_recall": 0.75,
+          "gt_missed_full": 1,
+          "predicted_damages_total": 9,
+          "matched_predictions": 3,
+          "type_correct_among_matched": 3,
+          "part_correct_among_matched": 3,
+          "damage_type_accuracy_among_matched": 1.0,
+          "damage_part_accuracy_among_matched": 1.0,
+          "unmatched_or_extra_predictions": 6,
+          "predictions_on_clean_images": 2
+        },
+        "uncertainty_handling": {
+          "damage_present_uncertain": 1,
+          "photo_insufficient": 3,
+          "additional_views_recommended": 5,
+          "uncertainty_level_high": 0,
+          "uncertainty_level_medium": 1,
+          "uncertainty_level_low": 4,
+          "hard_cases_total": 5,
+          "hard_cases_flagged_uncertain": 5
+        },
+        "validity": {
+          "valid_json_rate": 0.5556,
+          "valid_schema_rate": 0.5556,
+          "api_calls": 7,
+          "api_requests": 9
+        },
+        "latency": {
+          "n": 7,
+          "avg_ms": 46337.14,
+          "median_ms": 33781.0,
+          "p95_ms": 133745.5,
+          "min_ms": 7172.0,
+          "max_ms": 169141.0
+        },
+        "tokens": {
+          "prompt_tokens": 8030,
+          "completion_tokens": 6008,
+          "total_tokens": 14038
+        },
+        "accounting": {
+          "provider": "gemini",
+          "model_id": "gemini-3.8-flash",
+          "attempts": 9,
+          "successful_calls": 5,
+          "failed_calls": 2,
+          "failed_attempts": 4,
+          "retries": 2,
+          "rate_limit_waits": 2,
+          "rate_limit_wait_seconds": 9.593,
+          "backoff_waits": 2,
+          "backoff_seconds": 2.0,
+          "json_parsed_responses": 5,
+          "invalid_json_responses": 0,
+          "schema_valid_responses": 5,
+          "schema_validation_failures": 0,
+          "usage_reported_responses": 5,
+          "prompt_tokens": 8030,
+          "completion_tokens": 6008,
+          "total_tokens": 14038,
+          "images_sent": 9,
+          "image_bytes_sent": 484261,
+          "total_call_latency_ms": 324360.0,
+          "avg_call_latency_ms": 46337.14,
+          "errors": {
+            "server_error": 3,
+            "rate_limited": 2,
+            "timeout": 1
+          },
+          "returned_models": {
+            "gemini-3.8-flash": 5
+          },
+          "cache_hits": 5,
+          "cache_misses_new_requests": 2,
+          "cache_hits_restored_accounting": true
+        },
+        "localization_metrics": "not_computed_no_suitable_ground_truth_boxes_for_vlm",
+        "per_image_metrics": [
+          {
+            "image_id": "adqval_vehide_02012020_103156image673083",
+            "gt_damage_present": true,
+            "predicted_damage_present": true,
+            "presence_outcome": "TP",
+            "predicted_damages_count": 1,
+            "gt_damages_count": 1,
+            "gt_full_match": 1,
+            "gt_missed_full": 0,
+            "unmatched_predictions": 0,
+            "difficulty_tags": [
+              "close_up",
+              "dataset_label_disagrees_with_visible_evidence"
+            ],
+            "uncertainty": {
+              "image_quality": "good",
+              "photo_sufficient": false,
+              "damage_present": "yes",
+              "additional_views_recommended": true,
+              "uncertainty_level": "low",
+              "uncertainty_reasons": [],
+              "insufficiency_reasons": [
+                "Photo is a close-up focusing primarily on the taillight assembly and adjacent body panels, limiting overall damage context."
+              ]
+            },
+            "error_kind": null
+          },
+          {
+            "image_id": "adqval_vehide_06012020_092915image418111",
+            "gt_damage_present": true,
+            "predicted_damage_present": null,
+            "presence_outcome": "UNCERTAIN_ABSTAIN",
+            "predicted_damages_count": 1,
+            "gt_damages_count": 1,
+            "gt_full_match": 0,
+            "gt_missed_full": 1,
+            "unmatched_predictions": 1,
+            "difficulty_tags": [
+              "close_up",
+              "fender_absent_from_cv_classes"
+            ],
+            "uncertainty": {
+              "image_quality": "limited",
+              "photo_sufficient": false,
+              "damage_present": "uncertain",
+              "additional_views_recommended": true,
+              "uncertainty_level": "medium",
+              "uncertainty_reasons": [
+                "Handwritten annotations obscure the paint finish",
+                "Reflected silhouette over the marked region obscures surface flatness"
+              ],
+              "insufficiency_reasons": [
+                "Close-up framing prevents full assessment of overall body alignment",
+                "Heavy reflections of the photographer and strong lighting obscure surface contours",
+                "Handwritten inspection markings partially cover the area of interest"
+              ]
+            },
+            "error_kind": null
+          },
+          {
+            "image_id": "adqval_vehide_17012020_110057image668422",
+            "gt_damage_present": true,
+            "predicted_damage_present": true,
+            "presence_outcome": "TP",
+            "predicted_damages_count": 1,
+            "gt_damages_count": 1,
+            "gt_full_match": 1,
+            "gt_missed_full": 0,
+            "unmatched_predictions": 0,
+            "difficulty_tags": [
+              "close_up",
+              "lamp_glass_close_up"
+            ],
+            "uncertainty": {
+              "image_quality": "good",
+              "photo_sufficient": false,
+              "damage_present": "yes",
+              "additional_views_recommended": true,
+              "uncertainty_level": "low",
+              "uncertainty_reasons": [],
+              "insufficiency_reasons": [
+                "Close-up perspective limits context of surrounding panels and mounting points."
+              ]
+            },
+            "error_kind": null
+          },
+          {
+            "image_id": "adqval_vehide_31012020_083907image520779",
+            "gt_damage_present": true,
+            "predicted_damage_present": true,
+            "presence_outcome": "TP",
+            "predicted_damages_count": 4,
+            "gt_damages_count": 1,
+            "gt_full_match": 1,
+            "gt_missed_full": 0,
+            "unmatched_predictions": 3,
+            "difficulty_tags": [
+              "close_up",
+              "strong_reflections",
+              "parts_model_zero_parts"
+            ],
+            "uncertainty": {
+              "image_quality": "good",
+              "photo_sufficient": true,
+              "damage_present": "yes",
+              "additional_views_recommended": true,
+              "uncertainty_level": "low",
+              "uncertainty_reasons": [],
+              "insufficiency_reasons": []
+            },
+            "error_kind": null
+          },
+          {
+            "image_id": "drbimmer_F_Normal_FN_101",
+            "gt_damage_present": false,
+            "predicted_damage_present": true,
+            "presence_outcome": "FP",
+            "predicted_damages_count": 2,
+            "gt_damages_count": 0,
+            "gt_full_match": 0,
+            "gt_missed_full": 0,
+            "unmatched_predictions": 2,
+            "difficulty_tags": [
+              "clean_vehicle"
+            ],
+            "uncertainty": {
+              "image_quality": "good",
+              "photo_sufficient": true,
+              "damage_present": "yes",
+              "additional_views_recommended": true,
+              "uncertainty_level": "low",
+              "uncertainty_reasons": [],
+              "insufficiency_reasons": []
+            },
+            "error_kind": null
+          }
+        ]
+      },
+      "aborted_reason": "aborted_after_non_retryable_error:rate_limited",
+      "run_meta": {
+        "version": "p07.run.v1",
+        "split": "dev",
+        "mode": "B",
+        "provider": "gemini",
+        "model_id": "gemini-3.8-flash",
+        "is_mock": false,
+        "quality_claim": "experimental_live_run",
+        "started_unix": 1798319123.241301,
+        "requested_images": 14,
+        "total_split_images": 14,
+        "max_crops_per_image": 4,
+        "provider_model_info": {
+          "provider": "gemini",
+          "model_id": "gemini-3.8-flash",
+          "is_free_model": true,
+          "is_mock": false,
+          "free_verified_on": "2026-12-26",
+          "model_whitelist": {
+            "gemini-3.8-flash": "Google AI Studio pricing page: Free Tier 'Free of charge' (retrieved 2026-12-26)",
+            "gemini-3.6-flash": "Google AI Studio pricing page: Free Tier 'Free of charge' (retrieved 2026-12-26)",
+            "gemini-3.5-flash-lite": "Google AI Studio pricing page: Free Tier 'Free of charge' (retrieved 2026-12-26)",
+            "gemini-3.1-flash-lite": "Google AI Studio pricing page: Free Tier 'Free of charge' (retrieved 2026-12-26)",
+            "gemini-2.5-flash-lite": "Google AI Studio pricing page: Free Tier 'Free of charge'; legacy limited access (retrieved 2026-12-26)"
+          },
+          "cache_root": "eval_results_multimodal\\p071_live\\cache"
+        },
+        "not_calibrated_probability": true,
+        "repair_cost_computed": false
+      }
+    }
+  }
+}

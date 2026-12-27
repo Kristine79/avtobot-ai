@@ -1,0 +1,147 @@
+{
+  "ok": true,
+  "provider": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "model_returned": "gemini-3.5-flash-lite",
+  "mode": "C",
+  "latency_ms": 8172.0,
+  "attempts": 1,
+  "error_kind": null,
+  "error": null,
+  "valid_json": true,
+  "valid_schema": true,
+  "usage": {
+    "prompt_tokens": 2994,
+    "completion_tokens": 768,
+    "total_tokens": 3762
+  },
+  "warnings": [],
+  "is_mock": false,
+  "images_count": 1,
+  "parsed": {
+    "schema_version": "p07.vision.v1",
+    "image_quality": "good",
+    "photo_sufficient": true,
+    "insufficiency_reasons": [],
+    "additional_views_recommended": true,
+    "recommended_views": [
+      "close-up of front bumper damage",
+      "side view of front left wheel and fender"
+    ],
+    "vehicle_view": "front_three_quarter",
+    "visible_parts": [
+      {
+        "part_name": "front bumper",
+        "visibility": "clear",
+        "evidence": "Clearly visible covering the front section of the car."
+      },
+      {
+        "part_name": "hood",
+        "visibility": "clear",
+        "evidence": "Visible above the front grille and headlights."
+      },
+      {
+        "part_name": "windshield",
+        "visibility": "clear",
+        "evidence": "Visible at the top of the frame."
+      },
+      {
+        "part_name": "front left light",
+        "visibility": "clear",
+        "evidence": "Headlight assembly visible on the left side of the vehicle front."
+      },
+      {
+        "part_name": "front left door",
+        "visibility": "partial",
+        "evidence": "Partially visible on the left edge of the image."
+      }
+    ],
+    "damage_present": "yes",
+    "damages": [
+      {
+        "damage_type": "crack",
+        "part_name": "front bumper",
+        "approximate_location": "lower center of the front bumper",
+        "visible_severity": "severe",
+        "certainty": "certain",
+        "evidence": "A distinct breakage and crack visible in the lower front bumper fascia.",
+        "artifact_likelihood": "none"
+      },
+      {
+        "damage_type": "dent",
+        "part_name": "front bumper",
+        "approximate_location": "left side of front bumper near headlight",
+        "visible_severity": "moderate",
+        "certainty": "certain",
+        "evidence": "Misalignment, displacement, and buckling of the bumper panel beneath the headlight.",
+        "artifact_likelihood": "none"
+      },
+      {
+        "damage_type": "scratch",
+        "part_name": "front bumper",
+        "approximate_location": "center-left of front bumper",
+        "visible_severity": "minor",
+        "certainty": "probable",
+        "evidence": "Surface scrape marks and paint scuffs visible on the white paint.",
+        "artifact_likelihood": "none"
+      }
+    ],
+    "artifacts": [
+      {
+        "kind": "reflection",
+        "location": "on the hood and windshield",
+        "affects_interpretation": false
+      },
+      {
+        "kind": "glare",
+        "location": "on the upper body panels",
+        "affects_interpretation": false
+      }
+    ],
+    "uncertainty_level": "low",
+    "uncertainty_reasons": [],
+    "limitations": [
+      "Internal structural damage behind the front bumper cannot be assessed from this external photo."
+    ],
+    "notes": [
+      "Visible impact damage is concentrated on the front bumper assembly."
+    ]
+  },
+  "raw_text": "{\n  \"schema_version\": \"1.0\",\n  \"image_quality\": \"good\",\n  \"photo_sufficient\": true,\n  \"insufficiency_reasons\": [],\n  \"additional_views_recommended\": true,\n  \"recommended_views\": [\n    \"close-up of front bumper damage\",\n    \"side view of front left wheel and fender\"\n  ],\n  \"vehicle_view\": \"front_three_quarter\",\n  \"visible_parts\": [\n    {\n      \"part_name\": \"front bumper\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Clearly visible covering the front section of the car.\"\n    },\n    {\n      \"part_name\": \"hood\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Visible above the front grille and headlights.\"\n    },\n    {\n      \"part_name\": \"windshield\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Visible at the top of the frame.\"\n    },\n    {\n      \"part_name\": \"front left light\",\n      \"visibility\": \"clear\",\n      \"evidence\": \"Headlight assembly visible on the left side of the vehicle front.\"\n    },\n    {\n      \"part_name\": \"front left door\",\n      \"visibility\": \"partial\",\n      \"evidence\": \"Partially visible on the left edge of the image.\"\n    }\n  ],\n  \"damage_present\": \"yes\",\n  \"damages\": [\n    {\n      \"damage_type\": \"crack\",\n      \"part_name\": \"front bumper\",\n      \"approximate_location\": \"lower center of the front bumper\",\n      \"visible_severity\": \"severe\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"A distinct breakage and crack visible in the lower front bumper fascia.\",\n      \"artifact_likelihood\": \"none\"\n    },\n    {\n      \"damage_type\": \"dent\",\n      \"part_name\": \"front bumper\",\n      \"approximate_location\": \"left side of front bumper near headlight\",\n      \"visible_severity\": \"moderate\",\n      \"certainty\": \"certain\",\n      \"evidence\": \"Misalignment, displacement, and buckling of the bumper panel beneath the headlight.\",\n      \"artifact_likelihood\": \"none\"\n    },\n    {\n      \"damage_type\": \"scratch\",\n      \"part_name\": \"front bumper\",\n      \"approximate_location\": \"center-left of front bumper\",\n      \"visible_severity\": \"minor\",\n      \"certainty\": \"probable\",\n      \"evidence\": \"Surface scrape marks and paint scuffs visible on the white paint.\",\n      \"artifact_likelihood\": \"none\"\n    }\n  ],\n  \"artifacts\": [\n    {\n      \"kind\": \"reflection\",\n      \"location\": \"on the hood and windshield\",\n      \"affects_interpretation\": false\n    },\n    {\n      \"kind\": \"glare\",\n      \"location\": \"on the upper body panels\",\n      \"affects_interpretation\": false\n    }\n  ],\n  \"uncertainty_level\": \"low\",\n  \"uncertainty_reasons\": [],\n  \"limitations\": [\n    \"Internal structural damage behind the front bumper cannot be assessed from this external photo.\"\n  ],\n  \"notes\": [\n    \"Visible impact damage is concentrated on the front bumper assembly.\"\n  ]\n}",
+  "cache_meta": {
+    "version": "p071.cache.v1",
+    "key_hash": "262952a2d716d0fa1f3e",
+    "material": "{\"image_id\": \"ind_FB_1\", \"images_sha256\": \"0a51a1ed0087c5487cc12d7a0820dcf479623b455aab03ee9b4d8090be0caef8\", \"mode\": \"C\", \"model_id\": \"gemini-3.5-flash-lite\", \"prompt_sha256\": \"a8386cd964b4d09213cc24371c605f0c3c4672f6d4dea70b359c93f4a801fb82\", \"provider\": \"gemini\", \"response_model\": \"VisionAnalysis\", \"schema_sha256\": \"1602607f75dc99a1f5089b1e28c8406bd15ada605dae69bce0358ed0e0f83ba6\", \"version\": \"p071.cache.v1\"}",
+    "cached_utc": "2026-12-26T20:53:59.094944+00:00",
+    "image_id": "ind_FB_1",
+    "mode": "C",
+    "model_id": "gemini-3.5-flash-lite",
+    "response_model": "VisionAnalysis"
+  },
+  "accounting_delta": {
+    "attempts": 1.0,
+    "successful_calls": 1.0,
+    "failed_calls": 0.0,
+    "failed_attempts": 0.0,
+    "retries": 0.0,
+    "rate_limit_waits": 1.0,
+    "rate_limit_wait_seconds": 5.406,
+    "backoff_waits": 0.0,
+    "backoff_seconds": 0.0,
+    "json_parsed_responses": 1.0,
+    "invalid_json_responses": 0.0,
+    "schema_valid_responses": 1.0,
+    "schema_validation_failures": 0.0,
+    "usage_reported_responses": 1.0,
+    "prompt_tokens": 2994.0,
+    "completion_tokens": 768.0,
+    "total_tokens": 3762.0,
+    "images_sent": 1.0,
+    "image_bytes_sent": 91326.0,
+    "total_call_latency_ms": 8172.0,
+    "errors": {},
+    "returned_models": {
+      "gemini-3.5-flash-lite": 1
+    }
+  }
+}
