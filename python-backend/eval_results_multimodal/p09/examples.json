@@ -1,0 +1,218 @@
+{
+  "selection_criteria": {
+    "success": "G primary finding with status confirmed/probable that fully matches a manual GT damage unit (type+part)",
+    "error_conflict": "G conflict bucket claims (type/part/spatial contradiction kept for review)",
+    "abstention": "images where the LLM abstained on presence (damage_present=uncertain)",
+    "false_positive": "claims predicted on a manually clean image"
+  },
+  "success": [
+    {
+      "image_id": "adqval_vehide_31012020_083907image520779",
+      "claim_id": "adqval_vehide_31012020_083907image520779:g_claim:adqval_vehide_31012020_083907image520779:llmB:0_adqval_vehide_31012020_083907image520779:cv:0",
+      "status": "probable",
+      "predicted_type": "dent",
+      "predicted_part": "front_door",
+      "gt_id": "d1"
+    },
+    {
+      "image_id": "hard_existing_damage_01009",
+      "claim_id": "hard_existing_damage_01009:g_claim:hard_existing_damage_01009:llmB:2_hard_existing_damage_01009:cv:0",
+      "status": "probable",
+      "predicted_type": "lamp_broken",
+      "predicted_part": "front_light",
+      "gt_id": "d1"
+    },
+    {
+      "image_id": "hard_existing_damage_01009",
+      "claim_id": "hard_existing_damage_01009:g_claim:hard_existing_damage_01009:llmB:4_hard_existing_damage_01009:cv:3",
+      "status": "probable",
+      "predicted_type": "scratch",
+      "predicted_part": "front_bumper",
+      "gt_id": "d2"
+    },
+    {
+      "image_id": "ind_FB_1",
+      "claim_id": "ind_FB_1:g_claim:ind_FB_1:llmB:2_ind_FB_1:cv:2",
+      "status": "confirmed",
+      "predicted_type": "scratch",
+      "predicted_part": "front_bumper",
+      "gt_id": "d1"
+    },
+    {
+      "image_id": "ind_FC_1",
+      "claim_id": "ind_FC_1:g_claim:ind_FC_1:llmB:0_ind_FC_1:cv:0",
+      "status": "confirmed",
+      "predicted_type": "dent",
+      "predicted_part": "hood",
+      "gt_id": "d1"
+    },
+    {
+      "image_id": "ind_RC_1",
+      "claim_id": "ind_RC_1:g_claim:ind_RC_1:llmB:0_ind_RC_1:cv:0",
+      "status": "confirmed",
+      "predicted_type": "dent",
+      "predicted_part": "back_bumper",
+      "gt_id": "d1"
+    }
+  ],
+  "error_conflict": [
+    {
+      "image_id": "adqval_vehide_02012020_103156image673083",
+      "claim_id": "adqval_vehide_02012020_103156image673083:g_claim:adqval_vehide_02012020_103156image673083:llmB:0_adqval_vehide_02012020_103156image673083:cv:0",
+      "type": "lamp_broken",
+      "part_group": "back_light",
+      "reasons": [
+        "gemini_first_primary_semantics",
+        "type:exact_type",
+        "part:part_conflict",
+        "same_or_compatible_type_different_part",
+        "cv_part:trunk_or_tailgate",
+        "llm_part:back_light",
+        "conflict_never_auto_resolved"
+      ]
+    },
+    {
+      "image_id": "adqval_vehide_02012020_103156image673083",
+      "claim_id": "adqval_vehide_02012020_103156image673083:g_claim:adqval_vehide_02012020_103156image673083:llmB:1_adqval_vehide_02012020_103156image673083:cv:1",
+      "type": "lamp_broken",
+      "part_group": "back_light",
+      "reasons": [
+        "gemini_first_primary_semantics",
+        "type:exact_type",
+        "part:part_conflict",
+        "same_or_compatible_type_different_part",
+        "cv_part:trunk_or_tailgate",
+        "llm_part:back_light",
+        "conflict_never_auto_resolved"
+      ]
+    },
+    {
+      "image_id": "drbimmer_F_Normal_FN_101",
+      "claim_id": "drbimmer_F_Normal_FN_101:g_claim:drbimmer_F_Normal_FN_101:llmB:0_drbimmer_F_Normal_FN_101:cv:0",
+      "type": "scratch",
+      "part_group": "front_bumper",
+      "reasons": [
+        "gemini_first_primary_semantics",
+        "type:exact_type",
+        "part:part_conflict",
+        "same_or_compatible_type_different_part",
+        "cv_part:hood",
+        "llm_part:front_bumper",
+        "conflict_never_auto_resolved"
+      ]
+    },
+    {
+      "image_id": "hard_existing_damage_01009",
+      "claim_id": "hard_existing_damage_01009:g_claim:hard_existing_damage_01009:llmB:0_hard_existing_damage_01009:cv:1",
+      "type": "dent",
+      "part_group": "hood",
+      "reasons": [
+        "gemini_first_primary_semantics",
+        "type:exact_type",
+        "part:part_conflict",
+        "same_or_compatible_type_different_part",
+        "cv_part:back_glass",
+        "llm_part:hood",
+        "conflict_never_auto_resolved"
+      ]
+    },
+    {
+      "image_id": "hard_existing_damage_01009",
+      "claim_id": "hard_existing_damage_01009:g_claim:hard_existing_damage_01009:llmB:1_hard_existing_damage_01009:cv:5",
+      "type": "crushed",
+      "part_group": "fender_unknown",
+      "reasons": [
+        "gemini_first_primary_semantics",
+        "type:compatible_type",
+        "part:part_conflict",
+        "same_or_compatible_type_different_part",
+        "cv_part:back_door",
+        "llm_part:fender_unknown",
+        "conflict_never_auto_resolved"
+      ]
+    },
+    {
+      "image_id": "ind_FB_1",
+      "claim_id": "ind_FB_1:g_claim:ind_FB_1:llmB:0_ind_FB_1:cv:0",
+      "type": "breakage",
+      "part_group": "front_bumper",
+      "reasons": [
+        "gemini_first_primary_semantics",
+        "type:type_conflict",
+        "part:exact_part",
+        "same_part_different_type_possible_different_physical_damage",
+        "cv_type:crack",
+        "llm_type:breakage",
+        "conflict_never_auto_resolved"
+      ]
+    },
+    {
+      "image_id": "ind_FB_1",
+      "claim_id": "ind_FB_1:g_claim:ind_FB_1:llmB:1_ind_FB_1:cv:1",
+      "type": "dent",
+      "part_group": "front_bumper",
+      "reasons": [
+        "gemini_first_primary_semantics",
+        "type:type_conflict",
+        "part:exact_part",
+        "same_part_different_type_possible_different_physical_damage",
+        "cv_type:crack",
+        "llm_type:dent",
+        "conflict_never_auto_resolved"
+      ]
+    },
+    {
+      "image_id": "vehide_02012020_135519image932094",
+      "claim_id": "vehide_02012020_135519image932094:g_claim:vehide_02012020_135519image932094:llmB:0_vehide_02012020_135519image932094:cv:0",
+      "type": "dent",
+      "part_group": "roof",
+      "reasons": [
+        "gemini_first_primary_semantics",
+        "type:exact_type",
+        "part:part_conflict",
+        "same_or_compatible_type_different_part",
+        "cv_part:hood",
+        "llm_part:roof",
+        "conflict_never_auto_resolved"
+      ]
+    },
+    {
+      "image_id": "vehide_27102020_150009image94508",
+      "claim_id": "vehide_27102020_150009image94508:g_claim:vehide_27102020_150009image94508:llmB:0_vehide_27102020_150009image94508:cv:0",
+      "type": "glass_shatter",
+      "part_group": "back_glass",
+      "reasons": [
+        "gemini_first_primary_semantics",
+        "type:exact_type",
+        "part:part_conflict",
+        "same_or_compatible_type_different_part",
+        "cv_part:back_bumper",
+        "llm_part:back_glass",
+        "conflict_never_auto_resolved"
+      ]
+    }
+  ],
+  "abstention": [
+    {
+      "image_id": "adqval_vehide_06012020_092915image418111",
+      "gt_damage_present": true,
+      "llm_damage_present": "uncertain",
+      "g_additional_candidates": 1,
+      "note": "abstention_is_not_a_detection_success_end_to_end_fn_if_damaged"
+    }
+  ],
+  "false_positive": [
+    {
+      "image_id": "drbimmer_F_Normal_FN_101",
+      "claim_id": "drbimmer_F_Normal_FN_101:g_claim:drbimmer_F_Normal_FN_101:llmB:0_drbimmer_F_Normal_FN_101:cv:0",
+      "bucket": "conflicts",
+      "status": "uncertain",
+      "type": "scratch",
+      "part_group": "front_bumper"
+    }
+  ],
+  "f_invariance_probe": {
+    "f_all_claims_total": 38,
+    "note": "must equal the P0.8 stored value (38) — strategy F behavior unchanged"
+  }
+}

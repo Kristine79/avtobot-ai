@@ -1,0 +1,338 @@
+{
+  "version": "p09_offline.v1",
+  "engine_version_f": "p08.evidence_fusion.v1",
+  "engine_version_g": "p09.gemini_first_fusion.v1",
+  "no_new_api_calls": true,
+  "dataset": "dev14",
+  "cache_files_used": 14,
+  "abstention_policy": "abstain_counts_as_no_damage_reported: abstention is never a successful damage detection (damaged->FN) and is not treated as a clean classification success either; it simply emits no positive claim (clean->TN, precision unaffected).",
+  "comparison": {
+    "A": {
+      "total_images": 14,
+      "valid_images": 14,
+      "binary_scored": 14,
+      "abstained": 0,
+      "abstained_damaged": 0,
+      "abstained_clean": 0,
+      "coverage": 1.0,
+      "selective": {
+        "TP": 12,
+        "FP": 1,
+        "TN": 1,
+        "FN": 0,
+        "precision": 0.9231,
+        "recall": 1.0,
+        "f1": 0.96,
+        "fpr": 0.5
+      },
+      "end_to_end": {
+        "TP": 12,
+        "FP": 1,
+        "TN": 1,
+        "FN": 0,
+        "precision": 0.9231,
+        "damage_detection_recall": 1.0,
+        "f1": 0.96,
+        "fpr": 0.5,
+        "denominator_damaged": 12,
+        "denominator_clean": 2
+      },
+      "damage_level": {
+        "gt_damages": 15,
+        "gt_full_match": 5,
+        "gt_full_match_recall": 0.3333,
+        "missed_damages": 10,
+        "predicted_damages": 33,
+        "extra_unmatched": 18,
+        "type_acc_matched": 1.0,
+        "part_acc_matched": 0.3333
+      }
+    },
+    "B": {
+      "total_images": 14,
+      "valid_images": 14,
+      "binary_scored": 13,
+      "abstained": 1,
+      "abstained_damaged": 1,
+      "abstained_clean": 0,
+      "coverage": 0.9286,
+      "selective": {
+        "TP": 11,
+        "FP": 1,
+        "TN": 1,
+        "FN": 0,
+        "precision": 0.9167,
+        "recall": 1.0,
+        "f1": 0.9565,
+        "fpr": 0.5
+      },
+      "end_to_end": {
+        "TP": 11,
+        "FP": 1,
+        "TN": 1,
+        "FN": 1,
+        "precision": 0.9167,
+        "damage_detection_recall": 0.9167,
+        "f1": 0.9167,
+        "fpr": 0.5,
+        "denominator_damaged": 12,
+        "denominator_clean": 2
+      },
+      "damage_level": {
+        "gt_damages": 15,
+        "gt_full_match": 12,
+        "gt_full_match_recall": 0.8,
+        "missed_damages": 3,
+        "predicted_damages": 26,
+        "extra_unmatched": 12,
+        "type_acc_matched": 0.9286,
+        "part_acc_matched": 0.9286
+      }
+    },
+    "F_all": {
+      "total_images": 14,
+      "valid_images": 14,
+      "binary_scored": 13,
+      "abstained": 1,
+      "abstained_damaged": 1,
+      "abstained_clean": 0,
+      "coverage": 0.9286,
+      "selective": {
+        "TP": 11,
+        "FP": 1,
+        "TN": 1,
+        "FN": 0,
+        "precision": 0.9167,
+        "recall": 1.0,
+        "f1": 0.9565,
+        "fpr": 0.5
+      },
+      "end_to_end": {
+        "TP": 11,
+        "FP": 1,
+        "TN": 1,
+        "FN": 1,
+        "precision": 0.9167,
+        "damage_detection_recall": 0.9167,
+        "f1": 0.9167,
+        "fpr": 0.5,
+        "denominator_damaged": 12,
+        "denominator_clean": 2
+      },
+      "damage_level": {
+        "gt_damages": 15,
+        "gt_full_match": 6,
+        "gt_full_match_recall": 0.4,
+        "missed_damages": 9,
+        "predicted_damages": 38,
+        "extra_unmatched": 23,
+        "type_acc_matched": 1.0,
+        "part_acc_matched": 0.4
+      }
+    },
+    "F_confirmed_or_probable": {
+      "total_images": 14,
+      "valid_images": 14,
+      "binary_scored": 13,
+      "abstained": 1,
+      "abstained_damaged": 1,
+      "abstained_clean": 0,
+      "coverage": 0.9286,
+      "selective": {
+        "TP": 4,
+        "FP": 0,
+        "TN": 2,
+        "FN": 7,
+        "precision": 1.0,
+        "recall": 0.3636,
+        "f1": 0.5333,
+        "fpr": 0.0
+      },
+      "end_to_end": {
+        "TP": 4,
+        "FP": 0,
+        "TN": 2,
+        "FN": 8,
+        "precision": 1.0,
+        "damage_detection_recall": 0.3333,
+        "f1": 0.5,
+        "fpr": 0.0,
+        "denominator_damaged": 12,
+        "denominator_clean": 2
+      },
+      "damage_level": {
+        "gt_damages": 15,
+        "gt_full_match": 4,
+        "gt_full_match_recall": 0.2667,
+        "missed_damages": 11,
+        "predicted_damages": 6,
+        "extra_unmatched": 0,
+        "type_acc_matched": 0.8333,
+        "part_acc_matched": 0.8333
+      }
+    },
+    "G_main": {
+      "total_images": 14,
+      "valid_images": 14,
+      "binary_scored": 13,
+      "abstained": 1,
+      "abstained_damaged": 1,
+      "abstained_clean": 0,
+      "coverage": 0.9286,
+      "selective": {
+        "TP": 11,
+        "FP": 1,
+        "TN": 1,
+        "FN": 0,
+        "precision": 0.9167,
+        "recall": 1.0,
+        "f1": 0.9565,
+        "fpr": 0.5
+      },
+      "end_to_end": {
+        "TP": 11,
+        "FP": 1,
+        "TN": 1,
+        "FN": 1,
+        "precision": 0.9167,
+        "damage_detection_recall": 0.9167,
+        "f1": 0.9167,
+        "fpr": 0.5,
+        "denominator_damaged": 12,
+        "denominator_clean": 2
+      },
+      "damage_level": {
+        "gt_damages": 15,
+        "gt_full_match": 11,
+        "gt_full_match_recall": 0.7333,
+        "missed_damages": 4,
+        "predicted_damages": 26,
+        "extra_unmatched": 12,
+        "type_acc_matched": 0.9286,
+        "part_acc_matched": 0.8571
+      }
+    },
+    "G_main_confirmed_or_probable": {
+      "total_images": 14,
+      "valid_images": 14,
+      "binary_scored": 13,
+      "abstained": 1,
+      "abstained_damaged": 1,
+      "abstained_clean": 0,
+      "coverage": 0.9286,
+      "selective": {
+        "TP": 7,
+        "FP": 0,
+        "TN": 2,
+        "FN": 4,
+        "precision": 1.0,
+        "recall": 0.6364,
+        "f1": 0.7778,
+        "fpr": 0.0
+      },
+      "end_to_end": {
+        "TP": 7,
+        "FP": 0,
+        "TN": 2,
+        "FN": 5,
+        "precision": 1.0,
+        "damage_detection_recall": 0.5833,
+        "f1": 0.7368,
+        "fpr": 0.0,
+        "denominator_damaged": 12,
+        "denominator_clean": 2
+      },
+      "damage_level": {
+        "gt_damages": 15,
+        "gt_full_match": 6,
+        "gt_full_match_recall": 0.4,
+        "missed_damages": 9,
+        "predicted_damages": 12,
+        "extra_unmatched": 3,
+        "type_acc_matched": 0.8889,
+        "part_acc_matched": 0.7778
+      }
+    },
+    "G_all_including_candidates": {
+      "total_images": 14,
+      "valid_images": 14,
+      "binary_scored": 13,
+      "abstained": 1,
+      "abstained_damaged": 1,
+      "abstained_clean": 0,
+      "coverage": 0.9286,
+      "selective": {
+        "TP": 11,
+        "FP": 1,
+        "TN": 1,
+        "FN": 0,
+        "precision": 0.9167,
+        "recall": 1.0,
+        "f1": 0.9565,
+        "fpr": 0.5
+      },
+      "end_to_end": {
+        "TP": 11,
+        "FP": 1,
+        "TN": 1,
+        "FN": 1,
+        "precision": 0.9167,
+        "damage_detection_recall": 0.9167,
+        "f1": 0.9167,
+        "fpr": 0.5,
+        "denominator_damaged": 12,
+        "denominator_clean": 2
+      },
+      "damage_level": {
+        "gt_damages": 15,
+        "gt_full_match": 11,
+        "gt_full_match_recall": 0.7333,
+        "missed_damages": 4,
+        "predicted_damages": 38,
+        "extra_unmatched": 23,
+        "type_acc_matched": 1.0,
+        "part_acc_matched": 0.7333
+      }
+    }
+  },
+  "f_all_fusion_summary": {
+    "claims_total": 38,
+    "status_counts": {
+      "uncertain": 32,
+      "confirmed": 6
+    },
+    "conflict_count": 15,
+    "needs_review_count": 32,
+    "eligible_for_preliminary_estimate": 6,
+    "requires_user_confirmation": 32,
+    "excluded_from_auto_estimate": 0,
+    "claims_with_cv_and_llm": 21,
+    "claims_cv_only": 12,
+    "claims_llm_only": 5
+  },
+  "g_fusion_summary": {
+    "claims_total": 38,
+    "bucket_counts": {
+      "primary_findings": 17,
+      "additional_candidates": 12,
+      "conflicts": 9,
+      "rejected_candidates": 0
+    },
+    "status_counts": {
+      "uncertain": 26,
+      "confirmed": 7,
+      "probable": 5
+    },
+    "conflict_count": 9,
+    "needs_review_count": 31,
+    "user_confirmations_required": 31,
+    "eligible_for_preliminary_estimate": 7,
+    "requires_user_confirmation": 31,
+    "excluded_from_auto_estimate": 0,
+    "cv_evidence_preserved": 33,
+    "cv_evidence_removed": 0,
+    "llm_evidence_total": 26,
+    "rejected_detail": []
+  },
+  "elapsed_s": 0.32
+}

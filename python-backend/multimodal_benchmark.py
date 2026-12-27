@@ -422,6 +422,8 @@ def evaluate_prediction_records(
     tp = fp = tn = fn = 0
     binary_scored_images = 0
     uncertain_presence_images = 0
+    abstained_damaged_images = 0
+    abstained_clean_images = 0
     gt_total = gt_full = gt_type = gt_part = 0
     matched_predictions = 0
     type_correct_matched = 0
@@ -444,6 +446,10 @@ def evaluate_prediction_records(
         presence_outcome: str
         if uncertain_presence:
             uncertain_presence_images += 1
+            if gt_present:
+                abstained_damaged_images += 1
+            else:
+                abstained_clean_images += 1
             presence_outcome = "UNCERTAIN_ABSTAIN"
         else:
             binary_scored_images += 1
@@ -504,6 +510,92 @@ def evaluate_prediction_records(
     )
     fpr = _ratio(fp, fp + tn)
 
+    # --- P0.9: explicit coverage / selective / end-to-end metrics ----------
+    # Selective metrics (legacy `image_level`) are computed ONLY on binary
+    # scored images: abstained images are excluded from BOTH numerator and
+    # denominator. This makes selective recall/F1 not directly comparable
+    # between modes with different abstention counts (the P0.8 denominator
+    # mismatch: A scored 14/14, B/F scored 13/14).
+    #
+    # End-to-end policy (explicit): an abstention counts as "no damage
+    # reported" (predicted negative). Abstention is therefore NEVER a
+    # successful damage detection:
+    #   - abstained damaged image -> end-to-end FN (a miss);
+    #   - abstained clean image  -> end-to-end TN (no false alarm raised);
+    # An abstention is NOT treated as a correct "clean" classification either:
+    # the mode simply made no positive claim, which is why precision is
+    # unaffected (no positive prediction was emitted).
+    # End-to-end denominators are identical across all modes on the same
+    # split: every valid image is scored.
+    total_available = len(images)
+    failed_or_invalid = total_available - len(valid_records)
+    gt_damaged_images = sum(
+        1 for r in valid_records if bool(images[r["image_id"]].get("damage_present"))
+    )
+    gt_clean_images = len(valid_records) - gt_damaged_images
+    e2e_tp = tp
+    e2e_fp = fp
+    e2e_fn = fn + abstained_damaged_images
+    e2e_tn = tn + abstained_clean_images
+    e2e_precision = _ratio(e2e_tp, e2e_tp + e2e_fp)
+    e2e_recall = _ratio(e2e_tp, e2e_tp + e2e_fn)
+    e2e_f1 = (
+        round(2 * e2e_precision * e2e_recall / (e2e_precision + e2e_recall), 4)
+        if e2e_precision is not None
+        and e2e_recall is not None
+        and (e2e_precision + e2e_recall) > 0
+        else None
+    )
+    e2e_fpr = _ratio(e2e_fp, e2e_fp + e2e_tn)
+    coverage_block = {
+        "total_images": total_available,
+        "valid_images": len(valid_records),
+        "failed_or_invalid": failed_or_invalid,
+        "binary_scored": binary_scored_images,
+        "abstained": uncertain_presence_images,
+        "abstained_damaged": abstained_damaged_images,
+        "abstained_clean": abstained_clean_images,
+        "coverage": _ratio(binary_scored_images, len(valid_records)),
+        "gt_damaged_images": gt_damaged_images,
+        "gt_clean_images": gt_clean_images,
+    }
+    selective_block = {
+        "policy": "abstained_images_excluded_from_numerator_and_denominator",
+        "images_scored": binary_scored_images,
+        "TP": tp,
+        "FP": fp,
+        "TN": tn,
+        "FN": fn,
+        "selective_precision": precision,
+        "selective_recall": recall,
+        "selective_f1": f1,
+        "selective_false_positive_rate": fpr,
+        "comparability_warning": (
+            "Selective denominators differ between modes when abstention counts "
+            "differ; use image_level_end_to_end for cross-mode comparison."
+        ),
+    }
+    end_to_end_block = {
+        "abstention_policy": (
+            "abstain_counts_as_no_damage_reported: abstention is never a "
+            "successful damage detection (damaged->FN) and is not treated as a "
+            "clean classification success either; it simply emits no positive "
+            "claim (clean->TN, precision unaffected)."
+        ),
+        "images_scored": len(valid_records),
+        "denominator_damaged_images": gt_damaged_images,
+        "denominator_clean_images": gt_clean_images,
+        "TP": e2e_tp,
+        "FP": e2e_fp,
+        "TN": e2e_tn,
+        "FN": e2e_fn,
+        "precision": e2e_precision,
+        "damage_detection_recall": e2e_recall,
+        "f1": e2e_f1,
+        "false_positive_rate": e2e_fpr,
+        "same_denominators_for_all_modes": True,
+    }
+
     uncertainty_counts = {
         "damage_present_uncertain": 0,
         "photo_insufficient": 0,
@@ -537,8 +629,6 @@ def evaluate_prediction_records(
             if flagged:
                 uncertainty_counts["hard_cases_flagged_uncertain"] += 1
 
-    total_available = len(images)
-    failed_or_invalid = total_available - len(valid_records)
     metrics = {
         "mode": mode,
         "split": split,
@@ -563,7 +653,11 @@ def evaluate_prediction_records(
             "f1": f1,
             "false_positive_rate": fpr,
             "uncertain_abstained_excluded_from_binary_metrics": uncertain_presence_images,
+            "semantics": "selective_metrics_abstained_images_excluded",
         },
+        "coverage": coverage_block,
+        "image_level_selective": selective_block,
+        "image_level_end_to_end": end_to_end_block,
         "damage_level": {
             "gt_damages_total": gt_total,
             "gt_full_match": gt_full,

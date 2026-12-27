@@ -1,0 +1,33 @@
+{
+  "version": "p09_perf.v1",
+  "dataset": "dev14",
+  "runs_per_engine": 200,
+  "no_new_api_calls": true,
+  "engines": {
+    "F": {
+      "engine": "p08.evidence_fusion.v1",
+      "runs": 200,
+      "fusion_calls": 2800,
+      "wall_total_s": 6.425,
+      "ms_per_image": 2.295,
+      "ms_per_14_image_run": 32.125,
+      "tracemalloc_peak_mb": 0.0435,
+      "tracemalloc_current_mb": 0.0183
+    },
+    "G": {
+      "engine": "p09.gemini_first_fusion.v1",
+      "runs": 200,
+      "fusion_calls": 2800,
+      "wall_total_s": 8.845,
+      "ms_per_image": 3.159,
+      "ms_per_14_image_run": 44.223,
+      "tracemalloc_peak_mb": 0.0427,
+      "tracemalloc_current_mb": 0.0089
+    }
+  },
+  "g_overhead_vs_f": {
+    "ms_per_image_delta": 0.864,
+    "ms_per_image_ratio": 1.376,
+    "tracemalloc_peak_mb_delta": -0.0008
+  }
+}
