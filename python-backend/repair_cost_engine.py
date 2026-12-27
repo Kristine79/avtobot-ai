@@ -83,6 +83,15 @@ def _op_to_pricing_kind(op_code: str) -> str:
     return "labor"
 
 
+def _cost_kind(op_code: str) -> str:
+    """Public cost bucket used by the UI breakdown (part / material / labor)."""
+    if op_code == "replace_part":
+        return "part"
+    if op_code in {"materials", "consumables"}:
+        return "material"
+    return "labor"
+
+
 def _price_from_record(rec: dict[str, Any], *, quantity: Decimal) -> dict[str, Any]:
     ptype = str(rec.get("price_type") or "").upper()
     price = _d(rec.get("price"))
@@ -129,6 +138,10 @@ def _price_from_record(rec: dict[str, Any], *, quantity: Decimal) -> dict[str, A
             "freshness": rec.get("freshness"),
             "legal_status": rec.get("legal_status"),
             "record_id": rec.get("record_id"),
+            "manual_price_id": rec.get("manual_price_id"),
+            "user_provided": bool(rec.get("user_provided", False)),
+            "verified": rec.get("verified"),
+            "comment": rec.get("comment"),
             "materials_included": rec.get("materials_included"),
             "bundled": rec.get("bundled"),
         },
@@ -165,11 +178,26 @@ def _select_best(records: list[dict[str, Any]], *, region: str | None, city: str
     return best
 
 
+def _base_line(op: dict[str, Any], *, part: str, code: str, damage_id: Any, qty: Decimal) -> dict[str, Any]:
+    return {
+        "damage_id": damage_id,
+        "canonical_part": part,
+        "vehicle_part": op.get("vehicle_part") or part,
+        "operation": code,
+        "operation_name": op.get("operation_name_ru") or code,
+        "operation_kind": op.get("operation_kind"),
+        "cost_kind": _cost_kind(code),
+        "quantity": str(qty),
+    }
+
+
 def _resolve_operation_price(op: dict[str, Any], *, provider: LocalReferenceProvider, vehicle: dict[str, Any], region: str | None, manual_prices: list[dict[str, Any]]) -> dict[str, Any]:
     code = op.get("operation_code") or op.get("operation") or "unknown"
-    part = normalize_part(op.get("vehicle_part"))
+    raw_part = op.get("vehicle_part")
+    part = normalize_part(raw_part)
     damage_id = op.get("damage_id")
     qty = _d(op.get("quantity") or 1) or Decimal("1")
+    base_line = _base_line(op, part=part, code=code, damage_id=damage_id, qty=qty)
 
     # manual override first (user-provided, not independently verified)
     for mp in manual_prices or []:
@@ -189,7 +217,11 @@ def _resolve_operation_price(op: dict[str, Any], *, provider: LocalReferenceProv
             "observed_at": mp.get("observed_at"),
             "freshness": "reference_only",
             "legal_status": "user_provided_unverified",
-            "record_id": mp.get("record_id") or "manual",
+            "record_id": mp.get("record_id") or mp.get("manual_price_id") or "manual",
+            "manual_price_id": mp.get("manual_price_id") or mp.get("record_id") or "manual",
+            "user_provided": True,
+            "verified": False,
+            "comment": mp.get("comment"),
             "materials_included": mp.get("materials_included"),
             "bundled": False,
             "price_type": ptype,
@@ -201,10 +233,7 @@ def _resolve_operation_price(op: dict[str, Any], *, provider: LocalReferenceProv
         priced["reason_codes"].append("manual_user_price_unverified")
         priced["selected"] = True
         return {
-            "damage_id": damage_id,
-            "canonical_part": part,
-            "operation": code,
-            "quantity": str(qty),
+            **base_line,
             "status": "PRICED_MANUAL",
             "priced": priced,
             "missing_reason": None,
@@ -238,10 +267,7 @@ def _resolve_operation_price(op: dict[str, Any], *, provider: LocalReferenceProv
     chosen = _select_best(items, region=region or vehicle.get("region"), city=vehicle.get("city"))
     if not chosen:
         return {
-            "damage_id": damage_id,
-            "canonical_part": part,
-            "operation": code,
-            "quantity": str(qty),
+            **base_line,
             "status": "MISSING_PRICE",
             "priced": None,
             "missing_reason": "no_matching_price_reference",
@@ -255,10 +281,7 @@ def _resolve_operation_price(op: dict[str, Any], *, provider: LocalReferenceProv
     if chosen.get("bundled"):
         priced["reason_codes"].append("bundled_price_scope_check_required")
     return {
-        "damage_id": damage_id,
-        "canonical_part": part,
-        "operation": code,
-        "quantity": str(qty),
+        **base_line,
         "status": "PRICED",
         "priced": priced,
         "missing_reason": None,
@@ -270,6 +293,7 @@ def _sum_lines(lines: list[dict[str, Any]]) -> dict[str, Any]:
     base = Decimal("0")
     high = Decimal("0")
     has_low = has_base = has_high = False
+    all_low = all_base = all_high = True
     missing = False
     for line in lines:
         priced = line.get("priced")
@@ -279,18 +303,97 @@ def _sum_lines(lines: list[dict[str, Any]]) -> dict[str, Any]:
         raw = priced.get("_raw") or {}
         l = raw.get("low"); b = raw.get("base"); h = raw.get("high")
         if l is not None: low += l; has_low = True
-        else: missing = True
+        else: missing = True; all_low = False
         if b is not None: base += b; has_base = True
-        else: missing = True
+        else: missing = True; all_base = False
         if h is not None: high += h; has_high = True
-        else: missing = True
+        else: all_high = False
     return {
-        "low": low if has_low else None,
-        "base": base if has_base and not missing else None,
-        "high": high if has_high else None,
+        # A sum bound is only reported when every priced line has it, otherwise
+        # mixing FROM/FIXED lines would produce an inverted or fake range.
+        "low": low if has_low and all_low else None,
+        "base": base if has_base and all_base and not missing else None,
+        "high": high if has_high and all_high else None,
         "has_any_known": has_low or has_base or has_high,
         "missing": missing,
     }
+
+
+def _component_summary(lines: list[dict[str, Any]]) -> dict[str, Any]:
+    """Known cost bounds for one component (labor/parts/materials).
+
+    Missing prices are excluded from sums and counted explicitly; never 0.
+    Bounds are only reported when all priced lines in the component carry them.
+    """
+    low = Decimal("0")
+    base = Decimal("0")
+    high = Decimal("0")
+    has_low = has_base = has_high = False
+    all_low = all_base = all_high = True
+    priced_count = 0
+    unpriced_count = 0
+    for line in lines:
+        priced = line.get("priced")
+        if not priced:
+            unpriced_count += 1
+            continue
+        priced_count += 1
+        raw = priced.get("_raw") or {}
+        l = raw.get("low")
+        b = raw.get("base")
+        h = raw.get("high")
+        if l is not None:
+            low += l
+            has_low = True
+        else:
+            all_low = False
+        if b is not None:
+            base += b
+            has_base = True
+        else:
+            all_base = False
+        if h is not None:
+            high += h
+            has_high = True
+        else:
+            all_high = False
+    return {
+        "low": _money(low) if has_low and all_low else None,
+        "base": _money(base) if has_base and all_base else None,
+        "high": _money(high) if has_high and all_high else None,
+        "priced_operations_count": priced_count,
+        "unpriced_operations_count": unpriced_count,
+        "has_data": has_low or has_base or has_high,
+    }
+
+
+def _cost_breakdown(lines: list[dict[str, Any]]) -> dict[str, Any]:
+    return {
+        "labor": _component_summary([l for l in lines if l.get("cost_kind") == "labor"]),
+        "parts": _component_summary([l for l in lines if l.get("cost_kind") == "part"]),
+        "materials": _component_summary([l for l in lines if l.get("cost_kind") == "material"]),
+    }
+
+
+def _collect_source_details(lines: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    details: list[dict[str, Any]] = []
+    seen: set[tuple[Any, ...]] = set()
+    for line in lines:
+        source = (line.get("priced") or {}).get("source")
+        if not isinstance(source, dict) or not source:
+            continue
+        key = (
+            source.get("record_id"),
+            source.get("manual_price_id"),
+            source.get("source"),
+            source.get("source_url"),
+            source.get("observed_at"),
+        )
+        if key in seen:
+            continue
+        seen.add(key)
+        details.append(dict(source))
+    return details
 
 
 def build_repair_cost_estimate(final_assessment: dict[str, Any], *, region: str | None = None, manual_prices: list[dict[str, Any]] | None = None, include_synthetic: bool = False) -> dict[str, Any]:
@@ -300,6 +403,17 @@ def build_repair_cost_estimate(final_assessment: dict[str, Any], *, region: str 
         manual_prices = final_assessment.get("manual_prices") or []
     provider = LocalReferenceProvider(default_reference_records(include_synthetic=include_synthetic))
     damages = _iter_final_damages(final_assessment.get("photos") or [])
+    confirmed_damages = [
+        {
+            "damage_id": item.get("damage_id"),
+            "vehicle_part": normalize_part(item.get("vehicle_part") or "unknown"),
+            "damage_type": item.get("damage_type") or "unknown",
+            "side": item.get("side") or "unspecified",
+            "confidence_status": item.get("confidence_status"),
+            "user_status": item.get("user_status"),
+        }
+        for item in damages
+    ]
 
     detailed_ops: list[dict[str, Any]] = []
     for item in damages:
@@ -324,10 +438,21 @@ def build_repair_cost_estimate(final_assessment: dict[str, Any], *, region: str 
     def scenario(name: str, scenario_ops: list[dict[str, Any]]) -> dict[str, Any]:
         lines = [_resolve_operation_price(o, provider=provider, vehicle=vehicle, region=region, manual_prices=manual_prices or []) for o in scenario_ops]
         totals = _sum_lines(lines)
+        breakdown = _cost_breakdown(lines)
+        source_details = _collect_source_details(lines)
         missing_items = [l for l in lines if l["status"] == "MISSING_PRICE"]
         priced_count = sum(1 for l in lines if l["status"] in {"PRICED", "PRICED_MANUAL"})
         diagnostic_count = sum(1 for l in lines if l.get("operation") == "diagnostic_required")
         status = _status_from_bounds(totals["low"], totals["base"], totals["high"], missing=totals["missing"] or bool(missing_items), diagnostic=diagnostic_count > 0 and priced_count == 0)
+        manual_ids: list[str] = []
+        for line in lines:
+            mid = ((line.get("priced") or {}).get("source") or {}).get("manual_price_id")
+            if mid and mid not in manual_ids:
+                manual_ids.append(str(mid))
+        # Strip internal Decimal helper before exposing the payload.
+        for line in lines:
+            if isinstance(line.get("priced"), dict):
+                line["priced"].pop("_raw", None)
         return {
             "scenario": name,
             "estimate_status": status,
@@ -341,9 +466,23 @@ def build_repair_cost_estimate(final_assessment: dict[str, Any], *, region: str 
                 "unpriced_operations_count": len(lines) - priced_count,
                 "diagnostic_required_count": diagnostic_count,
             },
-            "missing_items": [{"damage_id": m["damage_id"], "canonical_part": m["canonical_part"], "operation": m["operation"], "reason": m["missing_reason"]} for m in missing_items],
+            "cost_breakdown": breakdown,
+            "missing_items": [
+                {
+                    "damage_id": m["damage_id"],
+                    "canonical_part": m["canonical_part"],
+                    "vehicle_part": m.get("vehicle_part") or m["canonical_part"],
+                    "operation": m["operation"],
+                    "operation_name": m.get("operation_name") or m["operation"],
+                    "cost_kind": m.get("cost_kind"),
+                    "reason": m["missing_reason"],
+                }
+                for m in missing_items
+            ],
             "lines": lines,
-            "sources": list({(l.get("priced") or {}).get("source", {}).get("source_url") for l in lines if (l.get("priced") or {}).get("source", {}).get("source_url")}),
+            "sources": sorted({s.get("source_url") for s in source_details if s.get("source_url")}),
+            "source_details": source_details,
+            "manual_prices_used": manual_ids,
             "assumptions": ["reference_observations_only", "no_hidden_damage_included", "diagnostics_may_change_scope"],
             "warnings": ["partial_estimate_not_final_quote"] if status != "COMPLETE_REFERENCE_ESTIMATE" else [],
         }
@@ -354,7 +493,24 @@ def build_repair_cost_estimate(final_assessment: dict[str, Any], *, region: str 
     if has_replace:
         scenarios.append(scenario("REPLACE", replace_ops))
     else:
-        scenarios.append({"scenario": "REPLACE", "estimate_status": "UNAVAILABLE", "bound_type": "UNKNOWN", "known_subtotal": {"low": None, "base": None, "high": None}, "final_total": None, "final_total_note": "no_replacement_scenario_resolved", "coverage": {"required_operations_count": 0, "priced_operations_count": 0, "unpriced_operations_count": 0, "diagnostic_required_count": 0}, "missing_items": [], "lines": [], "sources": [], "assumptions": [], "warnings": ["replacement_not_applicable_or_not_priced"]})
+        empty_component = {"low": None, "base": None, "high": None, "priced_operations_count": 0, "unpriced_operations_count": 0, "has_data": False}
+        scenarios.append({
+            "scenario": "REPLACE",
+            "estimate_status": "UNAVAILABLE",
+            "bound_type": "UNKNOWN",
+            "known_subtotal": {"low": None, "base": None, "high": None},
+            "final_total": None,
+            "final_total_note": "no_replacement_scenario_resolved",
+            "coverage": {"required_operations_count": 0, "priced_operations_count": 0, "unpriced_operations_count": 0, "diagnostic_required_count": 0},
+            "cost_breakdown": {"labor": dict(empty_component), "parts": dict(empty_component), "materials": dict(empty_component)},
+            "missing_items": [],
+            "lines": [],
+            "sources": [],
+            "source_details": [],
+            "manual_prices_used": [],
+            "assumptions": [],
+            "warnings": ["replacement_not_applicable_or_not_priced"],
+        })
 
     # map to ECONOMY/STANDARD/OEM as status carriers (no fake differentiation without part prices)
     econ_std_oem = []
@@ -367,10 +523,31 @@ def build_repair_cost_estimate(final_assessment: dict[str, Any], *, region: str 
             "final_total": None,
             "missing_items": [{"reason": "no_confirmed_part_prices_for_scenario"}],
             "coverage": {"required_operations_count": 0, "priced_operations_count": 0, "unpriced_operations_count": 0, "diagnostic_required_count": 0},
+            "cost_breakdown": {"labor": None, "parts": None, "materials": None},
             "sources": [],
+            "source_details": [],
+            "manual_prices_used": [],
             "assumptions": ["scenario_requires_part_price_data"],
             "warnings": ["no_part_price_data_no_fake_scenario_difference"],
         })
+
+    scenario_statuses = [s.get("estimate_status") for s in scenarios]
+    if not damages:
+        overall_status = "UNAVAILABLE"
+    elif "DIAGNOSTIC_REQUIRED" in scenario_statuses:
+        overall_status = "DIAGNOSTIC_REQUIRED"
+    elif "PARTIAL_ESTIMATE" in scenario_statuses:
+        overall_status = "PARTIAL_ESTIMATE"
+    elif "COMPLETE_REFERENCE_ESTIMATE" in scenario_statuses:
+        overall_status = "COMPLETE_REFERENCE_ESTIMATE"
+    else:
+        overall_status = "UNAVAILABLE"
+
+    applied_manual_ids: list[str] = []
+    for s in scenarios:
+        for mid in s.get("manual_prices_used") or []:
+            if mid not in applied_manual_ids:
+                applied_manual_ids.append(mid)
 
     return {
         "engine_version": ENGINE_VERSION,
@@ -378,7 +555,8 @@ def build_repair_cost_estimate(final_assessment: dict[str, Any], *, region: str 
         "currency": "RUB",
         "region": region,
         "assessment_id": final_assessment.get("assessment_id"),
-        "estimate_status": "PARTIAL_ESTIMATE" if damages else "UNAVAILABLE",
+        "estimate_status": overall_status,
+        "confirmed_damages": confirmed_damages,
         "repair_vs_replace": scenarios,
         "quality_scenarios": econ_std_oem,
         "double_counting_guardrails": {
@@ -386,7 +564,7 @@ def build_repair_cost_estimate(final_assessment: dict[str, Any], *, region: str 
             "rules": guardrails["rules"],
             "alternatives": guardrails["alternatives"],
         },
-        "manual_prices_used": [mp.get("record_id") or "manual" for mp in (manual_prices or [])],
+        "manual_prices_used": applied_manual_ids,
         "limitations": [
             "reference_observations_only_not_final_quote",
             "hidden_damage_not_included",

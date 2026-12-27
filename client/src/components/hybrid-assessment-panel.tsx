@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { HybridPricingBlock } from "@/components/hybrid-pricing-block";
 import {
   AlertTriangle,
   Camera,
@@ -248,7 +249,7 @@ const LINK_BASIS_LABELS: Record<string, string> = {
   no_automatic_damage_merge_or_summing: "автоматическое объединение и суммирование не выполняется",
 };
 
-const REPAIR_COST_NOTE = "Стоимость ремонта пока не рассчитана";
+const REPAIR_COST_NOTE = "Стоимость ремонта — в блоке «Предварительная стоимость ремонта» выше";
 
 function humanizeRaw(value: string): string {
   return value.replace(/_/g, " ");
@@ -1352,25 +1353,10 @@ export function HybridAssessmentPanel() {
               )}
             </div>
 
-            <div
-              className="rounded-md border p-3 flex flex-wrap items-center justify-between gap-2 bg-muted/40"
-              data-testid="hybrid-cost-block"
-            >
-              <div className="space-y-1">
-                <p className="text-sm font-medium">{REPAIR_COST_NOTE}</p>
-                <p className="text-[11px] text-muted-foreground">
-                  Экспериментальный расчёт (P1.2) доступен только при включённом feature flag; по умолчанию не считается.
-                </p>
-                {assessment?.pricing_prep?.repair_cost_estimate ? (
-                  <div className="text-xs space-y-1" data-testid="hybrid-cost-estimate">
-                    <p>Статус оценки: {String((assessment.pricing_prep.repair_cost_estimate as any).estimate_status || "unknown")}</p>
-                    <p className="text-muted-foreground">Это предварительная оценка, не финальная смета. Отсутствующие цены не показываются как 0 ₽.</p>
-                  </div>
-                ) : (
-                  <p className="text-[11px] text-muted-foreground">Если движок выключен или данных недостаточно, итог не показывается как 0 ₽.</p>
-                )}
-              </div>
-            </div>
+            <HybridPricingBlock
+              assessmentId={assessment.assessment_id}
+              ownerToken={ownerToken}
+            />
 
             <div className="rounded-md border p-3 space-y-1 text-xs" data-testid="hybrid-sources">
               <div className="flex flex-wrap gap-2">

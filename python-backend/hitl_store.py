@@ -17,15 +17,19 @@ import copy
 import hashlib
 import hmac
 import json
+import math
 import re
 import secrets
 import threading
 import time
 import uuid
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 from hybrid_config import hitl_store_dir
+from pricing_catalog import CANONICAL_PARTS, normalize_part
+from pricing_operations import OPERATION_CATALOG
 from pricing_prep import build_pricing_prep
 
 _LOCK = threading.Lock()
@@ -251,39 +255,101 @@ def _validate_targets(entry: dict[str, Any], clean: dict[str, Any]) -> None:
             raise InvalidAction("link_not_found")
 
 
+def _parse_manual_money(value: Any) -> float:
+    if value is None or isinstance(value, bool):
+        raise InvalidAction("invalid_manual_price_value")
+    text = str(value).replace(",", ".").strip()
+    if not text:
+        raise InvalidAction("invalid_manual_price_value")
+    try:
+        amount = float(text)
+    except (TypeError, ValueError) as exc:
+        raise InvalidAction("invalid_manual_price_value") from exc
+    if not math.isfinite(amount) or amount <= 0 or amount > 100000000:
+        raise InvalidAction("invalid_manual_price_value")
+    return round(amount, 2)
+
+
 def _validate_manual_price(payload: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(payload, dict):
         raise InvalidAction("invalid_manual_price")
     def txt(name, max_len=120):
         v = _clean_text(payload.get(name), max_len=max_len)
         return v
-    price_raw = payload.get("price") if payload.get("price") is not None else payload.get("amount")
-    try:
-        price = float(str(price_raw).replace(',', '.').strip())
-    except Exception:
-        raise InvalidAction("invalid_manual_price_value")
-    if not (price > 0) or price > 100000000:
-        raise InvalidAction("invalid_manual_price_value")
+
+    raw_price = payload.get("price") if payload.get("price") is not None else payload.get("amount")
+    price = _parse_manual_money(raw_price)
     currency = (txt("currency", 8) or "RUB").upper()
     if currency != "RUB":
         raise InvalidAction("invalid_manual_price_currency")
     ptype = (txt("price_type", 32) or "FIXED_PRICE").upper()
     if ptype not in {"FIXED_PRICE", "RANGE_PRICE", "FROM_PRICE"}:
         raise InvalidAction("invalid_manual_price_type")
+
+    if ptype == "RANGE_PRICE":
+        if payload.get("price_max") in (None, ""):
+            raise InvalidAction("invalid_manual_price_value")
+        price_max = _parse_manual_money(payload.get("price_max"))
+        if price_max < price:
+            raise InvalidAction("invalid_manual_price_value")
+    elif ptype == "FIXED_PRICE":
+        price_max = price
+    else:  # FROM_PRICE: lower bound only, no invented upper bound
+        price_max = None
+
+    raw_manual_price_id = payload.get("manual_price_id")
+    if raw_manual_price_id in (None, ""):
+        manual_price_id = uuid.uuid4().hex[:12]
+    else:
+        if not isinstance(raw_manual_price_id, str):
+            raise InvalidAction("invalid_manual_price_id")
+        candidate = raw_manual_price_id.strip()
+        if not _ALLOWED_ID.fullmatch(candidate):
+            raise InvalidAction("invalid_manual_price_id")
+        manual_price_id = candidate
+
+    operation = txt("operation", 80)
+    if operation and operation not in OPERATION_CATALOG:
+        raise InvalidAction("invalid_manual_price_operation")
+
+    raw_category = txt("category", 40)
+    if raw_category:
+        category = raw_category
+    elif operation in {"materials", "consumables"}:
+        category = "material"
+    elif operation == "replace_part":
+        category = "part"
+    elif operation:
+        category = "labor"
+    else:
+        category = "part"
+    if category not in {"part", "labor", "material"}:
+        raise InvalidAction("invalid_manual_price_category")
+
+    canonical_part = txt("canonical_part", 80)
+    if canonical_part:
+        raw_part = canonical_part.strip().lower().replace("-", "_").replace(" ", "_")
+        canonical_part = normalize_part(canonical_part)
+        if canonical_part not in CANONICAL_PARTS or (
+            canonical_part == "unknown" and raw_part != "unknown"
+        ):
+            raise InvalidAction("invalid_manual_price_part")
+
+    observed_at = txt("observed_at", 32) or datetime.now(timezone.utc).date().isoformat()
     rec = {
-        "manual_price_id": txt("manual_price_id", 64) or uuid.uuid4().hex[:12],
+        "manual_price_id": manual_price_id,
         "damage_id": txt("damage_id", 320),
-        "operation": txt("operation", 80),
-        "canonical_part": txt("canonical_part", 80),
-        "category": txt("category", 40) or "part",
-        "price": round(price, 2),
-        "price_min": round(price, 2),
-        "price_max": round(float(str(payload.get("price_max")).replace(',', '.')), 2) if payload.get("price_max") not in (None, "") else (round(price, 2) if ptype == "FIXED_PRICE" else None),
+        "operation": operation,
+        "canonical_part": canonical_part,
+        "category": category,
+        "price": price,
+        "price_min": price,
+        "price_max": price_max,
         "price_type": ptype,
         "currency": currency,
         "source": txt("source", 120) or "user_provided",
         "comment": txt("comment", 300),
-        "observed_at": txt("observed_at", 32),
+        "observed_at": observed_at,
         "region": txt("region", 80),
         "verified": False,
         "user_provided": True,
@@ -298,22 +364,32 @@ def list_manual_prices(assessment_id: str, owner_token: str | None, *, store_dir
 
 def upsert_manual_price(assessment_id: str, payload: dict[str, Any], owner_token: str | None, *, store_dir: Path | None = None) -> dict[str, Any]:
     store_dir = store_dir or hitl_store_dir()
-    clean = _validate_manual_price(payload)
     with _LOCK:
+        # Verify ownership before validating payload details.
         entry = load_entry(assessment_id, owner_token, store_dir=store_dir)
+        clean = _validate_manual_price(payload)
         items = list(entry.get("manual_prices") or [])
-        items = [x for x in items if x.get("manual_price_id") != clean["manual_price_id"]]
-        items.append(clean)
-        entry["manual_prices"] = items
+        new_items: list[dict[str, Any]] = []
+        replaced = False
+        for item in items:
+            if item.get("manual_price_id") == clean["manual_price_id"]:
+                if not replaced:
+                    new_items.append(clean)
+                    replaced = True
+                continue
+            new_items.append(item)
+        if not replaced:
+            new_items.append(clean)
+        entry["manual_prices"] = new_items
         _write_json(_safe_path(store_dir, assessment_id), entry)
     return clean
 
 
 def delete_manual_price(assessment_id: str, manual_price_id: str, owner_token: str | None, *, store_dir: Path | None = None) -> dict[str, Any]:
     store_dir = store_dir or hitl_store_dir()
-    mid = _clean_text(manual_price_id, max_len=64)
-    if not mid:
-        raise InvalidAction("manual_price_id_required")
+    if not isinstance(manual_price_id, str) or not _ALLOWED_ID.fullmatch(manual_price_id.strip()):
+        raise InvalidAction("invalid_manual_price_id")
+    mid = manual_price_id.strip()
     with _LOCK:
         entry = load_entry(assessment_id, owner_token, store_dir=store_dir)
         items = list(entry.get("manual_prices") or [])
