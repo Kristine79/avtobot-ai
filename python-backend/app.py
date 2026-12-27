@@ -23,8 +23,11 @@ from hitl_store import (
     UnauthorizedAccess,
     add_action,
     create_entry,
+    delete_manual_price,
+    list_manual_prices,
     load_entry,
     new_assessment_id,
+    upsert_manual_price,
 )
 from hybrid_config import (
     HYBRID_MODES,
@@ -395,6 +398,101 @@ def hybrid_get_assessment(
         return HybridAssessmentResponse.model_validate(entry["final"])
     except ValidationError as exc:
         raise HTTPException(status_code=500, detail="corrupted_assessment") from exc
+
+
+@app.get("/v3/assessment/{assessment_id}/pricing")
+def hybrid_get_pricing(
+    assessment_id: str,
+    request: Request,
+    x_api_key: str | None = Header(default=None, alias="X-API-Key"),
+    x_assessment_token: str | None = Header(default=None, alias="X-Assessment-Token"),
+):
+    _require_enabled()
+    _require_api_key(x_api_key)
+    _enforce_rate_limit(request)
+    if not x_assessment_token:
+        raise HTTPException(status_code=403, detail="assessment_token_required")
+    try:
+        entry = load_entry(assessment_id, x_assessment_token, store_dir=hitl_store_dir())
+    except AssessmentNotFound as exc:
+        raise HTTPException(status_code=404, detail="assessment_not_found") from exc
+    except UnauthorizedAccess as exc:
+        raise HTTPException(status_code=403, detail="invalid_assessment_token") from exc
+    except (InvalidAction, HitlStoreError) as exc:
+        raise HTTPException(status_code=404, detail="assessment_not_found") from exc
+    from hybrid_config import pricing_engine_enabled
+    if not pricing_engine_enabled():
+        return {
+            "assessment_id": assessment_id,
+            "enabled": False,
+            "repair_cost": None,
+            "note": "pricing_engine_disabled",
+        }
+    from repair_cost_engine import build_repair_cost_estimate
+    final = entry.get("final") or {}
+    manual_prices = entry.get("manual_prices") or []
+    try:
+        estimate = build_repair_cost_estimate(final, manual_prices=manual_prices)
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail="pricing_engine_error") from exc
+    return {
+        "assessment_id": assessment_id,
+        "enabled": True,
+        "manual_prices": manual_prices,
+        "estimate": estimate,
+    }
+
+
+@app.post("/v3/assessment/{assessment_id}/manual-price")
+def hybrid_upsert_manual_price(
+    assessment_id: str,
+    request: Request,
+    payload: dict[str, Any] = Body(...),
+    x_api_key: str | None = Header(default=None, alias="X-API-Key"),
+    x_assessment_token: str | None = Header(default=None, alias="X-Assessment-Token"),
+):
+    _require_enabled()
+    _require_api_key(x_api_key)
+    _enforce_rate_limit(request)
+    if not x_assessment_token:
+        raise HTTPException(status_code=403, detail="assessment_token_required")
+    try:
+        saved = upsert_manual_price(assessment_id, payload, x_assessment_token, store_dir=hitl_store_dir())
+    except AssessmentNotFound as exc:
+        raise HTTPException(status_code=404, detail="assessment_not_found") from exc
+    except UnauthorizedAccess as exc:
+        raise HTTPException(status_code=403, detail="invalid_assessment_token") from exc
+    except InvalidAction as exc:
+        raise HTTPException(status_code=422, detail="invalid_manual_price") from exc
+    except HitlStoreError as exc:
+        raise HTTPException(status_code=500, detail="review_store_unavailable") from exc
+    return {"assessment_id": assessment_id, "manual_price": saved}
+
+
+@app.delete("/v3/assessment/{assessment_id}/manual-price/{manual_price_id}")
+def hybrid_delete_manual_price(
+    assessment_id: str,
+    manual_price_id: str,
+    request: Request,
+    x_api_key: str | None = Header(default=None, alias="X-API-Key"),
+    x_assessment_token: str | None = Header(default=None, alias="X-Assessment-Token"),
+):
+    _require_enabled()
+    _require_api_key(x_api_key)
+    _enforce_rate_limit(request)
+    if not x_assessment_token:
+        raise HTTPException(status_code=403, detail="assessment_token_required")
+    try:
+        result = delete_manual_price(assessment_id, manual_price_id, x_assessment_token, store_dir=hitl_store_dir())
+    except AssessmentNotFound as exc:
+        raise HTTPException(status_code=404, detail="assessment_not_found") from exc
+    except UnauthorizedAccess as exc:
+        raise HTTPException(status_code=403, detail="invalid_assessment_token") from exc
+    except InvalidAction as exc:
+        raise HTTPException(status_code=422, detail="manual_price_not_found") from exc
+    except HitlStoreError as exc:
+        raise HTTPException(status_code=500, detail="review_store_unavailable") from exc
+    return {"assessment_id": assessment_id, **result}
 
 
 @app.post("/v3/assessment/{assessment_id}/review", response_model=ReviewResponse)

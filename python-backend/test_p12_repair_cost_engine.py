@@ -101,3 +101,22 @@ def test_no_fake_zero_for_missing():
     # known subtotal should not be a fake zero total; missing means base/high may be None
     ks = rep["known_subtotal"]
     assert ks["base"] is None or ks["high"] is None or rep["coverage"]["unpriced_operations_count"] > 0
+
+
+def test_local_reference_loader_missing_file_returns_empty():
+    from pricing_reference_data import _load_local_json_records
+    from pathlib import Path
+    assert _load_local_json_records(Path('Z:/definitely-missing-file.json')) == []
+
+
+def test_engine_decimal_quantization():
+    est = build_repair_cost_estimate(_assessment([
+        {"damage_id": "d1", "vehicle_part": "front_bumper", "damage_type": "scratch", "side": "unspecified", "confidence_status": "probable"}
+    ]))
+    repair = est["repair_vs_replace"][0]
+    for line in repair["lines"]:
+        priced = line.get("priced")
+        if priced and priced.get("low"):
+            assert priced["low"]["amount"].count(".") == 1
+            assert len(priced["low"]["amount"].split(".")[1]) == 2
+

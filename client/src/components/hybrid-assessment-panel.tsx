@@ -111,6 +111,7 @@ interface HybridAssessment {
   processing_errors: string[];
   warnings?: string[];
   user_review?: Record<string, unknown> | null;
+  pricing_prep?: Record<string, any> | null;
 }
 
 interface HybridStatus {
@@ -1355,10 +1356,20 @@ export function HybridAssessmentPanel() {
               className="rounded-md border p-3 flex flex-wrap items-center justify-between gap-2 bg-muted/40"
               data-testid="hybrid-cost-block"
             >
-              <p className="text-sm font-medium">{REPAIR_COST_NOTE}</p>
-              <p className="text-[11px] text-muted-foreground">
-                Расчёт стоимости ремонта появится после подключения ценового движка (не в P1.0).
-              </p>
+              <div className="space-y-1">
+                <p className="text-sm font-medium">{REPAIR_COST_NOTE}</p>
+                <p className="text-[11px] text-muted-foreground">
+                  Экспериментальный расчёт (P1.2) доступен только при включённом feature flag; по умолчанию не считается.
+                </p>
+                {assessment?.pricing_prep?.repair_cost_estimate ? (
+                  <div className="text-xs space-y-1" data-testid="hybrid-cost-estimate">
+                    <p>Статус оценки: {String((assessment.pricing_prep.repair_cost_estimate as any).estimate_status || "unknown")}</p>
+                    <p className="text-muted-foreground">Это предварительная оценка, не финальная смета. Отсутствующие цены не показываются как 0 ₽.</p>
+                  </div>
+                ) : (
+                  <p className="text-[11px] text-muted-foreground">Если движок выключен или данных недостаточно, итог не показывается как 0 ₽.</p>
+                )}
+              </div>
             </div>
 
             <div className="rounded-md border p-3 space-y-1 text-xs" data-testid="hybrid-sources">

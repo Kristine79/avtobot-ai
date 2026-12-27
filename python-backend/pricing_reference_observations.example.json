@@ -1,0 +1,27 @@
+{
+  "records": [
+    {
+      "record_id": "example-labor-001",
+      "kind": "labor",
+      "synthetic": false,
+      "source_name": "Example Service",
+      "source_url": "https://example.com/pricelist",
+      "observed_at": "2026-01-01",
+      "region": "Example Region",
+      "city": "Example City",
+      "operation": "paint_element",
+      "canonical_part": "front_bumper",
+      "currency": "RUB",
+      "price_type": "FROM_PRICE",
+      "price_min": 1000,
+      "price_max": null,
+      "materials_included": "unknown",
+      "legal_status": "reference_only",
+      "verification_method": "manual",
+      "verification_status": "unverified_example",
+      "notes": [
+        "Example only. Not a real price."
+      ]
+    }
+  ]
+}

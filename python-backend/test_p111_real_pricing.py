@@ -3,9 +3,12 @@ from __future__ import annotations
 
 import json
 
+import pytest
 from pricing_import import import_price_records
 from pricing_providers import LocalReferenceProvider
 from pricing_reference_data import (
+    LOCAL_REFERENCE_OBSERVATIONS_PATH,
+
     FIXED_PRICE,
     FROM_PRICE,
     HOURLY_FROM_PRICE,
@@ -14,6 +17,8 @@ from pricing_reference_data import (
     real_reference_observations,
     synthetic_reference_records,
 )
+
+pytestmark = pytest.mark.skipif(not LOCAL_REFERENCE_OBSERVATIONS_PATH.exists(), reason="local restricted reference observations not present (forward-fix: gitignored)")
 
 
 def test_real_observations_have_required_provenance_and_semantics():

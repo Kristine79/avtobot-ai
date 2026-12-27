@@ -211,6 +211,42 @@ export function registerHybridProxy(app: Express): void {
     }
   });
 
+  // Pricing estimate (experimental, flag-gated in Python).
+  app.get("/api/hybrid/assessment/:assessmentId/pricing", async (req: Request, res: Response) => {
+    if (!hybridEnabledOnServer()) { res.status(503).json({ detail: "hybrid_experimental_disabled" }); return; }
+    const assessmentId = paramAssessmentId(req);
+    if (!assessmentId) { res.status(404).json({ detail: "assessment_not_found" }); return; }
+    try {
+      const upstream = await fetch(`${backendBase()}/v3/assessment/${encodeURIComponent(assessmentId)}/pricing`, { method: "GET", headers: upstreamHeaders(req), signal: AbortSignal.timeout(IDLE_TIMEOUT_MS) });
+      const text = await readUpstreamText(upstream);
+      sendUpstream(res, upstream, text, true);
+    } catch (error) { failureResponse(res, classifyFetchError(error)); }
+  });
+
+  app.post("/api/hybrid/assessment/:assessmentId/manual-price", async (req: Request, res: Response) => {
+    if (!hybridEnabledOnServer()) { res.status(503).json({ detail: "hybrid_experimental_disabled" }); return; }
+    const assessmentId = paramAssessmentId(req);
+    if (!assessmentId) { res.status(404).json({ detail: "assessment_not_found" }); return; }
+    try {
+      const upstream = await fetch(`${backendBase()}/v3/assessment/${encodeURIComponent(assessmentId)}/manual-price`, { method: "POST", headers: upstreamHeaders(req, { "Content-Type": "application/json" }), body: JSON.stringify(req.body ?? {}), signal: AbortSignal.timeout(IDLE_TIMEOUT_MS) });
+      const text = await readUpstreamText(upstream);
+      sendUpstream(res, upstream, text, true);
+    } catch (error) { failureResponse(res, classifyFetchError(error)); }
+  });
+
+  app.delete("/api/hybrid/assessment/:assessmentId/manual-price/:manualPriceId", async (req: Request, res: Response) => {
+    if (!hybridEnabledOnServer()) { res.status(503).json({ detail: "hybrid_experimental_disabled" }); return; }
+    const assessmentId = paramAssessmentId(req);
+    const raw = req.params.manualPriceId;
+    const manualPriceId = Array.isArray(raw) ? raw[0] : raw;
+    if (!assessmentId || typeof manualPriceId !== "string" || !/^[A-Za-z0-9_-]{1,64}$/.test(manualPriceId)) { res.status(404).json({ detail: "not_found" }); return; }
+    try {
+      const upstream = await fetch(`${backendBase()}/v3/assessment/${encodeURIComponent(assessmentId)}/manual-price/${encodeURIComponent(manualPriceId)}`, { method: "DELETE", headers: upstreamHeaders(req), signal: AbortSignal.timeout(IDLE_TIMEOUT_MS) });
+      const text = await readUpstreamText(upstream);
+      sendUpstream(res, upstream, text, true);
+    } catch (error) { failureResponse(res, classifyFetchError(error)); }
+  });
+
   // Human-in-the-loop review action.
   app.post("/api/hybrid/assessment/:assessmentId/review", async (req: Request, res: Response) => {
     if (!hybridEnabledOnServer()) {

@@ -125,6 +125,7 @@ def create_entry(
         "owner_token_hash": _hash_token(owner_token),
         "ai_result": copy.deepcopy(ai_result),
         "corrections": [],
+        "manual_prices": [],
         "final": None,
         "meta": {
             "user_corrections_are_ground_truth": False,
@@ -248,6 +249,80 @@ def _validate_targets(entry: dict[str, Any], clean: dict[str, Any]) -> None:
         links = final.get("cross_photo_links") or []
         if not any(l.get("link_id") == clean["link_id"] for l in links):
             raise InvalidAction("link_not_found")
+
+
+def _validate_manual_price(payload: dict[str, Any]) -> dict[str, Any]:
+    if not isinstance(payload, dict):
+        raise InvalidAction("invalid_manual_price")
+    def txt(name, max_len=120):
+        v = _clean_text(payload.get(name), max_len=max_len)
+        return v
+    price_raw = payload.get("price") if payload.get("price") is not None else payload.get("amount")
+    try:
+        price = float(str(price_raw).replace(',', '.').strip())
+    except Exception:
+        raise InvalidAction("invalid_manual_price_value")
+    if not (price > 0) or price > 100000000:
+        raise InvalidAction("invalid_manual_price_value")
+    currency = (txt("currency", 8) or "RUB").upper()
+    if currency != "RUB":
+        raise InvalidAction("invalid_manual_price_currency")
+    ptype = (txt("price_type", 32) or "FIXED_PRICE").upper()
+    if ptype not in {"FIXED_PRICE", "RANGE_PRICE", "FROM_PRICE"}:
+        raise InvalidAction("invalid_manual_price_type")
+    rec = {
+        "manual_price_id": txt("manual_price_id", 64) or uuid.uuid4().hex[:12],
+        "damage_id": txt("damage_id", 320),
+        "operation": txt("operation", 80),
+        "canonical_part": txt("canonical_part", 80),
+        "category": txt("category", 40) or "part",
+        "price": round(price, 2),
+        "price_min": round(price, 2),
+        "price_max": round(float(str(payload.get("price_max")).replace(',', '.')), 2) if payload.get("price_max") not in (None, "") else (round(price, 2) if ptype == "FIXED_PRICE" else None),
+        "price_type": ptype,
+        "currency": currency,
+        "source": txt("source", 120) or "user_provided",
+        "comment": txt("comment", 300),
+        "observed_at": txt("observed_at", 32),
+        "region": txt("region", 80),
+        "verified": False,
+        "user_provided": True,
+    }
+    return rec
+
+
+def list_manual_prices(assessment_id: str, owner_token: str | None, *, store_dir: Path | None = None) -> list[dict[str, Any]]:
+    entry = load_entry(assessment_id, owner_token, store_dir=store_dir)
+    return list(entry.get("manual_prices") or [])
+
+
+def upsert_manual_price(assessment_id: str, payload: dict[str, Any], owner_token: str | None, *, store_dir: Path | None = None) -> dict[str, Any]:
+    store_dir = store_dir or hitl_store_dir()
+    clean = _validate_manual_price(payload)
+    with _LOCK:
+        entry = load_entry(assessment_id, owner_token, store_dir=store_dir)
+        items = list(entry.get("manual_prices") or [])
+        items = [x for x in items if x.get("manual_price_id") != clean["manual_price_id"]]
+        items.append(clean)
+        entry["manual_prices"] = items
+        _write_json(_safe_path(store_dir, assessment_id), entry)
+    return clean
+
+
+def delete_manual_price(assessment_id: str, manual_price_id: str, owner_token: str | None, *, store_dir: Path | None = None) -> dict[str, Any]:
+    store_dir = store_dir or hitl_store_dir()
+    mid = _clean_text(manual_price_id, max_len=64)
+    if not mid:
+        raise InvalidAction("manual_price_id_required")
+    with _LOCK:
+        entry = load_entry(assessment_id, owner_token, store_dir=store_dir)
+        items = list(entry.get("manual_prices") or [])
+        new_items = [x for x in items if x.get("manual_price_id") != mid]
+        if len(new_items) == len(items):
+            raise InvalidAction("manual_price_not_found")
+        entry["manual_prices"] = new_items
+        _write_json(_safe_path(store_dir, assessment_id), entry)
+    return {"deleted": mid}
 
 
 def add_action(
