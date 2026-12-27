@@ -108,14 +108,28 @@ class CrossPhotoLink(BaseModel):
 
 
 class VehicleInfoInput(BaseModel):
-    """Vehicle identification for the future pricing engine input (optional)."""
+    """Vehicle identification for the future pricing engine input (optional).
+
+    All fields are optional; missing data must remain unknown (never guessed).
+    """
 
     make: str | None = Field(default=None, max_length=60)
     model: str | None = Field(default=None, max_length=60)
-    year: int | None = Field(default=None, ge=1900, le=2100)
     generation: str | None = Field(default=None, max_length=60)
-    modification: str | None = Field(default=None, max_length=60)
+    restyle: str | None = Field(default=None, max_length=60)
+    year: int | None = Field(default=None, ge=1900, le=2100)
+    trim: str | None = Field(default=None, max_length=80)
+    engine: str | None = Field(default=None, max_length=80)
+    power_hp: int | None = Field(default=None, ge=0, le=2000)
+    transmission: str | None = Field(default=None, max_length=40)
+    drive: str | None = Field(default=None, max_length=20)
+    body: str | None = Field(default=None, max_length=40)
+    mileage: int | None = Field(default=None, ge=0, le=5000000)
     region: str | None = Field(default=None, max_length=80)
+    city: str | None = Field(default=None, max_length=80)
+    vin: str | None = Field(default=None, max_length=32)
+    # Backward-compatible alias used by P1.0 payloads.
+    modification: str | None = Field(default=None, max_length=60)
 
 
 class ModelVersions(BaseModel):

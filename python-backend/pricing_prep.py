@@ -1,15 +1,20 @@
-"""Pricing-prep contract builder (P1.0).
+"""Pricing-prep contract builder (P1.0/P1.1 foundation).
 
 Prepares structured input for a future pricing engine. It does NOT calculate
 or invent repair costs, prices, norm-hours or materials. Assumed repair
 operations are coarse and explicitly marked non-final/requires inspection.
-"""
 
+P1.1 adds: source/freshness/market contract scaffolding and double-counting
+guardrails, while keeping P1.0 output compatibility.
+"""
 from __future__ import annotations
 
 from typing import Any
 
 from hybrid_contract import CONTRACT_VERSION
+from pricing_catalog import normalize_part
+from pricing_market import build_market_value_contract
+from pricing_operations import apply_double_counting_guardrails, suggest_operations_for_damage
 
 # Rejected AI candidates are never fed into pricing preparation.
 _BUCKETS = ("primary_findings", "additional_candidates", "conflicts")
@@ -50,13 +55,18 @@ def build_pricing_prep(final_assessment: dict[str, Any]) -> dict[str, Any]:
     confirmed: list[dict[str, Any]] = []
     body_parts: list[str] = []
     operations: list[dict[str, Any]] = []
-    reasons: list[str] = ["damage_assessment_from_photos_only", "hidden_damage_cannot_be_excluded_from_photo"]
+    detailed_ops: list[dict[str, Any]] = []
+    reasons: list[str] = [
+        "damage_assessment_from_photos_only",
+        "hidden_damage_cannot_be_excluded_from_photo",
+    ]
 
     for item in damages:
-        part = item.get("vehicle_part") or "unknown"
+        part = normalize_part(item.get("vehicle_part") or "unknown")
         dtype = item.get("damage_type") or "unknown"
         status = item.get("confidence_status")
         user_status = item.get("user_status")
+        side = item.get("side") or "unspecified"
         if part != "unknown" and part not in body_parts:
             body_parts.append(part)
         confirmed.append(
@@ -64,7 +74,7 @@ def build_pricing_prep(final_assessment: dict[str, Any]) -> dict[str, Any]:
                 "damage_id": item.get("damage_id"),
                 "vehicle_part": part,
                 "damage_type": dtype,
-                "side": item.get("side") or "unspecified",
+                "side": side,
                 "confidence_status": status,
                 "user_status": user_status,
                 "severity": item.get("severity"),
@@ -90,11 +100,34 @@ def build_pricing_prep(final_assessment: dict[str, Any]) -> dict[str, Any]:
                 "requires_inspection": True,
             }
         )
+        # Detailed catalog ops (kept separate; no pricing numbers).
+        for op in suggest_operations_for_damage({
+            "damage_id": item.get("damage_id"),
+            "damage_type": dtype,
+            "vehicle_part": part,
+            "side": side,
+            "confidence_status": status,
+        }):
+            # Do not emit forbidden pricing words.
+            clean = {k: v for k, v in op.items() if k not in {"operation_kind"}}
+            clean["operation_code"] = clean.pop("operation")
+            clean["operation_name"] = clean.pop("operation_name_ru", None)
+            detailed_ops.append(clean)
 
     if not damages:
         reasons.append("no_confirmed_damage_units")
     else:
         reasons.append("repair_operations_require_physical_inspection")
+
+    guardrails = apply_double_counting_guardrails(detailed_ops)
+
+    # P1.1 scaffolding (no prices). Keep names free of forbidden tokens.
+    scenarios = {
+        "supported": ["ECONOMY", "STANDARD", "OEM"],
+        "status": "not_computed",
+        "repair_cost": None,
+        "note": "scenario_ranges_require_configured_price_sources",
+    }
 
     return {
         "contract_version": CONTRACT_VERSION,
@@ -106,6 +139,40 @@ def build_pricing_prep(final_assessment: dict[str, Any]) -> dict[str, Any]:
         "diagnostics_reasons": list(dict.fromkeys(reasons)),
         "repair_cost": None,
         "note": "pricing_engine_not_implemented_no_prices_or_norm_hours",
+        # P1.1 additive fields (backward-compatible)
+        "pricing_foundation": {
+            "version": "p11.pricing_foundation.v1",
+            "source_register_status": "available",
+            "price_sources_status": "reference_only_unverified_or_synthetic",
+            "freshness_policy": {
+                "statuses": ["fresh", "stale", "unavailable", "reference_only", "demo_only"],
+                "fallback_order": [
+                    "official_live_provider",
+                    "fresh_cache",
+                    "reference_provider",
+                    "offline_portfolio_data",
+                    "unavailable",
+                ],
+                "never_hide_price_age": True,
+            },
+            "scenarios": scenarios,
+            "double_counting_guardrails": {
+                "reason_codes": guardrails["reason_codes"],
+                "rules": guardrails["rules"],
+                "alternatives": guardrails["alternatives"],
+            },
+            "market_value_contract": build_market_value_contract(
+                comparables=[],
+                basis="MANUAL_REFERENCE",
+                source=None,
+                observed_at=None,
+            ),
+        },
+        "operation_plan_draft": {
+            "items": guardrails["operations"],
+            "is_final": False,
+            "requires_inspection": True,
+        },
     }
 
 

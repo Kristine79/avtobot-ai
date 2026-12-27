@@ -1,0 +1,187 @@
+"""Reference/synthetic pricing data for P1.1.
+
+IMPORTANT:
+- Real public price examples from web research are NOT included as confirmed
+  records here because they were not re-verified against source pages in this run.
+- Synthetic fixtures are explicitly marked and must never be presented as real market data.
+"""
+from __future__ import annotations
+
+from typing import Any
+
+
+def synthetic_reference_records() -> list[dict[str, Any]]:
+    """Small deterministic synthetic fixtures for offline tests/demos."""
+    return [
+        {
+            "record_id": "syn-labor-mow-001",
+            "kind": "labor",
+            "synthetic": True,
+            "source": "synthetic_reference",
+            "source_url": None,
+            "observed_at": "2026-05-13",
+            "region": "Москва",
+            "city": "Москва",
+            "service_category": "body_shop",
+            "operation": "paint_element",
+            "canonical_part": "front_bumper",
+            "currency": "RUB",
+            "price": None,
+            "price_min": 10000,
+            "price_max": 14000,
+            "labor_rate_per_hour": None,
+            "includes_materials": False,
+            "materials_included": False,
+            "materials_cost": None,
+            "condition": "UNKNOWN",
+            "quality_tier": "standard",
+            "freshness": "demo_only",
+            "legal_status": "synthetic_fixture",
+            "availability": "unknown",
+            "notes": ["Synthetic fixture for tests; not a real quote."],
+        },
+        {
+            "record_id": "syn-labor-spb-001",
+            "kind": "labor",
+            "synthetic": True,
+            "source": "synthetic_reference",
+            "source_url": None,
+            "observed_at": "2026-05-13",
+            "region": "Санкт-Петербург",
+            "city": "Санкт-Петербург",
+            "service_category": "body_shop",
+            "operation": "replace_part",
+            "canonical_part": "front_bumper",
+            "currency": "RUB",
+            "price": 10700,
+            "price_min": 10700,
+            "price_max": 10700,
+            "includes_materials": False,
+            "materials_included": False,
+            "condition": "UNKNOWN",
+            "quality_tier": "standard",
+            "freshness": "demo_only",
+            "legal_status": "synthetic_fixture",
+            "availability": "unknown",
+            "notes": ["Synthetic fixture for tests; not a real quote."],
+        },
+        {
+            "record_id": "syn-material-001",
+            "kind": "material",
+            "synthetic": True,
+            "source": "synthetic_reference",
+            "source_url": None,
+            "observed_at": "2026-05-13",
+            "region": "Калуга",
+            "city": "Калуга",
+            "service_category": "body_shop",
+            "operation": "materials",
+            "canonical_part": "fender",
+            "currency": "RUB",
+            "price": None,
+            "price_min": 1000,
+            "price_max": 2500,
+            "includes_materials": True,
+            "materials_included": True,
+            "condition": "UNKNOWN",
+            "quality_tier": "standard",
+            "freshness": "demo_only",
+            "legal_status": "synthetic_fixture",
+            "availability": "unknown",
+            "notes": ["Synthetic fixture for tests; not a real quote."],
+        },
+        {
+            "record_id": "syn-part-oem-001",
+            "kind": "part",
+            "synthetic": True,
+            "source": "synthetic_reference",
+            "source_url": None,
+            "observed_at": "2026-05-13",
+            "region": "Москва",
+            "city": "Москва",
+            "canonical_part": "front_bumper",
+            "vehicle_compatibility": {"make": "Toyota", "model": "Camry", "generation": "XV70", "year_from": 2017, "year_to": 2021},
+            "side": "unspecified",
+            "oem_number": "521190X946",
+            "manufacturer": "Toyota",
+            "article": "521190X946",
+            "condition": "OEM_NEW",
+            "currency": "RUB",
+            "price": None,
+            "price_min": 25000,
+            "price_max": 42000,
+            "quality_tier": "OEM",
+            "freshness": "demo_only",
+            "legal_status": "synthetic_fixture",
+            "availability": "unknown",
+            "notes": ["Synthetic fixture; OEM/article used for format testing only, not a live offer."],
+        },
+        {
+            "record_id": "syn-part-after-001",
+            "kind": "part",
+            "synthetic": True,
+            "source": "synthetic_reference",
+            "source_url": None,
+            "observed_at": "2026-05-13",
+            "region": "Москва",
+            "city": "Москва",
+            "canonical_part": "front_bumper",
+            "vehicle_compatibility": {"make": "Toyota", "model": "Camry", "generation": "XV70", "year_from": 2017, "year_to": 2021},
+            "side": "unspecified",
+            "oem_number": None,
+            "manufacturer": "Aftermarket",
+            "article": "STTYL6000D0",
+            "condition": "AFTERMARKET_NEW",
+            "currency": "RUB",
+            "price": None,
+            "price_min": 9000,
+            "price_max": 18000,
+            "quality_tier": "aftermarket",
+            "freshness": "demo_only",
+            "legal_status": "synthetic_fixture",
+            "availability": "unknown",
+            "notes": ["Synthetic fixture; not a live offer."],
+        },
+        {
+            "record_id": "syn-part-used-001",
+            "kind": "part",
+            "synthetic": True,
+            "source": "synthetic_reference",
+            "source_url": None,
+            "observed_at": "2026-05-13",
+            "region": "Новосибирск",
+            "city": "Новосибирск",
+            "canonical_part": "front_bumper",
+            "vehicle_compatibility": {"make": "Toyota", "model": "Camry", "generation": "XV70", "year_from": 2017, "year_to": 2021},
+            "side": "unspecified",
+            "oem_number": None,
+            "manufacturer": "Toyota",
+            "article": None,
+            "condition": "USED_OEM",
+            "currency": "RUB",
+            "price": None,
+            "price_min": 12000,
+            "price_max": 25000,
+            "quality_tier": "used",
+            "freshness": "demo_only",
+            "legal_status": "synthetic_fixture",
+            "availability": "unknown",
+            "notes": ["Synthetic fixture; used part can be cheaper or more expensive depending on condition."],
+        },
+    ]
+
+
+def verified_reference_records() -> list[dict[str, Any]]:
+    """Real reference records confirmed in this run.
+
+    Currently empty: no public price page was programmatically re-verified in this
+    environment. Unverified candidates are documented in P11 report only.
+    """
+    return []
+
+
+def default_reference_records(include_synthetic: bool = False) -> list[dict[str, Any]]:
+    records = verified_reference_records()
+    if include_synthetic:
+        records = records + synthetic_reference_records()
+    return records
