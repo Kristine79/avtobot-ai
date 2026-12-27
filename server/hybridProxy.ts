@@ -247,6 +247,18 @@ export function registerHybridProxy(app: Express): void {
     } catch (error) { failureResponse(res, classifyFetchError(error)); }
   });
 
+  // Per-detail repair/replace/diagnostics scenario selection (flag + token gated).
+  app.post("/api/hybrid/assessment/:assessmentId/scenario-selection", async (req: Request, res: Response) => {
+    if (!hybridEnabledOnServer()) { res.status(503).json({ detail: "hybrid_experimental_disabled" }); return; }
+    const assessmentId = paramAssessmentId(req);
+    if (!assessmentId) { res.status(404).json({ detail: "assessment_not_found" }); return; }
+    try {
+      const upstream = await fetch(`${backendBase()}/v3/assessment/${encodeURIComponent(assessmentId)}/scenario-selection`, { method: "POST", headers: upstreamHeaders(req, { "Content-Type": "application/json" }), body: JSON.stringify(req.body ?? {}), signal: AbortSignal.timeout(IDLE_TIMEOUT_MS) });
+      const text = await readUpstreamText(upstream);
+      sendUpstream(res, upstream, text, true);
+    } catch (error) { failureResponse(res, classifyFetchError(error)); }
+  });
+
   // Human-in-the-loop review action.
   app.post("/api/hybrid/assessment/:assessmentId/review", async (req: Request, res: Response) => {
     if (!hybridEnabledOnServer()) {

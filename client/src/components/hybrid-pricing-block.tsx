@@ -114,6 +114,10 @@ interface ConfirmedDamage {
   side?: string;
   confidence_status?: string | null;
   user_status?: string | null;
+  applicable_scenarios?: string[];
+  selected_scenario?: string | null;
+  requested_scenario?: string | null;
+  selection_inapplicable?: boolean;
 }
 
 interface PricingEstimate {
@@ -125,7 +129,14 @@ interface PricingEstimate {
   estimate_status?: string;
   confirmed_damages?: ConfirmedDamage[];
   repair_vs_replace?: PricingScenario[];
+  scenario_selections?: Record<string, string>;
+  inapplicable_selections?: Array<{
+    damage_id?: string;
+    requested_scenario?: string;
+    reason?: string;
+  }>;
   manual_prices_used?: string[];
+  excluded_manual_prices?: ExcludedManualPrice[];
   limitations?: string[];
 }
 
@@ -148,11 +159,18 @@ interface ManualPrice {
   user_provided?: boolean;
 }
 
+interface ExcludedManualPrice extends ManualPrice {
+  reason?: string;
+  included?: boolean;
+}
+
 interface PricingResponse {
   assessment_id?: string;
   enabled?: boolean;
   repair_cost?: null;
   note?: string;
+  revision?: number;
+  scenario_selections?: Record<string, string>;
   estimate?: PricingEstimate | null;
   manual_prices?: ManualPrice[];
 }
@@ -262,6 +280,27 @@ const ESTIMATE_STATUS_CLASSES: Record<string, string> = {
 const SCENARIO_LABELS: Record<string, string> = {
   REPAIR: "Ремонт",
   REPLACE: "Замена",
+  DIAGNOSTICS: "Диагностика",
+};
+
+const SCENARIO_OPTION_LABELS: Record<string, string> = {
+  repair: "Ремонт",
+  replace: "Замена",
+  diagnostics: "Диагностика",
+};
+
+const EXCLUDED_REASON_LABELS: Record<string, string> = {
+  damage_id_required: "Цена не привязана к повреждению и не применена.",
+  damage_not_in_current_estimate:
+    "Повреждение удалено или отклонено — цена сохранена в истории, но не участвует в расчёте.",
+  part_changed_or_mismatch:
+    "Деталь повреждения изменена — цена относится к другой детали и не применена.",
+  operation_not_applicable_after_change:
+    "Операция больше не подходит к текущему типу повреждения — цена сохранена, но не применена.",
+  excluded_by_scenario_selection:
+    "Операция не входит в выбранный вариант по этому повреждению — цена не применена.",
+  shadowed_by_earlier_manual_price:
+    "Для этой операции уже применена другая ручная цена.",
 };
 
 const CATEGORY_LABELS: Record<ManualCategory, string> = {
@@ -304,6 +343,11 @@ function operationLabel(operation?: string | null, explicitName?: string | null)
 function estimateStatusLabel(status?: string): string {
   if (!status) return "Статус не определён";
   return ESTIMATE_STATUS_LABELS[status] || humanizeRaw(status);
+}
+
+function excludedReasonLabel(reason?: string): string {
+  if (!reason) return "Причина исключения не указана.";
+  return EXCLUDED_REASON_LABELS[reason] || humanizeRaw(reason);
 }
 
 function parseAmount(value: string | undefined | null): number | null {
@@ -388,6 +432,7 @@ function describePricingError(status: number, detail: unknown): string {
       return "Проверьте цену: она должна быть больше 0 и не более 100 000 000 ₽, а поля — корректными.";
     }
     if (code === "manual_price_not_found") return "Ручная цена не найдена.";
+    if (code === "invalid_scenario_selection") return "Некорректный выбор варианта ремонта.";
     return "Некорректные данные запроса.";
   }
   if (status === 502) return "Python-бэкенд недоступен. Запустите локальный сервис.";
@@ -470,9 +515,14 @@ function normalizeManualCategory(value?: string): ManualCategory {
 export interface HybridPricingBlockProps {
   assessmentId: string;
   ownerToken: string | null;
+  refreshKey?: number;
 }
 
-export function HybridPricingBlock({ assessmentId, ownerToken }: HybridPricingBlockProps) {
+export function HybridPricingBlock({
+  assessmentId,
+  ownerToken,
+  refreshKey = 0,
+}: HybridPricingBlockProps) {
   const [pricing, setPricing] = useState<PricingResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -481,7 +531,14 @@ export function HybridPricingBlock({ assessmentId, ownerToken }: HybridPricingBl
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [manualError, setManualError] = useState<string | null>(null);
   const [manualMessage, setManualMessage] = useState<string | null>(null);
+  const [selectionBusy, setSelectionBusy] = useState<string | null>(null);
+  const [selectionError, setSelectionError] = useState<string | null>(null);
   const requestIdRef = useRef(0);
+  const lastRevisionRef = useRef(-1);
+
+  useEffect(() => {
+    lastRevisionRef.current = -1;
+  }, [assessmentId, ownerToken]);
 
   const loadPricing = useCallback(async (): Promise<boolean> => {
     if (!assessmentId || !ownerToken) return false;
@@ -502,6 +559,17 @@ export function HybridPricingBlock({ assessmentId, ownerToken }: HybridPricingBl
         setLoadError(describePricingError(response.status, data.detail));
         return false;
       }
+      const responseRevision = typeof data.revision === "number" ? data.revision : null;
+      if (responseRevision !== null && responseRevision < lastRevisionRef.current) {
+        // A delayed response from an older revision must never replace newer
+        // state; hide the estimate rather than show stale numbers as current.
+        setPricing(null);
+        setLoadError("Данные расчёта устарели. Обновите расчёт стоимости.");
+        return false;
+      }
+      if (responseRevision !== null) {
+        lastRevisionRef.current = Math.max(lastRevisionRef.current, responseRevision);
+      }
       setPricing(data as unknown as PricingResponse);
       setLoadError(null);
       return true;
@@ -513,14 +581,29 @@ export function HybridPricingBlock({ assessmentId, ownerToken }: HybridPricingBl
     }
   }, [assessmentId, ownerToken]);
 
+  const reloadPricing = useCallback(async (): Promise<boolean> => {
+    if (!assessmentId || !ownerToken) return false;
+    setLoading(true);
+    let requestId = requestIdRef.current;
+    try {
+      const promise = loadPricing();
+      requestId = requestIdRef.current;
+      return await promise;
+    } finally {
+      if (requestIdRef.current === requestId) setLoading(false);
+    }
+  }, [assessmentId, ownerToken, loadPricing]);
+
   useEffect(() => {
     setPricing(null);
     setLoadError(null);
     setForm(null);
     setManualError(null);
     setManualMessage(null);
+    setSelectionError(null);
     setManualBusy(false);
     setDeletingId(null);
+    setSelectionBusy(null);
     if (!assessmentId || !ownerToken) {
       setLoading(false);
       return;
@@ -533,21 +616,66 @@ export function HybridPricingBlock({ assessmentId, ownerToken }: HybridPricingBl
     return () => {
       requestIdRef.current += 1;
     };
-  }, [assessmentId, ownerToken, loadPricing]);
+  }, [assessmentId, ownerToken, refreshKey, loadPricing]);
 
   const refreshPricing = async () => {
     if (!assessmentId || !ownerToken) return;
-    setLoading(true);
+    await reloadPricing();
+  };
+
+  const selectScenario = async (damageId: string, scenario: string | null) => {
+    if (!ownerToken || selectionBusy) return;
+    setSelectionBusy(damageId);
+    setSelectionError(null);
+    setManualMessage(null);
     try {
-      await loadPricing();
+      const response = await fetch(
+        `/api/hybrid/assessment/${encodeURIComponent(assessmentId)}/scenario-selection`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Assessment-Token": ownerToken,
+          },
+          body: JSON.stringify({ damage_id: damageId, scenario }),
+        },
+      );
+      const data = await readJson(response);
+      if (!response.ok) {
+        setSelectionError(describePricingError(response.status, data.detail));
+        return;
+      }
+      if (typeof data.revision === "number") {
+        lastRevisionRef.current = Math.max(lastRevisionRef.current, data.revision);
+      }
+      await reloadPricing();
+    } catch {
+      setSelectionError(
+        "Не удалось сохранить выбор варианта. Проверьте подключение и попробуйте ещё раз.",
+      );
     } finally {
-      setLoading(false);
+      setSelectionBusy(null);
     }
   };
 
   const estimate = pricing?.enabled ? pricing.estimate ?? null : null;
   const enabled = pricing?.enabled === true;
   const manualPrices = useMemo(() => pricing?.manual_prices || [], [pricing]);
+  const excludedManualPrices = useMemo(
+    () => estimate?.excluded_manual_prices || [],
+    [estimate],
+  );
+  const excludedManualById = useMemo(() => {
+    const map = new Map<string, ExcludedManualPrice>();
+    for (const item of excludedManualPrices) {
+      if (item.manual_price_id) map.set(item.manual_price_id, item);
+    }
+    return map;
+  }, [excludedManualPrices]);
+  const usedManualIds = useMemo(
+    () => new Set(estimate?.manual_prices_used || []),
+    [estimate],
+  );
 
   const scenarios = useMemo(() => estimate?.repair_vs_replace || [], [estimate]);
   const allLineOptions = useMemo(() => {
@@ -679,14 +807,9 @@ export function HybridPricingBlock({ assessmentId, ownerToken }: HybridPricingBl
         return;
       }
       setForm(null);
-      setLoading(true);
-      try {
-        const ok = await loadPricing();
-        if (ok) {
-          setManualMessage("Цена сохранена. Расчёт обновлён.");
-        }
-      } finally {
-        setLoading(false);
+      const ok = await reloadPricing();
+      if (ok) {
+        setManualMessage("Цена сохранена. Расчёт обновлён.");
       }
     } catch {
       setManualError("Не удалось сохранить цену. Проверьте подключение и попробуйте ещё раз.");
@@ -717,14 +840,9 @@ export function HybridPricingBlock({ assessmentId, ownerToken }: HybridPricingBl
       if (form?.mode === "edit" && form.manual_price_id === manualPriceId) {
         setForm(null);
       }
-      setLoading(true);
-      try {
-        const ok = await loadPricing();
-        if (ok) {
-          setManualMessage("Цена удалена. Расчёт обновлён.");
-        }
-      } finally {
-        setLoading(false);
+      const ok = await reloadPricing();
+      if (ok) {
+        setManualMessage("Цена удалена. Расчёт обновлён.");
       }
     } catch {
       setManualError("Не удалось удалить цену. Проверьте подключение и попробуйте ещё раз.");
@@ -736,6 +854,11 @@ export function HybridPricingBlock({ assessmentId, ownerToken }: HybridPricingBl
 
   const busy = loading || manualBusy;
   const topStatus = estimate?.estimate_status || "UNAVAILABLE";
+  const scenariosWithLines = scenarios.filter((scenario) => (scenario.lines || []).length > 0);
+  const visibleScenarios =
+    scenariosWithLines.length > 0
+      ? scenariosWithLines
+      : scenarios.filter((scenario) => scenario.scenario === "REPAIR");
 
   return (
     <div
@@ -820,35 +943,111 @@ export function HybridPricingBlock({ assessmentId, ownerToken }: HybridPricingBl
                 Подтверждённых повреждений нет — расчёт не выполняется.
               </p>
             ) : (
-              <ul className="space-y-1 text-xs">
-                {(estimate.confirmed_damages || []).map((damage, index) => (
-                  <li
-                    key={`${damage.damage_id || "damage"}-${index}`}
-                    className="flex flex-wrap items-center gap-x-2 gap-y-0.5"
-                    data-testid={`hybrid-pricing-damage-${index}`}
-                  >
-                    <span className="font-medium">
-                      {partLabel(damage.vehicle_part)}
-                    </span>
-                    <span className="text-muted-foreground">
-                      {damageTypeLabel(damage.damage_type)} · {sideLabel(damage.side)}
-                    </span>
-                    {damage.damage_id && (
-                      <span className="font-mono text-[10px] text-muted-foreground">
-                        {damage.damage_id}
-                      </span>
-                    )}
-                  </li>
-                ))}
+              <ul className="space-y-1.5 text-xs">
+                {(estimate.confirmed_damages || []).map((damage, index) => {
+                  const did = damage.damage_id || "";
+                  const applicable = damage.applicable_scenarios || [];
+                  const selected = damage.selected_scenario || null;
+                  const staleSelection = Boolean(damage.selection_inapplicable);
+                  const rowBusy = selectionBusy !== null || !ownerToken || !did;
+                  return (
+                    <li
+                      key={`${did || "damage"}-${index}`}
+                      className="rounded border bg-background/40 p-2 space-y-1"
+                      data-testid={`hybrid-pricing-damage-${index}`}
+                    >
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                        <span className="font-medium">
+                          {partLabel(damage.vehicle_part)}
+                        </span>
+                        <span className="text-muted-foreground">
+                          {damageTypeLabel(damage.damage_type)} · {sideLabel(damage.side)}
+                        </span>
+                        {did && (
+                          <span className="font-mono text-[10px] text-muted-foreground">
+                            {did}
+                          </span>
+                        )}
+                      </div>
+                      <div
+                        className="flex flex-wrap items-center gap-1.5"
+                        data-testid={`hybrid-scenario-options-${index}`}
+                      >
+                        <span className="text-[11px] text-muted-foreground">Вариант:</span>
+                        {applicable.length === 0 ? (
+                          <span className="text-[11px] text-muted-foreground">
+                            нет применимых вариантов
+                          </span>
+                        ) : (
+                          applicable.map((option) => {
+                            const isSelected = selected === option;
+                            return (
+                              <Button
+                                key={option}
+                                type="button"
+                                size="sm"
+                                variant={isSelected ? "default" : "outline"}
+                                className="h-7 px-2 text-[11px]"
+                                disabled={rowBusy || busy}
+                                aria-pressed={isSelected}
+                                onClick={() => void selectScenario(did, option)}
+                                data-testid={`hybrid-scenario-select-${index}-${option}`}
+                              >
+                                {SCENARIO_OPTION_LABELS[option] || humanizeRaw(option)}
+                              </Button>
+                            );
+                          })
+                        )}
+                        {(selected || staleSelection) && !rowBusy && (
+                          <Button
+                            type="button"
+                            size="sm"
+                            variant="ghost"
+                            className="h-7 px-2 text-[11px]"
+                            disabled={busy}
+                            onClick={() => void selectScenario(did, null)}
+                            data-testid={`hybrid-scenario-clear-${index}`}
+                          >
+                            Сбросить выбор
+                          </Button>
+                        )}
+                        {selectionBusy === did && (
+                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                        )}
+                      </div>
+                      <p
+                        className="text-[11px] text-muted-foreground"
+                        data-testid={`hybrid-scenario-hint-${index}`}
+                      >
+                        {staleSelection
+                          ? `Ранее выбранный вариант (${
+                              SCENARIO_OPTION_LABELS[damage.requested_scenario || ""] ||
+                              humanizeRaw(damage.requested_scenario || "")
+                            }) больше не подходит к текущему повреждению и не применён.`
+                          : selected
+                            ? `Выбран вариант «${
+                                SCENARIO_OPTION_LABELS[selected] || humanizeRaw(selected)
+                              }» — второй вариант для этой детали не суммируется.`
+                            : "Вариант не выбран — ремонт и замена показаны отдельно и не суммируются."}
+                      </p>
+                    </li>
+                  );
+                })}
               </ul>
             )}
           </div>
 
-          {scenarios
-            .filter((scenario) => {
-              if ((scenario.lines || []).length > 0) return true;
-              return scenario.scenario === "REPAIR" && (estimate.confirmed_damages || []).length > 0;
-            })
+          {selectionError && (
+            <div
+              className="rounded-md border border-destructive/40 bg-destructive/10 p-2 text-xs text-destructive"
+              role="alert"
+              data-testid="hybrid-scenario-error"
+            >
+              {selectionError}
+            </div>
+          )}
+
+          {visibleScenarios
             .map((scenario) => {
               const scenarioKey = scenario.scenario.toLowerCase();
               const status = scenario.estimate_status || "UNAVAILABLE";
@@ -1062,6 +1261,14 @@ export function HybridPricingBlock({ assessmentId, ownerToken }: HybridPricingBl
                 </div>
               );
             })}
+
+          <p
+            className="text-[11px] text-muted-foreground"
+            data-testid="hybrid-pricing-scenarios-note"
+          >
+            Ремонт, замена и диагностика — альтернативные варианты: они никогда не суммируются
+            между собой. Для каждой детали можно выбрать один применимый вариант.
+          </p>
 
           <div
             className="rounded-md border bg-background/60 p-2 space-y-2"
@@ -1302,6 +1509,8 @@ export function HybridPricingBlock({ assessmentId, ownerToken }: HybridPricingBl
                   const lineLabel = `${partLabel(manual.canonical_part)} — ${operationLabel(
                     manual.operation,
                   )}`;
+                  const excluded = excludedManualById.get(manual.manual_price_id);
+                  const isUsed = usedManualIds.has(manual.manual_price_id);
                   return (
                     <div
                       key={manual.manual_price_id}
@@ -1309,14 +1518,41 @@ export function HybridPricingBlock({ assessmentId, ownerToken }: HybridPricingBl
                       data-testid={`hybrid-manual-price-item-${manual.manual_price_id}`}
                     >
                       <div className="space-y-0.5">
-                        <p className="font-medium">
-                          {CATEGORY_LABELS[category]} · {formatManualAmount(manual)}
-                        </p>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <p className="font-medium">
+                            {CATEGORY_LABELS[category]} · {formatManualAmount(manual)}
+                          </p>
+                          {excluded ? (
+                            <Badge
+                              variant="outline"
+                              className="text-[10px]"
+                              data-testid={`hybrid-manual-price-excluded-badge-${manual.manual_price_id}`}
+                            >
+                              Не применена
+                            </Badge>
+                          ) : isUsed ? (
+                            <Badge
+                              variant="secondary"
+                              className="text-[10px]"
+                              data-testid={`hybrid-manual-price-used-badge-${manual.manual_price_id}`}
+                            >
+                              Применена в расчёте
+                            </Badge>
+                          ) : null}
+                        </div>
                         <p className="text-muted-foreground">{lineLabel}</p>
                         <p className="text-[11px] text-muted-foreground">
                           Источник: {manual.source || "user_provided"} · Дата:{" "}
                           {manual.observed_at || "не указана"}
                         </p>
+                        {excluded && (
+                          <p
+                            className="text-[11px] text-orange-700 dark:text-orange-400"
+                            data-testid={`hybrid-manual-price-excluded-${manual.manual_price_id}`}
+                          >
+                            {excludedReasonLabel(excluded.reason)} Цена сохранена в истории.
+                          </p>
+                        )}
                         {manual.comment && (
                           <p className="text-[11px] text-muted-foreground">
                             Комментарий: {manual.comment}

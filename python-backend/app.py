@@ -27,6 +27,7 @@ from hitl_store import (
     list_manual_prices,
     load_entry,
     new_assessment_id,
+    set_scenario_selection,
     upsert_manual_price,
 )
 from hybrid_config import (
@@ -431,13 +432,20 @@ def hybrid_get_pricing(
     from repair_cost_engine import build_repair_cost_estimate
     final = entry.get("final") or {}
     manual_prices = entry.get("manual_prices") or []
+    scenario_selections = entry.get("scenario_selections") or {}
     try:
-        estimate = build_repair_cost_estimate(final, manual_prices=manual_prices)
+        estimate = build_repair_cost_estimate(
+            final,
+            manual_prices=manual_prices,
+            scenario_selections=scenario_selections,
+        )
     except Exception as exc:
         raise HTTPException(status_code=500, detail="pricing_engine_error") from exc
     return {
         "assessment_id": assessment_id,
         "enabled": True,
+        "revision": int(entry.get("revision") or 0),
+        "scenario_selections": scenario_selections,
         "manual_prices": manual_prices,
         "estimate": estimate,
     }
@@ -467,6 +475,34 @@ def hybrid_upsert_manual_price(
     except HitlStoreError as exc:
         raise HTTPException(status_code=500, detail="review_store_unavailable") from exc
     return {"assessment_id": assessment_id, "manual_price": saved}
+
+
+@app.post("/v3/assessment/{assessment_id}/scenario-selection")
+def hybrid_set_scenario_selection(
+    assessment_id: str,
+    request: Request,
+    payload: dict[str, Any] = Body(...),
+    x_api_key: str | None = Header(default=None, alias="X-API-Key"),
+    x_assessment_token: str | None = Header(default=None, alias="X-Assessment-Token"),
+):
+    _require_enabled()
+    _require_api_key(x_api_key)
+    _enforce_rate_limit(request)
+    if not x_assessment_token:
+        raise HTTPException(status_code=403, detail="assessment_token_required")
+    try:
+        result = set_scenario_selection(
+            assessment_id, payload, x_assessment_token, store_dir=hitl_store_dir()
+        )
+    except AssessmentNotFound as exc:
+        raise HTTPException(status_code=404, detail="assessment_not_found") from exc
+    except UnauthorizedAccess as exc:
+        raise HTTPException(status_code=403, detail="invalid_assessment_token") from exc
+    except InvalidAction as exc:
+        raise HTTPException(status_code=422, detail="invalid_scenario_selection") from exc
+    except HitlStoreError as exc:
+        raise HTTPException(status_code=500, detail="review_store_unavailable") from exc
+    return result
 
 
 @app.delete("/v3/assessment/{assessment_id}/manual-price/{manual_price_id}")
@@ -542,4 +578,5 @@ def hybrid_review_assessment(
         corrections=entry.get("corrections") or [],
         final_assessment=final,
         meta=entry.get("meta") or {},
+        revision=int(entry.get("revision") or 0),
     )

@@ -221,6 +221,7 @@ class ReviewResponse(BaseModel):
     corrections: list[dict[str, Any]]
     final_assessment: HybridAssessmentResponse
     meta: dict[str, Any]
+    revision: int = 0
 
 
 class HybridStatusResponse(BaseModel):

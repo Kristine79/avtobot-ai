@@ -59,7 +59,11 @@ def _iter_final_damages(photos: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return out
 
 
-def build_pricing_prep(final_assessment: dict[str, Any]) -> dict[str, Any]:
+def build_pricing_prep(
+    final_assessment: dict[str, Any],
+    *,
+    scenario_selections: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     """Derive the prep contract from the *final* assessment (never from prices)."""
     photos = final_assessment.get("photos") or []
     damages = _iter_final_damages(photos)
@@ -191,6 +195,7 @@ def build_pricing_prep(final_assessment: dict[str, Any]) -> dict[str, Any]:
                 final_assessment,
                 region=(final_assessment.get("vehicle") or {}).get("region"),
                 manual_prices=(final_assessment.get("manual_prices") or []),
+                scenario_selections=scenario_selections,
             )
             result["note"] = "deterministic_pricing_engine_experimental_partial_estimate_only"
         except Exception:

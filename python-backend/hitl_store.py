@@ -31,6 +31,7 @@ from hybrid_config import hitl_store_dir
 from pricing_catalog import CANONICAL_PARTS, normalize_part
 from pricing_operations import OPERATION_CATALOG
 from pricing_prep import build_pricing_prep
+from repair_cost_engine import SCENARIO_NAMES, applicable_scenarios_for_damage
 
 _LOCK = threading.Lock()
 
@@ -130,6 +131,8 @@ def create_entry(
         "ai_result": copy.deepcopy(ai_result),
         "corrections": [],
         "manual_prices": [],
+        "scenario_selections": {},
+        "revision": 0,
         "final": None,
         "meta": {
             "user_corrections_are_ground_truth": False,
@@ -357,6 +360,81 @@ def _validate_manual_price(payload: dict[str, Any]) -> dict[str, Any]:
     return rec
 
 
+def _increment_revision(entry: dict[str, Any]) -> int:
+    revision = int(entry.get("revision") or 0) + 1
+    entry["revision"] = revision
+    return revision
+
+
+def _iter_active_damages(final: dict[str, Any]) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for photo in final.get("photos") or []:
+        for bucket in _BUCKETS:
+            for item in photo.get(bucket) or []:
+                if item.get("user_status") == "rejected_by_user":
+                    continue
+                if item.get("confidence_status") == "rejected":
+                    continue
+                out.append(item)
+    return out
+
+
+def _validate_scenario_selection(entry: dict[str, Any], payload: Any) -> tuple[str, str | None]:
+    if not isinstance(payload, dict):
+        raise InvalidAction("invalid_scenario_selection")
+    damage_id = _clean_text(payload.get("damage_id"), max_len=320)
+    if not damage_id:
+        raise InvalidAction("damage_id_required")
+    raw_scenario = payload.get("scenario")
+    if raw_scenario in (None, ""):
+        return damage_id, None
+    if not isinstance(raw_scenario, str):
+        raise InvalidAction("invalid_scenario")
+    scenario = raw_scenario.strip().lower()
+    if scenario not in SCENARIO_NAMES:
+        raise InvalidAction("invalid_scenario")
+    final = entry.get("final") or {}
+    damage = next(
+        (item for item in _iter_active_damages(final) if item.get("damage_id") == damage_id),
+        None,
+    )
+    if damage is None:
+        raise InvalidAction("damage_not_found")
+    if scenario not in applicable_scenarios_for_damage(damage):
+        raise InvalidAction("scenario_not_applicable")
+    return damage_id, scenario
+
+
+def set_scenario_selection(
+    assessment_id: str,
+    payload: dict[str, Any],
+    owner_token: str | None,
+    *,
+    store_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Persist one per-detail scenario choice (ownership checked first)."""
+    store_dir = store_dir or hitl_store_dir()
+    with _LOCK:
+        entry = load_entry(assessment_id, owner_token, store_dir=store_dir)
+        damage_id, scenario = _validate_scenario_selection(entry, payload)
+        selections = dict(entry.get("scenario_selections") or {})
+        if scenario is None:
+            selections.pop(damage_id, None)
+        else:
+            selections[damage_id] = scenario
+        entry["scenario_selections"] = selections
+        _increment_revision(entry)
+        entry["final"] = compute_final(entry)
+        _write_json(_safe_path(store_dir, assessment_id), entry)
+        return {
+            "assessment_id": assessment_id,
+            "damage_id": damage_id,
+            "scenario": scenario,
+            "scenario_selections": selections,
+            "revision": entry["revision"],
+        }
+
+
 def list_manual_prices(assessment_id: str, owner_token: str | None, *, store_dir: Path | None = None) -> list[dict[str, Any]]:
     entry = load_entry(assessment_id, owner_token, store_dir=store_dir)
     return list(entry.get("manual_prices") or [])
@@ -381,6 +459,7 @@ def upsert_manual_price(assessment_id: str, payload: dict[str, Any], owner_token
         if not replaced:
             new_items.append(clean)
         entry["manual_prices"] = new_items
+        _increment_revision(entry)
         _write_json(_safe_path(store_dir, assessment_id), entry)
     return clean
 
@@ -397,6 +476,7 @@ def delete_manual_price(assessment_id: str, manual_price_id: str, owner_token: s
         if len(new_items) == len(items):
             raise InvalidAction("manual_price_not_found")
         entry["manual_prices"] = new_items
+        _increment_revision(entry)
         _write_json(_safe_path(store_dir, assessment_id), entry)
     return {"deleted": mid}
 
@@ -427,6 +507,7 @@ def add_action(
             "is_expert_ground_truth": False,
         }
         entry["corrections"].append(record)
+        _increment_revision(entry)
         entry["final"] = compute_final(entry)
         _write_json(_safe_path(store_dir, assessment_id), entry)
     return entry
@@ -599,7 +680,9 @@ def compute_final(entry: dict[str, Any]) -> dict[str, Any]:
         "note": "user confirmations are not expert ground truth and are not used for training",
     }
     _refresh_flags(final)
-    final["pricing_prep"] = build_pricing_prep(final)
+    final["pricing_prep"] = build_pricing_prep(
+        final, scenario_selections=entry.get("scenario_selections") or {}
+    )
     return final
 
 
@@ -614,4 +697,5 @@ __all__ = [
     "create_entry",
     "load_entry",
     "new_assessment_id",
+    "set_scenario_selection",
 ]

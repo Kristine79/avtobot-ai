@@ -939,6 +939,7 @@ export function HybridAssessmentPanel() {
   const [ownerToken, setOwnerToken] = useState<string | null>(null);
   const [reviewBusy, setReviewBusy] = useState(false);
   const [reviewError, setReviewError] = useState<string | null>(null);
+  const [pricingRefreshKey, setPricingRefreshKey] = useState(0);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const loadStatus = useCallback(async () => {
@@ -1068,6 +1069,10 @@ export function HybridAssessmentPanel() {
         if (finalAssessment) {
           setAssessment(finalAssessment);
         }
+        // Any HITL change (confirm/reject/change/add) can change which costs and
+        // manual prices apply; bump the key so pricing reloads from the server
+        // with a fresh request id (stale responses are discarded).
+        setPricingRefreshKey((current) => current + 1);
         return true;
       } catch {
         setReviewError("Не удалось сохранить исправление. Попробуйте ещё раз.");
@@ -1356,6 +1361,7 @@ export function HybridAssessmentPanel() {
             <HybridPricingBlock
               assessmentId={assessment.assessment_id}
               ownerToken={ownerToken}
+              refreshKey={pricingRefreshKey}
             />
 
             <div className="rounded-md border p-3 space-y-1 text-xs" data-testid="hybrid-sources">

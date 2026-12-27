@@ -15,6 +15,7 @@ from pricing_reference_data import default_reference_records
 
 ENGINE_VERSION = "p12.repair_cost_engine.v1"
 MONEY_Q = Decimal("0.01")
+SCENARIO_NAMES = ("repair", "replace", "diagnostics")
 
 
 def _d(v: Any) -> Decimal | None:
@@ -75,6 +76,48 @@ def _iter_final_damages(photos: list[dict[str, Any]]) -> list[dict[str, Any]]:
                     continue
                 out.append(item)
     return out
+
+
+def _applicable_scenarios_from_ops(ops: list[dict[str, Any]]) -> list[str]:
+    codes = {str(o.get("operation_code") or o.get("operation") or "") for o in ops}
+    scenarios: list[str] = []
+    if any(code and code not in {"replace_part", "diagnostic_required"} for code in codes):
+        scenarios.append("repair")
+    if "replace_part" in codes:
+        scenarios.append("replace")
+    if "diagnostic_required" in codes:
+        scenarios.append("diagnostics")
+    return scenarios
+
+
+def applicable_scenarios_for_damage(item: dict[str, Any]) -> list[str]:
+    """Scenarios that can apply to one active damage detail (heuristic)."""
+    ops = suggest_operations_for_damage(
+        {
+            "damage_id": item.get("damage_id"),
+            "damage_type": item.get("damage_type") or "unknown",
+            "vehicle_part": normalize_part(item.get("vehicle_part") or "unknown"),
+            "side": item.get("side") or "unspecified",
+            "confidence_status": item.get("confidence_status"),
+        }
+    )
+    return _applicable_scenarios_from_ops(ops)
+
+
+def _manual_id(mp: dict[str, Any]) -> str:
+    return str(mp.get("manual_price_id") or mp.get("record_id") or "manual")
+
+
+def _manual_matches(mp: dict[str, Any], *, damage_id: Any, code: str, part: str) -> bool:
+    # A manual price applies only to the exact damage detail and operation it
+    # was entered for; partial records are never auto-applied to other lines.
+    if not damage_id or not mp.get("damage_id") or mp.get("damage_id") != damage_id:
+        return False
+    if not mp.get("operation") or mp.get("operation") != code:
+        return False
+    if mp.get("canonical_part") and normalize_part(mp.get("canonical_part")) != part:
+        return False
+    return True
 
 
 def _op_to_pricing_kind(op_code: str) -> str:
@@ -201,24 +244,21 @@ def _resolve_operation_price(op: dict[str, Any], *, provider: LocalReferenceProv
 
     # manual override first (user-provided, not independently verified)
     for mp in manual_prices or []:
-        if mp.get("damage_id") and mp.get("damage_id") != damage_id:
-            continue
-        if mp.get("operation") and mp.get("operation") != code:
-            continue
-        if mp.get("canonical_part") and normalize_part(mp.get("canonical_part")) != part:
+        if not _manual_matches(mp, damage_id=damage_id, code=code, part=part):
             continue
         amount = _d(mp.get("price") or mp.get("price_min") or mp.get("amount"))
         if amount is None:
             continue
         ptype = str(mp.get("price_type") or "FIXED_PRICE").upper()
+        mp_id = _manual_id(mp)
         rec = {
             "source_name": mp.get("source") or "user_provided",
             "source_url": mp.get("source_url"),
             "observed_at": mp.get("observed_at"),
             "freshness": "reference_only",
             "legal_status": "user_provided_unverified",
-            "record_id": mp.get("record_id") or mp.get("manual_price_id") or "manual",
-            "manual_price_id": mp.get("manual_price_id") or mp.get("record_id") or "manual",
+            "record_id": mp.get("record_id") or mp_id,
+            "manual_price_id": mp_id,
             "user_provided": True,
             "verified": False,
             "comment": mp.get("comment"),
@@ -396,24 +436,90 @@ def _collect_source_details(lines: list[dict[str, Any]]) -> list[dict[str, Any]]
     return details
 
 
-def build_repair_cost_estimate(final_assessment: dict[str, Any], *, region: str | None = None, manual_prices: list[dict[str, Any]] | None = None, include_synthetic: bool = False) -> dict[str, Any]:
+def build_repair_cost_estimate(final_assessment: dict[str, Any], *, region: str | None = None, manual_prices: list[dict[str, Any]] | None = None, scenario_selections: dict[str, Any] | None = None, include_synthetic: bool = False) -> dict[str, Any]:
     vehicle = final_assessment.get("vehicle") or {}
     region = region or vehicle.get("region")
     if manual_prices is None:
         manual_prices = final_assessment.get("manual_prices") or []
+    raw_selections = (
+        scenario_selections
+        if scenario_selections is not None
+        else (final_assessment.get("scenario_selections") or {})
+    )
+    if not isinstance(raw_selections, dict):
+        raw_selections = {}
     provider = LocalReferenceProvider(default_reference_records(include_synthetic=include_synthetic))
     damages = _iter_final_damages(final_assessment.get("photos") or [])
-    confirmed_damages = [
-        {
-            "damage_id": item.get("damage_id"),
-            "vehicle_part": normalize_part(item.get("vehicle_part") or "unknown"),
-            "damage_type": item.get("damage_type") or "unknown",
-            "side": item.get("side") or "unspecified",
-            "confidence_status": item.get("confidence_status"),
-            "user_status": item.get("user_status"),
-        }
-        for item in damages
-    ]
+
+    active_damages: dict[str, dict[str, Any]] = {}
+    applicable_by_id: dict[str, list[str]] = {}
+    for item in damages:
+        did = item.get("damage_id")
+        if not did:
+            continue
+        active_damages[str(did)] = item
+        applicable_by_id[str(did)] = applicable_scenarios_for_damage(item)
+
+    effective_selections: dict[str, str] = {}
+    inapplicable_selections: list[dict[str, Any]] = []
+    for did in active_damages:
+        requested = raw_selections.get(did)
+        if requested in (None, ""):
+            continue
+        if not isinstance(requested, str) or requested not in SCENARIO_NAMES:
+            inapplicable_selections.append(
+                {
+                    "damage_id": did,
+                    "requested_scenario": str(requested),
+                    "reason": "invalid_scenario",
+                }
+            )
+            continue
+        if requested in applicable_by_id.get(did, []):
+            effective_selections[did] = requested
+        else:
+            inapplicable_selections.append(
+                {
+                    "damage_id": did,
+                    "requested_scenario": requested,
+                    "reason": "not_applicable_after_change",
+                }
+            )
+    for raw_did, requested in raw_selections.items():
+        if str(raw_did) in active_damages:
+            continue
+        if isinstance(requested, str) and requested in SCENARIO_NAMES:
+            inapplicable_selections.append(
+                {
+                    "damage_id": str(raw_did),
+                    "requested_scenario": requested,
+                    "reason": "damage_not_in_current_estimate",
+                }
+            )
+    inapplicable_ids = {
+        entry["damage_id"]
+        for entry in inapplicable_selections
+        if entry.get("reason") == "not_applicable_after_change"
+    }
+
+    confirmed_damages = []
+    for did, item in active_damages.items():
+        requested = raw_selections.get(did)
+        inapp = did in inapplicable_ids
+        confirmed_damages.append(
+            {
+                "damage_id": item.get("damage_id"),
+                "vehicle_part": normalize_part(item.get("vehicle_part") or "unknown"),
+                "damage_type": item.get("damage_type") or "unknown",
+                "side": item.get("side") or "unspecified",
+                "confidence_status": item.get("confidence_status"),
+                "user_status": item.get("user_status"),
+                "applicable_scenarios": applicable_by_id.get(did, []),
+                "selected_scenario": effective_selections.get(did),
+                "requested_scenario": requested if inapp and isinstance(requested, str) else None,
+                "selection_inapplicable": inapp,
+            }
+        )
 
     detailed_ops: list[dict[str, Any]] = []
     for item in damages:
@@ -431,9 +537,45 @@ def build_repair_cost_estimate(final_assessment: dict[str, Any], *, region: str 
     guardrails = apply_double_counting_guardrails(detailed_ops)
     ops = guardrails["operations"]
 
-    # Split into repair vs replace scenarios at damage level
-    repair_ops = [o for o in ops if o.get("operation_code") != "replace_part"]
-    replace_ops = [o for o in ops if o.get("operation_code") in {"replace_part", "remove_install", "paint_element", "local_painting", "materials", "diagnostic_required"} and (o.get("operation_code") == "replace_part" or any(a.get("damage_id")==o.get("damage_id") and a.get("type")=="repair_vs_replace" for a in guardrails["alternatives"]))]
+    alternative_damages = {
+        str(a.get("damage_id"))
+        for a in guardrails["alternatives"]
+        if a.get("type") == "repair_vs_replace"
+    }
+    ops_by_damage: dict[str, set[str]] = {}
+    for op in ops:
+        ops_by_damage.setdefault(str(op.get("damage_id") or ""), set()).add(
+            str(op.get("operation_code") or op.get("operation") or "")
+        )
+
+    replace_codes = {
+        "replace_part",
+        "remove_install",
+        "paint_element",
+        "local_painting",
+        "materials",
+        "diagnostic_required",
+    }
+
+    def _include_in_scenario(scenario_name: str, op: dict[str, Any]) -> bool:
+        code = str(op.get("operation_code") or op.get("operation") or "")
+        did = str(op.get("damage_id") or "")
+        selected = effective_selections.get(did)
+        if scenario_name == "repair":
+            if selected is not None and selected != "repair":
+                return False
+            return code != "replace_part"
+        if scenario_name == "replace":
+            if selected is not None and selected != "replace":
+                return False
+            return code in replace_codes and (code == "replace_part" or did in alternative_damages)
+        if scenario_name == "diagnostics":
+            return selected == "diagnostics" and code == "diagnostic_required"
+        return False
+
+    repair_ops = [o for o in ops if _include_in_scenario("repair", o)]
+    replace_ops = [o for o in ops if _include_in_scenario("replace", o)]
+    diagnostics_ops = [o for o in ops if _include_in_scenario("diagnostics", o)]
 
     def scenario(name: str, scenario_ops: list[dict[str, Any]]) -> dict[str, Any]:
         lines = [_resolve_operation_price(o, provider=provider, vehicle=vehicle, region=region, manual_prices=manual_prices or []) for o in scenario_ops]
@@ -487,20 +629,16 @@ def build_repair_cost_estimate(final_assessment: dict[str, Any], *, region: str 
             "warnings": ["partial_estimate_not_final_quote"] if status != "COMPLETE_REFERENCE_ESTIMATE" else [],
         }
 
-    # basic two alternatives; if no replace ops detected, still emit diagnostic-required placeholder
-    has_replace = any(o.get("operation_code") == "replace_part" for o in ops)
-    scenarios = [scenario("REPAIR", repair_ops)]
-    if has_replace:
-        scenarios.append(scenario("REPLACE", replace_ops))
-    else:
-        empty_component = {"low": None, "base": None, "high": None, "priced_operations_count": 0, "unpriced_operations_count": 0, "has_data": False}
-        scenarios.append({
-            "scenario": "REPLACE",
+    empty_component = {"low": None, "base": None, "high": None, "priced_operations_count": 0, "unpriced_operations_count": 0, "has_data": False}
+
+    def unavailable_scenario(name: str, *, note: str, warning: str) -> dict[str, Any]:
+        return {
+            "scenario": name,
             "estimate_status": "UNAVAILABLE",
             "bound_type": "UNKNOWN",
             "known_subtotal": {"low": None, "base": None, "high": None},
             "final_total": None,
-            "final_total_note": "no_replacement_scenario_resolved",
+            "final_total_note": note,
             "coverage": {"required_operations_count": 0, "priced_operations_count": 0, "unpriced_operations_count": 0, "diagnostic_required_count": 0},
             "cost_breakdown": {"labor": dict(empty_component), "parts": dict(empty_component), "materials": dict(empty_component)},
             "missing_items": [],
@@ -509,8 +647,36 @@ def build_repair_cost_estimate(final_assessment: dict[str, Any], *, region: str 
             "source_details": [],
             "manual_prices_used": [],
             "assumptions": [],
-            "warnings": ["replacement_not_applicable_or_not_priced"],
-        })
+            "warnings": [warning],
+        }
+
+    # Alternatives stay separate (never summed). Per-detail selections restrict
+    # each damage's operations to its chosen scenario; unselected details keep
+    # the two separate repair/replace alternatives.
+    has_replace = any(o.get("operation_code") == "replace_part" for o in ops)
+    scenarios = [scenario("REPAIR", repair_ops)]
+    if has_replace:
+        scenarios.append(scenario("REPLACE", replace_ops))
+    else:
+        scenarios.append(
+            unavailable_scenario(
+                "REPLACE",
+                note="no_replacement_scenario_resolved",
+                warning="replacement_not_applicable_or_not_priced",
+            )
+        )
+    wants_diagnostics = any(sel == "diagnostics" for sel in effective_selections.values())
+    if wants_diagnostics or diagnostics_ops:
+        if diagnostics_ops:
+            scenarios.append(scenario("DIAGNOSTICS", diagnostics_ops))
+        else:
+            scenarios.append(
+                unavailable_scenario(
+                    "DIAGNOSTICS",
+                    note="no_diagnostic_operation_selected",
+                    warning="no_diagnostic_operations_for_selected_damages",
+                )
+            )
 
     # map to ECONOMY/STANDARD/OEM as status carriers (no fake differentiation without part prices)
     econ_std_oem = []
@@ -548,6 +714,41 @@ def build_repair_cost_estimate(final_assessment: dict[str, Any], *, region: str 
         for mid in s.get("manual_prices_used") or []:
             if mid not in applied_manual_ids:
                 applied_manual_ids.append(mid)
+    used_manual = set(applied_manual_ids)
+    line_operation_keys: set[tuple[str, str]] = set()
+    for s in scenarios:
+        for line in s.get("lines") or []:
+            line_operation_keys.add(
+                (str(line.get("damage_id") or ""), str(line.get("operation") or ""))
+            )
+
+    excluded_manual_prices: list[dict[str, Any]] = []
+    for mp in manual_prices or []:
+        mid = _manual_id(mp)
+        if mid in used_manual:
+            continue
+        did = mp.get("damage_id")
+        did_key = str(did) if did else ""
+        op_code = str(mp.get("operation") or "")
+        mp_part = normalize_part(mp.get("canonical_part")) if mp.get("canonical_part") else None
+        if not did:
+            reason = "damage_id_required"
+        elif did_key not in active_damages:
+            reason = "damage_not_in_current_estimate"
+        elif mp_part is not None and mp_part != normalize_part(
+            active_damages[did_key].get("vehicle_part") or "unknown"
+        ):
+            reason = "part_changed_or_mismatch"
+        elif not op_code or op_code not in ops_by_damage.get(did_key, set()):
+            reason = "operation_not_applicable_after_change"
+        elif (did_key, op_code) in line_operation_keys:
+            reason = "shadowed_by_earlier_manual_price"
+        else:
+            reason = "excluded_by_scenario_selection"
+        record = dict(mp)
+        record["included"] = False
+        record["reason"] = reason
+        excluded_manual_prices.append(record)
 
     return {
         "engine_version": ENGINE_VERSION,
@@ -559,12 +760,15 @@ def build_repair_cost_estimate(final_assessment: dict[str, Any], *, region: str 
         "confirmed_damages": confirmed_damages,
         "repair_vs_replace": scenarios,
         "quality_scenarios": econ_std_oem,
+        "scenario_selections": effective_selections,
+        "inapplicable_selections": inapplicable_selections,
         "double_counting_guardrails": {
             "reason_codes": guardrails["reason_codes"],
             "rules": guardrails["rules"],
             "alternatives": guardrails["alternatives"],
         },
         "manual_prices_used": applied_manual_ids,
+        "excluded_manual_prices": excluded_manual_prices,
         "limitations": [
             "reference_observations_only_not_final_quote",
             "hidden_damage_not_included",
@@ -574,4 +778,9 @@ def build_repair_cost_estimate(final_assessment: dict[str, Any], *, region: str 
     }
 
 
-__all__ = ["ENGINE_VERSION", "build_repair_cost_estimate"]
+__all__ = [
+    "ENGINE_VERSION",
+    "SCENARIO_NAMES",
+    "applicable_scenarios_for_damage",
+    "build_repair_cost_estimate",
+]
